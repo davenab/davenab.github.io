@@ -1,4 +1,4 @@
-// davenab.com AI prompts: copy buttons, home-page prompt strip (manual carousel), category deep links.
+// davenab.com AI prompts: copy buttons, home-page prompt strip (auto-rotating carousel), category deep links.
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -40,7 +40,9 @@
     });
   });
 
-  // ---- home-page prompt strip: 2 prompts per page on wide screens, 1 on phones. Manual, never auto-plays.
+  // ---- home-page prompt strip: 2 prompts per page on wide screens, 1 on phones.
+  // Rotates by itself every data-interval ms, but stops while hovered, keyboard-focused, touched, off-screen or in a background tab,
+  // has a Pause button, and never rotates for visitors who prefer reduced motion.
   document.querySelectorAll("[data-pstrip]").forEach(function (root) {
     var track = root.querySelector(".pstrip-track"), prev = root.querySelector("[data-pprev]"), next = root.querySelector("[data-pnext]"), dotsBox = root.querySelector(".pdots");
     if (!track || !prev || !next) return;
@@ -78,6 +80,34 @@
     track.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); } }, { passive: true });
     var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 150); });
     build();
+
+    // ---- automatic rotation
+    var interval = parseInt(root.dataset.interval, 10) || 0, pauseBtn = root.querySelector("[data-ppause]");
+    if (!interval || reduce) { if (pauseBtn) pauseBtn.hidden = true; return; }
+    var userPaused = false, hovering = false, kbFocus = false, onScreen = false, holdUntil = 0;
+    function running() { return !userPaused && !hovering && !kbFocus && onScreen && !document.hidden && Date.now() >= holdUntil; }
+    function advance() {
+      var c = index();
+      if (c >= pages - 1) track.scrollTo({ left: 0, behavior: "auto" });   // back to the start without a long rewind
+      else go(c + 1);
+    }
+    setInterval(function () { if (running()) advance(); }, interval);
+    function touched() { holdUntil = Date.now() + 8000; }               // after any interaction, leave it alone for 8 s
+    root.addEventListener("mouseenter", function () { hovering = true; });
+    root.addEventListener("mouseleave", function () { hovering = false; });
+    root.addEventListener("focusin", function (e) { try { if (e.target.matches(":focus-visible")) kbFocus = true; } catch (x) {} });
+    root.addEventListener("focusout", function () { kbFocus = false; });
+    ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (t) { root.addEventListener(t, touched, { passive: true }); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(root);
+    else onScreen = true;
+    if (pauseBtn) pauseBtn.addEventListener("click", function () {
+      userPaused = !userPaused;
+      if (!userPaused) holdUntil = 0;   // pressing Start should not be followed by a long wait
+      pauseBtn.classList.toggle("is-paused", userPaused);
+      pauseBtn.setAttribute("aria-label", userPaused ? "Start automatic rotation" : "Pause automatic rotation");
+      pauseBtn.title = pauseBtn.getAttribute("aria-label");
+      say(userPaused ? "Automatic rotation paused." : "Automatic rotation started.");
+    });
   });
 
   // ---- prompts page: open a category from the link, e.g. /ai-prompts/#writing
