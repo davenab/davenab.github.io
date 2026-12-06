@@ -15,6 +15,7 @@ import hashlib
 import ai_prompts as AP   # sample AI prompts (page /ai-prompts/ and the home strip)
 PROMPTS_V = hashlib.md5(open("assets/prompts.js","rb").read()).hexdigest()[:8]
 PROMPTS_JS = f'\n<script src="{{P}}assets/prompts.js?v={PROMPTS_V}"></script>'
+PROMPT_INTERVAL_MS = 3000   # the home prompt strip moves to the next pair every 3 s (0 = never auto-rotate)
 PROMPT_STRIP = True   # False = hide the two-prompt strip under the home hero (the /ai-prompts/ page stays)
 ASSET_V = hashlib.md5((open("assets/style.css","rb").read()+open("assets/app.js","rb").read())).hexdigest()[:8]  # cache-busting
 # Cloudflare Web Analytics (cookieless page views; the token is public by design). Set "" to turn off.
@@ -477,9 +478,9 @@ def prompt_strip(L):
     return f"""
 <section class="prompt-strip" aria-labelledby="ps-h"><div class="wrap">
   <div class="ps-head"><div><span class="eyebrow reveal">Free AI prompts</span><h2 id="ps-h" class="reveal">Copy a prompt. Paste it into any AI tool.</h2></div><a class="link reveal" href="{L('ai-prompts/')}">All {len(AP.PROMPTS)} prompts {ARR}</a></div>
-  <div class="pstrip" data-pstrip>
+  <div class="pstrip" data-pstrip data-interval="{PROMPT_INTERVAL_MS}">
     <div class="pstrip-track" tabindex="0" role="region" aria-label="Sample AI prompts. Scroll sideways for more.">{cards}</div>
-    <div class="pctl"><button type="button" class="pbtn" data-pprev aria-label="Previous prompts">{I['left']}</button><div class="pdots" role="group" aria-label="Choose a page of prompts"></div><button type="button" class="pbtn" data-pnext aria-label="Next prompts">{I['right']}</button></div>
+    <div class="pctl"><button type="button" class="pbtn" data-pprev aria-label="Previous prompts">{I['left']}</button><div class="pdots" role="group" aria-label="Choose a page of prompts"></div><button type="button" class="pbtn" data-pnext aria-label="Next prompts">{I['right']}</button><button type="button" class="pbtn ppause" data-ppause aria-label="Pause automatic rotation" title="Pause automatic rotation"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
   </div>
   <p class="ps-note">Replace the highlighted [brackets] with your own text. These prompts ask AI for feedback, not finished work.</p>
 </div></section>
