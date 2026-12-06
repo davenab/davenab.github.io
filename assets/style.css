@@ -691,3 +691,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .pdots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--border);transition:background .25s,transform .25s}
 .pdots button[aria-current=true]::before{background:var(--ink);transform:scale(1.25)}
 .ps-note{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.88rem}
+.ppause{margin-left:6px}
+.ppause .i-play{display:none}
+.ppause.is-paused .i-pause{display:none}
+.ppause.is-paused .i-play{display:block}
