@@ -12,6 +12,10 @@ PAY_GE = "https://www.paypal.com/ncp/payment/UWDH5M4MPMHYU"
 PAY_HEDGING = "https://www.paypal.com/ncp/payment/TYYAE8VP9CW2U"
 SITE = "https://davenab.com/"
 import hashlib
+import ai_prompts as AP   # sample AI prompts (page /ai-prompts/ and the home strip)
+PROMPTS_V = hashlib.md5(open("assets/prompts.js","rb").read()).hexdigest()[:8]
+PROMPTS_JS = f'\n<script src="{{P}}assets/prompts.js?v={PROMPTS_V}"></script>'
+PROMPT_STRIP = True   # False = hide the two-prompt strip under the home hero (the /ai-prompts/ page stays)
 ASSET_V = hashlib.md5((open("assets/style.css","rb").read()+open("assets/app.js","rb").read())).hexdigest()[:8]  # cache-busting
 # Cloudflare Web Analytics (cookieless page views; the token is public by design). Set "" to turn off.
 CF_BEACON = "618c9d602257483795361f11fc6b1a08"
@@ -49,6 +53,7 @@ APPS_MENU = [
  ("level-check/", "Level Check", "Find your level in 30 minutes (B1–C1)"),
  ("grammar-hub/", "Grammar Hub", "A2–C1 grammar units with progress"),
  ("vocabulary-hub/", "Vocabulary Hub", "Academic words and collocations"),
+ ("ai-prompts/", "AI prompts", "Copy-and-paste prompts for students"),
  ("apps/", "All apps", "Every free practice app"),
 ]
 RES = [
@@ -101,7 +106,8 @@ X = {
 # path -> ([(site path, label), ...], [outside link keys])
 RELATED = {
  "index.html": ([], []),
- "apps/index.html": ([("resources/students/", "Resources for students"), ("resources/teachers/", "Resources for teachers"), ("book/", "Book a class")], ["ted", "phrase", "camb"]),
+ "apps/index.html": ([("ai-prompts/", "AI prompts for students"), ("resources/students/", "Resources for students"), ("resources/teachers/", "Resources for teachers"), ("book/", "Book a class")], ["ted", "phrase", "camb"]),
+ "ai-prompts/index.html": ([("apps/", "Free AI apps"), ("resources/students/", "Resources for students"), ("book/", "Book a class")], ["phrase", "owl", "camb"]),
  "ielts-courses/index.html": ([("ielts-mock-test/", "IELTS Mock Test"), ("testimonials/", "Testimonials"), ("book/?service=ielts-live", "Book a block")], ["ielts", "bc", "idp"]),
  "ielts-mock-test/index.html": ([("ielts-courses/", "IELTS Courses"), ("book/?service=speaking-mock", "Book a mock test"), ("testimonials/", "Testimonials")], ["ielts", "bc", "idp"]),
  "general-english/index.html": ([("general-english/speaking-fluency/", "Speaking Fluency"), ("general-english/level-up/", "Level UP Course"), ("book/", "Book a class")], ["cefr", "camb", "bne"]),
@@ -142,7 +148,7 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     rsub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in RES)
     sheet_r = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in RES)
     sub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in COURSES)
-    is_app = cur == "apps/"
+    is_app = cur in ("apps/", "ai-prompts/")
     asub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in APPS_MENU)
     top1 = f'<li class="has-sub{" cur" if is_app else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">Apps {I["chev"]}</button><ul class="sub">{asub}</ul></li>'
     top = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}</a></li>' for h, t in TOP2)
@@ -441,6 +447,44 @@ def coach_band(L, full=False):
   <ol class="cs reveal" aria-label="How the coach works">{steps}</ol>
 </div></section>'''
 
+
+# ------------------------------------------------------------------ AI PROMPT CARDS (page /ai-prompts/ and home strip)
+PCAT = {c[0]: c for c in AP.CATS}
+def ph(text):
+    """Escape a prompt for HTML and highlight the [placeholders] the student must replace."""
+    return re.sub(r"\[([^\]]+)\]", lambda m: f'<span class="ph">[{m.group(1)}]</span>', html.escape(text, quote=False))
+
+def pcard(L, p, compact=False):
+    cat = PCAT[p["cat"]]
+    cid = f'p-{p["id"]}{"-s" if compact else ""}'
+    voice = '<span class="chip">Voice mode</span>' if p.get("voice") else ""
+    tag = f'<span class="chip"><i class="pdot" style="--c:{cat[3]}"></i>{html.escape(cat[1])}</span>'
+    title = html.escape(p["title"])
+    btn = f'<button type="button" class="btn primary sm copy-btn" data-copy="{cid}-t" aria-label="Copy prompt: {title}">Copy prompt</button>'
+    if compact:
+        more = f'<a class="link" href="{L("ai-prompts/")}#{p["cat"]}">More {html.escape(cat[1].lower())} {ARR}</a>'
+        return f'<article class="pcard compact" id="{cid}"><div class="p-top">{tag}{voice}</div><h3>{title}</h3><p class="p-text" id="{cid}-t">{ph(p["text"])}</p><div class="p-foot">{btn}{more}</div></article>'
+    pair = ""
+    if p.get("pair"):
+        pair = f'<span class="p-pair">Pairs with <a class="link" href="{L(p["pair"][1])}">{html.escape(p["pair"][0])} {ARR}</a></span>'
+    return (f'<article class="pcard reveal" id="{cid}"><div class="p-top">{tag}{voice}</div><h3>{title}</h3><p class="p-text" id="{cid}-t">{ph(p["text"])}</p>'
+            f'<p class="p-tip"><b>Tip:</b> {html.escape(p["tip"])}</p><div class="p-foot">{btn}{pair}</div></article>')
+
+def prompt_strip(L):
+    if not PROMPT_STRIP: return ""
+    byid = {p["id"]: p for p in AP.PROMPTS}
+    cards = "".join(pcard(L, byid[i], compact=True) for i in AP.FEATURED)
+    return f"""
+<section class="prompt-strip" aria-labelledby="ps-h"><div class="wrap">
+  <div class="ps-head"><div><span class="eyebrow reveal">Free AI prompts</span><h2 id="ps-h" class="reveal">Copy a prompt. Paste it into any AI tool.</h2></div><a class="link reveal" href="{L('ai-prompts/')}">All {len(AP.PROMPTS)} prompts {ARR}</a></div>
+  <div class="pstrip" data-pstrip>
+    <div class="pstrip-track" tabindex="0" role="region" aria-label="Sample AI prompts. Scroll sideways for more.">{cards}</div>
+    <div class="pctl"><button type="button" class="pbtn" data-pprev aria-label="Previous prompts">{I['left']}</button><div class="pdots" role="group" aria-label="Choose a page of prompts"></div><button type="button" class="pbtn" data-pnext aria-label="Next prompts">{I['right']}</button></div>
+  </div>
+  <p class="ps-note">Replace the highlighted [brackets] with your own text. These prompts ask AI for feedback, not finished work.</p>
+</div></section>
+"""
+
 def home(L):
     q = "".join(quote(L, t, n, p, d=i*.08) for i, (t, n, p) in enumerate(T_HOME))
     marq = "".join(img(L, f, "Dave Nab with students and colleagues", w, h, lazy=False) for f, w, h in MOMENTS)
@@ -469,6 +513,8 @@ def home(L):
   <a class="who-opt" href="{L('resources/teachers/')}"><b>I’m a teacher</b><span>Zero-prep lesson kits, courses and free slides</span><i aria-hidden="true">→</i></a>
   <a class="who-opt" href="{L('book/')}"><b>Book a class</b><span>IELTS, General English or a mock test</span><i aria-hidden="true">→</i></a>
 </nav></div></section>
+
+{prompt_strip(L)}
 
 {coach_band(L) if COACH_BAND else ""}
 
@@ -506,7 +552,7 @@ def home(L):
 
 {contact_band(L)}
 '''
-page("index.html", "Dave Nab · Free AI Apps & Resources for Academic English", "Free AI practice apps, ready-made EAP resources and IELTS coaching from Dave Nab, a CELTA and DELTA qualified teacher and experienced speaking examiner with 15+ years in Australian higher education.", home, cur="")
+page("index.html", "Dave Nab · Free AI Apps & Resources for Academic English", "Free AI practice apps, ready-made EAP resources and IELTS coaching from Dave Nab, a CELTA and DELTA qualified teacher and experienced speaking examiner with 15+ years in Australian higher education.", home, cur="", extra_foot=PROMPTS_JS)
 
 # ------------------------------------------------------------------ IELTS COURSES
 def ielts(L):
@@ -809,6 +855,7 @@ STUDENT_PACKS = [
  ("course","Self-paced course","Get Ready for Uni English","A short course on the skills first-year units expect: reading critically, taking notes from lectures, paraphrasing and summarising, and academic integrity.",["B2","All skills"],"soon",None,None),
 ]
 STUDENT_FREE = [
+ ("write","Guide · Free","AI Prompts for Students","Copy-and-paste prompts for feedback on writing, reading, vocabulary, grammar, listening, speaking and IELTS. They ask AI for feedback and questions, not finished work.",["Prompts","Free"],"live","Free","@ai-prompts/"),
  ("wordlist","Word list · Quizlet","A1 – Academic Word List","Flashcards for Academic Word List vocabulary. Study online, or play Quizlet’s games and tests.",["Vocabulary","AWL"],"live","Free","https://quizlet.com/au/1143969156/a1-flash-cards/?i=oj7gk&amp;x=1qqt"),
  ("wordlist","Word list · Quizlet","A4 Week 1 Flash Cards","A Quizlet flashcard set for weekly vocabulary practice.",["Vocabulary","Week 1"],"live","Free","https://quizlet.com/au/1216144633/a4-week-1-flash-cards/"),
  ("gram","Test · Free","Level Check (B1–C1)","Find your level in 30 minutes: grammar, academic vocabulary and reading, with the units to study next.",["Placement","Free test"],"live","Free","@level-check/"),
@@ -958,6 +1005,49 @@ LD = '''<meta property="og:image" content="https://davenab.com/resources/hedging
 </script>
 '''
 page("resources/hedging-in-academic-writing/index.html", "Hedging in Academic Writing – EAP Lesson Slides (B2–C1, PPTX) · Dave Nab", "A ready-to-teach 13-slide PowerPoint lesson on hedging in academic writing for B2–C1 EAP students: discovery tasks, modal verbs, tentative verbs, adverbs and phrases, over-hedging, and a writing task. Editable PPTX.", hedging, cur="resources/", extra_head=LD)
+
+# ------------------------------------------------------------------ AI PROMPTS PAGE
+def ai_prompts(L):
+    n = len(AP.PROMPTS)
+    filters = f'<button aria-pressed="true" data-f="all">All {n}</button>' + "".join(f'<button aria-pressed="false" data-f="{c[0]}">{html.escape(c[1])}</button>' for c in AP.CATS)
+    groups = ""
+    for slug, label, desc, col in AP.CATS:
+        items = [p for p in AP.PROMPTS if p["cat"] == slug]
+        if not items: continue
+        cards = "".join(pcard(L, p) for p in items)
+        groups += (f'<div class="pgroup" id="{slug}" data-cat="{slug}" role="region" aria-labelledby="{slug}-h"><div class="pgroup-head">'
+                   f'<h2 id="{slug}-h"><i class="pdot" style="--c:{col}"></i>{html.escape(label)}</h2><p class="note">{html.escape(desc)}</p></div><div class="pgrid">{cards}</div></div>')
+    steps = [("Give it a role", "Start with “Act as a university EAP writing tutor.”"), ("Paste your own work", "Replace the highlighted [brackets] with your text."),
+             ("Set the limits", "Say “Do not rewrite it” and ask for questions first."), ("Ask for a format", "A table, bullet points, or one question at a time."),
+             ("Reply and revise", "Answer back, fix your work and send the new version.")]
+    stephtml = "".join(f'<div class="pw-step reveal" style="--d:{i*.05:.2f}s"><div class="n">{i+1}</div><b>{t}</b><span>{d}</span></div>' for i, (t, d) in enumerate(steps))
+    return f"""
+<header class="page-hero"><div class="wrap">
+  {crumb(L, ("apps/","Apps"), "AI prompts")}
+  <span class="eyebrow fade-up" style="--d:.05s">Free · Copy and paste</span>
+  <h1 class="rise" style="margin-top:20px">{words("AI prompts that make you |think.|")}</h1>
+  <p class="lead fade-up" style="--d:.6s">{n} ready-to-use prompts for academic writing, reading, vocabulary, grammar, listening, speaking and IELTS. They ask AI for feedback and questions, not finished answers, so the learning stays yours.</p>
+  <div class="cta fade-up" style="--d:.75s"><a class="btn primary" href="#prompts">Browse the prompts {ARR}</a><a class="btn" href="{L('apps/')}">Try the free apps</a></div>
+</div></header>
+<section style="padding-top:clamp(16px,3vw,32px);padding-bottom:clamp(24px,4vw,48px)"><div class="wrap">
+  <h2 class="subhead reveal">Five habits of a good prompt</h2>
+  <div class="pw-steps">{stephtml}</div>
+</div></section>
+<section id="prompts" style="padding-top:0"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:20px"><div><h2 class="subhead" style="margin:0">Browse {n} prompts</h2><p class="note" style="margin-top:8px">They work in any AI chat tool, for example ChatGPT, Claude, Gemini or Copilot. Voice prompts need the voice mode of the app you use.</p></div></div>
+  <div class="filters" role="group" aria-label="Filter prompts by skill" style="margin-bottom:28px">{filters}</div>
+  {groups}
+  <div class="notebox integrity reveal"><h3>Use AI honestly and safely</h3>
+    <ul>
+      <li>Check your course or university rules on AI first. Some assessments do not allow it.</li>
+      <li>Ask for feedback, questions and explanations. Keep the thinking and the writing yours.</li>
+      <li>AI can be wrong and can invent sources. Check facts, rules and references against your course materials and the <a class="link" href="{L('apa-reference-guide/')}">APA Reference Guide</a>.</li>
+      <li>Do not paste private or confidential information, or other people's work without permission.</li>
+      <li>If your university asks you to say how you used AI, do it.</li>
+    </ul></div>
+</div></section>
+"""
+page("ai-prompts/index.html", "AI Prompts for Academic English Students · Dave Nab", f"{len(AP.PROMPTS)} free copy-and-paste AI prompts for academic writing, reading, vocabulary, grammar, listening, speaking and IELTS. They ask for feedback and questions, not finished work.", ai_prompts, cur="ai-prompts/", extra_foot=PROMPTS_JS)
 
 # ------------------------------------------------------------------ APPS
 def apps(L):
