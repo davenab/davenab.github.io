@@ -13,6 +13,7 @@ PAY_HEDGING = "https://www.paypal.com/ncp/payment/TYYAE8VP9CW2U"
 SITE = "https://davenab.com/"
 import hashlib
 import ai_prompts as AP   # sample AI prompts (page /ai-prompts/ and the home strip)
+import blog as BL         # blog engine: Markdown posts in _tools/blog/posts/ -> /blog/ (see _tools/blog.py)
 PROMPTS_V = hashlib.md5(open("assets/prompts.js","rb").read()).hexdigest()[:8]
 PROMPTS_JS = f'\n<script src="{{P}}assets/prompts.js?v={PROMPTS_V}"></script>'
 PROMPT_INTERVAL_MS = 3000   # the home prompt strip moves to the next pair every 3 s (0 = never auto-rotate)
@@ -62,7 +63,7 @@ RES = [
  ("resources/teachers/", "For teachers", "Lesson kits, courses and free slides"),
  ("resources/", "All resources", "Not sure? Start here"),
 ]
-TOP2 = [("testimonials/", "Results"), ("gallery/", "Gallery"), ("about/", "About")]
+TOP2 = [("blog/", "Blog"), ("testimonials/", "Results"), ("gallery/", "Gallery"), ("about/", "About")]
 TOP = TOP1 + TOP2
 
 def words(text):
@@ -134,7 +135,7 @@ def related_strip(L, spec):
     ext = f'<div class="rel-ext"><h3>Useful links</h3><ul>{b}</ul></div>' if b else ""
     return f'<section class="related" aria-label="Related pages"><div class="wrap"><div class="rel-in"><div class="rel-main"><h2>Keep exploring</h2><div class="rel-links">{a}</div></div>{ext}</div></div></section>'
 
-def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_foot=""):
+def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_foot="", og_type="website"):
     depth = path.count("/")
     P = "../" * depth
     def L(p): return P + p if p else (P or "./")
@@ -166,7 +167,7 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canon}">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
@@ -1251,6 +1252,106 @@ def template(L):
 </div></section>
 '''
 page("resources/_template/index.html", "[Resource title] – EAP [Slides / Word List / Worksheet] ([Level]) · Dave Nab", "[One or two sentences a teacher would search for: topic, level, format, what’s included.]", template, cur="resources/", canonical="https://davenab.com/resources/[short-name]/", extra_head='<meta name="robots" content="noindex">\n')
+
+# ------------------------------------------------------------------ BLOG (posts are Markdown files in _tools/blog/posts/, written daily by the blog agent; see _tools/blog.py)
+import shutil, json
+try:
+    BLOG_POSTS = BL.load_posts((".", OUT))
+except BL.BlogError as err:
+    print("BLOG ERRORS (fix the post, then rebuild):\n" + str(err)); sys.exit(1)
+BLOG_V = hashlib.md5(open("assets/blog.js","rb").read()).hexdigest()[:8]
+BLOG_JS = f'\n<script src="{{P}}assets/blog.js?v={BLOG_V}"></script>'
+BLOG_FEED = '<link rel="alternate" type="application/rss+xml" title="Dave Nab: blog" href="https://davenab.com/blog/feed.xml">\n'
+CAT_STYLE = {"teachers": "--c:var(--accent);--cbg:var(--accent-soft)", "students": "--c:var(--listen);--cbg:var(--listen-bg)"}
+RELATED["blog/index.html"] = ([("ai-prompts/", "AI prompts for students"), ("apps/", "Free AI apps"), ("resources/teachers/", "Resources for teachers"), ("book/", "Book a class")], ["ielts", "phrase", "bc"])
+
+def blog_card(L, p, i):
+    return (f'<article class="card reveal" style="{CAT_STYLE[p["cslug"]]};--d:{(i%3)*.06:.2f}s" data-cat="{p["cslug"]}">'
+            f'<div class="top"><span class="tag">{p["category"]}</span><span class="note">{BL.fmt_date(p["date"])}</span></div>'
+            f'<h3>{html.escape(p["title"])}</h3><p>{html.escape(p["desc"])}</p>'
+            f'<div class="focus"><span>{p["plabel"]}</span><span>{p["minutes"]} min read</span></div>'
+            f'<div class="go"><a class="btn-card stretch" href="{L("blog/"+p["slug"]+"/")}">Read the post {ARR}</a></div></article>')
+
+def blog_index(L):
+    n = len(BLOG_POSTS)
+    nt = sum(1 for p in BLOG_POSTS if p["cslug"] == "teachers"); ns = n - nt
+    if n:
+        filters = (f'<div class="bfilters" role="group" aria-label="Filter posts by audience"><button aria-pressed="true" data-f="all">All {n}</button>'
+                   f'<button aria-pressed="false" data-f="teachers">For teachers {nt}</button><button aria-pressed="false" data-f="students">For students {ns}</button></div>')
+        grid = f'<div class="grid" id="bposts">{"".join(blog_card(L, p, i) for i, p in enumerate(BLOG_POSTS))}</div><p class="bmore-wrap"><button type="button" class="btn bmore" hidden>Show more posts</button></p>'
+    else:
+        filters = ""
+        grid = f'<div class="notebox"><h3>The first posts are on their way</h3>New posts will appear here. In the meantime, try the <a class="link" href="{L("ai-prompts/")}">free AI prompts</a> or the <a class="link" href="{L("apps/")}">practice apps</a>.</div>'
+    return f"""
+<header class="page-hero"><div class="wrap">
+  {crumb(L, "Blog")}
+  <span class="eyebrow fade-up" style="--d:.05s">IELTS · English · AI in education</span>
+  <h1 class="rise" style="margin-top:20px">{words("Practical English teaching and learning, |one post at a time.|")}</h1>
+  <p class="lead fade-up" style="--d:.6s">New posts on IELTS, General English, Academic English and academic literacy, including ways to use AI that keep the thinking with the learner. Each post is written for teachers or for students.</p>
+  <div class="cta fade-up" style="--d:.75s"><a class="btn" href="{L('blog/feed.xml')}">RSS feed</a></div>
+</div></header>
+<section style="padding-top:clamp(16px,3vw,32px)"><div class="wrap">
+  {filters}
+  <div style="margin-top:24px">{grid}</div>
+</div></section>
+"""
+page("blog/index.html", "Blog: IELTS, English and AI in Education · Dave Nab",
+     "Practical posts on IELTS, General English, Academic English and academic literacy, with ethical ways to use AI. Written for teachers and for students.",
+     blog_index, cur="blog/", extra_head=BLOG_FEED, extra_foot=BLOG_JS)
+
+def blog_cta(L, p):
+    if p["cslug"] == "teachers":
+        t, d = "Use this in your classroom", "Find ready-made lesson kits, free slides and worksheets, and AI-supported practice apps your students can use without signing in."
+        a = f'<a class="btn primary" href="{L("resources/teachers/")}">Resources for teachers {ARR}</a><a class="btn" href="{L("apps/")}">Free AI apps</a>'
+    else:
+        t, d = "Practise this skill", "Use the free apps and copy-and-paste AI prompts to practise, or book a class if you want live feedback from an experienced IELTS speaking examiner."
+        a = f'<a class="btn primary" href="{L("apps/")}">Free practice apps {ARR}</a><a class="btn" href="{L("ai-prompts/")}">AI prompts</a><a class="btn" href="{L("book/")}">Book a class</a>'
+    return f'<aside class="notebox post-cta"><h3>{t}</h3><p>{d}</p><div class="cta" style="margin-top:16px">{a}</div></aside>'
+
+def blog_post(p):
+    def body(L):
+        content = BL.render(p["body"], lambda u: L(u.lstrip("/")))
+        return f"""
+<header class="page-hero post-head"><div class="wrap">
+  {crumb(L, ("blog/","Blog"), html.escape(p["plabel"]))}
+  <div class="post-meta fade-up" style="--d:.05s"><span class="tag" style="{CAT_STYLE[p["cslug"]]}">{p["category"]}</span><span>{html.escape(p["plabel"])}</span><time datetime="{p["date"].isoformat()}">{BL.fmt_date(p["date"])}</time><span>{p["minutes"]} min read</span></div>
+  <h1 class="fade-up" style="--d:.1s">{html.escape(p["title"])}</h1>
+  <p class="lead fade-up" style="--d:.2s">{html.escape(p["desc"])}</p>
+</div></header>
+<section style="padding-top:clamp(8px,2vw,24px)"><div class="wrap">
+  <article class="post-body">
+{content}
+  </article>
+  <div class="post-end">
+    {blog_cta(L, p)}
+    <p class="note post-note">By Dave Nab. This post was researched and drafted with AI help. Exam rules change, so check the official IELTS website before you rely on a detail. <a class="link" href="{L("blog/")}">More posts</a></p>
+  </div>
+</div></section>
+"""
+    return body
+
+for p in BLOG_POSTS:
+    url = f'https://davenab.com/blog/{p["slug"]}/'
+    ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
+                     "datePublished": p["date"].isoformat(), "dateModified": p["date"].isoformat(), "mainEntityOfPage": url, "url": url,
+                     "image": OG_IMG, "articleSection": p["category"], "keywords": ", ".join(p["tags"]) or p["plabel"],
+                     "author": {"@type": "Person", "name": "Dave Nab", "url": "https://davenab.com/about/"},
+                     "publisher": {"@type": "Person", "name": "Dave Nab"}}, ensure_ascii=False).replace("</", "<\\/")
+    if p["cslug"] == "teachers":
+        RELATED[f'blog/{p["slug"]}/index.html'] = ([("resources/teachers/", "Resources for teachers"), ("apps/", "AI apps for your class"), ("blog/", "More posts")], ["cefr", "phrase"])
+    else:
+        RELATED[f'blog/{p["slug"]}/index.html'] = ([("ai-prompts/", "AI prompts for students"), ("apps/", "Free practice apps"), ("blog/", "More posts")], ["ielts", "phrase"])
+    page(f'blog/{p["slug"]}/index.html', f'{html.escape(p["title"])} · Dave Nab', p["desc"], blog_post(p), cur="blog/",
+         extra_head=BLOG_FEED + f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n<script type="application/ld+json">{ld}</script>\n', extra_foot=BLOG_JS, og_type="article")
+
+# remove pages of posts that no longer exist, then write the feed and the blog lines of the sitemap
+_slugs = {p["slug"] for p in BLOG_POSTS}
+if os.path.isdir(os.path.join(OUT, "blog")):
+    for d in os.listdir(os.path.join(OUT, "blog")):
+        if os.path.isdir(os.path.join(OUT, "blog", d)) and d not in _slugs:
+            shutil.rmtree(os.path.join(OUT, "blog", d))
+BL.write_feed(OUT, BLOG_POSTS)
+BL.update_sitemap(OUT, BLOG_POSTS)
 
 # ------------------------------------------------------------------ 404 (GitHub Pages serves /404.html for any missing address)
 def notfound(L):
