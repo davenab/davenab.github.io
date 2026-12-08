@@ -26,4 +26,7 @@
   <url><loc>https://davenab.com/gallery/</loc></url>
   <url><loc>https://davenab.com/about/</loc></url>
   <url><loc>https://davenab.com/book/</loc></url>
+  <!-- blog:start -->
+  <url><loc>https://davenab.com/blog/</loc></url>
+  <!-- blog:end -->
 </urlset>
