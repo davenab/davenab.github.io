@@ -137,3 +137,6 @@ textarea.tfin.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .exrow .lmain{flex:1;display:flex;flex-direction:column;gap:2px}
 .exrow .score{white-space:nowrap;font-size:.9rem}
 @media print{.exsec,.jump,.crumbs,.actions{display:none}}
+
+/* Lesson and exercise headers: title on its own line under the tags */
+.lesson .p-head h1,.player .p-head h1{flex-basis:100%;margin-top:2px}
