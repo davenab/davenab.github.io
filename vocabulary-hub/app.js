@@ -235,12 +235,12 @@
       '<span class="tc-meta"><span>' + n + ' word partners</span>' + (sv ? '<span>' + sv + ' saved</span>' : "") + scoreHtml(t) + '</span></a></li>';
   }
   function searchAll(q) {
-    q = norm(q); if (q.length < 2) return [];
+    var wt = wordTest(q); q = norm(q); if (q.length < 2 || !wt) return [];
     var out = [];
     CT.forEach(function (c) { if (norm(c.name + " collocation " + c.id.replace("-", " ")).indexOf(q) > -1) out.push({ href: "#/c/" + c.id, t: esc(c.name), d: "Collocation pattern · " + ctItems(c.id).length + " word partners" }); });
     T.forEach(function (t) {
       if (norm(t.title + " " + t.sub).indexOf(q) > -1) out.push({ href: "#/t/" + t.id, t: esc(t.title), d: "Topic · " + esc(t.sub) });
-      t.items.forEach(function (it) { if (norm(it.w + " " + it.m + " " + plain(it.ex)).indexOf(q) > -1) out.push({ href: "#/t/" + t.id + "/w/" + it.n, t: esc(it.w), d: esc(it.m) + " · " + esc(t.short) }); });
+      t.items.forEach(function (it) { if (wt.test(it.w)) out.push({ href: "#/t/" + t.id + "/w/" + it.n, t: esc(it.w), d: esc(it.m) + " · " + esc(t.short) }); });
     });
     D.units.filter(visible).forEach(function (u) {
       var s = [u.title, u.cando, (u.tags || []).join(" "), (u.words || []).map(function (w) { return w.w + " " + w.m; }).join(" ")].join(" ");
@@ -315,9 +315,27 @@
     return '<p class="crumbs small"><a href="#/topics">Topics</a>' + (sub ? ' · <a href="#/t/' + t.id + '">' + esc(t.title) + "</a>" : "") + '</p>' +
       '<div class="p-head"><span class="lvl-tag range">' + esc(t.range || "B2–C1") + '</span>' + (t.star ? '<span class="trk-tag">★ Common topic</span>' : "") + (t.verified === false ? '<span class="draft" title="Dave has not checked this lesson yet">Draft content</span>' : "") + '<h1>' + esc(sub || t.title) + '</h1></div>';
   }
+  /* finder search: every word typed must start a word in the word partner itself (not its meaning or example),
+     so "rate" finds "birth rate" but not "accurate", and "impacts" also finds "impact" */
+  function wordTest(q) {
+    var toks = norm(q).replace(/[^a-z0-9' -]+/g, " ").split(/[\s-]+/).filter(Boolean);
+    if (!toks.length) return null;
+    var res = toks.map(function (k) {
+      var alt = [k];
+      if (k.length > 4 && /ies$/.test(k)) alt.push(k.slice(0, -3) + "y");
+      else if (k.length > 3 && /[^s]s$/.test(k)) alt.push(k.slice(0, -1));
+      return new RegExp("(^|[^a-z0-9'])(" + alt.map(function (a) { return a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "i");
+    });
+    return { test: function (w) { var n = norm(w); return res.every(function (r) { return r.test(n); }); }, res: res };
+  }
+  function markWord(html, wt) { // highlight the searched words inside an already escaped headword
+    if (!wt) return html;
+    wt.res.forEach(function (r) { html = html.replace(new RegExp(r.source, "gi"), function (m, a, b) { return a + "<mark>" + b + "</mark>"; }); });
+    return html;
+  }
   function wordRow(t, it, opt) { // opt (word bank pages): show the topic, and the pattern unless opt.type is false
     var sv = isSaved(t, it.n), c = CTBY[it.c], showType = !opt || opt.type;
-    return '<li class="wrow"' + (opt ? "" : ' id="w' + it.n + '"') + ' data-t="' + t.id + '"><div class="wr-top"><span class="wr-w">' + esc(it.w) + '</span><span class="lvl-tag" data-level="' + it.lvl + '">' + it.lvl + '</span>' +
+    return '<li class="wrow"' + (opt ? "" : ' id="w' + it.n + '"') + ' data-t="' + t.id + '"><div class="wr-top"><span class="wr-w">' + (opt && opt.wt ? markWord(esc(it.w), opt.wt) : esc(it.w)) + '</span><span class="lvl-tag" data-level="' + it.lvl + '">' + it.lvl + '</span>' +
       '<span class="wr-btns">' + (SPEECH ? '<button type="button" class="ibtn" data-say="' + it.n + '" aria-label="Listen: ' + esc(it.w) + '" title="Listen">' + ICON_PLAY + '</button>' : "") +
       '<button type="button" class="ibtn star" data-star="' + it.n + '" aria-pressed="' + sv + '" aria-label="Save ' + esc(it.w) + ' to My words" title="Save to My words">' + ICON_STAR + '</button></span></div>' +
       '<p class="wr-m">' + esc(it.m) + '</p><p class="wr-p"><span class="sr">Pattern: </span>' + esc(it.p) + (showType && c ? ' <a class="ctag" href="#/c/' + c.id + '">' + esc(c.name) + "</a>" : "") + '</p><p class="wr-ex">' + hl(it.ex) + '</p>' +
@@ -569,14 +587,14 @@
     var topt = T.map(function (t) { return '<option value="' + t.id + '"' + (B.t === t.id ? " selected" : "") + ">" + esc(t.short) + "</option>"; }).join("");
     var copt = CT.map(function (c) { return '<option value="' + c.id + '"' + (B.c === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
     var lopt = ["B1", "B2", "C1"].map(function (l) { return '<option value="' + l + '"' + (B.l === l ? " selected" : "") + ">" + l + "</option>"; }).join("");
-    root.innerHTML = '<div class="wfilters"><label class="search"><span class="sr">Search word partners</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-f="q" type="search" placeholder="Search, e.g. impact, rise, crime" value="' + esc(B.q) + '" autocomplete="off"></label>' +
+    root.innerHTML = '<div class="wfilters"><label class="search"><span class="sr">Search word partners</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-f="q" type="search" placeholder="Type a word, e.g. crime, rate, problem" value="' + esc(B.q) + '" autocomplete="off"></label>' +
       (o.type ? "" : '<label class="sel"><span class="sr">Pattern</span><select data-f="c"><option value="">All patterns</option>' + copt + "</select></label>") +
       '<label class="sel"><span class="sr">Topic</span><select data-f="t"><option value="">All topics</option>' + topt + '</select></label>' +
       '<label class="sel"><span class="sr">Level</span><select data-f="l"><option value="">All levels</option>' + lopt + '</select></label></div>' +
       '<p class="small muted bn" aria-live="polite"></p><div class="bout"></div>' + (o.saved ? '<div class="actions"><a class="btn bprint" hidden href="#/">Printable list for this topic</a></div>' : "");
     var LIMIT = 150;
     function draw() {
-      var q = norm(B.q), list = [];
+      var wt = wordTest(B.q), list = [];
       T.forEach(function (t) {
         if (B.t && t.id !== B.t) return;
         t.items.forEach(function (it) {
@@ -584,7 +602,7 @@
           if (!o.type && B.c && it.c !== B.c) return;
           if (B.l && it.lvl !== B.l) return;
           if (o.saved && !isSaved(t, it.n)) return;
-          if (q && norm(it.w + " " + it.m + " " + plain(it.ex)).indexOf(q) < 0) return;
+          if (wt && !wt.test(it.w)) return;
           list.push({ t: t, it: it });
         });
       });
@@ -592,10 +610,10 @@
       var html = "", cur = null;
       list.slice(0, LIMIT).forEach(function (x) {
         if (x.t !== cur) { if (cur) html += "</ul>"; cur = x.t; html += '<h3 class="bgroup"><a href="#/t/' + x.t.id + '">' + esc(x.t.short) + '</a></h3><ul class="wlist">'; }
-        html += wordRow(x.t, x.it, { type: !o.type });
+        html += wordRow(x.t, x.it, { type: !o.type, wt: wt });
       });
       if (cur) html += "</ul>";
-      $(".bout", root).innerHTML = html || '<p class="notice">' + (o.saved ? "No saved words" + (B.q || B.t || B.c || B.l ? " match these filters." : " yet. Tap the star next to any word partner to save it, in a topic lesson, a collocation page or the <a href=\"#/find\">finder</a>.") : "Nothing matches. Try another word or clear the filters.") + "</p>";
+      $(".bout", root).innerHTML = html || '<p class="notice">' + (o.saved ? "No saved words" + (B.q || B.t || B.c || B.l ? " match these filters." : " yet. Tap the star next to any word partner to save it, in a topic lesson, a collocation page or the <a href=\"#/find\">finder</a>.") : (B.q.trim() ? "No word partner contains “" + esc(B.q.trim()) + "”" + (B.t || B.c || B.l ? " with these filters" : "") + ". Try a shorter or related word, for example <i>rate</i> instead of <i>rates</i>." : "Nothing matches. Clear the filters to see more.")) + "</p>";
       var pr = $(".bprint", root); if (pr) { pr.hidden = !B.t; pr.setAttribute("href", "#/t/" + B.t + "/list"); }
     }
     root.addEventListener("input", function (e) { var f = e.target.dataset && e.target.dataset.f; if (f) { B[f] = e.target.value; draw(); } });
