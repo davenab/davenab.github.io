@@ -58,6 +58,22 @@
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
   function words(t) { var m = String(t || "").trim().match(/\S+/g); return m ? m.length : 0; }
   function today() { return new Date().toISOString().slice(0, 10); }
+  /* Short grammar reminders shown before listening (one per targetGrammar code). [[x]] is highlighted. */
+  var GRAMMAR = {
+    passive: { rule: "We use the passive when the action is more important than the person. Form: be + past participle.", ex: "Many books [[are borrowed]] online. The library [[was built]] in 1990." },
+    articles: { rule: "Use a/an for one thing, the first time. Use the when we know which one. Use no article for general plural or uncountable nouns.", ex: "[[A]] study found that [[the]] students slept less. Sleep is important." },
+    relative: { rule: "Who, which and that add information about a noun. Who is for people. Which is for things. That is for both.", ex: "Students [[who]] cycle save money. It is a city [[which]] has many bike lanes." },
+    contrast: { rule: "These words show a different or opposite idea.", ex: "Cycling is cheap. [[However]], it can be dangerous. [[Although]] it rains, many people cycle." },
+    cause: { rule: "These words show a reason (cause) or a result.", ex: "Prices rose [[because]] demand grew. [[As a result]], people bought less." },
+    ppps: { rule: "Past simple: a finished time (in 2010, last year). Present perfect: up to now, no finished time (since, recently).", ex: "Shopping [[has changed]] a lot. In 2005, most people [[bought]] in shops." },
+    comparatives: { rule: "Short adjectives: add -er + than. Long adjectives: more + adjective + than.", ex: "Cycling is [[cheaper than]] driving. It is also [[more convenient than]] the bus." }
+  };
+  function hl(t) { return esc(t).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>"); }
+  function grammarHelp(p) {
+    var g = p.targetGrammar || {}, codes = g.codes || [];
+    var boxes = codes.map(function (c, i) { var G = GRAMMAR[c]; if (!G) return ""; return '<div class="gram"><h3>' + esc((g.points || [])[i] || c) + "</h3><p>" + esc(G.rule) + '</p><p class="gex"><b>Example:</b> ' + hl(G.ex) + "</p></div>"; }).join("");
+    return boxes || "";
+  }
   function why(stage) { return WHY[stage] ? '<p class="why"><b>Why this helps:</b> ' + WHY[stage] + "</p>" : ""; }
   function focusTop() { var h = $("h1", app) || $("h2", app); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: false }); } window.scrollTo(0, 0); }
   function on(sel, ev, fn) { var el = $(sel); if (el) el.addEventListener(ev, fn); }
@@ -179,7 +195,14 @@
      HOME: choose a passage
      ===================================================================== */
   function viewHome() {
-    var h = '<div class="wrap page"><h1>Dictogloss Trainer</h1><p class="muted">Listen to a short academic talk, take notes, then rebuild it in your own sentences. About 15 minutes.</p>';
+    var h = '<div class="wrap page"><h1>Dictogloss Trainer</h1><p class="muted">Listen to a short talk. Write key words. Then write the talk again in your own sentences. About 15 minutes.</p>' +
+      '<details class="card howit"' + (S.goal || D ? "" : " open") + '><summary><b>How it works</b></summary><ol class="how5">' +
+      "<li><b>Get ready.</b> Learn the key words and the grammar.</li>" +
+      "<li><b>Listen 1.</b> Just listen. Don’t write.</li>" +
+      "<li><b>Listen 2.</b> Write key words only (names, numbers, nouns).</li>" +
+      "<li><b>Write.</b> Use your notes to write the talk again. It does not need to be the same words.</li>" +
+      "<li><b>Check.</b> Get hints, fix your text, then compare it with the original.</li></ol>" +
+      '<p class="small muted" style="margin:0">Example: you hear “Cycling is cheaper than driving.” You write: <i>cycling · cheaper · driving</i>. Later you write: <i>Cycling costs less than driving.</i></p></details>';
     if (S.goal) h += '<div class="goalbox"><b>Your goal from last time:</b> ' + esc(S.goal) + "</div>";
     if (D) {
       var p0 = INDEX.filter(function (x) { return x.id === D.id; })[0];
@@ -227,7 +250,7 @@
   function stReady(p) {
     app.innerHTML = '<div class="wrap page">' + header(p) + '<h1>' + esc(p.title) + "</h1>" +
       '<div class="card"><h2>Key words</h2><ul class="terms">' + p.keyTerms.map(function (t) { return "<li><b>" + esc(t.term) + "</b>" + esc(t.definition) + "</li>"; }).join("") + "</ul>" +
-      '<h2>Listen for this grammar</h2><p>' + esc(p.targetGrammar.listenFor) + "</p></div>" +
+      '<h2>Listen for this grammar</h2>' + grammarHelp(p) + '<p class="listenfor"><b>While you listen:</b> ' + esc(p.targetGrammar.listenFor) + "</p></div>" +
       '<div class="card"><h2>Listening speed</h2><div class="speed" role="radiogroup" aria-label="Listening speed">' +
       '<label><input type="radio" name="rate" value="1"' + (D.rate === 1 ? " checked" : "") + "> Normal</label>" +
       '<label><input type="radio" name="rate" value="0.85"' + (D.rate !== 1 ? " checked" : "") + "> Easier (0.85×)</label></div>" +
