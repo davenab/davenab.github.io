@@ -216,7 +216,7 @@
       '<li><button type="button" class="tile" data-act="text" data-id="" aria-pressed="' + (!SETUP.textId) + '"><b>Choose one for me</b><span>A text you have practised least.</span></button></li>' +
       list.map(function (t) {
         var n = activeErrors(t, f).length, d = timesDone(t.id);
-        return '<li><button type="button" class="tile" data-act="text" data-id="' + esc(t.id) + '" aria-pressed="' + (SETUP.textId === t.id) + '"><b>' + esc(t.title) + "</b><span>" + esc(t.level) + " · " + esc(t.topic) + " · " + plural(n, "error") + " to fix" + (d ? " · done " + plural(d, "time") : "") + "</span></button></li>";
+        return '<li><button type="button" class="tile" data-act="text" data-id="' + esc(t.id) + '" aria-pressed="' + (SETUP.textId === t.id) + '"><b>' + esc(t.title) + "</b><span>" + esc(t.level) + " · " + esc(t.topic) + " · " + plural(n, "error") + " to fix" + (t.verified ? "" : " · Draft") + (d ? " · done " + plural(d, "time") : "") + "</span></button></li>";
       }).join("") + "</ul>";
     return '<h1>Set up your practice</h1>' +
       '<p class="muted">One session takes about 8 to 12 minutes.</p>' +
@@ -232,7 +232,7 @@
       '<button type="button" class="tile" data-act="level" data-level="hunt" aria-pressed="' + (SETUP.level === "hunt") + '"><b>Let me hunt</b><span>First, you find the errors. Then you see what you found and missed.</span></button>' +
       "</div></fieldset>" +
       '<fieldset><legend>3. Which level?</legend><div class="chips">' +
-      [["B2", "B2 upper-intermediate"], ["C1", "C1 advanced"], ["any", "Any level"]].map(function (l) {
+      [["B1", "B1 intermediate"], ["B2", "B2 upper-intermediate"], ["C1", "C1 advanced"], ["any", "Any level"]].map(function (l) {
         return '<button type="button" class="chip" data-act="cefr" data-cefr="' + l[0] + '" aria-pressed="' + (SETUP.cefr === l[0]) + '">' + l[1] + "</button>";
       }).join("") + "</div></fieldset>" +
       '<fieldset><legend>4. Which text?</legend>' + (list.length ? texts : '<p class="notice">No texts have these codes yet. Choose different codes.</p>') + "</fieldset>" +
@@ -964,7 +964,7 @@
   function viewTeacher() {
     var html = "<h1>Teacher: check the practice texts</h1>" +
       '<p class="lead">This page is not linked for students. Use it to check each text and its answers before you set "verified": true.</p>' +
-      "<p>" + D.texts.length + " texts loaded (" + D.texts.filter(function (t) { return t.level === "B2"; }).length + " B2, " + D.texts.filter(function (t) { return t.level === "C1"; }).length + " C1) · " + D.texts.filter(function (t) { return t.verified; }).length + " verified. Warm-up sentences are at the end of this page.</p>";
+      "<p>" + D.texts.length + " texts loaded (" + D.texts.filter(function (t) { return t.level === "B1"; }).length + " B1, " + D.texts.filter(function (t) { return t.level === "B2"; }).length + " B2, " + D.texts.filter(function (t) { return t.level === "C1"; }).length + " C1) · " + D.texts.filter(function (t) { return t.verified; }).length + " verified. Warm-up sentences are at the end of this page.</p>";
     Object.keys(D.issues).forEach(function (k) { if (!D.textMap[k]) html += '<p class="issue">' + esc(k) + ": " + D.issues[k].map(esc).join(" ") + "</p>"; });
     D.texts.forEach(function (t) {
       var X = buildSession(t, [], "guide", "practice");
