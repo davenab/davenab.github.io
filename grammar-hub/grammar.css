@@ -1,0 +1,113 @@
+/* Grammar Hub only (grammar-hub/grammar.css). Loaded after the shared assets/hub/hub.css.
+   Adds the essay-focused home (level paths, problem finder, lessons by essay skill) and the
+   new lesson parts (essay passages, paragraph editing, rewriting, "In your essay" box). */
+
+/* ---------- home ---------- */
+.g-hero{padding:30px 0 4px}
+.g-hero h1{font-size:clamp(1.8rem,4.6vw,2.6rem);line-height:1.12;max-width:20ch;margin:.1em 0 .35em}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.nowbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:14px}
+.nowbar .continue{margin:0}
+.gsec{margin:38px 0 0;scroll-margin-top:80px}
+.gsec-head h2{font-size:clamp(1.25rem,2.8vw,1.55rem);margin:0 0 4px}
+.gsec-head p{margin:0 0 14px;color:var(--muted);max-width:62ch}
+
+/* level path tabs */
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ptab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:var(--tap);padding:10px 14px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.ptab:hover{border-color:var(--border-strong)}
+.ptab .pt-l{font-weight:800;font-size:1.15rem;color:var(--lc,var(--text));line-height:1.2}
+.ptab .pt-n{font-weight:600;font-size:.88rem}
+.ptab .pt-p{font-size:.78rem;color:var(--muted)}
+.ptab[aria-selected="true"]{border-color:var(--lc,var(--ink));background:var(--lb,var(--ink-soft));box-shadow:inset 0 0 0 1px var(--lc,var(--ink))}
+@media (max-width:520px){.ptab{padding:8px 10px}.ptab .pt-n{font-size:.78rem}}
+.ppanel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:6px 8px 8px;box-shadow:var(--shadow)}
+.pgoal{margin:12px 12px 6px;font-size:.95rem;color:var(--muted)} .pgoal b{color:var(--text)}
+
+/* lesson rows */
+.lrows{list-style:none;padding:0;margin:0}
+.lrow{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;cursor:pointer;margin:0}
+.lrow + .lrow{border-top:1px solid var(--border)}
+.lrow:hover{background:var(--surface-2)}
+.lrow .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.lrow.done .num{background:var(--ok);border-color:var(--ok);color:var(--on-ink)}
+.lrow.now .num{background:var(--sun);border-color:#b8b800;color:#14181f}
+.lmain{min-width:0;display:flex;flex-direction:column;gap:1px}
+.ltitle{font-weight:700;color:var(--text);text-decoration:none;font-size:1.02rem;line-height:1.35}
+.ltitle:hover{text-decoration:underline}
+.lcando{font-size:.9rem;color:var(--muted);line-height:1.4}
+.lrow .sample{margin-top:4px}
+.lmeta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.mins{font-size:.78rem;color:var(--muted)}
+.score{font-size:.8rem;font-weight:600;color:var(--ok);white-space:nowrap}
+.score.now{color:var(--accent-text)}
+@media (max-width:560px){.lrow{grid-template-columns:30px 1fr;gap:10px}.lmeta{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}.lrow .sample{display:none}}
+
+/* problem finder */
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:14px}
+.prob{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;min-height:var(--tap)}
+.prob:hover{border-color:var(--hub);background:var(--hub-bg)}
+.prob b{font-size:.98rem;font-weight:600}
+.prob span{font-size:.84rem;color:var(--muted)}
+.gsec .search{max-width:520px;display:block}
+
+/* tracks */
+.tracks{display:grid;gap:14px}
+.trk{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 10px 8px;box-shadow:var(--shadow)}
+.trk-head{padding:0 12px 6px}
+.trk-head h3{margin:0;font-size:1.12rem;display:flex;align-items:center;gap:8px}
+.trk-head h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hub)}
+.trk-head p{margin:2px 0 4px;font-size:.92rem;color:var(--muted)}
+.trk-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--pill);font-weight:600;font-size:.78rem;background:var(--hub-bg);color:var(--hub)}
+
+/* ---------- lesson player ---------- */
+.stepper{grid-template-columns:repeat(5,1fr)}
+.stepper li a{color:inherit;text-decoration:none;display:block}
+.stepper li a:hover{color:var(--ink);text-decoration:underline}
+.stepper .opt-l{font-weight:400}
+@media (max-width:520px){.stepper .opt-l{display:none}}
+.lead-in{margin:0 0 14px;color:var(--muted)}
+.sub-step{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin:0 0 6px}
+
+/* essay passages */
+.essay-x{border-radius:14px;background:var(--surface-2);padding:14px 18px 12px;border-left:4px solid var(--hub);margin:6px 0 4px}
+.essay-x .ex-title{margin:0 0 4px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.essay-x .reading{background:none;padding:0;font-family:var(--serif);font-size:1.08rem;line-height:2.05}
+.essay-x .tokens{font-family:var(--serif)}
+.reading.ctx{margin-bottom:14px;font-size:.98rem;line-height:1.7}
+
+/* paragraph editing */
+.edit-p{font-size:1.06rem;line-height:2.15;margin:0}
+.edit-p .tok s{color:var(--bad);text-decoration-thickness:2px}
+.edit-p .tok ins{text-decoration:none;font-weight:700;color:var(--ok)}
+.edit-p .tok.revealed{outline:none;background:var(--warn-bg);color:var(--text)}
+.edit-p .tok.revealed ins{color:var(--warn)}
+.edit-p .tok.right{background:var(--ok-bg);color:var(--text);font-weight:500}
+
+/* rewriting */
+.src{margin:0 0 10px;padding:12px 16px;border-radius:12px;background:var(--surface-2);font-family:var(--serif);font-size:1.05rem}
+textarea.tfin{min-height:76px;font-size:1.02rem}
+textarea.tfin.right{border-color:var(--ok);background:var(--ok-bg)}
+textarea.tfin.wrong{border-color:var(--bad);background:var(--bad-bg)}
+
+/* fix + rule card + essay box */
+.fb s{color:var(--bad)}
+.rule .watch{margin:.8em 0 0;padding-top:.6em;border-top:1px dashed var(--border)}
+.in-essay{margin-top:12px;padding:14px 18px;border-radius:var(--radius);background:var(--ink-soft);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.in-essay h3{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+.in-essay p{margin:.3em 0 0}
+.in-essay .ex{padding:10px 14px;border-radius:12px;background:var(--surface);font-family:var(--serif);font-style:italic}
+.in-essay .ex b{font-family:var(--font);font-style:normal;color:var(--hub)}
+
+/* write step */
+.eprompt{padding:12px 16px;border-radius:14px;border:1px dashed var(--border-strong);margin:6px 0 12px}
+.eprompt p{margin:2px 0 0;font-family:var(--serif);font-size:1.05rem}
+
+/* progress page path bars */
+.pbar{display:grid;grid-template-columns:90px 1fr 60px;gap:10px;align-items:center;font-weight:600;font-size:.92rem;margin:0 0 8px}
+.pbar .track{height:12px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.pbar .track i{display:block;height:100%;background:var(--lc,var(--ok));border-radius:8px}
+.pbar + .panel{margin-top:16px}
+
+@media print{.g-hero,.nowbar,.gsec,.ptabs,.stepper,details.cefr,.related{display:none!important}details.peek{border:0}}
+.lrow .sample span b{color:var(--hub)}
