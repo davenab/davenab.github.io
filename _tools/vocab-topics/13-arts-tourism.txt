@@ -1,0 +1,59 @@
+id: arts-tourism
+title: Arts, culture and tourism
+short: Arts and tourism
+sub: Funding the arts, museums, traditions and the effects of tourism
+
+Q agree: Governments should spend money on the arts, such as music and theatre, rather than leaving them to private funding. To what extent do you agree or disagree?
+Q discuss: Some people think tourism brings many benefits to local communities, while others think it does more harm than good. Discuss both views and give your own opinion.
+Q problem: In many countries, traditional customs and skills are disappearing. Why is this happening, and what can be done to protect them?
+
+# Describing the issue
+cultural heritage | preserve cultural heritage | the traditions, buildings and art a society values from its past | Museums help [[preserve cultural {heritage}]] for future generations. | C1 |
+the creative arts | the creative / performing arts | music, theatre, painting, dance and similar activities | Funding for [[the creative {arts}]] is often the first to be cut. | B2 |
+traditional customs | maintain traditional customs | ways of behaving that have existed for a long time | Festivals keep [[traditional {customs}]] alive. | B2 |
+the tourism industry | a booming tourism industry | businesses that serve visitors | [[The tourism {industry}]] employs thousands of people in Queensland. | B2 |
+mass tourism | the effects of mass tourism | very large numbers of tourists visiting the same places | [[Mass {tourism}]] has changed many quiet villages. | C1 |
+a tourist destination | a popular tourist destination | a place many visitors go to | Bali has become [[a popular tourist {destination}]]. | B2 |
+
+# Problems and effects
+lose their cultural identity | lose / preserve their cultural identity | stop feeling connected to their own culture | Some communities fear they will [[lose their cultural {identity}]]. | C1 |
+put a strain on | put a strain on + noun | make something difficult to manage | Large numbers of visitors [[put a {strain} on]] water supplies. | C1 |
+drive up prices | drive up + prices / rents | make prices rise | Holiday rentals [[{drive} up prices]] for local residents. | B2 |
+damage fragile ecosystems | damage / harm fragile ecosystems | hurt natural areas that are easily harmed | Too many boats can [[damage fragile {ecosystems}]] such as coral reefs. | C1 |
+highly commercialised | become highly commercialised | changed to make money, often losing real meaning | Some traditional festivals have become [[highly {commercialised}]]. | C1 | Australian spelling: commercialised.
+a decline in | a decline in + noun | a fall in number or quality | There has been [[a {decline} in]] the number of young people learning traditional crafts. | B2 |
+
+# Solutions and arguments
+public funding for the arts | increase public funding for the arts | money from the government for arts | [[Public {funding} for the arts]] keeps ticket prices low. | C1 |
+sustainable tourism | promote sustainable tourism | tourism that does not harm the environment or local culture | Eco-lodges are an example of [[{sustainable} tourism]]. | C1 |
+limit visitor numbers | limit / cap visitor numbers | allow only a certain number of visitors | Some national parks [[limit visitor {numbers}]] in peak season. | B2 |
+boost the local economy | boost / support the local economy | help businesses in an area earn more | Tourists [[boost the local {economy}]] by spending in shops and restaurants. | B2 |
+pass on skills | pass on + skills / traditions to the next generation | teach skills to younger people | Elders [[{pass} on skills]] such as weaving to young people. | B2 |
+cultural exchange | promote cultural exchange | sharing ideas and customs between cultures | Tourism encourages [[cultural {exchange}]] and understanding. | B2 |
+
+# Judging and giving an opinion
+enrich people's lives | enrich + people's lives / a community | make life better and more interesting | Music and art [[{enrich} people's lives]]. | C1 |
+a source of national pride | a source of national pride | something that makes a country proud | The Sydney Opera House is [[a source of national {pride}]]. | B2 |
+broaden the mind | travel broadens the mind | help someone understand more of the world | Many believe that travel [[{broadens} the mind]]. | B2 |
+a luxury rather than a necessity | a luxury rather than a necessity | something nice but not essential | Some see the arts as [[a {luxury} rather than a necessity]]. | B2 |
+outweigh the costs | the benefits outweigh the costs | be greater than the disadvantages | I believe the benefits of tourism [[{outweigh} the costs]]. | B2 |
+accessible to everyone | make something accessible to everyone | available and easy to use for all people | Free museums make culture [[{accessible} to everyone]]. | B2 |
+
+UP: Lots of tourists make things expensive for local people. => Mass tourism can drive up prices and put a strain on local services.
+UP: Old traditions are disappearing. => Many communities are seeing a decline in traditional customs and crafts.
+UP: The government should give money to art. => Public funding for the arts makes culture accessible to everyone.
+
+MQ: Some people think tourism brings many benefits to local communities, while others think it does more harm than good. Discuss both views and give your own opinion.
+MODEL: Tourism can clearly [[boost the local economy]], creating jobs in hotels, restaurants and tour companies, and it encourages [[cultural exchange]] between visitors and residents. However, [[mass tourism]] can also [[put a strain on]] water supplies, [[drive up prices]] for local families and [[damage fragile ecosystems]] such as coral reefs. In my view, the benefits [[outweigh the costs]] only when governments promote [[sustainable tourism]], for example by limiting visitor numbers in the most popular places.
+
+IDEA+: The arts enrich people's lives and are a source of national pride.
+IDEA+: Tourism provides jobs and money to protect historic sites.
+IDEA-: Arts funding can seem like a luxury when hospitals and schools need money.
+IDEA-: Traditions may become commercialised and lose their meaning when they are performed for tourists.
+
+X: Holiday rentals drive {on} prices for local residents. => up | The phrasal verb is drive up.
+X: Large numbers of visitors put a strain {in} water supplies. => on | We say put a strain on something.
+X: Elders pass {by} traditional skills to young people. => on | The phrasal verb is pass on.
+X: Free entry makes museums accessible {for} everyone. => to | We say accessible to someone.
+
+EDIT: {Lots of tourists|Mass tourism} can {make things expensive|drive up prices} for local people and {hurt|damage} fragile ecosystems. However, tourism also {helps local businesses|boosts the local economy}. Governments should {control the number of visitors|limit visitor numbers} in popular places.

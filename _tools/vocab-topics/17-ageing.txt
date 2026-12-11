@@ -1,0 +1,59 @@
+id: ageing
+title: Ageing populations and generations
+short: Ageing
+sub: Older people, retirement, aged care and the gap between generations
+
+Q agree: Older people should be encouraged to keep working beyond the usual retirement age. To what extent do you agree or disagree?
+Q discuss: Some people think older people should be cared for by their families, while others believe the government should provide aged care. Discuss both views and give your own opinion.
+Q problem: In many countries, the proportion of older people is increasing. What problems does this cause, and what solutions can you suggest?
+
+# Describing the issue
+an ageing population | have an ageing population | a population with a growing share of older people | Japan and Italy have [[an ageing {population}]]. | B2 | Australian spelling: ageing.
+life expectancy | rising life expectancy | how long people are expected to live | [[Life {expectancy}]] in Australia is now over 80 years. | B2 |
+the retirement age | raise the retirement age | the age when people usually stop working | Some governments plan to [[raise the retirement {age}]] to 70. | B2 |
+the elderly | care for the elderly | old people as a group | Many families want to [[care for the {elderly}]] at home. | B2 | Some writers prefer older people, which sounds more respectful.
+the birth rate | a falling / low birth rate | the number of babies born each year | A low [[birth {rate}]] means fewer young workers in future. | B2 |
+the working-age population | a shrinking working-age population | people old enough to work, usually 15 to 64 | The [[{working-age} population]] is shrinking in many rich countries. | C1 |
+
+# Problems and effects
+put pressure on | put pressure on + noun | make something harder to manage | An ageing population will [[put {pressure} on]] hospitals and pensions. | B2 |
+a shortage of workers | a shortage of workers / carers | not enough people to do the jobs | Aged care faces [[a shortage of {workers}]]. | B2 |
+social isolation | suffer from social isolation | being alone and cut off from others | Many older people [[suffer from social {isolation}]]. | C1 |
+age discrimination | face age discrimination | unfair treatment because of age | Older job seekers often [[face age {discrimination}]]. | C1 |
+the cost of aged care | the rising cost of aged care | money needed to look after older people | [[The cost of aged {care}]] is rising every year. | B2 | aged care is the usual Australian term.
+a burden on | be / become a burden on + noun | something that is hard to carry or pay for | Older people should not be seen as [[a {burden} on]] society. | B2 |
+
+# Solutions and arguments
+remain in the workforce | remain / stay in the workforce | keep working instead of retiring | Flexible hours help older people [[remain in the {workforce}]]. | C1 |
+flexible working arrangements | offer flexible working arrangements | hours and places of work that can change | Employers could offer [[flexible working {arrangements}]] to older staff. | C1 |
+encourage immigration | encourage skilled immigration | invite workers from other countries | Some countries [[encourage {immigration}]] to fill labour shortages. | B2 |
+save for retirement | save for retirement through + noun | keep money for later life | Superannuation helps Australians [[save for {retirement}]]. | B2 | Superannuation is Australia's retirement savings system.
+pass on skills and knowledge | pass on skills and knowledge to + someone | teach what you know to younger people | Older employees can [[pass on skills and {knowledge}]] to new staff. | B2 |
+healthy ageing | promote healthy ageing | staying fit and well as you get older | Exercise programs [[promote healthy {ageing}]]. | C1 |
+
+# Judging and giving an opinion
+a wealth of experience | have a wealth of experience | a large amount of experience | Older workers bring [[a wealth of {experience}]] to a company. | C1 |
+make a valuable contribution to | make a valuable contribution to + noun | add something useful | Retired people [[make a valuable {contribution} to]] their communities. | B2 |
+respect for older people | show respect for older people | treat older people with care and value | Many cultures teach [[respect for older {people}]]. | B2 |
+a sense of purpose | give someone a sense of purpose | a feeling that your life has meaning | Work can give older people [[a sense of {purpose}]]. | B2 |
+quality of life | improve quality of life | how good and comfortable life is | Good aged care should [[improve quality of {life}]]. | B2 |
+financial security | have financial security in retirement | enough money to feel safe | Everyone deserves [[financial {security}]] in old age. | C1 |
+
+UP: There are more and more old people. => Many developed countries now have an ageing population and rising life expectancy.
+UP: Old people often feel lonely. => Many older people suffer from social isolation, especially after they retire.
+UP: Older workers know a lot. => Older workers bring a wealth of experience and can pass on skills and knowledge.
+
+MQ: In many countries, the proportion of older people is increasing. What problems does this cause, and what solutions can you suggest?
+MODEL: As [[life expectancy]] rises and [[the birth rate]] falls, many countries now have [[an ageing population]]. This will [[put pressure on]] health services and pensions, and aged care already faces [[a shortage of workers]]. One solution is to help older people [[remain in the workforce]] by offering [[flexible working arrangements]], since they bring [[a wealth of experience]]. Governments should also encourage people to [[save for retirement]] early, so that they have financial security when they stop working.
+
+IDEA+: Working longer gives older people income and a sense of purpose.
+IDEA+: Older workers can pass on skills and knowledge to younger staff.
+IDEA-: Some jobs are physically too demanding for older people.
+IDEA-: If older people work longer, there may be fewer jobs for young people.
+
+X: Many rich countries have an {aging} population. => ageing | Australian and British spelling: ageing.
+X: An ageing population puts pressure {to} hospitals. => on | We say put pressure on something.
+X: Older workers bring a wealth of {experiences} to a company. => experience | experience is uncountable here.
+X: Superannuation helps people save {to} retirement. => for | We say save for retirement.
+
+EDIT: Many countries have {lots of old people|an ageing population}, which will {make it hard for|put pressure on} hospitals. Older people could {keep working|remain in the workforce} if employers offered {better hours|flexible working arrangements}, because they bring {a lot of know-how|a wealth of experience}.

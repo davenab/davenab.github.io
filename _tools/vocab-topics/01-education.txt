@@ -1,0 +1,61 @@
+id: education
+title: Education: schools and teaching
+short: Education
+sub: Curriculum, exams, teachers, discipline and funding
+star: yes
+unit: problems-solutions
+
+Q agree: Some people believe that schools should place more emphasis on practical skills than on academic subjects. To what extent do you agree or disagree?
+Q discuss: Some people think children learn best in a strict, teacher-led classroom, while others prefer a more relaxed approach where students learn through activities. Discuss both views and give your own opinion.
+Q problem: In many countries, a growing number of students leave school without basic reading and maths skills. What are the causes of this problem, and what measures could be taken to solve it?
+
+# Describing the issue
+the school curriculum | the curriculum + of / in a country | the subjects and topics a school teaches | Critics argue that [[{the} school curriculum]] has not kept up with modern life. | B2 | Curriculum is one word; the plural is curricula or curriculums.
+academic achievement | high / low academic achievement | success in school subjects and exams | Parents often judge a school by the [[{academic} achievement]] of its students. | B2 |
+place too much emphasis on | place emphasis on + noun | give too much importance to | Many schools [[{place/put} too much emphasis on]] exam results. | B2 | Say emphasis on, not emphasis in.
+rote learning | rely on rote learning | learning facts by repeating them, not by understanding | Students who rely on [[{rote} learning]] often forget the material after the exam. | C1 |
+a teacher-centred approach | a teacher-centred / student-centred approach | a style where the teacher talks and students listen | [[A teacher-centred {approach}]] can make lessons efficient but passive. | C1 | Australian spelling: centred, not centered.
+compulsory education | compulsory + education / subjects | schooling that the law says children must attend | In Australia, [[{compulsory} education]] usually lasts until the age of 17. | B2 |
+
+# Problems and effects
+fall behind | fall behind + your peers / in a subject | make less progress than others | Children who miss lessons often [[{fall} behind]] their peers. | B2 | Not fall back, which means move backwards.
+drop out of school | drop out of + school / university | leave before finishing a course | Teenagers who [[{drop} out of school]] often struggle to find stable work. | B2 |
+exam pressure | intense / constant exam pressure | stress caused by having to do well in tests | Intense [[{exam} pressure]] can damage young people’s mental health. | B2 |
+overcrowded classrooms | an overcrowded classroom / school | rooms with too many students for good teaching | In [[{overcrowded} classrooms]], teachers cannot give each child enough attention. | B2 |
+a shortage of qualified teachers | a shortage of + noun | not enough trained teachers | Rural schools often face [[a {shortage} of qualified teachers]]. | B2 | Use a shortage of + noun, not a shortage in.
+disruptive behaviour | disruptive + behaviour / students | actions that stop a class from working | [[{Disruptive} behaviour]] by a few students can waste a great deal of teaching time. | B2 | Australian spelling: behaviour.
+
+# Solutions and arguments
+equip students with | equip someone with something | give someone the skills or knowledge they need | Schools should [[{equip} students with]] practical skills such as managing money. | B2 | Not equip students skills: you need with.
+foster critical thinking | foster + a skill or quality | help a skill or quality develop | Group projects can [[{foster} critical thinking]] and teamwork. | C1 | Foster a skill, not foster students.
+vocational training | vocational + training / courses | practical training for a particular job | [[{Vocational} training]] prepares students for skilled trades such as plumbing. | B2 | Not vocation training.
+extracurricular activities | take part in extracurricular activities | sport, music and clubs outside normal lessons | [[{Extracurricular} activities]] help children build confidence. | B2 |
+invest in teacher training | invest in + noun | spend money to improve something | Governments should [[{invest} in teacher training]] rather than new buildings. | B2 | invest in, not invest on.
+reduce class sizes | reduce / cut class sizes | have fewer students in each class | [[{Reducing} class sizes]] allows teachers to give individual feedback. | B2 |
+
+# Judging and giving an opinion
+a well-rounded education | a well-rounded + education / student | an education that develops many different skills | Sport and music are part of [[a {well-rounded} education]]. | C1 | Use a hyphen: well-rounded.
+be better suited to | be better suited to + noun / -ing | be more appropriate for | Some students are [[{better} suited to]] hands-on learning than to lectures. | C1 |
+in the long run | in the long run | over a long period of time, in the future | Free university education may cost a lot, but [[in the long {run}]] it benefits the whole economy. | B2 |
+lay the foundations for | lay the foundations for + noun | create the base that something can grow from | Good primary schools [[{lay} the foundations for]] lifelong learning. | C1 | lay (put), not lie.
+outweigh the drawbacks | the benefits outweigh the drawbacks | be more important than the disadvantages | In my view, the benefits of a broad curriculum [[{outweigh} the drawbacks]]. | B2 |
+strike a balance between | strike a balance between X and Y | find the right amount of two different things | The best schools [[{strike} a balance between]] academic and practical subjects. | C1 |
+
+UP: Schools give students a lot of tests and this is bad for them. => Schools that place too much emphasis on exam results may fail to foster critical thinking.
+UP: Some students stop going to school and then they cannot get a good job. => Students who drop out of school often struggle to find stable, well-paid work.
+UP: Teachers should teach useful things for life, like money. => Schools should equip students with practical skills, such as managing money.
+
+MQ: Some people think schools should focus on academic subjects, while others believe they should teach practical life skills. Discuss both views and give your own opinion.
+MODEL: Supporters of a traditional curriculum argue that [[academic achievement]] opens the door to tertiary education and well-paid careers. However, schools that [[place too much emphasis on]] exam results may fail to [[equip students with]] the practical skills they need as adults, such as managing money or working in a team. In my view, [[a well-rounded education]] should [[strike a balance between]] both, because students who can apply what they learn are less likely to [[fall behind]] once they leave school.
+
+IDEA+: Exams give schools, parents and universities a fair and simple way to compare students.
+IDEA+: Strong literacy and numeracy lay the foundations for every other kind of learning.
+IDEA-: Rote learning for exams does little to foster critical thinking or creativity.
+IDEA-: Students who are better suited to hands-on work may lose interest and drop out of school.
+
+X: Many schools place too much emphasis {in} exam results. => on | We say emphasis on.
+X: Schools should equip students {useful} skills for adult life. => with useful | You need with: equip someone with something.
+X: Governments should invest {on} teacher training. => in | The verb invest takes in.
+X: A good school can {lie} the foundations for lifelong learning. => lay | lay = put something down; lie = be in a flat position.
+
+EDIT: Many schools {give a lot of importance to|place too much emphasis on} exams. As a result, students who learn slowly often {go back|fall behind}, and some even {leave school early|drop out of school}. I believe schools should {give students|equip students with} practical skills and {make|foster} critical thinking through group projects.

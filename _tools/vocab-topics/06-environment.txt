@@ -1,0 +1,61 @@
+id: environment
+title: Environment and climate change
+short: Environment
+sub: Pollution, energy, waste and what individuals and governments can do
+star: yes
+unit: problems-solutions
+
+Q agree: Individuals can do very little to protect the environment; only governments and large companies can make a real difference. To what extent do you agree or disagree?
+Q discuss: Some people think the best way to reduce pollution is to increase the price of fuel, while others believe there are better ways. Discuss both views and give your own opinion.
+Q problem: The amount of household waste is increasing in many countries. What are the causes, and what solutions can you suggest?
+
+# Describing the issue
+tackle climate change | tackle / combat climate change | long-term changes to the world's weather, caused by human activity | Governments must work together to [[{tackle} climate change]]. | B2 | tackle or combat climate change, not fight against climate change (too informal).
+greenhouse gas emissions | cut / reduce greenhouse gas emissions | gases such as carbon dioxide that warm the planet | Transport is a major source of [[greenhouse gas {emissions}]]. | B2 |
+fossil fuels | burn / rely on fossil fuels | coal, oil and gas | Many countries still [[rely on fossil {fuels}]] for most of their electricity. | B2 |
+renewable energy | renewable energy / renewable sources | energy from the sun, wind or water | Australia has huge potential for [[{renewable} energy]]. | B2 |
+a carbon footprint | reduce your carbon footprint | the amount of carbon dioxide a person or activity produces | Flying less is one way to [[reduce your carbon {footprint}]]. | B2 |
+extreme weather events | more frequent extreme weather events | very serious storms, floods, heatwaves or droughts | [[Extreme weather {events}]] such as bushfires are becoming more common. | B2 |
+
+# Problems and effects
+air pollution | serious air pollution | dirty air caused by smoke and gases | [[Air {pollution}]] causes millions of early deaths every year. | B1 |
+widespread deforestation | widespread deforestation | cutting down large areas of forest | [[Widespread {deforestation}]] destroys the homes of countless species. | B2 |
+rising sea levels | rising sea levels | the ocean slowly getting higher | [[Rising sea {levels}]] threaten low-lying Pacific islands. | B2 |
+single-use plastics | ban single-use plastics | plastic items used once and thrown away | [[{Single-use} plastics]] end up in rivers and oceans. | B2 |
+be under threat | be under threat from + noun | be in danger | The Great Barrier Reef is [[under {threat}]] from warmer seas. | B2 |
+irreversible damage | cause irreversible damage to + noun | harm that cannot be repaired | Oil spills can cause [[{irreversible} damage]] to coastlines. | C1 |
+
+# Solutions and arguments
+switch to | switch to + renewable energy / electric cars | change from one thing to another | Households can [[{switch} to]] solar power. | B2 |
+impose a tax on | impose a tax / ban on + noun | officially introduce a tax | Governments could [[{impose} a tax on]] petrol and diesel. | C1 | impose a tax on something.
+invest in public transport | invest in + public transport / infrastructure | spend money on buses and trains | Cities should [[{invest} in public transport]] to reduce traffic. | B2 |
+recycle household waste | recycle + waste / paper / glass | process used materials so they can be used again | Councils make it easy for residents to [[{recycle} household waste]]. | B1 |
+energy-efficient appliances | energy-efficient + homes / appliances | machines that use less energy to do the same job | [[{Energy-efficient} appliances]] lower both bills and emissions. | B2 |
+raise public awareness | raise public awareness of + noun | help the public understand an issue | Campaigns can [[raise public {awareness}]] of food waste. | B2 |
+
+# Judging and giving an opinion
+make a real difference | make a real / significant difference to + noun | have an important effect | Small changes by millions of people can [[make a real {difference}]]. | B2 |
+a collective responsibility | a collective / shared responsibility | a duty that everyone shares | Protecting the planet is [[a {collective} responsibility]]. | C1 |
+for future generations | protect / preserve something for future generations | for people who will live later | We must protect forests [[for future {generations}]]. | B2 |
+at a fraction of the cost | at a fraction of the cost | much more cheaply | Solar panels now produce electricity [[at a {fraction} of the cost]] of ten years ago. | C1 |
+the most effective way to | the most effective way to + verb | the method that works best | [[The most {effective} way]] to cut emissions is to stop burning coal. | B2 |
+a drop in the ocean | be (just) a drop in the ocean | a very small amount compared with what is needed | Some say recycling is [[a drop in the {ocean}]] compared with industrial pollution. | C1 |
+
+UP: The weather is getting very bad because of pollution. => Extreme weather events, such as bushfires and floods, are becoming more frequent because of climate change.
+UP: People should use solar power and not coal. => Households and businesses should switch to renewable energy instead of relying on fossil fuels.
+UP: Everybody needs to help the environment. => Protecting the environment is a collective responsibility.
+
+MQ: Some people believe that individuals can do little to protect the environment, and that only governments can make a difference. To what extent do you agree or disagree?
+MODEL: It is true that governments have the greatest power to cut [[greenhouse gas emissions]]. They can [[impose a tax on]] polluting industries and [[invest in public transport]], which affect millions of people at once. Nevertheless, I believe individuals also [[make a real difference]]. When households [[switch to]] solar power or choose [[energy-efficient appliances]], they reduce their own [[carbon footprint]] and create demand for greener products. Protecting the planet is therefore [[a collective responsibility]] shared by citizens and governments.
+
+IDEA+: Government laws and taxes change the behaviour of whole industries, not just a few people.
+IDEA+: Renewable energy is now cheaper than coal in many places, so change is affordable.
+IDEA-: Individual action can seem like a drop in the ocean compared with industrial pollution.
+IDEA-: Higher fuel prices hurt low-income families who have no public transport.
+
+X: The Great Barrier Reef is under {threaten} from warmer seas. => threat | After under, use the noun threat.
+X: Governments should impose a tax {to} petrol. => on | We say impose a tax on something.
+X: Many countries still rely {in} fossil fuels. => on | We say rely on something.
+X: Recycling alone cannot make a real {different}. => difference | make a difference: use the noun.
+
+EDIT: The world is getting hotter, and {bad weather|extreme weather events} like floods {happen more|are becoming more frequent}. One reason is that we still {use coal and oil|rely on fossil fuels} for energy. Governments should {put a tax on|impose a tax on} pollution, and people should {change to|switch to} solar power.

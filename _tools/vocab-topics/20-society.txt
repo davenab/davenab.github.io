@@ -1,0 +1,59 @@
+id: society
+title: People and society: happiness, success and equality
+short: Society
+sub: Wealth, happiness, success, gender equality and helping others
+
+Q agree: Money is the most important factor in a person's happiness. To what extent do you agree or disagree?
+Q discuss: Some people think success comes mainly from hard work, while others believe it depends on luck and background. Discuss both views and give your own opinion.
+Q problem: In many countries, the gap between rich and poor is growing. What problems does this cause, and what can be done?
+
+# Describing the issue
+material wealth | the pursuit of material wealth | money and possessions | Material [[{wealth} alone]] does not bring happiness. | B2 |
+a sense of fulfilment | find a sense of fulfilment | feeling satisfied with your life | Volunteering gives many people [[a sense of {fulfilment}]]. | C1 | Australian spelling: fulfilment.
+social status | improve your social status | your position in society | Some people buy luxury goods to show their [[social {status}]]. | B2 |
+gender equality | promote gender equality | women and men having the same rights | [[Gender {equality}]] at work has improved, but gaps remain. | B2 |
+the gap between rich and poor | a widening gap between rich and poor | the difference between rich and poor people | [[The gap between rich and {poor}]] is growing in many countries. | B2 |
+equal opportunities | have equal opportunities | the same chances for everyone | Everyone should have [[equal {opportunities}]] in education. | B2 |
+
+# Problems and effects
+income inequality | rising income inequality | big differences in what people earn | [[Income {inequality}]] can cause social tension. | C1 |
+the gender pay gap | close the gender pay gap | women earning less than men on average | [[The gender pay {gap}]] in Australia is still around 20 per cent. | C1 |
+live in poverty | live in poverty / extreme poverty | not have enough money for basic needs | Millions of children still [[live in {poverty}]]. | B2 |
+social exclusion | suffer from social exclusion | being shut out of normal society | Unemployment can lead to [[social {exclusion}]]. | C1 |
+a disadvantaged background | come from a disadvantaged background | a family with little money or support | Students from [[a disadvantaged {background}]] often need extra help. | C1 |
+consumerism | the rise of consumerism | buying too many things you do not need | [[{Consumerism} encourages]] people to buy more than they need. | C1 |
+
+# Solutions and arguments
+close the gap | close the gap between X and Y | make the difference smaller | Better schools can help [[close the {gap}]] between rich and poor. | B2 |
+a progressive tax system | introduce a progressive tax system | higher tax rates for people who earn more | [[A progressive tax {system}]] can reduce inequality. | C1 |
+a minimum wage | raise the minimum wage | the lowest pay allowed by law | Raising [[the minimum {wage}]] helps low-paid workers. | B2 |
+social mobility | improve social mobility | the chance to move to a better position in society | Free university education can improve [[social {mobility}]]. | C1 |
+give back to the community | give back to the community | help other people after you have succeeded | Successful people should [[give back to the {community}]]. | B2 |
+work-life balance | achieve a healthy work-life balance | time for work and for personal life | A good [[{work-life} balance]] is essential for happiness. | B2 |
+
+# Judging and giving an opinion
+measure success | measure success by / in terms of + noun | judge how successful someone is | We should not [[measure {success}]] only by income. | B2 |
+determination and hard work | through determination and hard work | effort and not giving up | She succeeded [[through determination and hard {work}]]. | B2 |
+a fairer society | create a fairer society | a society where people are treated more equally | Good education is the key to [[a {fairer} society]]. | B2 |
+basic needs | meet people's basic needs | food, shelter and health care | Money matters most when it pays for [[basic {needs}]]. | B2 |
+to a large extent | to a large extent / to some extent | mostly / partly | [[To a large {extent}]], success depends on opportunity. | B2 |
+it could be argued that | it could be argued that + clause | some people might say that | [[It could be {argued} that]] luck matters more than effort. | C1 |
+
+UP: Money doesn't make you happy. => Material wealth alone does not bring a sense of fulfilment.
+UP: Rich people are getting richer and poor people are getting poorer. => The gap between rich and poor is widening in many countries.
+UP: Some children don't get the same chances. => Children from a disadvantaged background do not always have equal opportunities.
+
+MQ: Some people think money is the most important factor in a person's happiness. To what extent do you agree or disagree?
+MODEL: I disagree that money is the most important factor. Of course, money matters when it pays for [[basic needs]], and people who [[live in poverty]] often face stress and poor health. However, once these needs are met, more [[material wealth]] adds little happiness. Many people find [[a sense of fulfilment]] in relationships, meaningful work and helping others, and a healthy [[work-life balance]] matters more than a high salary. In my view, we should [[measure success]] by wellbeing, not income, and [[to a large extent]] happiness comes from how we live rather than what we own.
+
+IDEA+: Money pays for basic needs, health care and education.
+IDEA+: Financial security reduces stress and gives people choices.
+IDEA-: Beyond a certain income, more money adds little happiness.
+IDEA-: Relationships, health and meaningful work matter more than wealth.
+
+X: Volunteering gives many people a sense of {fulfillment}. => fulfilment | Australian and British spelling: fulfilment.
+X: Millions of children still live {on} poverty. => in | We say live in poverty.
+X: Better schools can help close the gap {among} rich and poor. => between | Use between for two groups.
+X: We should not measure success only {with} income. => by | We say measure success by something.
+
+EDIT: {Money doesn't make people happy|Material wealth alone does not bring happiness}. {Rich and poor people are very different now|The gap between rich and poor is widening}, and many children {are very poor|live in poverty}. Governments should {pay workers more|raise the minimum wage} and help {everyone get the same chances|create equal opportunities}.

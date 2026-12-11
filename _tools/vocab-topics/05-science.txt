@@ -1,0 +1,60 @@
+id: science
+title: Science, research and space
+short: Science
+sub: Research funding, medical science, space exploration and ethics
+unit: research-data
+
+Q agree: Governments should spend money on space exploration rather than on solving problems on Earth. To what extent do you agree or disagree?
+Q discuss: Some people think scientific research should be funded mainly by governments, while others believe private companies should pay for it. Discuss both views and give your own opinion.
+Q problem: Many young people are not interested in studying science. Why is this, and what can be done to change it?
+
+# Describing the issue
+carry out scientific research | carry out / conduct scientific research | careful study to discover new facts | Universities [[{carry} out scientific research]] into new treatments. | B2 | carry out or conduct research, not make research.
+make a breakthrough | make a major breakthrough in + noun | discover something important after a long time | Scientists hope to [[{make} a breakthrough]] in cancer treatment soon. | B2 |
+space exploration | space exploration / a space programme | travelling into space to learn about it | [[Space {exploration}]] has given us satellites and weather forecasts. | B2 |
+fund research | fund / finance research into + noun | pay for research | Governments [[{fund} research]] that private companies find too risky. | B2 | research into a subject.
+cutting-edge technology | cutting-edge technology / research | the newest and most advanced technology | The laboratory uses [[{cutting-edge} technology]] to study the brain. | C1 |
+a scientific discovery | a major scientific discovery | finding something new through science | The vaccine was the result of [[a {scientific} discovery]] made decades earlier. | B2 |
+
+# Problems and effects
+a waste of public money | a waste of public money / resources | money spent badly by the government | Critics call space missions [[a {waste} of public money]]. | B2 |
+raise ethical concerns | raise ethical concerns about + noun | worries about whether something is morally right | Genetic engineering [[{raises} ethical concerns]]. | C1 |
+conflict of interest | a conflict of interest | a situation where someone may not be fair because of their own gain | Research paid for by drug companies may involve [[a {conflict} of interest]]. | C1 |
+pressing problems | pressing problems / issues | problems that need attention now | Some argue that money should go to [[{pressing} problems]] such as poverty. | C1 |
+a shortage of skilled scientists | a shortage of skilled + noun | not enough trained scientists | Many countries face [[a shortage of {skilled} scientists]]. | B2 |
+lag behind | lag behind + other countries | be slower or less developed than others | Countries that cut research budgets [[{lag} behind]] in innovation. | C1 |
+
+# Solutions and arguments
+allocate funding to | allocate funding / resources to + noun | give money for a special purpose | Governments should [[{allocate} funding to]] medical research. | C1 |
+encourage innovation | encourage / drive innovation | help new ideas and products develop | Tax breaks can [[{encourage} innovation]] in private companies. | B2 |
+inspire the next generation | inspire + young people / the next generation | make young people want to do something | Space missions can [[{inspire} the next generation]] of scientists. | B2 |
+hands-on experiments | do hands-on experiments | practical activities where students do things themselves | Students learn more from [[{hands-on} experiments]] than from textbooks. | B2 |
+international collaboration | international collaboration on + noun | countries working together | The space station is a symbol of [[international {collaboration}]]. | C1 |
+practical applications | have practical applications in + noun | real uses in everyday life | Space research has many [[practical {applications}]], such as GPS. | C1 |
+
+# Judging and giving an opinion
+advance our understanding of | advance / deepen our understanding of + noun | help us know more about something | Telescopes [[{advance} our understanding of]] the universe. | C1 |
+benefit humanity | benefit humanity / society as a whole | be good for all people | Medical research can [[{benefit} humanity]] for generations. | B2 |
+a long-term investment | a long-term investment in + noun | spending now that brings benefits later | Basic research is [[a {long-term} investment]] in the future. | B2 |
+justify the cost | justify the cost / expense of + noun | give a good reason for the money spent | It is hard to [[{justify} the cost]] of sending people to Mars. | C1 |
+pay off | an investment pays off | bring good results later | Money spent on basic science can [[{pay} off]] decades later. | B2 |
+be driven by profit | be driven by profit / commercial interests | do things mainly to make money | Private research is often [[{driven} by profit]] rather than public need. | C1 |
+
+UP: Space travel costs a lot and it is not useful. => Critics argue that space exploration is a waste of public money that should go to pressing problems on Earth.
+UP: Scientists found a new important thing about cancer. => Scientists have made a breakthrough in cancer treatment.
+UP: Companies only do research to make money. => Private research is often driven by profit rather than public need.
+
+MQ: Some people think governments should spend money on space exploration, while others believe this money should be used to solve problems on Earth. Discuss both views and give your own opinion.
+MODEL: Opponents of [[space exploration]] see it as [[a waste of public money]] at a time when [[pressing problems]] such as poverty and climate change remain unsolved. However, space research has many [[practical applications]], including satellites for weather forecasting and GPS, and it can [[inspire the next generation]] of scientists. I believe it is [[a long-term investment]] that can [[benefit humanity]], provided that governments do not cut funding for medical and environmental research to pay for it.
+
+IDEA+: Government funding allows research that private companies would never pay for because profits are uncertain.
+IDEA+: Discoveries in one field often have unexpected uses in another.
+IDEA-: Research funded by industry may involve a conflict of interest.
+IDEA-: Some projects raise ethical concerns, such as genetic engineering in humans.
+
+X: Universities {make} research into new medicines. => carry out | We say carry out or conduct research.
+X: The study raises serious {ethic} concerns. => ethical | Use the adjective ethical before a noun.
+X: Governments should allocate more funding {for} medical research. => to | We say allocate funding to something.
+X: The new telescope will advance our {understand} of the universe. => understanding | After our, use the noun understanding.
+
+EDIT: Some people think space travel is {not a good use of money|a waste of public money}, because there are {big problems|pressing problems} on Earth. However, space research has {many uses|many practical applications}, and it can {make young people want to be scientists|inspire the next generation of scientists}. In my view, it is {good for the future|a long-term investment}.

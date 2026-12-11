@@ -1,0 +1,60 @@
+id: food-sport
+title: Food, diet, fitness and sport
+short: Food and sport
+sub: Fast food, obesity, exercise, professional sport and big events
+unit: cause-effect
+
+Q agree: Professional sports players earn too much money. To what extent do you agree or disagree?
+Q discuss: Some people think governments should tax unhealthy food to improve people's diets, while others believe people should be free to choose what they eat. Discuss both views and give your own opinion.
+Q problem: The number of overweight children is increasing in many countries. What are the causes, and what solutions can you suggest?
+
+# Describing the issue
+a balanced diet | eat / follow a balanced diet | food that contains the right amounts of different things | Children need [[a {balanced} diet]] to grow and learn well. | B2 |
+processed food | heavily processed food | food changed by factories, often with added sugar or salt | [[{Processed} food]] is often cheap but low in nutrients. | B2 |
+fast food outlets | the number of fast food outlets | shops that sell quick, cheap meals | There are more [[fast food {outlets}]] than ever near schools. | C1 |
+regular physical activity | do / take regular physical activity | exercise done often | [[Regular physical {activity}]] reduces the risk of heart disease. | B2 |
+competitive sport | play / take part in competitive sport | sport in which people try to win | [[{Competitive} sport]] teaches children to cope with losing. | B2 |
+nutritional value | high / low nutritional value | how good a food is for your body | Many snacks have little [[{nutritional} value]]. | C1 |
+
+# Problems and effects
+childhood obesity | rising rates of childhood obesity | children being very overweight | [[Childhood {obesity}]] has tripled in some countries since the 1970s. | B2 |
+a sugary diet | a diet high in sugar / a sugary diet | eating too much sweet food and drink | [[A {sugary} diet]] damages teeth and increases weight. | B2 |
+lead to weight gain | lead to / cause weight gain | make someone become heavier | Large portion sizes can [[lead to weight {gain}]]. | B2 |
+physically inactive | physically inactive | not moving or exercising much | Many office workers are [[physically {inactive}]] for most of the day. | B2 |
+excessive salaries | excessive / huge salaries | pay that is far too high | Some top footballers earn [[{excessive} salaries]]. | C1 |
+performance-enhancing drugs | take / use performance-enhancing drugs | illegal substances that make athletes stronger or faster | Athletes caught using [[{performance-enhancing} drugs]] are banned. | C1 |
+
+# Solutions and arguments
+a tax on sugary drinks | introduce a tax on sugary drinks | an extra charge on sweet drinks | [[A tax on {sugary} drinks]] has reduced sales in several countries. | B2 |
+food labelling | clear food labelling | information on packets about what food contains | Clear [[food {labelling}]] helps shoppers choose healthier products. | C1 | Australian spelling: labelling (two ls).
+ban junk food advertising | ban junk food advertising aimed at children | stop advertisements for unhealthy food | Governments should [[ban junk food {advertising}]] during children's programs. | B2 |
+encourage participation in | encourage participation in + sport / activities | help more people take part | Free local clubs can [[encourage {participation} in]] sport. | C1 |
+sports facilities | build / improve sports facilities | places such as pools, courts and fields | Councils should invest in local [[sports {facilities}]]. | B2 |
+healthy eating habits | develop healthy eating habits | good patterns of eating | Cooking classes help children [[develop healthy eating {habits}]]. | B2 |
+
+# Judging and giving an opinion
+a role model | act as a role model for + noun | a person others want to copy | Professional athletes [[act as {role} models]] for young people. | B2 |
+personal choice | a matter of personal choice | something each person should decide | Some argue that what people eat is [[a matter of {personal} choice]]. | B2 |
+a nanny state | a nanny state | a government that tries to control people's lives too much | Critics say food taxes are a sign of [[a {nanny} state]]. | C1 |
+deserve to earn | deserve to earn / deserve high pay | have earned something because of what you do | Do top athletes [[{deserve} to earn]] millions of dollars? | B2 |
+market forces | be determined by market forces | supply and demand | Players' salaries are [[determined by market {forces}]]. | C1 |
+a sense of national pride | create a sense of national pride | feeling proud of your country | Major sporting events can create [[a sense of national {pride}]]. | B2 |
+
+UP: Kids eat bad food and get fat. => A diet high in processed food and sugar is a major cause of childhood obesity.
+UP: Football players get a lot of money. => Some top footballers earn excessive salaries, but these are determined by market forces.
+UP: The government should stop ads for bad food on TV. => Governments should ban junk food advertising aimed at children.
+
+MQ: The number of overweight children is increasing in many countries. What are the causes of this problem, and what can be done to solve it?
+MODEL: One major cause of [[childhood obesity]] is diet. Cheap [[processed food]] is widely available, and there are more [[fast food outlets]] near schools than ever before. Another cause is that children are less active, as many spend their free time on screens. To tackle the problem, governments could introduce [[a tax on sugary drinks]] and [[ban junk food advertising]] aimed at children. Schools also have a role to play: cooking classes and daily sport can help children [[develop healthy eating habits]] and enjoy [[regular physical activity]].
+
+IDEA+: Food taxes reduce consumption of sugary drinks and raise money for health programs.
+IDEA+: Professional athletes inspire children to play sport and become role models.
+IDEA-: Food taxes hit poorer families hardest and reduce personal choice.
+IDEA-: Huge salaries in sport send the wrong message compared with the pay of nurses and teachers.
+
+X: Children need a {balance} diet to grow well. => balanced | Use the adjective balanced before diet.
+X: Many snacks have little {nutrition} value. => nutritional | Use the adjective nutritional before value.
+X: Councils should encourage participation {of} sport. => in | We say participation in something.
+X: Athletes should act as role models {to} young people. => for | We say a role model for someone.
+
+EDIT: Many children eat {bad food|processed food} and {don't move a lot|are physically inactive}, so {fat children are increasing|childhood obesity is rising}. The government should {put an extra price on|introduce a tax on} sugary drinks and {stop ads for junk food|ban junk food advertising} aimed at children.

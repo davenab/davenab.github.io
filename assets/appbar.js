@@ -11,7 +11,7 @@
     cite:     { t: "APA Trainer", d: "Build and fix APA 7th in-text citations", u: "/apa-citation-trainer/" },
     apaguide: { t: "APA Reference Guide", d: "Patterns and examples for every common source type", u: "/apa-reference-guide/" },
     grammarhub: { t: "Grammar Hub", d: "Test yourself, work out the rule, practise (A2–C1)", u: "/grammar-hub/" },
-    vocabhub: { t: "Vocabulary Hub", d: "Academic words and collocations (A2–C1)", u: "/vocabulary-hub/" },
+    vocabhub: { t: "Vocabulary Hub", d: "IELTS writing vocabulary by topic (B1–C1)", u: "/vocabulary-hub/" },
     levelcheck: { t: "Level Check (B1–C1)", d: "Find your level and what to study next", u: "/level-check/" },
     dictogloss: { t: "Dictogloss Trainer", d: "Listen, take notes and rebuild a short academic talk", u: "/dictogloss/" },
     coach:    { t: "Feedback-to-Mastery Coach", d: "Turn your teacher's feedback into skills you can use", u: "/feedback-coach/" }
@@ -24,7 +24,7 @@
     nomhedge: { lead: "Done with nominalisation and hedging? Try this next:", items: [APPS.grammar, HEDGING, APPS.notes] },
     cite:     { lead: "Finished your citation practice? Try this next:", items: [APPS.apaguide, APPS.nomhedge, APPS.grammar] },
     grammarhub: { lead: "Finished a unit? Keep going:", items: [APPS.vocabhub, APPS.grammar, APPS.nomhedge] },
-    vocabhub: { lead: "Finished a unit? Keep going:", items: [APPS.grammarhub, APPS.cite, APPS.nomhedge] },
+    vocabhub: { lead: "Finished a lesson? Keep going:", items: [APPS.grammarhub, APPS.cite, APPS.nomhedge] },
     dictogloss: { lead: "Finished your dictogloss? Try this next:", items: [APPS.notes, APPS.grammarhub, APPS.grammar] },
     coach:    { lead: "Finished your lesson? Keep going:", items: [APPS.grammarhub, APPS.grammar, APPS.vocabhub] }
   };

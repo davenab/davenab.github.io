@@ -54,7 +54,7 @@ TOP1 = [("apps/", "AI Apps")]
 APPS_MENU = [
  ("level-check/", "Level Check", "Find your level in 30 minutes (B1–C1)"),
  ("grammar-hub/", "Grammar Hub", "B1–C1 grammar lessons for essay writing"),
- ("vocabulary-hub/", "Vocabulary Hub", "Academic words and collocations"),
+ ("vocabulary-hub/", "Vocabulary Hub", "IELTS writing vocabulary by topic"),
  ("ai-prompts/", "AI prompts", "Copy-and-paste prompts for students"),
  ("apps/", "All apps", "Every free practice app"),
 ]
@@ -300,7 +300,7 @@ FEATURE = {
  "Feedback-to-Mastery Coach": ("F", "Paste your teacher’s feedback: the coach explains it, teaches the skill and checks your practice.", "Start coaching"),
  "Level Check": ("L", "A 30-minute grammar and vocabulary test, B1 to C1: your level, a skills profile and what to study next.", "Check my level"),
  "Grammar Hub": ("G", "B1–C1 grammar for essay writing: clear explanations and examples, with optional exercises and a writing task.", "Open the lessons"),
- "Vocabulary Hub": ("V", "Academic words and collocations, A2–C1, with a searchable word bank.", "Learn words"),
+ "Vocabulary Hub": ("V", "IELTS Writing Task 2 vocabulary for 20 essay topics, B1–C1, with essay language and a searchable word bank.", "Learn words"),
  "Dictogloss": ("Dg", "Hear a short academic talk twice, take notes, rebuild it in your own sentences and get hints on meaning and grammar.", "Start listening"),
  "Notetaking Trainer": ("N", "Take notes on a short TED talk or news story, then check them against the key ideas.", "Take notes"),
  "Grammar Self-Correction Trainer": ("Gc", "Find and fix grammar errors yourself, with correction codes and step-by-step hints.", "Fix errors"),
@@ -312,7 +312,7 @@ APPS = [
  *([("write","Writing","Feedback-to-Mastery Coach","Students paste their teacher’s feedback. The coach explains what it means, helps them find the exact skill behind it, then teaches it step by step: a short lesson, guided practice with hints, and a new task they complete on their own.",["Cohesion","Paraphrasing","Paragraph development"])] if COACH_ON else []),
  ("gram","Grammar","Level Check","A 30-minute placement test from B1 to C1: grammar, academic vocabulary and short academic texts. Students get their level, a skills profile and the hub units to study next. Teachers paste students’ result codes into a class summary.",["Placement","B1–C1","Class summary"]),
  ("gram","Grammar","Grammar Hub","Grammar lessons for B1 to C1 students, chosen for essay writing. Each lesson opens with the rule, examples, common mistakes and an essay extract, then offers three optional exercises (a quick check, practice with hints and paragraph editing, and a test) and a short writing task. Missed questions come back for spaced review.",["Essay writing","Optional exercises","B1–C1"]),
- ("vocab","Vocabulary","Vocabulary Hub","Academic vocabulary and collocations from A2 to C1: study collocations, describing trends, cause and effect, research words, reporting verbs and evaluating evidence. Students notice words in context, work out the patterns and practise, with a searchable word bank.",["Collocations","Academic words","A2–C1"]),
+ ("vocab","Vocabulary","Vocabulary Hub","IELTS Writing Task 2 vocabulary for 20 common essay topics, B1–C1: word partners (collocations) with model paragraphs, exercises and spaced review, plus essay language for trends, cause and effect, research, reporting verbs and evaluating evidence, with a searchable word bank.",["Topic vocabulary","Collocations","B1–C1"]),
  ("listen","Listening","Dictogloss","Students hear a short academic passage twice, note key words and rebuild it in full sentences. AI feedback checks which key ideas they kept and points to grammar slips with correction codes, without giving the answer. They revise once, then compare with the original and set a goal.",["Listening for meaning","Grammar in context","AI hints"]),
  ("listen","Listening","Notetaking Trainer","Students watch a short TED talk or listen to a news story and take notes their way. Then they check their own notes against the key ideas, answer questions from their notes and set a goal.",["Key ideas","Signposting","Self-checking"]),
  ("gram","Grammar","Grammar Self-Correction Trainer","The app shows where each error is and what type it is, using correction codes teachers already use, like <b>vf</b> (verb form) or <b>art</b> (article). Students do the fixing, and hints step up only when they ask for one.",["Self-correction","Error codes","Step-by-step hints"]),
