@@ -678,7 +678,7 @@
       (API ? '<li><b>Anonymous score sharing</b> is ' + (S.share ? "on" : "off") + '. If it’s on, the only things sent are: the hub, the lesson, its level, your Quick check and Test scores, and the month (added by the server). No name, email, device ID or IP address is stored, and nothing you write is ever shared.</li>' +
         (AI_ON ? '<li><b>AI feedback</b> only runs when you press “Get AI feedback”. Your text is sent to Cloudflare Workers AI to create the feedback, then forgotten: it is not stored or logged.</li>' : "") : '<li>Nothing is sent anywhere: score sharing and AI feedback are switched off.</li>') + "</ul>" +
       (API ? '<label class="toggle"><input type="checkbox" id="share"' + (S.share ? " checked" : "") + '> Share my scores anonymously to help improve the hub</label>' : "") +
-      '<h2 style="margin-top:1.2em">Content</h2><p>All texts and questions were written for this hub. Lessons marked “Draft content” have not been checked by Dave yet. Found a mistake? Email <a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a>.</p>' +
+      '<h2 style="margin-top:1.2em">Content</h2><p>All texts and questions were written for this hub. Found a mistake? Email <a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a>.</p>' +
       '<p class="small muted">Teachers: <a href="#/check">see every question with its answer</a>.</p></div>';
     app.innerHTML = html; focusTitle();
     var sh = $("#share"); if (sh) sh.addEventListener("change", function () { S.share = sh.checked; save(); });
