@@ -60,7 +60,7 @@
       "level": "B1",
       "quick": true,
       "minutes": 4,
-      "verified": false,
+      "verified": true,
       "title": "Affect or effect?",
       "cando": "Use affect (verb) and effect (noun) correctly.",
       "tags": [
@@ -256,7 +256,7 @@
       "level": "B2",
       "quick": true,
       "minutes": 4,
-      "verified": false,
+      "verified": true,
       "title": "e.g. or i.e.?",
       "cando": "Give examples and explanations correctly in academic writing.",
       "tags": [
@@ -454,7 +454,7 @@
       "id": "study-life",
       "level": "A2",
       "minutes": 10,
-      "verified": false,
+      "verified": true,
       "title": "Study life collocations",
       "cando": "Talk about classes, assignments and exams with natural word partners.",
       "tags": [
@@ -764,7 +764,7 @@
       "id": "make-do-take-have",
       "level": "B1",
       "minutes": 10,
-      "verified": false,
+      "verified": true,
       "title": "Make, do, take or have?",
       "cando": "Choose the right verb in common collocations: make progress, do research, take part…",
       "tags": [
@@ -1095,7 +1095,7 @@
       "id": "describing-trends",
       "level": "B1",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Describing trends and changes",
       "cando": "Describe graphs and changes: rise sharply, a slight fall, remain stable.",
       "tags": [
@@ -1428,7 +1428,7 @@
       "id": "cause-effect",
       "level": "B1",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Cause and effect",
       "cando": "Explain causes and results: lead to, result in, due to, have an effect on.",
       "tags": [
@@ -1740,7 +1740,7 @@
       "id": "research-data",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Talking about research and data",
       "cando": "Use key academic words for research: conduct a study, collect data, the findings indicate…",
       "tags": [
@@ -2077,7 +2077,7 @@
       "id": "problems-solutions",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Problems and solutions",
       "cando": "Discuss problems and solutions in essays: tackle an issue, pose a challenge, implement a policy.",
       "tags": [
@@ -2381,7 +2381,7 @@
       "id": "word-formation",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Word formation: academic suffixes",
       "cando": "Build academic nouns, verbs and adjectives with common suffixes.",
       "tags": [
@@ -2705,7 +2705,7 @@
       "id": "comparing-contrasting",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Comparing and contrasting",
       "cando": "Compare and contrast ideas, results and sources in academic writing.",
       "tags": [
@@ -3025,7 +3025,7 @@
       "id": "reporting-verbs",
       "level": "C1",
       "minutes": 14,
-      "verified": false,
+      "verified": true,
       "title": "Reporting verbs: how strong is the claim?",
       "cando": "Report sources accurately with verbs like suggest, argue, demonstrate and acknowledge.",
       "tags": [
@@ -3362,7 +3362,7 @@
       "id": "evaluating-evidence",
       "level": "C1",
       "minutes": 14,
-      "verified": false,
+      "verified": true,
       "title": "Evaluating evidence",
       "cando": "Judge sources and evidence with collocations like compelling evidence and widely accepted.",
       "tags": [
@@ -3699,7 +3699,7 @@
       "id": "adverb-adjective",
       "level": "C1",
       "minutes": 14,
-      "verified": false,
+      "verified": true,
       "title": "Adverb + adjective collocations",
       "cando": "Use precise adverb + adjective partners like highly significant and widely available.",
       "tags": [
