@@ -53,7 +53,7 @@ COURSES = [
 TOP1 = [("apps/", "AI Apps")]
 APPS_MENU = [
  ("level-check/", "Level Check", "Find your level in 30 minutes (B1–C1)"),
- ("grammar-hub/", "Grammar Hub", "A2–C1 grammar units with progress"),
+ ("grammar-hub/", "Grammar Hub", "B1–C1 grammar lessons for essay writing"),
  ("vocabulary-hub/", "Vocabulary Hub", "Academic words and collocations"),
  ("ai-prompts/", "AI prompts", "Copy-and-paste prompts for students"),
  ("apps/", "All apps", "Every free practice app"),
@@ -299,7 +299,7 @@ LIVE = {**({"Feedback-to-Mastery Coach": "feedback-coach/"} if COACH_ON else {})
 FEATURE = {
  "Feedback-to-Mastery Coach": ("F", "Paste your teacher’s feedback: the coach explains it, teaches the skill and checks your practice.", "Start coaching"),
  "Level Check": ("L", "A 30-minute grammar and vocabulary test, B1 to C1: your level, a skills profile and what to study next.", "Check my level"),
- "Grammar Hub": ("G", "A2–C1 grammar units: test yourself, work out the rule, practise and see your progress.", "Start a unit"),
+ "Grammar Hub": ("G", "B1–C1 grammar for essay writing: clear explanations and examples, with optional exercises and a writing task.", "Open the lessons"),
  "Vocabulary Hub": ("V", "Academic words and collocations, A2–C1, with a searchable word bank.", "Learn words"),
  "Dictogloss": ("Dg", "Hear a short academic talk twice, take notes, rebuild it in your own sentences and get hints on meaning and grammar.", "Start listening"),
  "Notetaking Trainer": ("N", "Take notes on a short TED talk or news story, then check them against the key ideas.", "Take notes"),
@@ -311,7 +311,7 @@ FEATURE = {
 APPS = [
  *([("write","Writing","Feedback-to-Mastery Coach","Students paste their teacher’s feedback. The coach explains what it means, helps them find the exact skill behind it, then teaches it step by step: a short lesson, guided practice with hints, and a new task they complete on their own.",["Cohesion","Paraphrasing","Paragraph development"])] if COACH_ON else []),
  ("gram","Grammar","Level Check","A 30-minute placement test from B1 to C1: grammar, academic vocabulary and short academic texts. Students get their level, a skills profile and the hub units to study next. Teachers paste students’ result codes into a class summary.",["Placement","B1–C1","Class summary"]),
- ("gram","Grammar","Grammar Hub","Short grammar units from A2 to C1 built on test–teach–test: students try a few questions first, notice the form in a short text, answer guiding questions to work out the rule, practise with hints, then test again and see their before-and-after scores. Missed questions come back for spaced review.",["Guided discovery","Test–teach–test","A2–C1"]),
+ ("gram","Grammar","Grammar Hub","Grammar lessons for B1 to C1 students, chosen for essay writing. Each lesson opens with the rule, examples, common mistakes and an essay extract, then offers three optional exercises (a quick check, practice with hints and paragraph editing, and a test) and a short writing task. Missed questions come back for spaced review.",["Essay writing","Optional exercises","B1–C1"]),
  ("vocab","Vocabulary","Vocabulary Hub","Academic vocabulary and collocations from A2 to C1: study collocations, describing trends, cause and effect, research words, reporting verbs and evaluating evidence. Students notice words in context, work out the patterns and practise, with a searchable word bank.",["Collocations","Academic words","A2–C1"]),
  ("listen","Listening","Dictogloss","Students hear a short academic passage twice, note key words and rebuild it in full sentences. AI feedback checks which key ideas they kept and points to grammar slips with correction codes, without giving the answer. They revise once, then compare with the original and set a goal.",["Listening for meaning","Grammar in context","AI hints"]),
  ("listen","Listening","Notetaking Trainer","Students watch a short TED talk or listen to a news story and take notes their way. Then they check their own notes against the key ideas, answer questions from their notes and set a goal.",["Key ideas","Signposting","Self-checking"]),
@@ -861,7 +861,7 @@ STUDENT_FREE = [
  ("wordlist","Word list · Quizlet","A1 – Academic Word List","Flashcards for Academic Word List vocabulary. Study online, or play Quizlet’s games and tests.",["Vocabulary","AWL"],"live","Free","https://quizlet.com/au/1143969156/a1-flash-cards/?i=oj7gk&amp;x=1qqt"),
  ("wordlist","Word list · Quizlet","A4 Week 1 Flash Cards","A Quizlet flashcard set for weekly vocabulary practice.",["Vocabulary","Week 1"],"live","Free","https://quizlet.com/au/1216144633/a4-week-1-flash-cards/"),
  ("gram","Test · Free","Level Check (B1–C1)","Find your level in 30 minutes: grammar, academic vocabulary and reading, with the units to study next.",["Placement","Free test"],"live","Free","@level-check/"),
- ("gram","App · Grammar","Grammar Hub","Short grammar units, A2–C1: test yourself, work out the rule, practise, and see your progress.",["Grammar","Free app"],"live","Free","@grammar-hub/"),
+ ("gram","App · Grammar","Grammar Hub","Grammar lessons for essay writing, B1–C1: explanations and examples, optional exercises and progress.",["Grammar","Free app"],"live","Free","@grammar-hub/"),
  ("vocab","App · Vocabulary","Vocabulary Hub","Academic words and collocations, A2–C1, with a searchable word bank.",["Vocabulary","Free app"],"live","Free","@vocabulary-hub/"),
  ("listen","App · Listening","Dictogloss Trainer","Hear a short academic talk, take notes, rebuild it in your own sentences and get hints on meaning and grammar.",["Listening","Free app"],"live","Free","@dictogloss/"),
  ("listen","App · Listening","Notetaking Trainer","Watch a short TED talk or news story, take notes your way, then check them against the key ideas.",["Note-taking","Free app"],"live","Free","@note-taking-trainer-ted/"),
