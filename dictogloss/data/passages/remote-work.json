@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "People are comparing working from home with working in an office.",
-      "type": "main"
+      "type": "main",
+      "label": "what people are comparing"
     },
     {
       "text": "Working from home is more flexible and saves commuting time.",
-      "type": "main"
+      "type": "main",
+      "label": "the benefits of working from home"
     },
     {
       "text": "Some people concentrate better at home than in a busy office.",
-      "type": "detail"
+      "type": "detail",
+      "label": "concentration"
     },
     {
       "text": "However, working from home can be lonelier.",
-      "type": "main"
+      "type": "main",
+      "label": "one drawback"
     },
     {
       "text": "It is harder to ask quick questions or share ideas without colleagues.",
-      "type": "detail"
+      "type": "detail",
+      "label": "working without colleagues nearby"
     },
     {
       "text": "Many people choose a mix of home and office work.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what many people choose"
     }
   ],
   "audioFile": ""

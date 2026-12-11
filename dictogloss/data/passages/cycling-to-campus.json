@@ -1,0 +1,64 @@
+{
+  "id": "cycling-to-campus",
+  "title": "Cycling to university",
+  "topic": "Transport",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "bike lane",
+      "definition": "a part of the road only for bikes"
+    },
+    {
+      "term": "traffic",
+      "definition": "the cars and buses on a road"
+    },
+    {
+      "term": "safe",
+      "definition": "not dangerous"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Comparatives"
+    ],
+    "codes": [
+      "comparatives"
+    ],
+    "listenFor": "Listen for -er than, more … than, less … than and the most."
+  },
+  "text": "More students are cycling to university than before. A bike is cheaper than a car, and it is often faster than a bus in busy streets. Cycling is also good for your health. However, it can be harder in bad weather, and some roads are not safe for bikes. That is why many cities are building more bike lanes.",
+  "keyIdeas": [
+    {
+      "text": "More students cycle to university now than before.",
+      "type": "main",
+      "label": "how many students cycle"
+    },
+    {
+      "text": "A bike is cheaper than a car.",
+      "type": "detail",
+      "label": "cost"
+    },
+    {
+      "text": "A bike is often faster than a bus in busy streets.",
+      "type": "detail",
+      "label": "speed in traffic"
+    },
+    {
+      "text": "Cycling is good for your health.",
+      "type": "detail",
+      "label": "health"
+    },
+    {
+      "text": "Bad weather and unsafe roads make cycling harder.",
+      "type": "main",
+      "label": "problems"
+    },
+    {
+      "text": "Many cities are building more bike lanes.",
+      "type": "main",
+      "label": "what cities are doing"
+    }
+  ],
+  "audioFile": ""
+}

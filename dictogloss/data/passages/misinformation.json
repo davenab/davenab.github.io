@@ -1,0 +1,66 @@
+{
+  "id": "misinformation",
+  "title": "Why false information spreads",
+  "topic": "Media studies",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "misinformation",
+      "definition": "false or misleading information"
+    },
+    {
+      "term": "algorithm",
+      "definition": "a set of rules a computer uses to make decisions, such as which posts to show"
+    },
+    {
+      "term": "engagement",
+      "definition": "likes, shares and comments on a post"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Relative clauses",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "relative",
+      "cause"
+    ],
+    "listenFor": "Listen for who, which and that adding information about a noun. Listen for because, so, as a result and therefore."
+  },
+  "text": "False information tends to spread faster online than accurate reports, a pattern that has worried researchers and policymakers alike. One explanation lies in the way social media platforms work. Posts that provoke strong emotions, such as anger or surprise, are more likely to be shared, and the algorithms that decide what users see often reward this kind of engagement. Another factor is that people are less careful when they share content that confirms what they already believe. As a result, a misleading claim can reach millions of readers before it has been checked. Some platforms now attach warnings to disputed posts, while schools are increasingly teaching students how to evaluate sources. Whether these measures can keep pace with the speed of sharing, however, remains an open question.",
+  "keyIdeas": [
+    {
+      "text": "False information often spreads faster online than accurate reports.",
+      "type": "main",
+      "label": "how fast false information spreads"
+    },
+    {
+      "text": "Emotional posts are shared more, and algorithms reward this.",
+      "type": "detail",
+      "label": "emotions and algorithms"
+    },
+    {
+      "text": "People are less careful when content matches what they already believe.",
+      "type": "detail",
+      "label": "existing beliefs"
+    },
+    {
+      "text": "A misleading claim can reach many people before it is checked.",
+      "type": "main",
+      "label": "the result"
+    },
+    {
+      "text": "Platforms add warnings, and schools teach students to evaluate sources.",
+      "type": "detail",
+      "label": "responses"
+    },
+    {
+      "text": "It is not clear whether these measures can keep up.",
+      "type": "main",
+      "label": "an open question"
+    }
+  ],
+  "audioFile": ""
+}

@@ -2,6 +2,50 @@
   "_help": "The list of passages shown on the start screen. One entry per file in passages/. See README.md: How to add a passage.",
   "passages": [
     {
+      "id": "cycling-to-campus",
+      "title": "Cycling to university",
+      "topic": "Transport",
+      "level": "B1",
+      "words": 59,
+      "targetGrammar": [
+        "Comparatives"
+      ],
+      "verified": false
+    },
+    {
+      "id": "libraries-today",
+      "title": "What libraries offer today",
+      "topic": "Study skills",
+      "level": "B1",
+      "words": 55,
+      "targetGrammar": [
+        "Passive voice"
+      ],
+      "verified": false
+    },
+    {
+      "id": "group-work",
+      "title": "Working in groups",
+      "topic": "Study skills",
+      "level": "B1",
+      "words": 59,
+      "targetGrammar": [
+        "Linking words: contrast"
+      ],
+      "verified": false
+    },
+    {
+      "id": "online-shopping",
+      "title": "How shopping has changed",
+      "topic": "Business",
+      "level": "B1",
+      "words": 57,
+      "targetGrammar": [
+        "Present perfect and past simple"
+      ],
+      "verified": false
+    },
+    {
       "id": "street-trees",
       "title": "Why cities plant street trees",
       "topic": "Urban planning",
@@ -140,6 +184,54 @@
         "Passive voice"
       ],
       "verified": true
+    },
+    {
+      "id": "vertical-farming",
+      "title": "Can vertical farms feed cities?",
+      "topic": "Food science",
+      "level": "C1",
+      "words": 125,
+      "targetGrammar": [
+        "Passive voice",
+        "Linking words: cause and result"
+      ],
+      "verified": false
+    },
+    {
+      "id": "misinformation",
+      "title": "Why false information spreads",
+      "topic": "Media studies",
+      "level": "C1",
+      "words": 127,
+      "targetGrammar": [
+        "Relative clauses",
+        "Linking words: cause and result"
+      ],
+      "verified": false
+    },
+    {
+      "id": "four-day-week",
+      "title": "The four-day working week",
+      "topic": "Business",
+      "level": "C1",
+      "words": 128,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Comparatives"
+      ],
+      "verified": false
+    },
+    {
+      "id": "bilingual-children",
+      "title": "Growing up with two languages",
+      "topic": "Linguistics",
+      "level": "C1",
+      "words": 123,
+      "targetGrammar": [
+        "Relative clauses",
+        "Linking words: contrast"
+      ],
+      "verified": false
     }
   ]
 }

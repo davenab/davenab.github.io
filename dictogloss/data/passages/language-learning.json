@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "The way people learn languages has changed a lot.",
-      "type": "main"
+      "type": "main",
+      "label": "how language learning has changed"
     },
     {
       "text": "In the past, learners mostly used a textbook and a teacher in class.",
-      "type": "detail"
+      "type": "detail",
+      "label": "learning in the past"
     },
     {
       "text": "They mainly heard recordings made for learners.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what learners listened to"
     },
     {
       "text": "Now learners can use real materials like films, podcasts and news at any time.",
-      "type": "main"
+      "type": "main",
+      "label": "what learners can use now"
     },
     {
       "text": "Language apps have become popular.",
-      "type": "detail"
+      "type": "detail",
+      "label": "apps"
     },
     {
       "text": "Many teachers think practice with real people is still essential because it gives feedback.",
-      "type": "main"
+      "type": "main",
+      "label": "the teachers' view on real practice"
     }
   ],
   "audioFile": ""
