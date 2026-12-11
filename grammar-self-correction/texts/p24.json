@@ -1,0 +1,76 @@
+{
+ "id": "p24",
+ "title": "Working part-time while studying",
+ "topic": "Work and study",
+ "level": "B1",
+ "verified": false,
+ "text": "Many international students works part-time while they study. A part-time job can help them pay for rent and food, and it also gives them chance to meet local people. My friend Ana has worked in a supermarket since two years. She says the job is tiring, but she has learned a lot of new words. However, working too many hours can be a problem. Last semester, Ana fail one of her subjects because she didn't have enough time to studying. Now she only works two evenings, and her marks are more better. I think students should find a balance between work and study.",
+ "errors": [
+  {
+   "start": 28,
+   "end": 33,
+   "wrong": "works",
+   "code": "sv",
+   "acceptedAnswers": [
+    "work"
+   ],
+   "ruleReminder": "A plural subject takes a verb with no -s: students work, a student works.",
+   "explanation": "The subject is students (plural), so the verb is work."
+  },
+  {
+   "start": 138,
+   "end": 144,
+   "wrong": "chance",
+   "code": "art",
+   "acceptedAnswers": [
+    "a chance"
+   ],
+   "ruleReminder": "Singular countable nouns need a, an or the: a chance, a problem.",
+   "explanation": "Chance is countable and singular here, so it needs a: a chance to meet."
+  },
+  {
+   "start": 209,
+   "end": 214,
+   "wrong": "since",
+   "code": "prep",
+   "acceptedAnswers": [
+    "for"
+   ],
+   "ruleReminder": "Use for with a length of time (for two years) and since with a starting point (since 2024).",
+   "explanation": "Two years is a length of time, so use for: for two years."
+  },
+  {
+   "start": 363,
+   "end": 367,
+   "wrong": "fail",
+   "code": "T",
+   "acceptedAnswers": [
+    "failed"
+   ],
+   "ruleReminder": "Last semester is finished time, so use the past simple.",
+   "explanation": "The time is last semester, so use the past simple: failed."
+  },
+  {
+   "start": 424,
+   "end": 435,
+   "wrong": "to studying",
+   "code": "vf",
+   "acceptedAnswers": [
+    "to study"
+   ],
+   "ruleReminder": "After to, use the base form of the verb: to study, to go.",
+   "explanation": "Use to + base form: enough time to study."
+  },
+  {
+   "start": 488,
+   "end": 499,
+   "wrong": "more better",
+   "code": "/",
+   "acceptedAnswers": [
+    "better"
+   ],
+   "ruleReminder": "Do not use more with an -er adjective: better, cheaper, not more better.",
+   "explanation": "Better is already a comparative, so delete more."
+  }
+ ]
+}
