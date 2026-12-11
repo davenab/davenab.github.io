@@ -1,0 +1,61 @@
+id: health
+title: Health and healthcare
+short: Health
+sub: Public health, hospitals, prevention and who should pay
+star: yes
+unit: cause-effect
+
+Q agree: Prevention is better than cure, so governments should spend more money on preventing illness than on treating it. To what extent do you agree or disagree?
+Q discuss: Some people think healthcare should be free for everyone, while others believe people should pay for their own treatment. Discuss both views and give your own opinion.
+Q problem: In many countries, people are living longer but are less healthy. What are the causes, and what can be done?
+
+# Describing the issue
+the healthcare system | a public / private healthcare system | the hospitals, doctors and services that care for people's health | Australia's [[{healthcare} system]] includes free treatment in public hospitals. | B2 | healthcare is usually one word.
+public health | improve / protect public health | the health of the whole population | Clean water has done more for [[{public} health]] than any medicine. | B2 |
+life expectancy | average life expectancy | how long people are expected to live | [[Life {expectancy}]] has risen to over 80 in many countries. | B2 |
+chronic diseases | chronic diseases / conditions | illnesses that last for a long time | Diabetes and heart disease are [[{chronic} diseases]] linked to lifestyle. | C1 |
+preventive healthcare | preventive healthcare / measures | care that stops people from becoming ill | [[{Preventive} healthcare]] includes vaccinations and regular check-ups. | C1 | Also preventative.
+mental health | mental health / mental health services | the health of a person's mind and feelings | Many young people struggle with [[{mental} health]] problems. | B2 |
+
+# Problems and effects
+an ageing population | an ageing population | a population with a growing share of older people | [[An {ageing} population]] puts pressure on hospitals. | B2 | Australian spelling: ageing.
+long waiting lists | long waiting lists for + noun | many people waiting a long time for treatment | Patients face [[long waiting {lists}]] for surgery in public hospitals. | B2 |
+put pressure on | put (enormous) pressure on + noun | make it hard for something to cope | Obesity can [[{put} pressure on]] the healthcare system. | B2 |
+rising medical costs | rising / soaring medical costs | the cost of treatment going up | [[Rising medical {costs}]] make private insurance unaffordable for many. | B2 |
+an unhealthy lifestyle | lead an unhealthy lifestyle | a way of living with poor food, little exercise or smoking | [[An {unhealthy} lifestyle]] increases the risk of heart disease. | B2 |
+be at risk of | be at (high) risk of + noun / -ing | be likely to suffer something | Smokers are [[at {risk} of]] lung cancer. | B2 |
+
+# Solutions and arguments
+promote healthy habits | promote + healthy habits / a healthy diet | encourage good behaviour for health | Schools can [[{promote} healthy habits]] from an early age. | B2 |
+early diagnosis | early diagnosis of + noun | finding an illness early | [[Early {diagnosis}]] of cancer greatly improves survival rates. | C1 |
+universal healthcare | provide universal healthcare | a system where everyone gets treatment | [[{Universal} healthcare]] means no one is refused treatment because they are poor. | C1 |
+health insurance | private health insurance | paying a company that covers your medical costs | Many Australians buy [[private health {insurance}]]. | B2 |
+a vaccination campaign | a national vaccination campaign | a plan to give many people injections against a disease | [[A {vaccination} campaign]] can stop a disease from spreading. | B2 |
+access to medical care | access to + medical care / treatment | being able to get treatment | People in remote areas have limited [[{access} to medical care]]. | B2 | access to, not access for.
+
+# Judging and giving an opinion
+prevention is better than cure | prevention is better than cure | it is better to stop a problem than to fix it later | The saying [[prevention is better than {cure}]] is especially true for heart disease. | B2 |
+a basic human right | healthcare is a basic human right | something every person should have | Many argue that healthcare is [[a basic human {right}]]. | B2 |
+a cost-effective solution | a cost-effective solution / treatment | a way that gives good results for the money spent | Vaccinations are a highly [[{cost-effective} solution]]. | C1 |
+the burden of | the burden of disease / cost | the heavy cost or difficulty of something | Prevention reduces [[the {burden} of]] disease on families. | C1 |
+take responsibility for | take responsibility for + noun | accept that something is your duty | People should [[take {responsibility} for]] their own health. | B2 |
+in the interests of | in the interests of + public health | to help or protect | Taxes on sugary drinks are [[in the {interests} of]] public health. | C1 |
+
+UP: Many old people need hospitals so it is hard for doctors. => An ageing population puts enormous pressure on the healthcare system.
+UP: It is better to stop people getting sick. => Prevention is better than cure, and preventive healthcare is often more cost-effective than treatment.
+UP: People in the country can't easily see a doctor. => People in remote areas have limited access to medical care.
+
+MQ: Some people think governments should spend more on preventing illness than on treating people who are already ill. To what extent do you agree or disagree?
+MODEL: I largely agree that [[prevention is better than cure]]. Many [[chronic diseases]], such as type 2 diabetes, are linked to [[an unhealthy lifestyle]], so campaigns that [[promote healthy habits]] can reduce the number of patients in the first place. Programs for [[early diagnosis]] are also highly [[cost-effective=a cost-effective solution]], because treating cancer at an early stage is cheaper and more successful. However, with [[an ageing population]], governments cannot reduce funding for hospitals, as many people will always need treatment.
+
+IDEA+: Free healthcare means that no one is refused treatment because they cannot pay.
+IDEA+: Public health measures such as clean water and vaccinations save millions of lives cheaply.
+IDEA-: Free systems can lead to long waiting lists and high costs for taxpayers.
+IDEA-: Some argue that people who smoke or eat badly should take responsibility for their own health costs.
+
+X: Australia has an {aging} population. => ageing | Australian and British spelling: ageing.
+X: Smokers are at risk {to} lung cancer. => of | We say at risk of something.
+X: People in remote areas have poor access {for} medical care. => to | We say access to something.
+X: Obesity {gives} pressure on hospitals. => puts | The collocation is put pressure on.
+
+EDIT: Many people are {sick for a long time|living with chronic diseases} because of {a bad way of living|an unhealthy lifestyle}. Also, {there are more old people|the population is ageing}, which {makes hospitals very busy|puts pressure on hospitals}. Governments should {encourage|promote} healthy habits.

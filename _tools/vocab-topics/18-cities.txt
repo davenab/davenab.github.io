@@ -1,0 +1,60 @@
+id: cities
+title: Cities, housing and transport
+short: Cities
+sub: Urban growth, traffic, housing costs and planning for city life
+unit: problems-solutions
+
+Q agree: The best way to reduce traffic in cities is to make public transport free. To what extent do you agree or disagree?
+Q discuss: Some people prefer to live in big cities, while others prefer small towns or the countryside. Discuss both views and give your own opinion.
+Q problem: Housing in many big cities has become too expensive for ordinary people. What are the causes, and what can be done about it?
+
+# Describing the issue
+urbanisation | rapid urbanisation | people moving from the country to cities | [[Rapid {urbanisation}]] has changed most Asian countries. | C1 | Australian spelling: urbanisation.
+urban sprawl | the problem of urban sprawl | cities spreading out into the countryside | [[Urban {sprawl}]] means long trips to work. | C1 |
+the cost of living | a high cost of living | how much money people need for everyday life | Sydney has a very high [[cost of {living}]]. | B2 |
+housing affordability | improve housing affordability | whether people can pay for a home | [[Housing {affordability}]] is a major issue in Australian cities. | C1 |
+public transport | invest in public transport | buses, trains and trams for everyone | Good [[public {transport}]] reduces the need for cars. | B2 | public transport is the usual Australian term.
+inner-city areas | live in inner-city areas | the parts of a city near the centre | Rents are highest in [[{inner-city} areas]]. | B2 |
+
+# Problems and effects
+traffic congestion | ease / reduce traffic congestion | too many vehicles on the roads | [[Traffic {congestion}]] wastes hours every week. | B2 |
+air pollution | high levels of air pollution | dirty air from cars and factories | [[Air {pollution}]] causes breathing problems. | B2 |
+a housing shortage | a severe housing shortage | not enough homes for everyone | Growing cities face [[a severe housing {shortage}]]. | B2 |
+be priced out of | be priced out of the housing market | not be able to afford something | Young people are being [[priced {out} of]] the housing market. | C1 |
+commute long distances | commute long distances to work | travel far between home and work | Many workers [[commute long {distances}]] every day. | B2 |
+overcrowding | overcrowding on trains / in cities | too many people in one place | [[{Overcrowding} on trains]] is common at peak hour. | B2 |
+
+# Solutions and arguments
+affordable housing | build more affordable housing | homes that ordinary people can buy or rent | The government should build more [[affordable {housing}]]. | B2 |
+urban planning | good urban planning | designing how a city grows | Careful [[urban {planning}]] can make cities greener. | C1 |
+a congestion charge | introduce a congestion charge | a fee for driving into a busy area | London introduced [[a congestion {charge}]] in 2003. | C1 |
+pedestrian-friendly | make streets pedestrian-friendly | safe and pleasant for people walking | Wider footpaths make streets [[more {pedestrian-friendly}]]. | C1 | footpath is the usual Australian word for sidewalk.
+green spaces | create more green spaces | parks and gardens in a city | [[Green {spaces}]] improve mental health. | B2 |
+decentralisation | encourage decentralisation | moving jobs and people away from big cities | [[{Decentralisation} of jobs]] could help regional towns grow. | C1 | Australian spelling: decentralisation.
+
+# Judging and giving an opinion
+a better quality of life | enjoy a better quality of life | a happier, healthier way of living | Many families move to the country for [[a better quality of {life}]]. | B2 |
+access to services | have better access to services | being able to use hospitals, schools and shops | Cities offer better [[access to {services}]]. | B2 |
+a vibrant city | a vibrant / lively city | a city full of energy and activity | Melbourne is [[a vibrant {city}]] with a rich cultural life. | B2 |
+a more sustainable city | create a more sustainable city | a city that uses fewer resources | Electric buses would make it [[a more {sustainable} city]]. | C1 |
+in the long run | in the long run | after a long period of time | Investing in trains saves money [[in the long {run}]]. | B2 |
+outweigh the drawbacks | the benefits outweigh the drawbacks | be more important than the disadvantages | For young people, the benefits of city life [[outweigh the {drawbacks}]]. | C1 |
+
+UP: There are too many cars in the city. => Traffic congestion and air pollution are serious problems in most big cities.
+UP: Young people can't buy houses. => Many young people are being priced out of the housing market.
+UP: We need better buses and trains. => Governments should invest in public transport to ease traffic congestion.
+
+MQ: Housing in many big cities has become too expensive for ordinary people. What are the causes, and what can be done about it?
+MODEL: The main cause of high prices is [[a severe housing shortage]] caused by [[rapid urbanisation]], as more people move to cities for work. As a result, many young people are being [[priced out of]] the market and have to [[commute long distances]] from cheaper outer suburbs. To solve this, governments should build more [[affordable housing]] and use better [[urban planning]] to allow more homes near transport. Encouraging [[decentralisation]] of jobs to regional towns would also reduce demand in big cities.
+
+IDEA+: Cities offer more jobs, education and access to services.
+IDEA+: City life is vibrant, with culture, food and entertainment.
+IDEA-: Cities have a high cost of living and serious traffic congestion.
+IDEA-: Life in the country can offer a better quality of life and more space.
+
+X: Sydney has a very high cost of {live}. => living | The phrase is cost of living.
+X: Young people are being priced out {from} the market. => of | The phrase is priced out of something.
+X: The government should build more {affordability} housing. => affordable | Use the adjective before a noun: affordable housing.
+X: Good public transport can {easy} traffic congestion. => ease | The verb is ease, meaning make less.
+
+EDIT: Big cities have {too many cars|serious traffic congestion} and {dirty air|high levels of air pollution}. Many young people {can't buy a house|are priced out of the housing market}. Governments should {make more cheap homes|build more affordable housing} and {spend money on buses and trains|invest in public transport}.

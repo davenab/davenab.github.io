@@ -1,0 +1,61 @@
+id: crime
+title: Crime and punishment
+short: Crime
+sub: Prisons, young offenders, prevention and the causes of crime
+star: yes
+unit: cause-effect
+
+Q agree: The best way to reduce crime is to give longer prison sentences. To what extent do you agree or disagree?
+Q discuss: Some people think young offenders should be punished in the same way as adults, while others believe they should be treated differently. Discuss both views and give your own opinion.
+Q problem: Crime rates among young people are rising in some cities. What are the causes, and what measures could reduce youth crime?
+
+# Describing the issue
+commit a crime | commit a crime / an offence | do something illegal | People who [[{commit} a crime]] for the first time may deserve a second chance. | B2 | commit a crime, not do a crime.
+the crime rate | a high / rising / falling crime rate | how much crime happens in a place | [[The crime {rate}]] has fallen in most Australian cities. | B2 |
+young offenders | young / repeat offenders | people under 18 who have broken the law | [[Young {offenders}]] are usually sent to youth detention, not adult prison. | C1 |
+a prison sentence | a long / short prison sentence | the time a court orders someone to spend in prison | The judge gave him [[a five-year prison {sentence}]]. | B2 |
+law enforcement | law enforcement agencies | the police and others who make people obey the law | Better technology helps [[law {enforcement}]] solve crimes. | C1 |
+the justice system | the criminal justice system | courts, police and prisons together | [[The justice {system}]] must treat everyone equally. | B2 |
+
+# Problems and effects
+reoffend | be likely to reoffend | commit another crime after being punished | Many prisoners [[{reoffend} within]] two years of release. | C1 |
+a deterrent | act as a deterrent to + noun | something that stops people from doing something | Long sentences do not always [[act as a {deterrent}]]. | C1 |
+social deprivation | poverty and social deprivation | lacking money, education and opportunities | Crime is often linked to [[social {deprivation}]]. | C1 |
+peer pressure | give in to peer pressure | influence from friends of the same age | Many teenagers commit crimes because of [[{peer} pressure]]. | B2 |
+overcrowded prisons | overcrowded prisons / jails | prisons with too many inmates | [[{Overcrowded} prisons]] make rehabilitation almost impossible. | B2 |
+a criminal record | have a criminal record | an official list of a person's crimes | [[A criminal {record}]] makes it hard to find a job. | B2 |
+
+# Solutions and arguments
+rehabilitate offenders | rehabilitate offenders / prisoners | help criminals change and return to normal life | Education programs in prison can [[{rehabilitate} offenders]]. | C1 |
+community service | do community service | unpaid work that helps the public, as a punishment | Minor offenders could do [[community {service}]] instead of going to prison. | B2 |
+crime prevention | crime prevention programs | stopping crime before it happens | Youth clubs are a cheap form of [[crime {prevention}]]. | C1 |
+tackle the root causes | tackle / address the root causes of + noun | deal with the deep reasons for a problem | Governments should [[tackle the root {causes}]] of crime, such as poverty. | C1 |
+a police presence | increase the police presence in + noun | police officers being visible in an area | A stronger [[police {presence}]] can make streets feel safer. | C1 |
+reintegrate into society | reintegrate into society | return to normal life in the community | Job training helps former prisoners [[{reintegrate} into society]]. | C1 |
+
+# Judging and giving an opinion
+a second chance | deserve / give someone a second chance | another opportunity after a mistake | Young people who make mistakes deserve [[a second {chance}]]. | B2 |
+fit the crime | the punishment should fit the crime | be fair for how serious the crime is | A fair system ensures that the punishment [[fits the {crime}]]. | B2 |
+a harsh punishment | a harsh / severe punishment | a very strong penalty | [[A harsh {punishment}]] may not change a teenager's behaviour. | B2 |
+in the long term | in the long term | over a long period of time | Rehabilitation is cheaper [[in the long {term}]] than repeated prison terms. | B2 |
+there is little evidence that | there is little evidence that + clause | research does not clearly show | [[There is little {evidence} that]] longer sentences reduce crime. | C1 |
+be held responsible for | be held responsible for + noun | be blamed for something | Parents should not [[be held {responsible} for]] every crime their children commit. | B2 |
+
+UP: Putting people in prison for a long time doesn't stop crime. => There is little evidence that longer prison sentences act as a deterrent.
+UP: Prisoners often do crimes again when they get out. => Many prisoners reoffend because they cannot reintegrate into society.
+UP: Young criminals should help the community instead of going to prison. => Young offenders could do community service rather than serve a prison sentence.
+
+MQ: Some people think the best way to reduce crime is to give longer prison sentences. Others think there are better ways. Discuss both views and give your own opinion.
+MODEL: Supporters of longer sentences argue that they [[act as a deterrent]] and keep dangerous people off the streets. However, [[there is little evidence that]] harsh sentences reduce crime, and many prisoners [[reoffend]] soon after release because a [[criminal record]] makes it hard to find work. In my view, governments should [[tackle the root causes]] of crime, such as [[social deprivation]] and drug use, and invest in programs that [[rehabilitate offenders]]. This approach is not only more humane but also cheaper [[in the long term]].
+
+IDEA+: Long sentences protect the public from violent criminals.
+IDEA+: Strict punishments show that society takes crime seriously.
+IDEA-: Overcrowded prisons can turn minor offenders into serious criminals.
+IDEA-: Prison is expensive, and rehabilitation programs are more cost-effective.
+
+X: People who {do} a crime should be punished fairly. => commit | The collocation is commit a crime.
+X: Long sentences do not always act as a {deterrence}. => deterrent | The noun for the thing that stops people is a deterrent.
+X: Job training helps prisoners reintegrate {in} society. => into | We say reintegrate into society.
+X: Governments should tackle the root {reasons} of crime. => causes | The collocation is root causes.
+
+EDIT: Putting people in prison for a long time does not always {stop crime|act as a deterrent}, and many prisoners {do more crimes|reoffend} after they leave. Governments should {fix the real reasons for|tackle the root causes of} crime, such as poverty, and {help prisoners change|rehabilitate offenders}. Minor offenders could do {unpaid work|community service} instead of going to prison.
