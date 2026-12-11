@@ -183,7 +183,8 @@ def build(t):
     out = {
         "id": t["id"], "title": t["title"], "short": t["short"], "sub": t["sub"],
         "star": t.get("star", "").lower() in ("yes", "y", "1", "true"),
-        "level": "B2", "range": "B2–C1", "minutes": 25, "verified": False,
+        "level": "B2", "range": "B2–C1", "minutes": 25,
+        "verified": t.get("verified", "yes").lower() not in ("no", "n", "0", "false"),
         "questions": t["questions"],
         "groups": [{"name": g["name"], "items": g["items"]} for g in t["groups"]],
         "upgrades": t["upgrades"],
