@@ -111,3 +111,29 @@ textarea.tfin.wrong{border-color:var(--bad);background:var(--bad-bg)}
 
 @media print{.g-hero,.nowbar,.gsec,.ptabs,.stepper,details.cefr,.related{display:none!important}details.peek{border:0}}
 .lrow .sample span b{color:var(--hub)}
+
+/* Lesson page: explanation first, exercises underneath */
+.lesson .crumbs{margin:0 0 8px}
+.lesson .jump{margin:4px 0 18px}
+.linkish{background:none;border:0;padding:0;color:var(--accent-text);font:inherit;text-decoration:underline;cursor:pointer}
+.lesson-body{display:block}
+.lsec{margin:0 0 26px}
+.lsec h2{font-size:1.25rem;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.lsec h3{font-size:1rem;margin:14px 0 6px}
+.lsec ul.rules{margin:0;padding-left:1.2em}
+.lsec ul.rules li{margin:0 0 6px;line-height:1.55}
+.lsec ul.exs{list-style:none;margin:0;padding:0}
+.lsec ul.exs li{margin:0 0 6px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface-2,rgba(0,0,0,.03));border-radius:0 8px 8px 0;font-style:italic}
+.lsec.mistakes p{margin:0;padding:10px 12px;border-left:3px solid #c0392b;background:rgba(192,57,43,.06);border-radius:0 8px 8px 0}
+.lsec.in-essay{padding:14px 16px;border:1px solid var(--border);border-radius:12px}
+.lsec.in-essay h2{border:0;padding:0}
+.lsec .model-p{padding:12px 14px;border:1px dashed var(--border);border-radius:10px;line-height:1.6}
+.exsec{padding-top:6px}
+.exlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.exrow a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:inherit;background:var(--surface,transparent)}
+.exrow a:hover,.exrow a:focus-visible{border-color:var(--accent)}
+.exrow .num{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid var(--accent);color:var(--accent-text)}
+.exrow.done .num{background:var(--accent);color:#fff}
+.exrow .lmain{flex:1;display:flex;flex-direction:column;gap:2px}
+.exrow .score{white-space:nowrap;font-size:.9rem}
+@media print{.exsec,.jump,.crumbs,.actions{display:none}}

@@ -2,12 +2,13 @@
    Forked from the shared hub engine (assets/hub/hub.js) in Dec 2026 so the Grammar Hub can have its own
    essay-focused flow. The Vocabulary Hub still uses assets/hub/hub.js.
 
-   Every lesson: 0 Try it (test, no help) → 1 Learn (notice in an essay → work out the rule → rule card +
-   "In your essay") → 2 Practise (hints, second tries, paragraph editing, rewriting) → 3 Check (test with
-   explanations; this finishes the lesson) → 4 Write (optional: sentences for a real essay question,
-   checklist, model, optional AI feedback) → 5 Finished.
+   Every lesson page (#/u/<id>) opens with the explanation, like a grammar reference page: the rule and
+   examples, key points, common mistakes, "In your essay", an essay extract with the grammar marked, and an
+   example answer. Underneath are optional exercises: #/u/<id>/ex/1 Quick check (pre + discover items),
+   /ex/2 Practice (hints, second tries, paragraph editing, rewriting), /ex/3 Test (finishes the lesson),
+   and /write (optional writing task with checklist, model and optional AI feedback).
    Home: level paths (B1/B2/C1), "Fix a problem in my writing", lessons by essay skill, quick fixes.
-   Pages: #/  #/u/<id>/<step>  #/review  #/progress  #/about  #/check (teachers)
+   Pages: #/  #/u/<id>  #/u/<id>/ex/<1-3>  #/u/<id>/write  #/review  #/progress  #/about  #/check (teachers)
    Storage: localStorage "dnhub-grammar-v2" (copied once from "dnhub-grammar-v1"). Optional anonymous
    score sharing and AI feedback go to the davenab-api Worker only if apiBase is set in config.js. */
 (function () {
@@ -20,7 +21,7 @@
   var app = document.getElementById("app");
   var D = null, BY = {}, ORDER = [];
   var F = { q: "", path: null };
-  var STEPS = ["Try it", "Learn", "Practise", "Check", "Write"];
+  function exDone(r) { return r && r.ex ? Object.keys(r.ex).length : 0; }
   var REVIEW_GAPS = [1, 3, 7]; // days
 
   /* ---------- storage ---------- */
@@ -112,7 +113,9 @@
 
   function route() {
     var h = location.hash || "#/", m;
-    if ((m = h.match(/^#\/u\/([a-z0-9-]+)(?:\/(\d))?$/)) && BY[m[1]]) { setNav("home"); unitPage(BY[m[1]], m[2]); }
+    if ((m = h.match(/^#\/u\/([a-z0-9-]+)\/ex\/([123])$/)) && BY[m[1]]) { setNav("home"); exercisePage(BY[m[1]], +m[2]); return; }
+    if ((m = h.match(/^#\/u\/([a-z0-9-]+)\/write$/)) && BY[m[1]] && BY[m[1]].produce) { setNav("home"); writePage(BY[m[1]]); return; }
+    if ((m = h.match(/^#\/u\/([a-z0-9-]+)(?:\/\d)?$/)) && BY[m[1]]) { setNav("home"); unitPage(BY[m[1]]); }
     else if (h === "#/review") { setNav("review"); reviewPage(); }
     else if (h === "#/progress") { setNav("progress"); progressPage(); }
     else if (h === "#/about") { setNav("about"); aboutPage(); }
@@ -127,7 +130,7 @@
   function scoreHtml(u) {
     var r = S.units[u.id];
     if (r && r.done && r.pre != null && r.best != null) return '<span class="score" title="First test → best check"><span class="sr">Before ' + r.pre + '%, after ' + r.best + '%</span><span aria-hidden="true">' + r.pre + '→<b>' + r.best + '%</b></span></span>';
-    if (r && r.max > 0) return '<span class="score now">' + STEPS[Math.min(r.step, 4)] + '</span>';
+    if (r && r.max > 0) return '<span class="score now">' + exDone(r) + ' of 3 exercises</span>';
     return "";
   }
   function rowHtml(u, n) {
@@ -148,13 +151,13 @@
     var html = '<div class="wrap">';
     html += '<section class="hero g-hero"><p class="eyebrow">' + D.hero.eyebrow + '</p><h1>' + D.hero.title + '</h1><p class="lead">' + D.hero.lead + '</p>' +
       '<p class="hero-links"><a class="btn primary" href="#/paths">Start my level path</a><a class="btn" href="#/fix">Fix a problem in my writing</a></p>' +
-      '<p class="small muted">Not sure of your level? <a href="../level-check/">Take the free level check</a> (B1–C1). Every lesson: Try it → Learn → Practise → Check → Write, about 10 minutes.</p></section>';
+      '<p class="small muted">Not sure of your level? <a href="../level-check/">Take the free level check</a> (B1–C1). Every lesson starts with the explanation and examples. Three exercises and a writing task follow if you want practice.</p></section>';
 
     var cont = ORDER.filter(function (id) { var r = S.units[id]; return visible(BY[id]) && r && r.max > 0 && !r.done; }).sort(function (a, b) { return (S.units[b].at || "").localeCompare(S.units[a].at || ""); })[0];
     var due = dueItems().length;
     if (cont || due) {
       html += '<div class="nowbar">';
-      if (cont) html += '<div class="panel continue"><div class="grow"><p class="small muted">Pick up where you left off</p><p><b>' + esc(BY[cont].title) + '</b> · ' + STEPS[Math.min(S.units[cont].step, 4)] + '</p></div><a class="btn primary" href="#/u/' + cont + '">Continue</a></div>';
+      if (cont) html += '<div class="panel continue"><div class="grow"><p class="small muted">Pick up where you left off</p><p><b>' + esc(BY[cont].title) + '</b> · ' + exDone(S.units[cont]) + ' of 3 exercises done</p></div><a class="btn primary" href="#/u/' + cont + '">Continue</a></div>';
       if (due) html += '<div class="panel continue"><div class="grow"><p class="small muted">Spaced review</p><p><b>' + due + ' question' + (due > 1 ? "s" : "") + '</b> ready, about ' + Math.max(1, Math.round(due / 3)) + ' min</p></div><a class="btn" href="#/review">Review now</a></div>';
       html += "</div>";
     }
@@ -223,130 +226,115 @@
   }
 
   /* =====================================================================
-     LESSON PLAYER
+     LESSON PAGE (explanation and examples first, like a grammar reference page)
+     #/u/<id>            the lesson: rule, key points, common mistakes, in your essay, essay example, model answer
+     #/u/<id>/ex/<1-3>   Exercise 1 Quick check (pre + discover) · 2 Practice · 3 Test (finishes the lesson)
+     #/u/<id>/write      optional writing task
      ===================================================================== */
-  function unitPage(u, stepStr) {
-    var r = rec(u.id);
-    var step = stepStr != null ? Math.min(+stepStr, 5) : (r.done ? 0 : r.step || 0);
-    if (step > r.max + 1 && !r.done) step = r.max; // no skipping far ahead on a first run
-    r.step = Math.min(step, 4); r.max = Math.max(r.max, Math.min(step, 4)); r.at = today(); save();
-    var t = track(u);
-    var html = '<div class="wrap narrow player"><div class="p-head"><span class="lvl-tag" data-level="' + u.level + '">' + u.level + '</span>' + (t ? '<span class="trk-tag">' + esc(t.name) + '</span>' : "") + (u.verified === false ? '<span class="draft" title="Dave has not checked this lesson yet">Draft content</span>' : "") + '<h1>' + esc(u.title) + '</h1></div>' +
-      '<ol class="stepper" aria-label="Lesson steps">' + STEPS.map(function (s, i) {
-        var cls = i < step || (step === 5) ? "done" : (i === step ? "now" : "");
-        var can = i <= r.max || r.done;
-        var label = '<span>' + s + (i === 4 ? '<span class="opt-l"> (optional)</span>' : "") + "</span>";
-        return '<li class="' + cls + '"' + (i === step ? ' aria-current="step"' : "") + '>' + (can && i !== step ? '<a href="#/u/' + u.id + "/" + i + '">' + label + "</a>" : label) + "</li>";
-      }).join("") + '</ol><div id="stage"></div><p class="small" style="margin-top:18px"><a href="#/">← All lessons</a></p></div>';
-    app.innerHTML = html;
-    var stage = $("#stage");
-    [stepTry, stepLearn, stepPractise, stepCheck, stepWrite, stepFinish][step](u, stage, r);
-    focusTitle();
-  }
-  function go(u, step) { location.hash = "#/u/" + u.id + "/" + step; }
+  var EX = [
+    null,
+    { n: 1, name: "Quick check", secs: ["pre", "discover"], mode: "check", about: "Short questions on the main rule. You see the answer and why after each one." },
+    { n: 2, name: "Practice", secs: ["practice"], mode: "practice", about: "Longer tasks, including fixing a whole essay paragraph and rewriting sentences. You get a hint and a second try." },
+    { n: 3, name: "Test", secs: ["post"], mode: "check", about: "New questions to check you’ve got it. Finishing the test finishes the lesson." }
+  ];
+  function exItems(u, e) { var out = []; e.secs.forEach(function (s) { (u[s] || []).forEach(function (it, i) { out.push({ sec: s, i: i, it: it }); }); }); return out; }
+  function markTargets(t) { return t.replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>"); }
 
-  /* --- 0 Try it --- */
-  function stepTry(u, stage, r) {
-    runItems(stage, u, "pre", "test", function (score) {
-      var p = pct(score, u.pre.length);
-      if (r.pre == null) { r.pre = p; send("pre", u, p); }
-      r.lastPre = p; save();
-      var msg = p === 100 ? "Excellent: you already know this well. You can go straight to the Check, or work through the lesson anyway." :
-        p >= 60 ? "Good start. Some parts are still tricky. Next, see how this grammar works in a real essay." :
-        "That’s fine: now you know what to focus on. Next, see how this grammar works in a real essay.";
-      stage.innerHTML = '<div class="stage"><p class="small muted">Your first score</p><p class="big">' + p + '%</p><p>' + msg + '</p><div class="actions"><button class="btn primary" type="button" id="n">Next: Learn</button>' + (p === 100 ? '<button class="btn" type="button" id="skip">Go to the Check</button>' : "") + "</div></div>";
-      $("#n").addEventListener("click", function () { go(u, 1); });
-      if ($("#skip")) $("#skip").addEventListener("click", function () { r.max = Math.max(r.max, 3); save(); go(u, 3); });
-      $("#n").focus();
-    }, false, '<p class="lead-in">First, see what you already know: ' + u.pre.length + ' quick questions, no help yet. Mistakes are useful: they show what to focus on.</p>');
-  }
-
-  /* --- 1 Learn: notice → work it out → rule card --- */
-  function stepLearn(u, stage) {
-    var n = u.notice;
-    var parts = [], re = /\[\[(.+?)\]\]/g, last = 0, m, total = 0;
-    while ((m = re.exec(n.text))) { pushWords(parts, n.text.slice(last, m.index)); parts.push({ w: m[1], t: true }); total++; last = re.lastIndex; }
-    pushWords(parts, n.text.slice(last));
-    var found = 0;
-    stage.innerHTML = '<div class="stage"><p class="sub-step">1 of 3 · Notice</p><p class="instr">' + n.instr + '</p>' +
-      '<div class="essay-x"><p class="ex-title">' + esc(n.title || "From a student essay") + '</p><div class="reading tokens" id="toks">' + parts.map(function (p, i) { return p.sp ? p.sp : '<button type="button" class="tok" data-i="' + i + '">' + esc(p.w) + "</button>"; }).join("") + '</div></div>' +
-      '<div class="actions"><span class="found-count" aria-live="polite" id="fc">Found 0 of ' + total + '</span><button class="btn sm ghost" type="button" id="reveal">Show me the rest</button></div><div class="fb" id="fb" aria-live="polite"></div><div class="actions" id="next" hidden><button class="btn primary" type="button">Next: Work out the rule</button></div></div>';
-    function done(all) {
-      $$(".tok").forEach(function (b) { b.disabled = true; });
-      $("#reveal").hidden = true;
-      $("#fb").className = "fb " + (all ? "ok" : "info");
-      $("#fb").innerHTML = (all ? '<b class="tick">✓</b> You found them all. ' : "Here they are, outlined. ") + (n.after || "What do the outlined words have in common? You’ll work it out next.");
-      $("#next").hidden = false; $("#next button").focus();
-    }
-    $("#toks").addEventListener("click", function (e) {
-      var b = e.target.closest(".tok"); if (!b || b.disabled) return;
-      var p = parts[+b.dataset.i];
-      if (p.t) { b.classList.add("found"); b.disabled = true; found++; $("#fc").textContent = "Found " + found + " of " + total; if (found === total) done(true); }
-      else { b.classList.add("miss"); setTimeout(function () { b.classList.remove("miss"); }, 700); }
-    });
-    $("#reveal").addEventListener("click", function () { $$(".tok").forEach(function (b) { var p = parts[+b.dataset.i]; if (p.t && !b.classList.contains("found")) b.classList.add("found", "revealed"); }); done(false); });
-    $("#next button").addEventListener("click", function () {
-      runItems(stage, u, "discover", "practice", function () {
-        stage.innerHTML = '<div class="stage"><p class="sub-step">3 of 3 · The rule</p><h2>Here’s what you worked out</h2>' + ruleHtml(u, true) + '<div class="actions"><button class="btn primary" type="button" id="n">Next: Practise</button></div></div>';
-        $("#n").addEventListener("click", function () { go(u, 2); }); $("#n").focus();
-      }, false, '<p class="sub-step">2 of 3 · Work it out</p>');
-      focusTitle();
-    });
-  }
-  function pushWords(parts, s) {
-    s.split(/(\s+)/).forEach(function (w) {
-      if (!w) return;
-      if (/^\s+$/.test(w)) parts.push({ sp: " " });
-      else if (!/[A-Za-z0-9]/.test(w)) parts.push({ sp: esc(w) }); // punctuation on its own is not tappable
-      else parts.push({ w: w });
-    });
-  }
-  function ruleHtml(u, withEssay) {
+  function ruleHtml(u, withEssay) { // compact rule card, used beside exercises and in the teacher page
     var R = u.rule, E = u.essay;
-    return '<div class="rule"><h3>' + esc(R.title || "What you worked out") + '</h3><ul>' + R.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
+    return '<div class="rule"><h3>' + esc(R.title || "The rule") + '</h3><ul>' + R.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
       (R.ex || []).map(function (x) { return '<p class="ex">' + x + "</p>"; }).join("") +
       (R.watch ? '<p class="small watch"><b>Watch out:</b> ' + R.watch + "</p>" : "") + "</div>" +
-      (withEssay && E ? '<div class="in-essay"><h3>In your essay</h3><p>' + E.where + '</p>' + (E.ex ? '<p class="ex">' + E.ex + "</p>" : "") + (E.band ? '<p class="small muted">' + E.band + "</p>" : "") + "</div>" : "");
+      (withEssay && E ? '<div class="in-essay"><h3>In your essay</h3><p>' + E.where + '</p>' + (E.ex ? '<p class="ex">' + E.ex + "</p>" : "") + "</div>" : "");
   }
 
-  /* --- 2 Practise --- */
-  function stepPractise(u, stage) {
-    runItems(stage, u, "practice", "practice", function (score) {
-      var p = pct(score, u.practice.length);
-      stage.innerHTML = '<div class="stage"><p class="small muted">Practice score</p><p class="big">' + p + '%</p><p>' + (p >= 80 ? "Great work. Ready for the Check?" : "Good effort. Questions you missed are saved for spaced review. Ready for the Check?") + '</p><div class="actions"><button class="btn primary" type="button" id="n">Next: Check</button><button class="btn" type="button" id="again">Practise once more</button></div></div>';
-      $("#n").addEventListener("click", function () { go(u, 3); }); $("#again").addEventListener("click", function () { stepPractise(u, stage); }); $("#n").focus();
-    }, true, '<p class="lead-in">' + u.practice.length + ' tasks, some with whole sentences and paragraphs. Get one wrong and you’ll get a hint and a second try.</p>');
+  function lessonHead(u, sub) {
+    var t = track(u);
+    return '<p class="crumbs small"><a href="#/">All lessons</a>' + (t ? ' · <a href="#/skills">' + esc(t.name) + "</a>" : "") + (sub ? ' · <a href="#/u/' + u.id + '">' + esc(u.title) + "</a>" : "") + '</p>' +
+      '<div class="p-head"><span class="lvl-tag" data-level="' + u.level + '">' + u.level + '</span>' + (t ? '<span class="trk-tag">' + esc(t.name) + '</span>' : "") + (u.verified === false ? '<span class="draft" title="Dave has not checked this lesson yet">Draft content</span>' : "") + '<h1>' + (sub ? esc(sub) : esc(u.title)) + '</h1></div>';
   }
 
-  /* --- 3 Check (finishes the lesson) --- */
-  function stepCheck(u, stage, r) {
-    runItems(stage, u, "post", "check", function (score) {
-      var p = pct(score, u.post.length);
-      var pre = r.pre == null ? (r.lastPre == null ? 0 : r.lastPre) : r.pre;
-      if (r.post == null) { r.post = p; send("post", u, pre, p); }
-      r.best = Math.max(r.best == null ? 0 : r.best, p); r.done = true; r.max = Math.max(r.max, 4); save();
-      var gain = p - pre;
-      stage.innerHTML = '<div class="stage"><h2>Your progress</h2>' + compareHtml(pre, p, "Check") +
-        '<p>' + (gain > 0 ? "You improved by <b>" + gain + " points</b>. Well done!" : p === 100 ? "A perfect score. Excellent!" : gain === 0 ? "Same score as before. Look at the rule card again, then practise once more." : "This one is still tricky. Look at the rule card and practise once more: new grammar takes time.") + '</p>' +
-        '<p>Last step: use this grammar in a few sentences for a real essay question. It’s optional, but it’s where the grammar becomes yours.</p>' +
-        '<div class="actions"><button class="btn primary" type="button" id="n">Next: Write</button><button class="btn" type="button" id="skipw">Finish without writing</button>' + (p < 80 ? '<button class="btn ghost" type="button" id="back">Practise again</button>' : "") + "</div></div>";
-      animateBars();
-      $("#n").addEventListener("click", function () { go(u, 4); });
-      $("#skipw").addEventListener("click", function () { go(u, 5); });
-      if ($("#back")) $("#back").addEventListener("click", function () { go(u, 2); });
-      $("#n").focus();
-    }, false, '<p class="lead-in">' + u.post.length + ' new questions, like the first ones. This time you’ll see an explanation after each one.</p>');
+  function unitPage(u) {
+    var r = rec(u.id); r.at = today(); save();
+    var R = u.rule, keys = u.discover.filter(function (d) { return d.insight; }).map(function (d) { return d.insight; });
+    var exs = [1, 2, 3].map(function (n) {
+      var e = EX[n], c = exItems(u, e).length, best = r.ex && r.ex[n];
+      return '<li class="exrow' + (best != null ? " done" : "") + '"><a href="#/u/' + u.id + '/ex/' + n + '"><span class="num" aria-hidden="true">' + (best != null ? "✓" : n) + '</span><span class="lmain"><b>Exercise ' + n + ": " + e.name + '</b><span class="lcando">' + c + (n === 2 ? " tasks. " : " questions. ") + e.about + '</span></span>' + (best != null ? '<span class="score">Best <b>' + best + "%</b></span>" : "") + "</a></li>";
+    }).join("") +
+      '<li class="exrow' + (r.wrote ? " done" : "") + '"><a href="#/u/' + u.id + '/write"><span class="num" aria-hidden="true">' + (r.wrote ? "✓" : "✎") + '</span><span class="lmain"><b>Writing task (optional)</b><span class="lcando">Write a few sentences for a real essay question, check them with a checklist and compare with an example answer.</span></span></a></li>';
+    var next = nextInPath(u);
+    var html = '<div class="wrap narrow lesson">' + lessonHead(u) +
+      '<p class="lead-in">' + esc(u.cando) + '</p>' +
+      '<p class="jump small"><button type="button" class="linkish" data-jump="l-ex">Go to the exercises ↓</button> · ' + (u.minutes || 10) + ' minutes with the exercises</p>' +
+      '<article class="lesson-body">' +
+      '<section class="lsec"><h2>' + esc(R.title || "The rule") + '</h2><ul class="rules">' + R.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
+      ((R.ex || []).length ? '<h3>Examples</h3><ul class="exs">' + R.ex.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") + '</section>' +
+      (keys.length ? '<section class="lsec"><h2>Key points</h2><ul class="rules">' + keys.map(function (k) { return "<li>" + k + "</li>"; }).join("") + "</ul></section>" : "") +
+      (R.watch ? '<section class="lsec mistakes"><h2>Common mistakes</h2><p>' + R.watch + "</p></section>" : "") +
+      (u.essay ? '<section class="lsec in-essay"><h2>In your essay</h2><p>' + u.essay.where + "</p>" + (u.essay.ex ? '<p class="ex">' + u.essay.ex + "</p>" : "") + "</section>" : "") +
+      '<section class="lsec"><h2>See it in an essay</h2><div class="essay-x"><p class="ex-title">' + esc(u.notice.title || "From a student essay") + '</p><div class="reading">' + markTargets(u.notice.text) + "</div></div>" + (u.notice.after ? '<p class="small muted">' + u.notice.after + "</p>" : "") + "</section>" +
+      (u.produce && u.produce.model ? '<section class="lsec"><h2>Example answer</h2>' + (u.produce.prompt ? '<div class="eprompt"><span class="small muted">Essay question</span><p>' + u.produce.prompt + "</p></div>" : "") + '<p class="model-p">' + u.produce.model + "</p></section>" : "") +
+      '</article>' +
+      '<section class="lsec exsec" id="l-ex" aria-labelledby="h-ex"><h2 id="h-ex">Exercises</h2><p class="small muted">Do them in any order. Questions you get wrong come back in <a href="#/review">Review</a> after 1, 3 and 7 days.</p><ol class="exlist">' + exs + "</ol></section>" +
+      '<div class="actions">' + (next ? '<a class="btn" href="#/u/' + next.id + '">Next lesson: ' + esc(next.title) + "</a>" : "") + '<button class="btn ghost" type="button" id="print">Print this lesson</button></div>' +
+      '<p class="small" style="margin-top:18px"><a href="#/">← All lessons</a></p></div>';
+    app.innerHTML = html;
+    $$("[data-jump]").forEach(function (b) { b.addEventListener("click", function () { var t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth" }); }); });
+    $("#print").addEventListener("click", function () { window.print(); });
+    focusTitle();
+  }
+
+  function exercisePage(u, n) {
+    var e = EX[n], r = rec(u.id);
+    app.innerHTML = '<div class="wrap narrow player">' + lessonHead(u, "Exercise " + n + ": " + e.name) +
+      '<p class="small muted">' + esc(u.title) + " · " + e.about + '</p><div id="stage"></div>' +
+      '<p class="small" style="margin-top:18px"><a href="#/u/' + u.id + '">← Back to the lesson</a></p></div>';
+    var stage = $("#stage");
+    function start() {
+      runItems(stage, u, exItems(u, e), e.mode, function (score, total) {
+        var p = pct(score, total);
+        r.ex = r.ex || {}; r.ex[n] = Math.max(r.ex[n] == null ? 0 : r.ex[n], p);
+        r.max = Math.max(r.max || 0, Object.keys(r.ex).length); r.at = today();
+        if (n === 1 && r.pre == null) { r.pre = p; send("pre", u, p); }
+        var finishedNow = false;
+        if (n === 3) {
+          if (r.post == null) { r.post = p; send("post", u, r.pre == null ? 0 : r.pre, p); }
+          r.best = Math.max(r.best == null ? 0 : r.best, p); finishedNow = !r.done; r.done = true;
+        }
+        save();
+        var nextBtn = n < 3 ? '<a class="btn primary" href="#/u/' + u.id + '/ex/' + (n + 1) + '">Next: Exercise ' + (n + 1) + "</a>" : '<a class="btn primary" href="#/u/' + u.id + '/write">Writing task (optional)</a>';
+        var msg = p >= 80 ? "Great work." : p >= 50 ? "Good effort. Read the explanation again for the parts you missed." : "This one is still tricky. Read the explanation again, then try once more.";
+        var html = '<div class="stage"><p class="small muted">Your score</p><p class="big">' + p + '%</p><p>' + msg + (score < total ? " Questions you missed are saved for Review." : "") + "</p>";
+        if (n === 3 && r.pre != null) html += compareHtml(r.pre, p, "Test");
+        if (n === 3 && finishedNow) html += '<p><b>Lesson finished.</b> Come back in a few days and do the Test again to check you still remember it.</p>';
+        if (n === 3 && API && S.share === null)
+          html += '<div class="panel optin" id="optin"><p><b>Help improve this hub?</b> Share your before-and-after scores anonymously, for example “passive voice: 40% → 80%”. No name, no email, no tracking. <a href="#/about">What is shared</a></p><div class="row"><button class="btn primary sm" data-share="1" type="button">Yes, share anonymously</button><button class="btn sm" data-share="0" type="button">No thanks</button></div></div>';
+        html += '<div class="actions">' + nextBtn + '<a class="btn" href="#/u/' + u.id + '">Back to the lesson</a><button class="btn ghost" type="button" id="again">Do it again</button></div>';
+        if (n === 3) { var nx = nextInPath(u); if (nx) html += '<p class="small" style="margin-top:10px">Next in your path: <a href="#/u/' + nx.id + '">' + esc(nx.title) + "</a></p>"; html += (window.DNNext ? DNNext.html("grammarhub") : ""); }
+        stage.innerHTML = html + "</div>";
+        animateBars();
+        $("#again").addEventListener("click", start);
+        $$("[data-share]").forEach(function (b) { b.addEventListener("click", function () {
+          S.share = b.dataset.share === "1"; save();
+          if (S.share && r.pre != null && r.post != null) send("post", u, r.pre, r.post);
+          $("#optin").innerHTML = "<p>" + (S.share ? "Thank you! Only anonymous scores are shared. You can change this on the About page." : "No problem. Nothing is shared. You can change this on the About page.") + "</p>";
+        }); });
+        focusTitle();
+      }, true);
+    }
+    start();
+    focusTitle();
   }
   function compareHtml(pre, post, label) {
-    return '<div class="compare"><div class="cmp"><span>Try it</span><span class="track"><i data-w="' + pre + '"></i></span><span>' + pre + '%</span></div>' +
+    return '<div class="compare"><div class="cmp"><span>Quick check</span><span class="track"><i data-w="' + pre + '"></i></span><span>' + pre + '%</span></div>' +
       '<div class="cmp after"><span>' + label + '</span><span class="track"><i data-w="' + post + '"></i></span><span>' + post + '%</span></div></div>';
   }
   function animateBars() { setTimeout(function () { $$(".cmp i").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); }, 60); }
 
-  /* --- 4 Write --- */
-  function stepWrite(u, stage, r) {
-    var P = u.produce;
-    stage.innerHTML = '<div class="stage"><h2>Write: use it in an essay</h2>' +
+  /* --- optional writing task --- */
+  function writePage(u) {
+    var r = rec(u.id), P = u.produce;
+    app.innerHTML = '<div class="wrap narrow player">' + lessonHead(u, "Writing task") + '<div class="stage">' +
       (P.prompt ? '<div class="eprompt"><span class="small muted">Essay question</span><p>' + P.prompt + "</p></div>" : "") +
       '<p class="instr">' + P.task + '</p>' +
       '<label class="sr" for="ta">Your writing</label><textarea id="ta" maxlength="1200" placeholder="Write here…">' + esc(r.draft || "") + '</textarea><div class="counter" id="wc"></div>' +
@@ -354,14 +342,16 @@
       '<div class="actions">' + (AI_ON ? '<button class="btn primary" type="button" id="ai">Get AI feedback</button>' : "") + '<button class="btn" type="button" id="model">Show an example answer</button></div>' +
       (AI_ON ? '<p class="small muted" style="margin-top:8px">AI feedback. It can be wrong or miss things. Your text is sent to Cloudflare Workers AI to create feedback and is not stored. Don’t include your name or personal details.</p>' : "") +
       '<div id="aiout" class="ai-box" aria-live="polite"></div><div class="model notice" id="mod" hidden><b>Example answer</b><p style="margin:.4em 0 0">' + P.model + "</p></div>" +
-      '<details class="peek"><summary>Need the rule? Show my rule card</summary>' + ruleHtml(u) + '</details>' +
-      '<div class="actions" style="margin-top:22px;border-top:1px solid var(--border);padding-top:16px"><button class="btn primary" type="button" id="fin">Finish the lesson</button></div></div>';
+      '<details class="peek"><summary>Need the rule? Show the rule</summary>' + ruleHtml(u) + '</details>' +
+      '<div class="actions" style="margin-top:22px;border-top:1px solid var(--border);padding-top:16px"><button class="btn primary" type="button" id="fin">Save and go back to the lesson</button></div></div>' +
+      '<p class="small" style="margin-top:18px"><a href="#/u/' + u.id + '">← Back to the lesson</a></p></div>';
     var ta = $("#ta");
     function wc() { $("#wc").textContent = words(ta.value) + " words"; r.draft = ta.value; save(); }
     ta.addEventListener("input", wc); wc();
     $("#model").addEventListener("click", function () { $("#mod").hidden = !$("#mod").hidden; this.textContent = $("#mod").hidden ? "Show an example answer" : "Hide the example answer"; });
-    $("#fin").addEventListener("click", function () { r.done = true; r.wrote = words(ta.value) >= 4; save(); go(u, 5); });
+    $("#fin").addEventListener("click", function () { r.wrote = r.wrote || words(ta.value) >= 4; save(); location.hash = "#/u/" + u.id; });
     if ($("#ai")) $("#ai").addEventListener("click", function () { aiFeedback(u, ta.value, this); });
+    focusTitle();
   }
   function aiFeedback(u, text, btn) {
     var out = $("#aiout");
@@ -389,45 +379,26 @@
   }
 
   /* --- 5 Finished --- */
-  function stepFinish(u, stage, r) {
-    var next = nextInPath(u);
-    var due = Object.keys(S.review).filter(findItem).length;
-    var html = '<div class="stage"><h2>Lesson finished: <em>well done!</em></h2>' + compareHtml(r.pre || 0, r.best || 0, "Best check") +
-      '<details class="peek" open><summary>Your rule card</summary>' + ruleHtml(u, true) + '</details>' +
-      '<p style="margin-top:14px">' + (due ? "Questions you found hard are saved. They come back in <b>Review</b> after 1, 3 and 7 days, which helps you remember them for longer." : "Come back in a few days and do the Check again to make sure you still remember it.") + "</p>";
-    if (API && S.share === null)
-      html += '<div class="panel optin" id="optin"><p><b>Help improve this hub?</b> Share your before-and-after scores anonymously, for example “passive voice: 40% → 80%”. No name, no email, no tracking. <a href="#/about">What is shared</a></p><div class="row"><button class="btn primary sm" data-share="1" type="button">Yes, share anonymously</button><button class="btn sm" data-share="0" type="button">No thanks</button></div></div>';
-    html += '<div class="actions">' + (next ? '<a class="btn primary" href="#/u/' + next.id + '">Next lesson: ' + esc(next.title) + '</a>' : "") + '<a class="btn" href="#/">All lessons</a><button class="btn ghost" type="button" id="print">Print my rule card</button></div>' +
-      (window.DNNext ? DNNext.html("grammarhub") : "") + "</div>";
-    stage.innerHTML = html;
-    animateBars();
-    $("#print").addEventListener("click", function () { window.print(); });
-    $$("[data-share]").forEach(function (b) { b.addEventListener("click", function () {
-      S.share = b.dataset.share === "1"; save();
-      if (S.share && r.pre != null && r.post != null) send("post", u, r.pre, r.post);
-      $("#optin").innerHTML = '<p>' + (S.share ? "Thank you! Only anonymous scores are shared. You can change this on the About page." : "No problem. Nothing is shared. You can change this on the About page.") + "</p>";
-    }); });
-  }
 
   /* =====================================================================
      ITEMS
      mode "test": one try, right/wrong only.  "practice": hint + second try, then answer + why.
      "check": one try, then answer + why.
      ===================================================================== */
-  function runItems(stage, u, section, mode, onDone, peek, lead) {
-    var items = u[section], i = 0, score = 0;
+  function runItems(stage, u, list, mode, onDone, peek) { // list: [{sec, i, it}]
+    var i = 0, score = 0;
     function next() {
-      if (i >= items.length) { save(); onDone(score); return; }
-      var it = items[i];
-      stage.innerHTML = '<div class="stage">' + (i === 0 && lead ? lead : "") + '<div class="stage-top"><span>' + (section === "discover" ? "Question" : "Task") + " " + (i + 1) + " of " + items.length + '</span><span class="bar" aria-hidden="true"><i style="width:' + pct(i, items.length) + '%"></i></span></div>' +
+      if (i >= list.length) { save(); onDone(score, list.length); return; }
+      var ref = list[i], it = ref.it;
+      stage.innerHTML = '<div class="stage"><div class="stage-top"><span>' + (ref.sec === "practice" ? "Task" : "Question") + " " + (i + 1) + " of " + list.length + '</span><span class="bar" aria-hidden="true"><i style="width:' + pct(i, list.length) + '%"></i></span></div>' +
         (it.ctx ? '<div class="reading ctx">' + it.ctx + "</div>" : "") +
-        '<div id="item"></div><div class="fb" id="fb" aria-live="polite"></div><div class="actions" id="nx" hidden><button class="btn primary" type="button">' + (i + 1 < items.length ? "Next" : "Finish") + "</button></div>" +
-        (peek ? '<details class="peek"><summary>Need the rule? Show my rule card</summary>' + ruleHtml(u) + "</details>" : "") + "</div>";
+        '<div id="item"></div><div class="fb" id="fb" aria-live="polite"></div><div class="actions" id="nx" hidden><button class="btn primary" type="button">' + (i + 1 < list.length ? "Next" : "See my score") + "</button></div>" +
+        (peek ? '<details class="peek"><summary>Need help? Show the rule</summary>' + ruleHtml(u) + "</details>" : "") + "</div>";
       var box = $("#item");
       RENDER[it.t](box, it, mode, function (s) {
         score += s;
-        if (s < 1 && mode !== "test") { addReview(u, section, i); save(); }
-        if (section === "discover" && it.insight && s > 0) { var fb = $("#fb"); fb.innerHTML += '<p><b>Key point:</b> ' + it.insight + "</p>"; }
+        if (s < 1 && mode !== "test") { addReview(u, ref.sec, ref.i); save(); }
+        if (ref.sec === "discover" && it.insight && s > 0) { var fb = $("#fb"); fb.innerHTML += '<p><b>Key point:</b> ' + it.insight + "</p>"; }
         i++;
         var nx = $("#nx"); nx.hidden = false; var b = $("button", nx); b.addEventListener("click", next); b.focus({ preventScroll: true });
       });
@@ -680,10 +651,10 @@
     var withScores = done.filter(function (u) { return S.units[u.id].pre != null && S.units[u.id].best != null; });
     var avg = function (f) { return withScores.length ? Math.round(withScores.reduce(function (a, u) { return a + f(S.units[u.id]); }, 0) / withScores.length) : 0; };
     var html = '<div class="wrap narrow player"><p class="eyebrow">Saved on this device</p><h1>My progress</h1>' +
-      '<div class="statgrid"><div><b>' + done.length + " / " + list.length + '</b><span>lessons finished</span></div><div><b>' + (withScores.length ? avg(function (r) { return r.pre; }) + "%" : "–") + '</b><span>average Try it</span></div><div><b>' + (withScores.length ? avg(function (r) { return r.best; }) + "%" : "–") + '</b><span>average best Check</span></div><div><b>' + Object.keys(S.review).filter(findItem).length + '</b><span>questions in review</span></div></div>' +
+      '<div class="statgrid"><div><b>' + done.length + " / " + list.length + '</b><span>lessons finished</span></div><div><b>' + (withScores.length ? avg(function (r) { return r.pre; }) + "%" : "–") + '</b><span>average Quick check</span></div><div><b>' + (withScores.length ? avg(function (r) { return r.best; }) + "%" : "–") + '</b><span>average best Test</span></div><div><b>' + Object.keys(S.review).filter(findItem).length + '</b><span>questions in review</span></div></div>' +
       Object.keys(D.paths).map(function (l) { var p = pathProgress(l); return '<div class="pbar" data-level="' + l + '"><span>' + l + " path</span><span class=\"track\"><i style=\"width:" + pct(p.done, p.total) + '%"></i></span><span>' + p.done + " / " + p.total + "</span></div>"; }).join("") +
-      '<div class="panel tbl-wrap"><table class="prog"><thead><tr><th>Lesson</th><th>Level</th><th>Try it</th><th>Best Check</th><th></th></tr></thead><tbody>' +
-      list.map(function (u) { var r = S.units[u.id] || {}; return "<tr><td>" + esc(u.title) + '</td><td><span class="lvl-tag" data-level="' + u.level + '">' + u.level + "</span></td><td>" + (r.pre != null ? r.pre + "%" : "–") + "</td><td>" + (r.best != null ? "<b>" + r.best + "%</b>" : "–") + '</td><td><a href="#/u/' + u.id + '">' + (r.done ? "Again" : r.max ? "Continue" : "Start") + "</a></td></tr>"; }).join("") +
+      '<div class="panel tbl-wrap"><table class="prog"><thead><tr><th>Lesson</th><th>Level</th><th>Quick check</th><th>Best test</th><th></th></tr></thead><tbody>' +
+      list.map(function (u) { var r = S.units[u.id] || {}; return "<tr><td>" + esc(u.title) + '</td><td><span class="lvl-tag" data-level="' + u.level + '">' + u.level + "</span></td><td>" + (r.pre != null ? r.pre + "%" : "–") + "</td><td>" + (r.best != null ? "<b>" + r.best + "%</b>" : "–") + '</td><td><a href="#/u/' + u.id + '">' + (r.done ? "Review" : r.max ? "Continue" : "Open") + "</a></td></tr>"; }).join("") +
       '</tbody></table></div><div class="actions"><button class="btn" type="button" id="copy">Copy summary</button><button class="btn" type="button" id="pr">Print</button><button class="btn ghost" type="button" id="clear">Clear my data</button></div><p class="small muted" id="msg" aria-live="polite"></p></div>';
     app.innerHTML = html; focusTitle();
     $("#copy").addEventListener("click", function () {
@@ -700,11 +671,11 @@
   function aboutPage() {
     var html = '<div class="wrap narrow player"><p class="eyebrow">About</p><h1>About the ' + esc(H.name) + '</h1>' +
       '<h2>Grammar for essays</h2><p>The lessons focus on the grammar that matters most in academic essays and IELTS Writing Task 2: the mistakes teachers and examiners see most often (sentence boundaries, agreement, nouns and articles, word forms), the structures that give your writing range (relative, participle and conditional clauses), the grammar of linking ideas, and the features of an academic voice (passive, hedging, nominalisation, reporting sources).</p>' +
-      '<h2>How a lesson works</h2><p><b>Try it:</b> a few questions first, so you see what you already know. <b>Learn:</b> notice the grammar in a short essay, answer guiding questions to work out the rule yourself, and see where it fits in an essay. <b>Practise:</b> tasks with hints, including editing a paragraph and rewriting sentences. <b>Check:</b> new questions with explanations, and your before-and-after scores. <b>Write:</b> a few sentences for a real essay question, with a checklist, an example answer and optional AI feedback.</p>' +
+      '<h2>How a lesson works</h2><p>Each lesson page starts with <b>the explanation</b>: the rule, examples, key points, common mistakes, where it helps in an essay, a short essay extract and an example answer. You can just read it. Underneath are <b>three optional exercises</b>: <b>Quick check</b> (short questions with answers and reasons), <b>Practice</b> (longer tasks with hints, including editing a paragraph and rewriting sentences) and <b>Test</b> (new questions; finishing it finishes the lesson). The <b>writing task</b> asks for a few sentences for a real essay question, with a checklist, an example answer and optional AI feedback.</p>' +
       '<p>Questions you get wrong come back in <b>Review</b> after 1, 3 and 7 days (spaced repetition), which helps you remember them for longer.</p>' +
       '<h2>Why these lessons?</h2><p>The lesson list draws on studies of the errors in university students’ essays (nouns, articles, verbs, word forms and prepositions are the most frequent), on what the IELTS Writing band descriptors reward under grammatical range and accuracy (a mix of simple and complex sentences, used flexibly and accurately), and on corpus research showing that academic writing gets much of its complexity from noun phrases. Levels follow the CEFR as a guide. <a href="#/check">Sources and answers for teachers</a>.</p>' +
       '<h2>Your privacy</h2><ul><li>No sign-in. Your progress is saved only in this browser, on this device (localStorage, key <code>' + KEY + '</code>).</li><li>You can delete it any time on <a href="#/progress">My progress</a> (“Clear my data”).</li>' +
-      (API ? '<li><b>Anonymous score sharing</b> is ' + (S.share ? "on" : "off") + '. If it’s on, the only things sent are: the hub, the lesson, its level, your Try it and Check scores, and the month (added by the server). No name, email, device ID or IP address is stored, and nothing you write is ever shared.</li>' +
+      (API ? '<li><b>Anonymous score sharing</b> is ' + (S.share ? "on" : "off") + '. If it’s on, the only things sent are: the hub, the lesson, its level, your Quick check and Test scores, and the month (added by the server). No name, email, device ID or IP address is stored, and nothing you write is ever shared.</li>' +
         (AI_ON ? '<li><b>AI feedback</b> only runs when you press “Get AI feedback”. Your text is sent to Cloudflare Workers AI to create the feedback, then forgotten: it is not stored or logged.</li>' : "") : '<li>Nothing is sent anywhere: score sharing and AI feedback are switched off.</li>') + "</ul>" +
       (API ? '<label class="toggle"><input type="checkbox" id="share"' + (S.share ? " checked" : "") + '> Share my scores anonymously to help improve the hub</label>' : "") +
       '<h2 style="margin-top:1.2em">Content</h2><p>All texts and questions were written for this hub. Lessons marked “Draft content” have not been checked by Dave yet. Found a mistake? Email <a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a>.</p>' +
@@ -736,7 +707,7 @@
     D.units.forEach(function (u) {
       html += '<section class="panel" style="margin:16px 0"><h2>' + esc(u.title) + ' <span class="lvl-tag" data-level="' + u.level + '">' + u.level + '</span>' + (u.archived ? ' <span class="draft">Archived (not listed)</span>' : "") + '</h2>';
       ["pre", "discover", "practice", "post"].forEach(function (sec) {
-        html += "<h3>" + { pre: "Try it", discover: "Learn: work it out", practice: "Practise", post: "Check" }[sec] + '</h3><ol class="small">' + u[sec].map(function (it) { return "<li>[" + it.t + "] " + itemQ(it) + " <b>→ " + itemAnswer(it) + "</b>" + (it.why ? '<br><span class="muted">' + it.why + "</span>" : "") + "</li>"; }).join("") + "</ol>";
+        html += "<h3>" + { pre: "Exercise 1: Quick check", discover: "Exercise 1: Quick check (continued)", practice: "Exercise 2: Practice", post: "Exercise 3: Test" }[sec] + '</h3><ol class="small">' + u[sec].map(function (it) { return "<li>[" + it.t + "] " + itemQ(it) + " <b>→ " + itemAnswer(it) + "</b>" + (it.why ? '<br><span class="muted">' + it.why + "</span>" : "") + "</li>"; }).join("") + "</ol>";
       });
       html += '<h3>Learn: notice</h3><p class="small">' + u.notice.text.replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>") + "</p>" + ruleHtml(u, true) + '<h3>Write</h3><p class="small">' + (u.produce.prompt ? "<b>" + u.produce.prompt + "</b><br>" : "") + u.produce.task + "<br><i>" + u.produce.model + "</i></p></section>";
     });
