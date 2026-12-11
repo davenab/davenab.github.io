@@ -183,7 +183,7 @@
    "level": "B1",
    "track": "accuracy",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Full stops, commas and complete sentences",
    "cando": "Avoid run-on sentences, comma splices and fragments in your essays.",
    "tags": [
@@ -453,7 +453,7 @@
    "level": "B1",
    "track": "accuracy",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Subject–verb agreement: is or are?",
    "cando": "Make verbs agree with their subjects, even when the subject is long.",
    "tags": [
@@ -711,7 +711,7 @@
    "level": "B1",
    "track": "accuracy",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Research, evidence, information: uncountable nouns",
    "cando": "Use common academic nouns correctly: no plural -s, no a/an, much or little.",
    "tags": [
@@ -1001,7 +1001,7 @@
    "id": "articles",
    "level": "B1",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Articles: a, an, the or no article",
    "cando": "Use articles correctly in academic writing.",
    "tags": [
@@ -1300,7 +1300,7 @@
    "level": "B1",
    "track": "accuracy",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Word forms: economy, economic, economically",
    "cando": "Choose the right form of a word: noun, verb, adjective or adverb.",
    "tags": [
@@ -1542,7 +1542,7 @@
    "id": "present-perfect-past-simple",
    "level": "B1",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Present perfect or past simple?",
    "cando": "Talk about experiences and finished past events correctly.",
    "tags": [
@@ -1813,7 +1813,7 @@
    "id": "relative-clauses",
    "level": "B2",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Relative clauses: who, which, that, whose",
    "cando": "Add information to nouns and combine ideas in one sentence.",
    "tags": [
@@ -2086,7 +2086,7 @@
    "level": "B2",
    "track": "complex",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Conditionals for arguments: if, unless, provided that",
    "cando": "Use conditionals to propose solutions and predict their results.",
    "tags": [
@@ -2324,7 +2324,7 @@
    "level": "B2",
    "track": "complex",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Parallel structure in lists and pairs",
    "cando": "Keep the items in lists and pairs in the same grammatical form.",
    "tags": [
@@ -2555,7 +2555,7 @@
    "id": "participle-clauses",
    "level": "C1",
    "minutes": 14,
-   "verified": false,
+   "verified": true,
    "title": "Participle clauses",
    "cando": "Write shorter, more academic sentences with -ing and -ed clauses.",
    "tags": [
@@ -2833,7 +2833,7 @@
    "level": "B1",
    "track": "cohesion",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Because, because of, due to, therefore",
    "cando": "Explain causes and results correctly in your essays.",
    "tags": [
@@ -3086,7 +3086,7 @@
    "id": "contrast-linkers",
    "level": "B2",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Although, despite, however, whereas",
    "cando": "Show contrast clearly and correctly in academic writing.",
    "tags": [
@@ -3396,7 +3396,7 @@
    "level": "B2",
    "track": "cohesion",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "This problem, these changes: linking with summary nouns",
    "cando": "Link sentences clearly with this / these + a noun that sums up the idea before.",
    "tags": [
@@ -3651,7 +3651,7 @@
    "id": "passive-voice",
    "level": "B1",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "The passive voice",
    "cando": "Describe processes and research when the action matters more than the person.",
    "tags": [
@@ -3943,7 +3943,7 @@
    "level": "B2",
    "track": "voice",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Hedging: may, tend to, it is likely that",
    "cando": "Make careful claims so your arguments sound academic and believable.",
    "tags": [
@@ -4186,7 +4186,7 @@
    "id": "distancing",
    "level": "B2",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Distancing: It is believed that…",
    "cando": "Report ideas and claims with a careful, impersonal academic voice.",
    "tags": [
@@ -4455,7 +4455,7 @@
    "level": "B2",
    "track": "voice",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Reporting sources: argue that, suggest that, according to",
    "cando": "Report other people’s views and research accurately in your essays.",
    "tags": [
@@ -4698,7 +4698,7 @@
    "level": "C1",
    "track": "voice",
    "minutes": 14,
-   "verified": false,
+   "verified": true,
    "title": "Nominalisation and noun phrases",
    "cando": "Turn verbs and clauses into noun phrases to write concisely and formally.",
    "tags": [
@@ -4983,7 +4983,7 @@
    "level": "C1",
    "track": "emphasis",
    "minutes": 12,
-   "verified": false,
+   "verified": true,
    "title": "Cleft sentences: What matters is…, It is … that…",
    "cando": "Highlight your key point with what-clefts and it-clefts.",
    "tags": [
@@ -5223,7 +5223,7 @@
    "id": "inversion",
    "level": "C1",
    "minutes": 14,
-   "verified": false,
+   "verified": true,
    "title": "Inversion for emphasis",
    "cando": "Add emphasis and a formal tone with Not only…, Rarely…, Only when…",
    "tags": [
@@ -5504,7 +5504,7 @@
    "level": "B1",
    "quick": true,
    "minutes": 4,
-   "verified": false,
+   "verified": true,
    "title": "For, since or during?",
    "cando": "Talk about time periods correctly.",
    "tags": [
@@ -5693,7 +5693,7 @@
    "level": "B1",
    "quick": true,
    "minutes": 4,
-   "verified": false,
+   "verified": true,
    "title": "Fewer or less? Number or amount?",
    "cando": "Talk about quantities correctly in academic writing.",
    "tags": [
@@ -5878,7 +5878,7 @@
    "level": "B1",
    "quick": true,
    "minutes": 4,
-   "verified": false,
+   "verified": true,
    "title": "Its or it’s?",
    "cando": "Avoid one of the most common writing errors.",
    "tags": [
@@ -6055,7 +6055,7 @@
    "id": "comparatives",
    "level": "A2",
    "minutes": 10,
-   "verified": false,
+   "verified": true,
    "title": "Comparatives and superlatives",
    "cando": "Compare two things, or one thing with a whole group.",
    "tags": [
@@ -6354,7 +6354,7 @@
    "id": "much-many",
    "level": "A2",
    "minutes": 10,
-   "verified": false,
+   "verified": true,
    "title": "Much, many, a few, a little",
    "cando": "Talk about amounts with countable and uncountable nouns.",
    "tags": [
