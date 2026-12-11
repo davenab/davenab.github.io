@@ -8,7 +8,7 @@ Q discuss: Some people believe everyone should learn English as a global languag
 Q problem: Many people move to other countries to live and work. What are the advantages and disadvantages of this for the countries they leave?
 
 # Describing the issue
-globalisation | the effects of globalisation | the world becoming more connected through trade and culture | [[The effects of {globalisation}]] can be seen in every city. | B2 | Australian spelling: globalisation.
+the effects of globalisation | the effects of globalisation | the world becoming more connected through trade and culture | [[The effects of {globalisation}]] can be seen in every city. | B2 | Australian spelling: globalisation.
 international trade | expand international trade | buying and selling between countries | [[International {trade}]] has lowered the price of many goods. | B2 |
 multinational companies | large multinational companies | businesses that work in many countries | [[{Multinational} companies]] now operate in almost every country. | B2 |
 a global language | English as a global language | a language used around the world | English has become [[a global {language}]] for business and science. | B2 |
@@ -44,7 +44,7 @@ UP: Globalisation has good and bad sides. => Globalisation is a double-edged swo
 UP: Migrants bring new things to a country. => Migrants enrich society and increase cultural diversity.
 
 MQ: Globalisation has done more harm than good to local cultures. To what extent do you agree or disagree?
-MODEL: I partly disagree. It is true that [[multinational companies]] and global media can lead to [[cultural homogenisation]], and some [[endangered languages]] may disappear. However, [[globalisation]] has also increased [[cultural diversity]], as people [[migrate to]] new countries and bring their food, music and customs with them. Travel and the internet also [[broaden your horizons=broaden horizons]] and [[promote cultural exchange]]. [[On balance]], I believe communities can preserve their traditions while enjoying the benefits of a connected world.
+MODEL: I partly disagree. It is true that [[multinational companies]] and global media can lead to [[cultural homogenisation]], and some [[endangered languages]] may disappear. However, [[globalisation=the effects of globalisation]] has also increased [[cultural diversity]], as people [[migrate to]] new countries and bring their food, music and customs with them. Travel and the internet also [[broaden your horizons=broaden horizons]] and [[promote cultural exchange]]. [[On balance]], I believe communities can preserve their traditions while enjoying the benefits of a connected world.
 
 IDEA+: Globalisation increases cultural diversity and cultural exchange.
 IDEA+: International trade creates jobs and lowers prices.

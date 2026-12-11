@@ -19,7 +19,7 @@ be heavily dependent on | be heavily dependent on + noun | need something very m
 
 # Problems and effects
 replace human workers | replace + workers / jobs | do work that people used to do | Self-service machines are beginning to [[{replace} human workers]] in supermarkets. | B2 |
-job losses | widespread / large-scale job losses | people losing their jobs | Automation may cause [[{job} losses]] in transport and manufacturing. | B2 |
+job losses | widespread / large-scale job losses | people losing their jobs | Automation may cause [[job {losses}]] in transport and manufacturing. | B2 |
 a sedentary lifestyle | lead a sedentary lifestyle | a way of living with very little physical activity | Too much screen time encourages [[a {sedentary} lifestyle]]. | C1 |
 erode privacy | erode / threaten privacy | slowly reduce how private people's lives are | Apps that track users' locations can [[{erode} privacy]]. | C1 |
 the digital divide | bridge / widen the digital divide | the gap between people who have technology and people who do not | Elderly and low-income people are on the wrong side of [[the digital {divide}]]. | C1 |

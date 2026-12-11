@@ -21,7 +21,7 @@ the gender pay gap | close the gender pay gap | women earning less than men on a
 live in poverty | live in poverty / extreme poverty | not have enough money for basic needs | Millions of children still [[live in {poverty}]]. | B2 |
 social exclusion | suffer from social exclusion | being shut out of normal society | Unemployment can lead to [[social {exclusion}]]. | C1 |
 a disadvantaged background | come from a disadvantaged background | a family with little money or support | Students from [[a disadvantaged {background}]] often need extra help. | C1 |
-consumerism | the rise of consumerism | buying too many things you do not need | [[{Consumerism} encourages]] people to buy more than they need. | C1 |
+the rise of consumerism | the rise of consumerism | buying too many things you do not need | [[The rise of {consumerism}]] encourages people to buy more than they need. | C1 |
 
 # Solutions and arguments
 close the gap | close the gap between X and Y | make the difference smaller | Better schools can help [[close the {gap}]] between rich and poor. | B2 |

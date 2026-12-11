@@ -27,6 +27,15 @@ Source format (one file per topic, numbered so the files sort in topic order):
   IDEA+: / IDEA-:                                  ideas bank, for and against
   X: sentence with one {wrong} word => right | why  common mistakes (also used in Exercise 3)
   EDIT: paragraph with {weak words|topic language}  Exercise 3 paragraph
+  verified: no                       optional header: shows "Draft content" until Dave checks it
+
+A word partner is always two words or more (a collocation, not a single word), so the gap hint
+never gives the answer away and the Collocations section can sort it.
+
+types.tsv gives every word partner its collocation type (topic id | word partner | type):
+  V verb + noun, A adjective + noun, N noun + noun or noun + of, D adverb + adjective or verb,
+  P with a preposition or particle, F fixed phrase or sentence starter.
+When you add or rename a word partner, add or change its line there too.
 """
 import glob, json, os, re, sys
 
@@ -132,6 +141,8 @@ def check(t, problems):
             if w.lower() in seen:
                 bad("word partner listed twice: " + w)
             seen.add(w.lower())
+            if len(re.findall(r"[A-Za-z'-]+", w)) < 2:
+                bad("%s: a word partner needs two words or more (write the collocation, e.g. 'rapid urbanisation')" % w)
             if it["lvl"] not in ("B1", "B2", "C1"):
                 bad("%s: level must be B1, B2 or C1" % w)
             if not it["m"] or not it["p"]:
@@ -173,6 +184,22 @@ def check(t, problems):
     for m in re.finditer(US, text, flags=re.I):
         bad("US spelling? '%s' (use Australian English)" % m.group(0))
 
+CTYPES = {"V": "verb-noun", "A": "adj-noun", "N": "noun-noun", "D": "adverb", "P": "prep", "F": "phrase"}
+
+def load_types():
+    out = {}
+    path = os.path.join(SRC, "types.tsv")
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) == 3:
+            out[(parts[0], parts[1].lower())] = parts[2]
+    return out
+
 def build(t):
     items = [it for g in t["groups"] for it in g["items"]]
     model = t["model_raw"]
@@ -205,6 +232,15 @@ def main():
             problems.append("%s: id used twice: %s" % (t["file"], t.get("id")))
         ids.add(t.get("id"))
         topics.append(t)
+    types = load_types()
+    for t in topics:
+        for g in t["groups"]:
+            for it in g["items"]:
+                k = types.get((t.get("id"), it["w"].lower()))
+                if k not in CTYPES:
+                    problems.append("%s: %s: no collocation type in types.tsv (V, A, N, D, P or F)" % (t["file"], it["w"]))
+                else:
+                    it["c"] = CTYPES[k]
     units = json.load(open(os.path.join(ROOT, "vocabulary-hub", "data", "units.json"), encoding="utf-8"))
     unit_ids = {u["id"] for u in units["units"]}
     for t in topics:
