@@ -116,7 +116,10 @@
       b.addEventListener("click", function () {
         S.answers[it.id] = +b.dataset.k; save();
         $$(".opt").forEach(function (x) { var c = x === b; x.classList.toggle("chosen", c); x.setAttribute("aria-pressed", c); });
-        $("#next").disabled = false; $("#next").focus();
+        $("#next").disabled = false;
+        // tapping an answer moves on by itself (Back lets students change it); the last question waits for Finish
+        if (S.i + 1 < n) { var at = S.i; setTimeout(function () { if (S.i === at && (location.hash || "") === "#/test") { S.i++; save(); viewItem(); } }, 280); }
+        else $("#next").focus();
       });
     });
     on("#back", "click", function () { S.i--; save(); viewItem(); });
@@ -158,7 +161,13 @@
   }
   function finish() {
     var unanswered = ITEMS.filter(function (it) { return S.answers[it.id] === undefined; }).length;
-    if (unanswered) { alert("Please answer every question (you can choose “I don’t know”)."); return; }
+    if (unanswered) {
+      var first = ITEMS.findIndex(function (it) { return S.answers[it.id] === undefined; });
+      var box = $("#lcmsg") || (function () { var d = document.createElement("div"); d.id = "lcmsg"; d.className = "notice"; d.setAttribute("role", "alert"); $(".lc-nav").insertAdjacentElement("afterend", d); return d; })();
+      box.innerHTML = unanswered + " question" + (unanswered > 1 ? "s have" : " has") + " no answer yet. You can choose “I don’t know”. " + '<button class="btn" type="button" id="gofirst">Go to question ' + (first + 1) + "</button>";
+      on("#gofirst", "click", function () { S.i = first; save(); viewItem(); });
+      return;
+    }
     S.result = score(S.answers); S.done = true; S.minutes = Math.max(1, Math.round((Date.now() - S.started) / 60000)); save();
     location.hash = "#/result";
   }
@@ -170,13 +179,22 @@
   /* =====================================================================
      RESULT
      ===================================================================== */
+  var RANK = { A2: 0, B1: 1, B2: 2, C1: 3 };
   function recs(level) {
     var want = level === "Below B1" ? ["A2", "B1"] : level === "C1" ? ["C1"] : [level, { B1: "B2", B2: "C1" }[level]];
-    function list(hub, path) {
-      return HUBS[hub].filter(function (u) { return want.indexOf(u.level) > -1 || (u.quick && level !== "C1"); }).slice(0, 6)
-        .map(function (u) { return '<li><a href="../' + path + "/#/u/" + esc(u.id) + '">' + esc(u.title) + '</a> <span class="lvl-tag" data-level="' + esc(u.level) + '">' + esc(u.level) + "</span></li>"; }).join("");
+    var ceiling = RANK[want[want.length - 1]];
+    // units behind the questions this student missed (wrong or "I don't know"), most missed first
+    var missed = {};
+    ITEMS.forEach(function (it) { var a = S.answers[it.id]; if (it.unit && a !== it.a) missed[it.unit] = (missed[it.unit] || 0) + 1; });
+    function list(hub, path, pre) {
+      var units = HUBS[hub].filter(function (u) { return !u.archived; });
+      var fromAnswers = units.filter(function (u) { return missed[pre + u.id] && RANK[u.level] <= ceiling; })
+        .sort(function (x, y) { return missed[pre + y.id] - missed[pre + x.id] || RANK[x.level] - RANK[y.level]; });
+      var byLevel = units.filter(function (u) { return fromAnswers.indexOf(u) < 0 && (want.indexOf(u.level) > -1 || (u.quick && level !== "C1")); });
+      return fromAnswers.concat(byLevel).slice(0, 6)
+        .map(function (u) { return '<li><a href="../' + path + "/#/u/" + esc(u.id) + '">' + esc(u.title) + '</a> <span class="lvl-tag" data-level="' + esc(u.level) + '">' + esc(u.level) + "</span>" + (missed[pre + u.id] ? ' <span class="small muted">· from your answers</span>' : "") + "</li>"; }).join("");
     }
-    return '<div class="panel" style="margin-top:14px"><h2>What to study next</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><h3>Grammar Hub</h3><ul>' + list("grammar", "grammar-hub") + '</ul></div><div><h3>Vocabulary Hub</h3><ul>' + list("vocab", "vocabulary-hub") + "</ul></div></div></div>";
+    return '<div class="panel" style="margin-top:14px"><h2>What to study next</h2><p class="small muted">Units marked “from your answers” teach points you missed in the test. The rest suit your level.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><h3>Grammar Hub</h3><ul>' + list("grammar", "grammar-hub", "g:") + '</ul></div><div><h3>Vocabulary Hub</h3><ul>' + list("vocab", "vocabulary-hub", "v:") + "</ul></div></div></div>";
   }
   function viewResult() {
     var r = S.result, code = codeOf(S);
