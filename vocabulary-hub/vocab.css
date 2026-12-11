@@ -244,3 +244,54 @@ details.ideas summary{cursor:pointer}
   .wrow{break-inside:avoid}
   .wr-btns,.jump{display:none!important}
 }
+
+/* =====================================================================
+   Navigation rework and Collocations section (Dec 2026)
+   ===================================================================== */
+.gsec.first{margin-top:22px}
+.lead-in a,.tips a{color:var(--accent-text)}
+/* home: three ways to study */
+.ways{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ways a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 18px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:border-color .2s,transform .3s var(--ease)}
+.ways a:hover,.ways a:focus-visible{border-color:var(--hub);transform:translateY(-2px)}
+.ways .w-k{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--hub)}
+.ways b{font-size:1.18rem;line-height:1.25}
+.ways span{font-size:.92rem;color:var(--muted);line-height:1.45}
+.ways .w-go{margin-top:auto;padding-top:6px;font-weight:600;color:var(--accent-text)}
+.qstrip{margin:12px 2px 0;color:var(--muted)}
+.qstrip a{color:var(--accent-text);font-weight:600}
+@media (max-width:560px){.ways a{padding:14px 16px}.ways b{font-size:1.08rem}}
+/* home: common topic pills */
+.tpills{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.tpills a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:var(--pill);border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.95rem;text-decoration:none}
+.tpills a:hover{border-color:var(--hub);background:var(--hub-bg)}
+.tpills a.done{border-color:var(--ok);color:var(--ok)}
+.tpills a.all{border-style:dashed;color:var(--accent-text)}
+/* topics page */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.tsec{margin:0 0 6px}
+.tsec .tgroup{margin-bottom:2px}
+.tnote{margin:0 0 10px}
+.tc-num:empty{display:none}
+.tcard .tc-top{min-height:0}
+/* collocations */
+.why-c{margin:6px 0 0;padding:16px 18px}
+.why-c h2{font-size:1.1rem;margin:0 0 6px}
+.why-c p{margin:0 0 6px;line-height:1.55}
+.why-c a{color:var(--accent-text)}
+.cgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.cgrid a{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px 16px 12px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:border-color .2s,transform .3s var(--ease)}
+.cgrid a:hover,.cgrid a:focus-visible{border-color:var(--hub);transform:translateY(-2px)}
+.cg-name{font-weight:700;font-size:1.06rem}
+.cg-ex{font-family:var(--serif);font-style:italic;font-size:.95rem;color:var(--muted);line-height:1.4;flex:1}
+.h-inline{font-size:1.1rem;margin:0 0 2px}
+.tips{margin:0;padding-left:1.2em;max-width:68ch}
+.tips li{margin:0 0 8px;line-height:1.55}
+.ctag{display:inline-block;margin-left:6px;font-family:var(--font);font-size:.74rem;font-weight:600;color:var(--hub);background:var(--hub-bg);padding:1px 8px;border-radius:var(--pill);text-decoration:none;vertical-align:1px}
+.ctag:hover{text-decoration:underline}
+.bgroup{font-size:.95rem!important;margin:18px 0 8px!important}
+.bgroup a{color:var(--text);text-decoration:none}
+.bgroup a:hover{text-decoration:underline}
+.wr-t a{color:var(--accent-text)}
+.wfilters .sel select{max-width:100%}
+@media (max-width:560px){.wfilters .sel{flex:1 1 40%}.wfilters .sel select{width:100%}}

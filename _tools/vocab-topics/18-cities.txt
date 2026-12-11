@@ -9,7 +9,7 @@ Q discuss: Some people prefer to live in big cities, while others prefer small t
 Q problem: Housing in many big cities has become too expensive for ordinary people. What are the causes, and what can be done about it?
 
 # Describing the issue
-urbanisation | rapid urbanisation | people moving from the country to cities | [[Rapid {urbanisation}]] has changed most Asian countries. | C1 | Australian spelling: urbanisation.
+rapid urbanisation | rapid urbanisation | people moving from the country to cities | [[Rapid {urbanisation}]] has changed most Asian countries. | C1 | Australian spelling: urbanisation.
 urban sprawl | the problem of urban sprawl | cities spreading out into the countryside | [[Urban {sprawl}]] means long trips to work. | C1 |
 the cost of living | a high cost of living | how much money people need for everyday life | Sydney has a very high [[cost of {living}]]. | B2 |
 housing affordability | improve housing affordability | whether people can pay for a home | [[Housing {affordability}]] is a major issue in Australian cities. | C1 |
@@ -22,15 +22,15 @@ air pollution | high levels of air pollution | dirty air from cars and factories
 a housing shortage | a severe housing shortage | not enough homes for everyone | Growing cities face [[a severe housing {shortage}]]. | B2 |
 be priced out of | be priced out of the housing market | not be able to afford something | Young people are being [[priced {out} of]] the housing market. | C1 |
 commute long distances | commute long distances to work | travel far between home and work | Many workers [[commute long {distances}]] every day. | B2 |
-overcrowding | overcrowding on trains / in cities | too many people in one place | [[{Overcrowding} on trains]] is common at peak hour. | B2 |
+overcrowding on trains | overcrowding on trains / in cities | too many people in one place | [[{Overcrowding} on trains]] is common at peak hour. | B2 |
 
 # Solutions and arguments
 affordable housing | build more affordable housing | homes that ordinary people can buy or rent | The government should build more [[affordable {housing}]]. | B2 |
 urban planning | good urban planning | designing how a city grows | Careful [[urban {planning}]] can make cities greener. | C1 |
 a congestion charge | introduce a congestion charge | a fee for driving into a busy area | London introduced [[a congestion {charge}]] in 2003. | C1 |
-pedestrian-friendly | make streets pedestrian-friendly | safe and pleasant for people walking | Wider footpaths make streets [[more {pedestrian-friendly}]]. | C1 | footpath is the usual Australian word for sidewalk.
+pedestrian-friendly streets | make streets pedestrian-friendly | safe and pleasant for people walking | Wider footpaths make streets [[more {pedestrian-friendly}]]. | C1 | footpath is the usual Australian word for sidewalk.
 green spaces | create more green spaces | parks and gardens in a city | [[Green {spaces}]] improve mental health. | B2 |
-decentralisation | encourage decentralisation | moving jobs and people away from big cities | [[{Decentralisation} of jobs]] could help regional towns grow. | C1 | Australian spelling: decentralisation.
+decentralisation of jobs | encourage decentralisation | moving jobs and people away from big cities | [[{Decentralisation} of jobs]] could help regional towns grow. | C1 | Australian spelling: decentralisation.
 
 # Judging and giving an opinion
 a better quality of life | enjoy a better quality of life | a happier, healthier way of living | Many families move to the country for [[a better quality of {life}]]. | B2 |
@@ -45,7 +45,7 @@ UP: Young people can't buy houses. => Many young people are being priced out of 
 UP: We need better buses and trains. => Governments should invest in public transport to ease traffic congestion.
 
 MQ: Housing in many big cities has become too expensive for ordinary people. What are the causes, and what can be done about it?
-MODEL: The main cause of high prices is [[a severe housing shortage]] caused by [[rapid urbanisation]], as more people move to cities for work. As a result, many young people are being [[priced out of]] the market and have to [[commute long distances]] from cheaper outer suburbs. To solve this, governments should build more [[affordable housing]] and use better [[urban planning]] to allow more homes near transport. Encouraging [[decentralisation]] of jobs to regional towns would also reduce demand in big cities.
+MODEL: The main cause of high prices is [[a severe housing shortage]] caused by [[rapid urbanisation]], as more people move to cities for work. As a result, many young people are being [[priced out of]] the market and have to [[commute long distances]] from cheaper outer suburbs. To solve this, governments should build more [[affordable housing]] and use better [[urban planning]] to allow more homes near transport. Encouraging the [[decentralisation of jobs]] to regional towns would also reduce demand in big cities.
 
 IDEA+: Cities offer more jobs, education and access to services.
 IDEA+: City life is vibrant, with culture, food and entertainment.

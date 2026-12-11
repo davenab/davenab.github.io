@@ -1,0 +1,485 @@
+# Collocation type for every topic word partner, used by the Collocations section.
+# One line per item: topic id | word partner | type. Types:
+#   V verb + noun   A adjective + noun   N noun + noun / noun + of   D adverb + adjective or verb
+#   P with a preposition or particle   F fixed phrase or sentence starter
+
+education | the school curriculum | N
+education | academic achievement | A
+education | place too much emphasis on | P
+education | rote learning | A
+education | a teacher-centred approach | A
+education | compulsory education | A
+education | fall behind | P
+education | drop out of school | P
+education | exam pressure | N
+education | overcrowded classrooms | A
+education | a shortage of qualified teachers | N
+education | disruptive behaviour | A
+education | equip students with | P
+education | foster critical thinking | V
+education | vocational training | A
+education | extracurricular activities | A
+education | invest in teacher training | P
+education | reduce class sizes | V
+education | a well-rounded education | A
+education | be better suited to | P
+education | in the long run | F
+education | lay the foundations for | V
+education | outweigh the drawbacks | V
+education | strike a balance between | V
+universities | tertiary education | V
+universities | pursue a degree | A
+universities | tuition fees | N
+universities | a recent graduate | A
+universities | distance learning | A
+universities | a flexible schedule | N
+universities | student debt | N
+universities | an oversupply of graduates | N
+universities | a mismatch between | P
+universities | lack self-discipline | V
+universities | social isolation | A
+universities | a high dropout rate | A
+universities | practical work experience | A
+universities | transferable skills | A
+universities | widen access to | V
+universities | government subsidies | N
+universities | blended learning | A
+universities | lifelong learning | A
+universities | a worthwhile investment | A
+universities | in high demand | F
+universities | open up opportunities | V
+universities | a level playing field | F
+universities | no substitute for | F
+universities | a burden on taxpayers | P
+technology | technological advances | A
+technology | artificial intelligence | A
+technology | the automation of | N
+technology | digital devices | A
+technology | screen time | N
+technology | be heavily dependent on | D
+technology | replace human workers | V
+technology | job losses | N
+technology | a sedentary lifestyle | A
+technology | erode privacy | V
+technology | the digital divide | A
+technology | a short attention span | A
+technology | streamline tasks | V
+technology | boost productivity | V
+technology | retrain workers | V
+technology | digital literacy | A
+technology | set clear limits | V
+technology | regulate technology companies | V
+technology | a double-edged sword | F
+technology | make life more convenient | V
+technology | at the expense of | F
+technology | pose a threat to | V
+technology | an inevitable consequence | A
+technology | the benefits far outweigh | D
+social-media | social media platforms | N
+social-media | stay in touch with | P
+social-media | online interaction | A
+social-media | user-generated content | A
+social-media | go viral | F
+social-media | an online presence | A
+social-media | fake news | A
+social-media | be a victim of cyberbullying | N
+social-media | low self-esteem | A
+social-media | be addicted to | P
+social-media | invade people's privacy | V
+social-media | an echo chamber | N
+social-media | raise awareness of | V
+social-media | fact-check a story | V
+social-media | tighten regulations | V
+social-media | hold companies accountable | V
+social-media | age restrictions | N
+social-media | media literacy | N
+social-media | a sense of community | N
+social-media | a powerful tool | A
+social-media | harmful content | A
+social-media | superficial relationships | A
+social-media | on balance | F
+social-media | it is hard to deny that | F
+science | carry out scientific research | V
+science | make a breakthrough | V
+science | space exploration | N
+science | fund research | V
+science | cutting-edge technology | A
+science | a scientific discovery | A
+science | a waste of public money | N
+science | raise ethical concerns | V
+science | conflict of interest | N
+science | pressing problems | A
+science | a shortage of skilled scientists | N
+science | lag behind | P
+science | allocate funding to | V
+science | encourage innovation | V
+science | inspire the next generation | V
+science | hands-on experiments | A
+science | international collaboration | A
+science | practical applications | A
+science | advance our understanding of | V
+science | benefit humanity | V
+science | a long-term investment | A
+science | justify the cost | V
+science | pay off | P
+science | be driven by profit | P
+environment | tackle climate change | V
+environment | greenhouse gas emissions | N
+environment | fossil fuels | N
+environment | renewable energy | A
+environment | a carbon footprint | N
+environment | extreme weather events | A
+environment | air pollution | N
+environment | widespread deforestation | A
+environment | rising sea levels | A
+environment | single-use plastics | A
+environment | be under threat | P
+environment | irreversible damage | A
+environment | switch to | P
+environment | impose a tax on | V
+environment | invest in public transport | P
+environment | recycle household waste | V
+environment | energy-efficient appliances | A
+environment | raise public awareness | V
+environment | make a real difference | V
+environment | a collective responsibility | A
+environment | for future generations | F
+environment | at a fraction of the cost | F
+environment | the most effective way to | F
+environment | a drop in the ocean | F
+animals | endangered species | A
+animals | become extinct | F
+animals | natural habitat | A
+animals | protect biodiversity | V
+animals | local wildlife | A
+animals | animal welfare | N
+animals | habitat loss | N
+animals | illegal hunting | A
+animals | in captivity | F
+animals | cause unnecessary suffering | V
+animals | invasive species | A
+animals | on the brink of | F
+animals | breeding programmes | N
+animals | conservation efforts | N
+animals | nature reserves | N
+animals | impose heavy fines | V
+animals | alternatives to animal testing | P
+animals | educate the public | V
+animals | a moral obligation | A
+animals | morally wrong | D
+animals | a necessary evil | F
+animals | strike a fair balance | V
+animals | play a vital role | V
+animals | there is no justification for | F
+health | the healthcare system | N
+health | public health | A
+health | life expectancy | A
+health | chronic diseases | N
+health | preventive healthcare | A
+health | mental health | A
+health | an ageing population | A
+health | long waiting lists | A
+health | put pressure on | V
+health | rising medical costs | A
+health | an unhealthy lifestyle | A
+health | be at risk of | F
+health | promote healthy habits | V
+health | early diagnosis | A
+health | universal healthcare | A
+health | health insurance | N
+health | a vaccination campaign | N
+health | access to medical care | P
+health | prevention is better than cure | F
+health | a basic human right | A
+health | a cost-effective solution | A
+health | the burden of | N
+health | take responsibility for | V
+health | in the interests of | F
+food-sport | a balanced diet | A
+food-sport | processed food | N
+food-sport | fast food outlets | N
+food-sport | regular physical activity | A
+food-sport | competitive sport | A
+food-sport | nutritional value | A
+food-sport | childhood obesity | N
+food-sport | a sugary diet | A
+food-sport | lead to weight gain | D
+food-sport | physically inactive | A
+food-sport | excessive salaries | A
+food-sport | performance-enhancing drugs | A
+food-sport | a tax on sugary drinks | P
+food-sport | food labelling | N
+food-sport | ban junk food advertising | V
+food-sport | encourage participation in | V
+food-sport | sports facilities | N
+food-sport | healthy eating habits | A
+food-sport | a role model | N
+food-sport | personal choice | A
+food-sport | a nanny state | N
+food-sport | deserve to earn | F
+food-sport | market forces | N
+food-sport | a sense of national pride | N
+work | job security | N
+work | job satisfaction | N
+work | work-life balance | N
+work | work remotely | D
+work | climb the career ladder | V
+work | the job market | N
+work | work long hours | V
+work | suffer from burnout | P
+work | a heavy workload | A
+work | blur the line between | V
+work | feel undervalued | F
+work | job insecurity | N
+work | flexible working arrangements | A
+work | acquire new skills | V
+work | career prospects | N
+work | staff retention | N
+work | cut commuting time | V
+work | provide support for | V
+work | loyalty to an employer | P
+work | broaden your experience | V
+work | a stepping stone | F
+work | mutually beneficial | D
+work | a sense of purpose | N
+work | there is no one-size-fits-all | F
+business | economic growth | A
+business | multinational corporations | A
+business | small and medium-sized businesses | A
+business | make a profit | V
+business | consumer spending | N
+business | the cost of living | N
+business | income inequality | N
+business | the gap between rich and poor | F
+business | tax avoidance | N
+business | go out of business | F
+business | a materialistic society | A
+business | fall into debt | P
+business | corporate social responsibility | A
+business | a progressive tax system | A
+business | a minimum wage | A
+business | create jobs | V
+business | stimulate the economy | V
+business | financial literacy | A
+business | a fair share | A
+business | the driving force behind | F
+business | an incentive to | P
+business | in the public interest | F
+business | short-term gains | A
+business | accumulate wealth | V
+media | the mass media | A
+media | news coverage | N
+media | a reliable source of information | A
+media | target audience | N
+media | advertising campaigns | N
+media | press freedom | N
+media | biased reporting | A
+media | sensational headlines | A
+media | invade the privacy of | V
+media | manipulate consumers | V
+media | pester power | N
+media | misleading claims | A
+media | restrict advertising | V
+media | independent journalism | A
+media | a code of conduct | N
+media | verify information | V
+media | critical thinking skills | A
+media | hold the powerful to account | F
+media | shape public opinion | V
+media | vulnerable to | P
+media | a watchdog role | N
+media | in the public eye | F
+media | freedom of expression | N
+media | take something with a grain of salt | F
+arts-tourism | cultural heritage | A
+arts-tourism | the creative arts | A
+arts-tourism | traditional customs | A
+arts-tourism | the tourism industry | N
+arts-tourism | mass tourism | N
+arts-tourism | a tourist destination | N
+arts-tourism | lose their cultural identity | V
+arts-tourism | put a strain on | V
+arts-tourism | drive up prices | V
+arts-tourism | damage fragile ecosystems | V
+arts-tourism | highly commercialised | D
+arts-tourism | a decline in | P
+arts-tourism | public funding for the arts | P
+arts-tourism | sustainable tourism | A
+arts-tourism | limit visitor numbers | V
+arts-tourism | boost the local economy | V
+arts-tourism | pass on skills | P
+arts-tourism | cultural exchange | A
+arts-tourism | enrich people's lives | V
+arts-tourism | a source of national pride | N
+arts-tourism | broaden the mind | V
+arts-tourism | a luxury rather than a necessity | F
+arts-tourism | outweigh the costs | V
+arts-tourism | accessible to everyone | P
+government | public spending | A
+government | public services | N
+government | taxpayers' money | N
+government | invest in infrastructure | P
+government | the national budget | A
+government | set clear priorities | V
+government | a budget deficit | N
+government | chronically underfunded | D
+government | a heavy tax burden | A
+government | cut red tape | V
+government | mismanagement of funds | N
+government | cope with demand | P
+government | raise taxes | V
+government | allocate resources | V
+government | a user-pays system | A
+government | improve efficiency | V
+government | long-term planning | A
+government | public-private partnerships | A
+government | the welfare of citizens | N
+government | a good use of public money | F
+government | benefit society as a whole | F
+government | value for money | F
+government | it is the government's responsibility to | F
+government | essential services | A
+crime | commit a crime | V
+crime | the crime rate | N
+crime | young offenders | A
+crime | a prison sentence | N
+crime | law enforcement | N
+crime | the justice system | N
+crime | be likely to reoffend | F
+crime | act as a deterrent | P
+crime | social deprivation | A
+crime | peer pressure | N
+crime | overcrowded prisons | A
+crime | a criminal record | A
+crime | rehabilitate offenders | V
+crime | community service | N
+crime | crime prevention | N
+crime | tackle the root causes | V
+crime | a police presence | N
+crime | reintegrate into society | P
+crime | a second chance | A
+crime | fit the crime | V
+crime | a harsh punishment | A
+crime | in the long term | F
+crime | there is little evidence that | F
+crime | be held responsible for | P
+family | the nuclear family | A
+family | the extended family | A
+family | bring up children | P
+family | parenting style | N
+family | early childhood | A
+family | dual-income families | A
+family | spend quality time with | V
+family | long working hours | A
+family | childcare costs | N
+family | a generation gap | N
+family | behavioural problems | A
+family | lack parental guidance | V
+family | paid parental leave | A
+family | affordable childcare | A
+family | set boundaries | V
+family | instil values | V
+family | lead by example | F
+family | a supportive environment | A
+family | play a crucial role in | V
+family | shape a child's character | V
+family | emotional wellbeing | A
+family | a sense of security | N
+family | strike a balance between | V
+family | it is widely believed that | F
+ageing | an ageing population | A
+ageing | life expectancy | N
+ageing | the retirement age | N
+ageing | care for the elderly | P
+ageing | the birth rate | N
+ageing | the working-age population | A
+ageing | put pressure on | N
+ageing | a shortage of workers | V
+ageing | social isolation | N
+ageing | age discrimination | A
+ageing | the cost of aged care | N
+ageing | a burden on | N
+ageing | remain in the workforce | P
+ageing | flexible working arrangements | P
+ageing | encourage immigration | A
+ageing | save for retirement | V
+ageing | pass on skills and knowledge | P
+ageing | healthy ageing | P
+ageing | a wealth of experience | A
+ageing | make a valuable contribution to | N
+ageing | respect for older people | V
+ageing | a sense of purpose | P
+ageing | quality of life | N
+ageing | financial security | A
+cities | rapid urbanisation | A
+cities | urban sprawl | A
+cities | the cost of living | N
+cities | housing affordability | N
+cities | public transport | A
+cities | inner-city areas | A
+cities | traffic congestion | N
+cities | air pollution | N
+cities | a housing shortage | N
+cities | be priced out of | P
+cities | commute long distances | V
+cities | overcrowding on trains | P
+cities | affordable housing | A
+cities | urban planning | A
+cities | a congestion charge | N
+cities | pedestrian-friendly streets | A
+cities | green spaces | A
+cities | decentralisation of jobs | N
+cities | a better quality of life | F
+cities | access to services | P
+cities | a vibrant city | A
+cities | a more sustainable city | A
+cities | in the long run | F
+cities | outweigh the drawbacks | V
+globalisation | the effects of globalisation | N
+globalisation | international trade | A
+globalisation | multinational companies | A
+globalisation | a global language | A
+globalisation | migrate to | P
+globalisation | cultural diversity | A
+globalisation | cultural identity | A
+globalisation | endangered languages | A
+globalisation | a brain drain | N
+globalisation | cultural homogenisation | A
+globalisation | exploit cheap labour | V
+globalisation | integrate into | P
+globalisation | preserve traditions | V
+globalisation | promote bilingualism | V
+globalisation | fair trade | A
+globalisation | language support | N
+globalisation | skilled migration | A
+globalisation | cultural exchange | A
+globalisation | broaden horizons | V
+globalisation | a double-edged sword | F
+globalisation | enrich society | V
+globalisation | open up opportunities | V
+globalisation | at the expense of | F
+globalisation | on balance | F
+society | material wealth | A
+society | a sense of fulfilment | N
+society | social status | A
+society | gender equality | N
+society | the gap between rich and poor | F
+society | equal opportunities | A
+society | income inequality | N
+society | the gender pay gap | N
+society | live in poverty | P
+society | social exclusion | A
+society | a disadvantaged background | A
+society | the rise of consumerism | N
+society | close the gap | V
+society | a progressive tax system | A
+society | a minimum wage | A
+society | social mobility | A
+society | give back to the community | P
+society | work-life balance | N
+society | measure success | V
+society | determination and hard work | F
+society | a fairer society | A
+society | basic needs | A
+society | to a large extent | F
+society | it could be argued that | F
