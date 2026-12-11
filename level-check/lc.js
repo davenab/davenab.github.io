@@ -222,7 +222,7 @@
       "<li>“Below B1” means fewer than 11 of 17 at B1. The test does not measure levels below B1 in detail.</li>" +
       "<li>A note appears (and the code ends in “.!”) when higher-level answers are clearly stronger than lower-level ones, which usually means guessing.</li></ul>" +
       "<h2>Making it accurate for your learners</h2><ul>" +
-      "<li>This is a new test (marked as draft until it has been piloted). For best accuracy, try it with a few students whose level you already know (for example from a recent IELTS result) and tell Dave if the result seems too high or too low.</li>" +
+      "<li>This is a new test. For best accuracy, try it with a few students whose level you already know (for example from a recent IELTS result) and tell Dave if the result seems too high or too low.</li>" +
       "<li>Everyone gets the same questions, so results can be compared across a class. Options appear in a different order for each student, which makes copying harder.</li>" +
       "<li>Wait at least 6–8 weeks before a retest; students remember items.</li></ul>" +
       '<div class="actions"><a class="btn primary" href="#/class">Open the class summary</a><a class="btn" href="#/key">See the answer key</a></div></div></div>';
