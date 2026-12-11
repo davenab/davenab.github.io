@@ -15,10 +15,10 @@
   const UNLOCK_SCORE = 0.8;          // about 80% right ...
   const UNLOCK_SESSIONS = 2;         // ... over two sessions
   const MIN_PER_SESSION = 3;         // a session counts for a stage if it had at least 3 items from that stage
-  const FILES = { nominalisation: "data/nominalisation.json", hedging: "data/hedging.json", ref: "data/reference.json", links: "data/links.json" };
+  const FILES = { nominalisation: "data/nominalisation.json", hedging: "data/hedging.json", ref: "data/reference.json", links: "data/links.json", lessons: "data/lessons.json" };
   const TRACKS = {
-    nominalisation: { name: "Nominalisation", letter: "A", blurb: "Pack actions and qualities into nouns: “people use more cars” → “increased car use”.", ref: "#/words", refName: "Word families" },
-    hedging: { name: "Hedging", letter: "B", blurb: "Match how sure you sound to the evidence: “causes” → “may contribute to”.", ref: "#/hedges", refName: "Hedging bank" }
+    nominalisation: { name: "Nominalisation", letter: "A", blurb: "Change verbs and adjectives into nouns: grow → growth.", ref: "#/words", refName: "Word families" },
+    hedging: { name: "Hedging", letter: "B", blurb: "Make a claim less certain: causes → may cause.", ref: "#/hedges", refName: "Hedging bank" }
   };
   const TYPES = ["word", "spot", "choose", "gapfill", "rewrite", "order", "evidence"];
   const SELF_CHECK = {
@@ -33,7 +33,7 @@
   };
 
   /* ---------------- data ---------------- */
-  const DATA = { items: [], byId: {}, stageTitles: { nominalisation: {}, hedging: {} }, ref: null, links: null, problems: [], loaded: false, error: "" };
+  const DATA = { items: [], byId: {}, stageTitles: { nominalisation: {}, hedging: {} }, ref: null, links: null, lessons: null, problems: [], loaded: false, error: "" };
   let S = blank();          // saved state
   let STORE_OK = true;
   let SESSION = null;       // the session in progress (memory only)
@@ -48,6 +48,7 @@
       },
       items: {},   // id -> { box, due, seen, right, wrong, hints }
       goals: {},   // mode -> { text, date }
+      learned: {}, // track -> true once the lesson has been opened
       log: []      // finished sessions: { date, mode, right, total, hints }
     };
   }
@@ -73,7 +74,9 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function today() { try { return new Date().toLocaleDateString("en-AU"); } catch (e) { return new Date().toDateString(); } }
-  function stageTitle(track, n) { return DATA.stageTitles[track][n] || ("Stage " + n); }
+  function stageTitle(track, n) { return DATA.stageTitles[track][n] || ("Step " + n); }
+  // **bold** and [[highlight]] in lesson text
+  function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>"); }
   function rec(id) { return S.items[id]; }
   const NOINPUT = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
 
@@ -152,7 +155,7 @@
 
   function loadData() {
     const get = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
-    return Promise.all([get(FILES.nominalisation), get(FILES.hedging), get(FILES.ref), get(FILES.links).catch(() => ({}))]).then(([a, b, ref, links]) => {
+    return Promise.all([get(FILES.nominalisation), get(FILES.hedging), get(FILES.ref), get(FILES.links).catch(() => ({})), get(FILES.lessons).catch(() => null)]).then(([a, b, ref, links, lessons]) => {
       [a, b].forEach(file => {
         (file.stages || []).forEach(st => {
           if (file.track && st.stage) DATA.stageTitles[file.track][st.stage] = st.title;
@@ -161,7 +164,7 @@
           });
         });
       });
-      DATA.ref = ref; DATA.links = links || {}; DATA.loaded = true;
+      DATA.ref = ref; DATA.links = links || {}; DATA.lessons = lessons; DATA.loaded = true;
     });
   }
 
@@ -196,7 +199,7 @@
     const items = buildSession(mode, review);
     if (!items.length) { renderHome(); return; }
     S.session += 1; save();
-    SESSION = { mode, review: !!review, items, i: 0, results: [], hint: false, answered: false };
+    SESSION = { mode, review: !!review, items, i: 0, results: [], hint: false, answered: false, intro: !review && mode !== "mixed" };
     LAST_END = null;
     go("#/practice");
   }
@@ -232,7 +235,7 @@
         if (stt && sr / stt >= UNLOCK_SCORE) {
           tr.unlocked = U + 1;
           if (tr.stage === U) tr.stage = U + 1;
-          unlocked.push(TRACKS[t].name + ": Stage " + (U + 1) + ", " + stageTitle(t, U + 1));
+          unlocked.push(TRACKS[t].name + ": Step " + (U + 1) + ", " + stageTitle(t, U + 1));
         }
       }
     });
@@ -253,12 +256,14 @@
   function route() { return (location.hash.replace(/^#/, "") || "/").split("?")[0]; }
   function render() {
     const r = route();
-    const nav = { "/": "home", "/practice": "home", "/end": "home", "/progress": "progress", "/words": "words", "/hedges": "hedges", "/about": "about" }[r] || "home";
+    const nav = r.indexOf("/learn") === 0 ? "learn" : ({ "/": "home", "/practice": "home", "/end": "home", "/progress": "progress", "/words": "learn", "/hedges": "learn", "/about": "about" }[r] || "home");
     $$(".appnav a").forEach(a => { if (a.dataset.r === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     if (DATA.error) { page(`<h1 tabindex="-1">Sorry, something went wrong</h1><p class="notice">${esc(DATA.error)}</p>`); return; }
     if (!DATA.loaded) return;
     if (r === "/practice") { if (SESSION) renderItem(); else go("#/"); return; }
     if (r === "/end") { if (LAST_END) renderEnd(); else go("#/"); return; }
+    if (r === "/learn") { renderLearnList(); return; }
+    const lm = r.match(/^\/learn\/(nominalisation|hedging)$/); if (lm) { renderLesson(lm[1]); return; }
     ({ "/progress": renderProgress, "/words": renderWords, "/hedges": renderHedges, "/about": renderAbout }[r] || renderHome)();
   }
   function page(html, focusSel) {
@@ -272,44 +277,107 @@
   /* ---------------- home ---------------- */
   function renderHome() {
     const goal = m => S.goals[m] ? `<p class="goal">Your last goal (${esc(S.goals[m].date)}): “${esc(S.goals[m].text)}”</p>` : "";
-    const cont = SESSION ? `<div class="card"><h2>You have a session in progress</h2><p>Question ${SESSION.i + 1} of ${SESSION.items.length}.</p><a class="btn primary" href="#/practice">Continue</a></div>` : "";
+    const cont = SESSION ? `<div class="card"><h2>You have practice in progress</h2><p>Question ${SESSION.i + 1} of ${SESSION.items.length}.</p><a class="btn primary" href="#/practice">Continue</a></div>` : "";
     const card = t => {
-      const tr = S.tracks[t], dueAll = dueItems([t]), due = dueAll.filter(atStage).length, dueOther = dueAll.length - due;
-      const stages = [1, 2, 3, 4, 5].map(n => {
-        return `<li><button type="button" class="btn stage-btn" data-stage="${n}" data-track="${t}" ${n === tr.stage ? 'aria-current="true"' : ""}>
-          <span>Stage ${n}: ${esc(stageTitle(t, n))}</span><span class="small">${n === tr.stage ? "● Now" : "Choose"}</span></button></li>`;
+      const tr = S.tracks[t], learned = !!S.learned[t], dueOther = dueItems([t]).filter(i => !atStage(i)).length;
+      const last = n => { const h = (tr.hist[n] || []).slice(-1)[0]; return h ? `Last: ${h.r}/${h.t}` : ""; };
+      const steps = [1, 2, 3, 4, 5].map(n => {
+        const here = learned && n === tr.stage;
+        return `<li><button type="button" class="pathbtn" data-step="${n}" data-track="${t}" ${here ? 'aria-current="step"' : ""}>
+          <span class="num" aria-hidden="true">${n}</span><span class="pt">Step ${n}: ${esc(stageTitle(t, n))}</span><span class="state">${here ? "You are here" : last(n)}</span></button></li>`;
       }).join("");
-      return `<section class="card" aria-labelledby="h-${t}">
-        <h2 id="h-${t}">Track ${TRACKS[t].letter}: ${TRACKS[t].name}</h2>
-        <p class="muted">${TRACKS[t].blurb}</p>
-        <p><strong>You are on Stage ${tr.stage}: ${esc(stageTitle(t, tr.stage))}.</strong>${due ? ` ${due} item${due > 1 ? "s" : ""} from this stage to review.` : ""}</p>
+      return `<section class="card track" aria-labelledby="h-${t}">
+        <h2 id="h-${t}">${TRACKS[t].name}</h2>
+        <p class="muted">${esc(TRACKS[t].blurb)}</p>
+        <ol class="path">
+          <li><a class="pathbtn lessonbtn" href="#/learn/${t}"><span class="num" aria-hidden="true">✎</span><span class="pt">Lesson: what, why and how</span><span class="state">${learned ? "✓ Read" : "Start here"}</span></a></li>
+          ${steps}
+        </ol>
+        ${learned ? `<button class="btn primary full" type="button" data-start="${t}">Practise Step ${tr.stage}: ${esc(stageTitle(t, tr.stage))}</button>`
+                  : `<a class="btn primary full" href="#/learn/${t}">Start with the lesson</a>`}
+        ${dueOther ? `<button class="btn full" type="button" data-review="${t}">Review ${Math.min(dueOther, SESSION_SIZE)} question${dueOther > 1 ? "s" : ""} from earlier steps</button>` : ""}
         ${goal(t)}
-        <button class="btn primary full" type="button" data-start="${t}">Start Stage ${tr.stage} practice</button>
-        ${dueOther ? `<button class="btn full" type="button" data-review="${t}">Review ${Math.min(dueOther, SESSION_SIZE)} item${dueOther > 1 ? "s" : ""} from other stages</button>` : ""}
-        <details><summary>Choose any stage (1 to 5)</summary>
-          <p class="small muted">You can choose any stage, at any time. Tip: move on when you get about 8 out of 10 right in two sessions.</p>
-          <ul class="stages">${stages}</ul></details>
       </section>`;
     };
-    page(`<h1>Short practice for academic writing</h1>
-      <p>Up to ten questions from the stage you choose, about five to eight minutes. Pick a track and start.</p>
+    page(`<h1>Learn it. Then practise it.</h1>
+      <p>Two skills for academic writing. Each skill has a short lesson and 5 practice steps.</p>
       ${storeNote()}${cont}
       <div class="grid two">${card("nominalisation")}${card("hedging")}</div>
       <section class="card" aria-labelledby="h-mixed">
-        <h2 id="h-mixed">Mixed: both tracks</h2>
-        <p class="muted">Questions from your chosen stage in each track. Best when you are at Stage 3 or higher in both tracks.</p>
+        <h2 id="h-mixed">Mixed practice</h2>
+        <p class="muted">Questions from both skills. Try it when you are at Step 3 or higher.</p>
         ${goal("mixed")}
-        <button class="btn primary full" type="button" data-start="mixed">Start mixed practice</button>
+        <button class="btn full" type="button" data-start="mixed">Start mixed practice</button>
       </section>`);
     $$("[data-start]", app).forEach(b => b.addEventListener("click", () => startSession(b.dataset.start)));
     $$("[data-review]", app).forEach(b => b.addEventListener("click", () => startSession(b.dataset.review, true)));
-    $$(".stage-btn", app).forEach(b => b.addEventListener("click", () => {
-      const t = b.dataset.track, n = +b.dataset.stage, tr = S.tracks[t];
-      tr.unlocked = Math.max(tr.unlocked, n);
-      tr.stage = n; save(); renderHome();
-      const again = $(`.stage-btn[data-track="${t}"][data-stage="${n}"]`, app);
-      if (again) { again.closest("details").open = true; again.focus(); }
+    $$(".pathbtn[data-step]", app).forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.track, n = +b.dataset.step, tr = S.tracks[t];
+      tr.unlocked = Math.max(tr.unlocked, n); tr.stage = n; save();
+      startSession(t);
     }));
+  }
+
+  /* ---------------- lessons ---------------- */
+  function renderLearnList() {
+    const L = (DATA.lessons && DATA.lessons.lessons) || {};
+    page(`<h1>Lessons</h1><p>Read a lesson first. It takes about 4 minutes.</p>
+      <div class="grid two">${Object.keys(TRACKS).map(t => `<section class="card"><h2>${TRACKS[t].name}</h2>
+        <p class="muted">${esc(TRACKS[t].blurb)}</p>
+        ${L[t] ? `<a class="btn primary full" href="#/learn/${t}">Read the lesson</a>` : ""}
+        <a class="btn full" href="${TRACKS[t].ref}">${TRACKS[t].refName}: word list</a></section>`).join("")}</div>`);
+  }
+  function renderLesson(t) {
+    const L = DATA.lessons && DATA.lessons.lessons && DATA.lessons.lessons[t];
+    if (!L) { go("#/"); return; }
+    S.learned[t] = true; save();
+    const tr = S.tracks[t], lab = L.labels || ["Before", "After"];
+    const pair = (a, b, la, lb) => `<div class="ba"><p class="before">${la ? `<span class="lbl">${esc(la)}</span>` : ""}${md(a)}</p><p class="after">${lb ? `<span class="lbl">${esc(lb)}</span>` : ""}${md(b)}</p></div>`;
+    const check = (L.check || []).map((c, i) => `<div class="qc" data-i="${i}"><p class="qc-q"><strong>${i + 1}.</strong> ${esc(c.q)}</p>
+      <div class="qc-opts">${c.options.map(o => `<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="qc-fb" aria-live="polite"></p></div>`).join("");
+    page(`<p class="crumb"><a href="#/">← Back to practice</a></p>
+      <h1>${esc(L.title)} <span class="tag">${L.minutes || 4} min lesson</span></h1>
+      <section class="card lesson"><h2><span class="sn">1</span> What is it?</h2><p>${md(L.what)}</p>
+        ${(L.whatEx || []).map(e => pair(e[0], e[1])).join("")}</section>
+      <section class="card lesson"><h2><span class="sn">2</span> Why do we use it?</h2><ul class="why">${(L.why || []).map(w => `<li>${md(w)}</li>`).join("")}</ul></section>
+      <section class="card lesson"><h2><span class="sn">3</span> ${esc(L.howTitle || "How to make it")}</h2>
+        <h3>${esc(L.endingsTitle || "Common endings")}</h3>
+        <dl class="endings">${(L.endings || []).map(e => `<div><dt>${esc(e[0])}</dt><dd>${esc(e[1])}</dd></div>`).join("")}</dl>
+        <p class="small"><a href="${TRACKS[t].ref}">See the full ${TRACKS[t].refName.toLowerCase()} list</a></p>
+        <h3>${esc(L.stepsTitle || "Step by step")}</h3>${L.howIntro ? `<p>${md(L.howIntro)}</p>` : ""}
+        <ol class="howsteps">${(L.how || []).map(h => `<li><strong>${esc(h[0])}</strong><span>${md(h[1])}</span></li>`).join("")}</ol>
+        ${L.howResult ? `<p class="result">${md(L.howResult)}</p>` : ""}</section>
+      <section class="card lesson"><h2><span class="sn">4</span> Examples</h2>${(L.examples || []).map(e => pair(e[0], e[1], lab[0], lab[1])).join("")}</section>
+      <section class="card lesson careful"><h2><span class="sn">5</span> Be careful</h2><p>${md(L.careful)}</p>
+        ${L.carefulEx ? pair(L.carefulEx[0], L.carefulEx[1], "✗ Too much", "✓ Better") : ""}</section>
+      <section class="card lesson"><h2><span class="sn">6</span> Quick check</h2><p class="muted small">Tap an answer.</p>${check}</section>
+      <div class="actions"><button class="btn primary" type="button" id="go">Start practice: Step ${tr.stage}, ${esc(stageTitle(t, tr.stage))}</button>
+        <a class="btn quiet" href="#/">Back to the start page</a></div>`);
+    $$(".qc", app).forEach(box => {
+      const c = L.check[+box.dataset.i];
+      $$(".opt", box).forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.o === c.a;
+        $$(".opt", box).forEach(x => { x.disabled = true; if (x.dataset.o === c.a) x.classList.add("ok"); });
+        if (!ok) b.classList.add("bad");
+        $(".qc-fb", box).innerHTML = `<strong>${ok ? "✓ Correct." : "✗ Not quite."}</strong> ${esc(c.why || "")}`;
+      }));
+    });
+    $("#go").addEventListener("click", () => startSession(t));
+  }
+  function renderIntro() {
+    const it = SESSION.items[0], t = it.track, n = S.tracks[t].stage;
+    const st = DATA.lessons && DATA.lessons.steps && DATA.lessons.steps[t] && DATA.lessons.steps[t][n];
+    if (!st) { SESSION.intro = false; renderItem(); return; }
+    const mins = Math.max(3, Math.round(SESSION.items.length * (n >= 4 ? 0.9 : 0.5)));
+    page(`<div class="progressline"><span>${TRACKS[t].name}</span><span>Step ${n} of 5</span></div>
+      <h1>Step ${n}: ${esc(stageTitle(t, n))}</h1>
+      <section class="card lesson"><h2>What to do</h2><p class="do">${md(st.do)}</p>
+        <h2>Example</h2>${(st.ex || []).map(e => `<div class="ba"><p class="before">${md(e[0])}</p><p class="after">${md(e[1])}</p></div>`).join("")}
+        ${st.tip ? `<p class="tip"><strong>Tip:</strong> ${md(st.tip)}</p>` : ""}</section>
+      <p>${SESSION.items.length} questions · about ${mins} minutes</p>
+      <div class="actions"><button class="btn primary" type="button" id="begin">Start the questions</button>
+        <a class="btn quiet" href="#/learn/${t}">Read the lesson again</a></div>`);
+    $("#begin").addEventListener("click", () => { SESSION.intro = false; renderItem(); });
   }
 
   /* ---------------- one item ---------------- */
@@ -324,6 +392,7 @@
     }
   }
   function renderItem() {
+    if (SESSION.intro && SESSION.i === 0) { renderIntro(); return; }
     const it = SESSION.items[SESSION.i];
     if (!it) { finishSession(); return; }
     SESSION.hint = false; SESSION.answered = false;
@@ -333,7 +402,7 @@
     const promptHtml = prompt ? `<div class="prompt">${prompt.split("\n").map(esc).join("<br>")}</div>` : "";
     const evid = it.evidence ? `<p class="evidence"><strong>Evidence:</strong> ${esc(it.evidence)}</p>` : "";
     const top = it.type === "evidence" ? `<p class="evidence"><strong>Evidence:</strong> ${esc(it.prompt)}</p>` : evid + (it.type === "word" ? "" : promptHtml);
-    page(`<div class="progressline"><span>Question ${n} of ${total}</span><span>${TRACKS[it.track].name} · Stage ${it.stage}: ${esc(stageTitle(it.track, it.stage))}</span></div>
+    page(`<div class="progressline"><span>Question ${n} of ${total}</span><span>${TRACKS[it.track].name} · Step ${it.stage}: ${esc(stageTitle(it.track, it.stage))}</span></div>
       <div class="bar" aria-hidden="true"><span style="width:${(n - 1) / total * 100}%"></span></div>
       <h1 class="question" id="q">${esc(it.type === "word" ? it.prompt : q)}</h1>
       ${top}
@@ -538,7 +607,7 @@
     const name = (m === "mixed" ? "Mixed" : TRACKS[m].name) + (e.review ? " review" : "");
     page(`<h1>Session finished</h1>
       <div class="card"><p><strong>${e.right} out of ${e.total}</strong> right (${name}).${e.hints ? ` You used a hint ${e.hints} time${e.hints > 1 ? "s" : ""}.` : ""}</p>
-        ${e.unlocked.length ? `<p class="notice">Ready for the next stage: ${e.unlocked.map(esc).join("; ")}. You can choose any stage on the start page.</p>` : ""}</div>
+        ${e.unlocked.length ? `<p class="notice">Ready for the next step: ${e.unlocked.map(esc).join("; ")}. You can choose any step on the start page.</p>` : ""}</div>
       <div class="grid two">
         <div class="card"><h2>What went well</h2>${e.good.length ? `<ul>${e.good.map(p => `<li>✓ ${esc(p)}</li>`).join("")}</ul>` : `<p>Keep going. Every session helps you remember.</p>`}</div>
         <div class="card"><h2>Patterns to review</h2>${e.bad.length ? `<ul>${e.bad.map(p => `<li>↻ ${esc(p)}</li>`).join("")}</ul><p class="small muted">These items will come back in a later session.</p>` : `<p>Nothing this time. Well done!</p>`}</div>
@@ -570,7 +639,7 @@
     const lines = ["Nominalisation and Hedging Trainer: my progress (" + today() + ")"];
     Object.keys(TRACKS).forEach(t => {
       const st = trackStats(t), tr = S.tracks[t];
-      lines.push(`Track ${TRACKS[t].letter} ${TRACKS[t].name}: stage reached ${tr.unlocked} of 5 (${stageTitle(t, tr.unlocked)}). Items mastered: ${st.mastered} of ${st.all}. Patterns to review: ${st.trouble.join(", ") || "none"}.`);
+      lines.push(`Track ${TRACKS[t].letter} ${TRACKS[t].name}: step reached ${tr.unlocked} of 5 (${stageTitle(t, tr.unlocked)}). Items mastered: ${st.mastered} of ${st.all}. Patterns to review: ${st.trouble.join(", ") || "none"}.`);
     });
     lines.push("Sessions completed: " + S.log.length);
     Object.keys(S.goals).forEach(m => lines.push(`My goal (${m === "mixed" ? "Mixed" : TRACKS[m].name}): ${S.goals[m].text}`));
@@ -581,15 +650,15 @@
     const block = t => {
       const st = trackStats(t), tr = S.tracks[t];
       const lk = (links[t] || []).filter(l => l && l.url);
-      return `<section class="card" aria-labelledby="p-${t}"><h2 id="p-${t}">Track ${TRACKS[t].letter}: ${TRACKS[t].name}</h2>
-        <div class="kv"><span>Stage reached</span><strong>${tr.unlocked} of 5: ${esc(stageTitle(t, tr.unlocked))}</strong></div>
-        <div class="kv"><span>Practising now</span><strong>Stage ${tr.stage}</strong></div>
+      return `<section class="card" aria-labelledby="p-${t}"><h2 id="p-${t}">${TRACKS[t].name}</h2>
+        <div class="kv"><span>Step reached</span><strong>${tr.unlocked} of 5: ${esc(stageTitle(t, tr.unlocked))}</strong></div>
+        <div class="kv"><span>Practising now</span><strong>Step ${tr.stage}</strong></div>
         <div class="kv"><span>Items mastered</span><strong>${st.mastered} of ${st.all}</strong></div>
         <div class="kv"><span>Items tried</span><strong>${st.seen} of ${st.all}</strong></div>
         <h3>Patterns that keep causing trouble</h3>
         ${st.trouble.length ? `<ul>${st.trouble.map(p => `<li>${esc(p)} <span class="small muted">(${st.pat[p].w} wrong, ${st.pat[p].r} right)</span></li>`).join("")}</ul>` : `<p class="muted">None yet.</p>`}
         ${st.hinty.length ? `<p class="small">You often use hints for: ${st.hinty.map(esc).join(", ")}.</p>` : ""}
-        <h3>Study more</h3><ul><li><a href="${TRACKS[t].ref}">${TRACKS[t].refName} (in this app)</a></li>
+        <h3>Study more</h3><ul><li><a href="#/learn/${t}">${TRACKS[t].name} lesson (in this app)</a></li><li><a href="${TRACKS[t].ref}">${TRACKS[t].refName} (in this app)</a></li>
         ${lk.slice(0, 2).map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title || l.url)}</a> <span class="small muted">(opens a new tab)</span></li>`).join("")}</ul>
       </section>`;
     };
@@ -621,7 +690,7 @@
       ${groups.map(g => `<section class="card"><h2>${esc(g.title)}</h2>${g.note ? `<p class="muted small">${esc(g.note)}</p>` : ""}
         <ul class="ref-entries">${(g.entries || []).map(e => `<li>${esc(e[0])} → <strong>${esc(e[1])}</strong></li>`).join("")}</ul>
         ${g.example ? `<p class="example">${esc(g.example)}</p>` : ""}</section>`).join("")}
-      <p><a class="btn primary" href="#/">Practise</a></p>`);
+      <p class="row"><a class="btn primary" href="#/learn/nominalisation">Read the lesson</a><a class="btn" href="#/">Practise</a></p>`);
   }
   function renderHedges() {
     const groups = (DATA.ref && DATA.ref.hedgingBank) || [];
@@ -630,7 +699,7 @@
       ${groups.map(g => `<section class="card"><h2>${esc(g.title)}</h2>${g.note ? `<p class="muted small">${esc(g.note)}</p>` : ""}
         <ul class="ref-entries">${(g.entries || []).map(e => `<li>${esc(e)}</li>`).join("")}</ul>
         ${g.example ? `<p class="example">${esc(g.example)}</p>` : ""}</section>`).join("")}
-      <p><a class="btn primary" href="#/">Practise</a></p>`);
+      <p class="row"><a class="btn primary" href="#/learn/hedging">Read the lesson</a><a class="btn" href="#/">Practise</a></p>`);
   }
   function renderAbout() {
     page(`<h1>About this app</h1>
@@ -640,7 +709,7 @@
         <p>Most of the app does not use AI. On “rewrite” questions you can press <b>Get AI feedback on my sentence</b>: only then, your sentence, the task and the model answers are sent to Cloudflare Workers AI to create feedback. They are not stored or logged. AI feedback can be wrong, so compare with the models and decide yourself.</p></div>
       <div class="card"><h2>Why you check your own rewrites</h2><p>When you rewrite a whole sentence, there is more than one good answer, so the app does not mark it. Instead, you compare your sentence with model answers and a short checklist. Judging your own sentence is part of the skill: it is what you will do when you edit your essays.</p></div>
       <div class="card"><h2>What is stored, and where</h2><ul>
-        <li>Your stage in each track, your review schedule, your recent scores, how often you used hints, and your goals.</li>
+        <li>Your step in each skill, which lessons you have opened, your review schedule, your recent scores, how often you used hints, and your goals.</li>
         <li>It is stored only in this browser on this device (localStorage). Your progress is never sent to a server.</li>
         <li>There is no sign-in, no tracking and no analytics.</li>
         <li>On a shared computer, use <strong>Clear my data</strong> on the <a href="#/progress">My progress</a> page when you finish. Clearing your browser data also deletes your progress.</li></ul></div>

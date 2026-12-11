@@ -1,0 +1,347 @@
+{
+  "_help": "Lessons shown before practice. 'lessons' has one short lesson per track. 'steps' has a 'Before you start' box for each stage. Write in short, simple sentences (B1-B2). In any text, **word** shows in bold and [[word]] is highlighted. Keep quotation marks, commas and brackets as they are.",
+  "lessons": {
+    "nominalisation": {
+      "title": "Nominalisation",
+      "minutes": 4,
+      "what": "Nominalisation means changing a **verb** or an **adjective** into a **noun**.",
+      "whatEx": [
+        [
+          "grow (verb)",
+          "growth (noun)"
+        ],
+        [
+          "important (adjective)",
+          "importance (noun)"
+        ]
+      ],
+      "why": [
+        "**It sounds academic.** Essays talk about ideas, not people. “People use more cars” becomes “Car use has increased”.",
+        "**It says more in fewer words.** One noun phrase can hold a whole idea.",
+        "**It links your ideas.** You can point back to an idea with a noun: “This growth…”."
+      ],
+      "endings": [
+        [
+          "-tion / -sion",
+          "reduce → reduction, decide → decision"
+        ],
+        [
+          "-ment",
+          "develop → development, improve → improvement"
+        ],
+        [
+          "-ance / -ence",
+          "important → importance, perform → performance"
+        ],
+        [
+          "-ity",
+          "available → availability, flexible → flexibility"
+        ],
+        [
+          "-sis",
+          "analyse → analysis, emphasise → emphasis"
+        ],
+        [
+          "-th / -ness",
+          "grow → growth, aware → awareness"
+        ]
+      ],
+      "howIntro": "Change a full sentence in four small steps.",
+      "how": [
+        [
+          "Find the action.",
+          "Energy prices [[rose]] sharply."
+        ],
+        [
+          "Change it to a noun.",
+          "rose → a [[rise]]"
+        ],
+        [
+          "Change the adverb to an adjective.",
+          "sharply → [[sharp]]"
+        ],
+        [
+          "Add the rest with “in” or “of”.",
+          "a sharp rise [[in]] energy prices"
+        ]
+      ],
+      "howResult": "[[A sharp rise in energy prices]] caused hardship for many families.",
+      "examples": [
+        [
+          "The population grew quickly.",
+          "[[The rapid growth]] of the population…"
+        ],
+        [
+          "People use more cars, so the air gets worse.",
+          "[[Increased car use]] reduces air quality."
+        ],
+        [
+          "Students cannot pay the fees.",
+          "[[The inability to pay fees]]…"
+        ]
+      ],
+      "careful": "Do not change every verb. Too many nouns make a sentence hard to read. Use one or two in a sentence and keep a clear verb.",
+      "carefulEx": [
+        "The implementation of the reduction of plastic consumption is a requirement.",
+        "We need to reduce plastic consumption."
+      ],
+      "check": [
+        {
+          "q": "What is the noun form of “decide”?",
+          "options": [
+            "decision",
+            "decisive",
+            "deciding"
+          ],
+          "a": "decision",
+          "why": "“decision” is the noun. “decisive” is an adjective."
+        },
+        {
+          "q": "Choose the words that fit: “a ___ ___ in prices”",
+          "options": [
+            "sharp rise",
+            "sharply rise",
+            "sharp rose"
+          ],
+          "a": "sharp rise",
+          "why": "Before a noun, use an adjective (sharp) and the noun (rise)."
+        },
+        {
+          "q": "Which sentence uses nominalisation?",
+          "options": [
+            "The rapid growth of cities has raised house prices.",
+            "Cities have grown rapidly, so houses cost more."
+          ],
+          "a": "The rapid growth of cities has raised house prices.",
+          "why": "“growth” is a noun made from the verb “grow”."
+        }
+      ],
+      "howTitle": "How to make it",
+      "labels": [
+        "Everyday",
+        "Academic"
+      ]
+    },
+    "hedging": {
+      "title": "Hedging",
+      "minutes": 4,
+      "what": "Hedging means using words that make a claim **less certain**.",
+      "whatEx": [
+        [
+          "Exercise reduces stress.",
+          "Exercise [[may]] reduce stress."
+        ]
+      ],
+      "why": [
+        "**Research rarely proves something 100%.** A hedge shows what the evidence really says.",
+        "**It shows you are careful.** Readers trust a writer who does not exaggerate.",
+        "**It protects your argument.** A careful claim is harder to argue against."
+      ],
+      "endingsTitle": "Five kinds of hedge",
+      "endings": [
+        [
+          "Modal verbs",
+          "may, might, could"
+        ],
+        [
+          "Cautious verbs",
+          "suggest, indicate, appear to, tend to"
+        ],
+        [
+          "Adverbs",
+          "probably, possibly, generally"
+        ],
+        [
+          "Adjectives",
+          "likely, possible, unlikely"
+        ],
+        [
+          "Quantity words",
+          "some, many, most, often"
+        ]
+      ],
+      "howIntro": "Choose how sure you are. Then choose your words.",
+      "how": [
+        [
+          "Very sure (strong evidence)",
+          "Smoking [[causes]] lung disease."
+        ],
+        [
+          "Quite sure",
+          "Prices [[are likely to]] rise. / Prices will [[probably]] rise."
+        ],
+        [
+          "Not very sure (little evidence)",
+          "This method [[may]] help some students."
+        ],
+        [
+          "Only part of a group",
+          "[[Many]] students prefer online classes."
+        ]
+      ],
+      "howResult": "Strong evidence → strong claim. Weak evidence → careful claim.",
+      "examples": [
+        [
+          "Social media causes depression.",
+          "Social media [[may contribute to]] depression in [[some]] teenagers."
+        ],
+        [
+          "This study proves that music improves memory.",
+          "This study [[suggests]] that music [[can]] improve memory."
+        ],
+        [
+          "Students prefer online classes.",
+          "[[Many]] students prefer online classes."
+        ]
+      ],
+      "careful": "One hedge is usually enough. Too many hedges make your claim weak and unclear.",
+      "carefulEx": [
+        "The results may possibly perhaps suggest that it could help.",
+        "The results suggest that it may help."
+      ],
+      "check": [
+        {
+          "q": "Which word is the hedge? “Online classes may suit busy students.”",
+          "options": [
+            "Online",
+            "may",
+            "busy"
+          ],
+          "a": "may",
+          "why": "“may” is a modal verb. It makes the claim less certain."
+        },
+        {
+          "q": "Which claim is more careful?",
+          "options": [
+            "Video games cause violence.",
+            "Some video games may increase aggressive behaviour."
+          ],
+          "a": "Some video games may increase aggressive behaviour.",
+          "why": "“Some” and “may” make the claim fit the evidence."
+        },
+        {
+          "q": "Evidence: one small study of 20 students. Which claim fits?",
+          "options": [
+            "Music improves memory.",
+            "Music may improve memory.",
+            "Music might possibly perhaps improve memory."
+          ],
+          "a": "Music may improve memory.",
+          "why": "Weak evidence needs one hedge. Three hedges are too many."
+        }
+      ],
+      "howTitle": "How to use it",
+      "stepsTitle": "How sure are you?",
+      "labels": [
+        "Too strong",
+        "Careful"
+      ]
+    }
+  },
+  "steps": {
+    "nominalisation": {
+      "1": {
+        "do": "Write the noun form of a word.",
+        "ex": [
+          [
+            "improve",
+            "improvement"
+          ]
+        ],
+        "tip": "Look at the ending: -ment, -tion, -ity and others."
+      },
+      "2": {
+        "do": "Tap the nouns that come from a verb or an adjective.",
+        "ex": [
+          [
+            "The [[growth]] of online shopping…",
+            "growth comes from grow"
+          ]
+        ],
+        "tip": "Ask: is there a verb or adjective inside this noun?"
+      },
+      "3": {
+        "do": "Fill the gaps to make the sentence academic.",
+        "ex": [
+          [
+            "Prices went up quickly.",
+            "A rapid [[increase]] in prices…"
+          ]
+        ],
+        "tip": "Use a noun in the gap, not a verb."
+      },
+      "4": {
+        "do": "Rewrite the whole sentence with a noun. Then compare with the model.",
+        "ex": [
+          [
+            "Many people moved to cities, so housing became expensive.",
+            "[[Rapid migration]] to cities has increased the cost of housing."
+          ]
+        ],
+        "tip": "Find the main action and turn it into a noun."
+      },
+      "5": {
+        "do": "Too many nouns make a sentence heavy. Choose or write a clearer one.",
+        "ex": [
+          [
+            "The making of a decision about the closure of the school…",
+            "The council [[decided to close]] the school."
+          ]
+        ],
+        "tip": "Use one or two nouns and keep a clear verb."
+      }
+    },
+    "hedging": {
+      "1": {
+        "do": "Tap the words that make the claim less certain.",
+        "ex": [
+          [
+            "Exercise [[may]] reduce stress.",
+            "may is a hedge"
+          ]
+        ],
+        "tip": "Look for may, could, suggest, likely, some."
+      },
+      "2": {
+        "do": "Put the sentences in order. Most certain first.",
+        "ex": [
+          [
+            "Prices will rise. → Prices are likely to rise. → Prices may rise.",
+            "strong → careful"
+          ]
+        ],
+        "tip": "“will” is stronger than “likely”. “likely” is stronger than “may”."
+      },
+      "3": {
+        "do": "Read the evidence. Choose the claim that fits it.",
+        "ex": [
+          [
+            "Evidence: one small study.",
+            "Music [[may]] improve memory."
+          ]
+        ],
+        "tip": "Strong evidence: strong claim. Weak evidence: careful claim."
+      },
+      "4": {
+        "do": "Make the strong claim more careful. Then compare with the model.",
+        "ex": [
+          [
+            "Video games cause violence.",
+            "[[Some]] video games [[may]] increase aggressive behaviour."
+          ]
+        ],
+        "tip": "Use one hedge, plus “some” or “many” if you need it."
+      },
+      "5": {
+        "do": "Too many hedges make a claim weak. Remove the extra ones.",
+        "ex": [
+          [
+            "It might possibly perhaps help.",
+            "It [[may]] help."
+          ]
+        ],
+        "tip": "One hedge is usually enough."
+      }
+    }
+  }
+}

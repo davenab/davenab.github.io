@@ -1,6 +1,6 @@
 # Nominalisation and Hedging Trainer
 
-Short drills (10 questions, 5 to 8 minutes) for EAP students at about CEFR B2.
+A short lesson for each skill, then short drills (10 questions, about 5 minutes) for EAP students at about CEFR B1–B2. Lesson text is in `data/lessons.json`: one lesson per track (what, why, how, examples, be careful, quick check) and a "Before you start" box for each step. In the app, stages are called "Steps".
 
 - **Track A: Nominalisation.** Stages: 1 Word families, 2 Spot it, 3 Guided rewrite, 4 Free rewrite, 5 Too much.
 - **Track B: Hedging.** Stages: 1 Spot it, 2 How strong?, 3 Match the evidence, 4 Free rewrite, 5 Too much.
