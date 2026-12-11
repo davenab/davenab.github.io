@@ -9,9 +9,14 @@
      /ex/2 Word partners (type the missing word), /ex/3 Upgrade and correct (edit a paragraph, fix mistakes),
      /write (one Task 2 paragraph, checklist, model, optional AI feedback). /list is a printable word list.
    - Essay language and quick fix units (data/units.json): #/u/<id>, the same layout as the Grammar Hub.
+   Collocations: every topic word partner has a pattern ("c": verb-noun, adj-noun, noun-noun, adverb, prep, phrase).
+   #/collocations explains them; #/c/<type> lists one pattern with its common mistakes; #/c/<type>/practice is 10 gap
+   sentences drawn from the topics (missed ones go to Review under the topic's key); #/find searches every word partner.
    Saved words ("My words", #/words) come back in Review after 1, 3 and 7 days as typed recall cards.
-   Pages: #/  #/t/<id>  #/t/<id>/ex/<1-3>  #/t/<id>/write  #/t/<id>/list  #/u/<id>  #/u/<id>/ex/<1-3>
-          #/u/<id>/write  #/words  #/review  #/progress  #/about  #/check (teachers)
+   Menu: Topics (#/topics, five themes) · Collocations · Essay language (#/essay, with Quick fixes at #/quick) · Review · My words.
+   Pages: #/  #/topics  #/t/<id>  #/t/<id>/ex/<1-3>  #/t/<id>/write  #/t/<id>/list  #/u/<id>  #/u/<id>/ex/<1-3>
+          #/u/<id>/write  #/collocations  #/c/<type>  #/c/<type>/practice  #/find  #/essay  #/quick
+          #/words  #/review  #/progress  #/about  #/check (teachers)
    Storage: localStorage "dnhub-vocab-v2" (copied once from "dnhub-vocab-v1", the old shared engine's key).
    Optional anonymous score sharing and AI feedback go to the davenab-api Worker only if apiBase is set. */
 (function () {
@@ -23,7 +28,7 @@
   var KEY = "dnhub-vocab-v2", OLD_KEY = "dnhub-vocab-v1";
   var app = document.getElementById("app");
   var D = null, T = [], BY = {}, ORDER = [];
-  var F = { q: "", wq: "", wt: "", saved: false };
+  var F = { q: "", th: "", fb: null, wb: null, pb: null };
   function exDone(r) { return r && r.ex ? Object.keys(r.ex).length : 0; }
   var REVIEW_GAPS = [1, 3, 7]; // days
 
@@ -175,20 +180,28 @@
   }
 
   function route() {
-    var h = location.hash || "#/", m;
-    if ((m = h.match(/^#\/t\/([a-z0-9-]+)\/ex\/([123])$/)) && isTopic(BY[m[1]])) { setNav("home"); topicExercise(BY[m[1]], +m[2]); }
-    else if ((m = h.match(/^#\/t\/([a-z0-9-]+)\/write$/)) && isTopic(BY[m[1]])) { setNav("home"); writePage(BY[m[1]]); }
-    else if ((m = h.match(/^#\/t\/([a-z0-9-]+)\/list$/)) && isTopic(BY[m[1]])) { setNav("words"); listPage(BY[m[1]]); }
-    else if ((m = h.match(/^#\/t\/([a-z0-9-]+)(?:\/w\/(\d+))?$/)) && isTopic(BY[m[1]])) { setNav("home"); topicPage(BY[m[1]], m[2] == null ? null : +m[2]); return; }
-    else if ((m = h.match(/^#\/u\/([a-z0-9-]+)\/ex\/([123])$/)) && BY[m[1]] && !isTopic(BY[m[1]])) { setNav("home"); exercisePage(BY[m[1]], +m[2]); }
-    else if ((m = h.match(/^#\/u\/([a-z0-9-]+)\/write$/)) && BY[m[1]] && !isTopic(BY[m[1]]) && BY[m[1]].produce) { setNav("home"); writePage(BY[m[1]]); }
-    else if ((m = h.match(/^#\/u\/([a-z0-9-]+)(?:\/\d)?$/)) && BY[m[1]] && !isTopic(BY[m[1]])) { setNav("home"); unitPage(BY[m[1]]); }
+    var h = location.hash || "#/", m, u;
+    if ((m = h.match(/^#\/t\/([a-z0-9-]+)\/ex\/([123])$/)) && isTopic(BY[m[1]])) { setNav("topics"); topicExercise(BY[m[1]], +m[2]); }
+    else if ((m = h.match(/^#\/t\/([a-z0-9-]+)\/write$/)) && isTopic(BY[m[1]])) { setNav("topics"); writePage(BY[m[1]]); }
+    else if ((m = h.match(/^#\/t\/([a-z0-9-]+)\/list$/)) && isTopic(BY[m[1]])) { setNav("topics"); listPage(BY[m[1]]); }
+    else if ((m = h.match(/^#\/t\/([a-z0-9-]+)(?:\/w\/(\d+))?$/)) && isTopic(BY[m[1]])) { setNav("topics"); topicPage(BY[m[1]], m[2] == null ? null : +m[2]); return; }
+    else if ((m = h.match(/^#\/u\/([a-z0-9-]+)/)) && (u = BY[m[1]]) && !isTopic(u)) {
+      setNav(isCollUnit(u) ? "coll" : "essay");
+      if ((m = h.match(/\/ex\/([123])$/))) exercisePage(u, +m[1]);
+      else if (/\/write$/.test(h) && u.produce) writePage(u);
+      else unitPage(u);
+    }
+    else if ((m = h.match(/^#\/c\/([a-z-]+)(\/practice)?$/)) && CTBY[m[1]]) { setNav("coll"); if (m[2]) collPractice(CTBY[m[1]]); else collPage(CTBY[m[1]]); }
+    else if (h === "#/collocations") { setNav("coll"); collHome(); }
+    else if (h === "#/find") { setNav("coll"); findPage(); }
+    else if (h === "#/topics") { setNav("topics"); topicsPage(); }
+    else if (h === "#/essay" || h === "#/quick") { setNav("essay"); essayPage(h === "#/quick" ? "quick" : null); return; }
     else if (h === "#/words") { setNav("words"); wordsPage(); }
     else if (h === "#/review") { setNav("review"); reviewPage(); }
-    else if (h === "#/progress") { setNav("progress"); progressPage(); }
-    else if (h === "#/about") { setNav("about"); aboutPage(); }
+    else if (h === "#/progress") { setNav("words"); progressPage(); }
+    else if (h === "#/about") { setNav(""); aboutPage(); }
     else if (h === "#/check") { setNav(""); checkPage(); }
-    else { setNav("home"); homePage(); if ((m = h.match(/^#\/(topics|essay|quick)$/))) { var el = document.getElementById(m[1]); if (el) { el.scrollIntoView(); return; } } }
+    else { setNav("home"); homePage(); }
     window.scrollTo(0, 0);
   }
 
@@ -217,20 +230,21 @@
   function cardHtml(t) {
     var r = S.units[t.id] || {}, n = t.items.length, sv = t.items.filter(function (it) { return isSaved(t, it.n); }).length;
     return '<li class="tcard' + (r.done ? " done" : r.max > 0 ? " now" : "") + '"><a href="#/t/' + t.id + '">' +
-      '<span class="tc-top"><span class="tc-num" aria-hidden="true">' + (r.done ? "✓" : t.num) + '</span>' + (t.star ? '<span class="tc-star" title="One of the most common IELTS topics">★ Common</span>' : "") + '</span>' +
+      '<span class="tc-top"><span class="tc-num" aria-hidden="true">' + (r.done ? "✓" : r.max > 0 ? "…" : "") + '</span>' + (t.star ? '<span class="tc-star" title="One of the most common IELTS topics">★ Common</span>' : "") + '</span>' +
       '<span class="tc-title">' + esc(t.title) + '</span><span class="tc-sub">' + esc(t.sub) + '</span>' +
       '<span class="tc-meta"><span>' + n + ' word partners</span>' + (sv ? '<span>' + sv + ' saved</span>' : "") + scoreHtml(t) + '</span></a></li>';
   }
   function searchAll(q) {
     q = norm(q); if (q.length < 2) return [];
     var out = [];
+    CT.forEach(function (c) { if (norm(c.name + " collocation " + c.id.replace("-", " ")).indexOf(q) > -1) out.push({ href: "#/c/" + c.id, t: esc(c.name), d: "Collocation pattern · " + ctItems(c.id).length + " word partners" }); });
     T.forEach(function (t) {
       if (norm(t.title + " " + t.sub).indexOf(q) > -1) out.push({ href: "#/t/" + t.id, t: esc(t.title), d: "Topic · " + esc(t.sub) });
       t.items.forEach(function (it) { if (norm(it.w + " " + it.m + " " + plain(it.ex)).indexOf(q) > -1) out.push({ href: "#/t/" + t.id + "/w/" + it.n, t: esc(it.w), d: esc(it.m) + " · " + esc(t.short) }); });
     });
     D.units.filter(visible).forEach(function (u) {
       var s = [u.title, u.cando, (u.tags || []).join(" "), (u.words || []).map(function (w) { return w.w + " " + w.m; }).join(" ")].join(" ");
-      if (norm(strip(s)).indexOf(q) > -1) out.push({ href: "#/u/" + u.id, t: esc(u.title), d: (u.quick ? "Quick fix" : "Essay language") + " · " + esc(u.cando) });
+      if (norm(strip(s)).indexOf(q) > -1) out.push({ href: "#/u/" + u.id, t: esc(u.title), d: (u.quick ? "Quick fix" : isCollUnit(u) ? "Collocation lesson" : "Essay language") + " · " + esc(u.cando) });
     });
     return out;
   }
@@ -238,12 +252,12 @@
     var M = D.home || {};
     var html = '<div class="wrap">';
     html += '<section class="hero g-hero v-hero"><p class="eyebrow">' + (M.eyebrow || "Free · IELTS Writing Task 2 and university essays · B1–C1") + '</p><h1>' + (M.title || "Words for the topics you’ll <span class='hl'>write about</span>") + '</h1><p class="lead">' + (M.lead || "") + '</p>' +
-      '<label class="search vsearch"><span class="sr">Search topics and word partners</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="' + esc(M.searchHint || "Search, e.g. pollution, tackle, a shortage of") + '" value="' + esc(F.q) + '" autocomplete="off"></label>' +
+      '<label class="search vsearch"><span class="sr">Search topics, collocations and lessons</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="' + esc(M.searchHint || "Search, e.g. pollution, tackle, a shortage of") + '" value="' + esc(F.q) + '" autocomplete="off"></label>' +
       '<div id="results" class="sresults" aria-live="polite"></div></section>';
 
     var all = T.concat(D.units.filter(visible));
     var cont = all.filter(function (u) { var r = S.units[u.id]; return r && r.max > 0 && !r.done; }).sort(function (a, b) { return (S.units[b.id].at || "").localeCompare(S.units[a.id].at || ""); })[0];
-    var due = dueItems().length, sv = savedCount();
+    var due = dueItems().length;
     if (cont || due) {
       html += '<div class="nowbar">';
       if (cont) html += '<div class="panel continue"><div class="grow"><p class="small muted">Pick up where you left off</p><p><b>' + esc(cont.title) + '</b> · ' + exDone(S.units[cont.id]) + ' of 3 exercises done</p></div><a class="btn primary" href="#/' + (isTopic(cont) ? "t/" : "u/") + cont.id + '">Continue</a></div>';
@@ -251,29 +265,34 @@
       html += "</div>";
     }
 
-    var common = T.filter(function (t) { return t.star; }), more = T.filter(function (t) { return !t.star; });
-    html += '<section class="gsec" id="topics" aria-labelledby="h-topics"><div class="gsec-head"><h2 id="h-topics">' + T.length + ' IELTS writing topics</h2><p>' + esc(M.topicsAbout || "Each topic lesson gives you about 24 word partners for that topic, a model paragraph and three short exercises.") + '</p></div>' +
-      (common.length ? '<h3 class="tgroup">Most common in the test</h3><ul class="tgrid">' + common.map(cardHtml).join("") + '</ul>' : "") +
-      (more.length ? '<h3 class="tgroup">More topics</h3><ul class="tgrid">' + more.map(cardHtml).join("") + '</ul>' : "") + '</section>';
+    var total = T.reduce(function (n, t) { return n + t.items.length; }, 0);
+    var essayN = D.units.filter(function (u) { return visible(u) && !u.quick && !isCollUnit(u); }).length;
+    var quick = D.units.filter(function (u) { return visible(u) && u.quick; });
+    html += '<section class="gsec" aria-labelledby="h-ways"><div class="gsec-head"><h2 id="h-ways">Choose how to study</h2></div><ul class="ways">' +
+      '<li><a href="#/topics"><span class="w-k">By topic</span><b>' + T.length + ' IELTS writing topics</b><span>Education, technology, the environment, crime and more. Each topic has about 24 word partners, a model paragraph and exercises.</span><span class="w-go">See the topics →</span></a></li>' +
+      '<li><a href="#/collocations"><span class="w-k">By pattern</span><b>Collocations</b><span>All ' + total + ' word partners sorted into ' + CT.length + ' patterns, like verb + noun and adjective + noun, with practice for each.</span><span class="w-go">Study collocations →</span></a></li>' +
+      '<li><a href="#/essay"><span class="w-k">For any topic</span><b>Essay language</b><span>' + essayN + ' lessons on words every essay needs: giving reasons, comparing, reporting research and judging evidence.</span><span class="w-go">See the lessons →</span></a></li></ul>' +
+      (quick.length ? '<p class="qstrip small"><b>Quick fixes:</b> ' + quick.map(function (u) { return '<a href="#/u/' + u.id + '">' + esc(u.title) + "</a>"; }).join(" · ") + "</p>" : "") + "</section>";
 
-    var essay = D.units.filter(function (u) { return visible(u) && !u.quick; }), quick = D.units.filter(function (u) { return visible(u) && u.quick; });
-    if (essay.length) html += '<section class="gsec" id="essay" aria-labelledby="h-essay"><div class="gsec-head"><h2 id="h-essay">Essay language</h2><p>' + esc(M.essayAbout || "Words for the jobs every essay has to do, whatever the topic: giving reasons, describing problems and solutions, comparing, reporting research and judging evidence.") + '</p></div><div class="trk"><ol class="lrows">' + essay.map(rowHtml).join("") + '</ol></div></section>';
-    if (quick.length) html += '<section class="gsec" id="quick" aria-labelledby="h-quick"><div class="gsec-head"><h2 id="h-quick">Quick fixes</h2><p>' + esc(M.quickAbout || "Five-minute lessons on words that students often mix up.") + '</p></div><div class="trk"><ol class="lrows">' + quick.map(rowHtml).join("") + '</ol></div></section>';
+    var common = T.filter(function (t) { return t.star; });
+    if (common.length) html += '<section class="gsec" aria-labelledby="h-common"><div class="gsec-head"><h2 id="h-common">Start with the most common topics</h2><p>These ' + common.length + ' topics come up most often in Task 2.</p></div><ul class="tpills">' +
+      common.map(function (t) { var r = S.units[t.id] || {}; return '<li><a href="#/t/' + t.id + '"' + (r.done ? ' class="done"' : "") + ">" + (r.done ? '<span aria-hidden="true">✓ </span>' : "") + esc(t.short) + (r.done ? '<span class="sr"> (finished)</span>' : "") + "</a></li>"; }).join("") +
+      '<li><a href="#/topics" class="all">All ' + T.length + ' topics →</a></li></ul></section>';
 
+    var sv = savedCount();
     html += '<section class="gsec tools" aria-label="Your tools"><ul class="toollinks">' +
-      '<li><a href="#/words"><b>My words' + (sv ? " (" + sv + ")" : "") + '</b><span>Words you saved with the star, and every word partner in the hub</span></a></li>' +
+      '<li><a href="#/words"><b>My words' + (sv ? " (" + sv + ")" : "") + '</b><span>The word partners you saved with the star</span></a></li>' +
       '<li><a href="#/review"><b>Review</b><span>Saved words and missed questions come back after 1, 3 and 7 days</span></a></li>' +
-      '<li><a href="#/words"><b>Print a word list</b><span>Every topic has a printable list for class or study offline</span></a></li>' +
-      '<li><a href="#/about"><b>About this hub</b><span>How the lessons work and why these topics</span></a></li></ul></section>';
+      '<li><a href="#/find"><b>Collocation finder</b><span>Search every word partner by pattern, topic and level</span></a></li>' +
+      '<li><a href="#/progress"><b>My progress</b><span>What you’ve finished and your scores</span></a></li></ul></section>';
     if (D.related) html += '<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">More free practice</h2><ul>' + D.related.map(function (r) { return '<li><a href="' + r.u + '"><b>' + esc(r.t) + "</b><span>" + esc(r.d) + "</span></a></li>"; }).join("") + "</ul></section>";
     html += "</div>";
     app.innerHTML = html;
-    $$(".lrow").forEach(function (row) { row.addEventListener("click", function (e) { if (e.target.closest("a")) return; var a = $(".ltitle", row); if (a) a.click(); }); });
     var q = $("#q");
     function show() {
       F.q = q.value; var res = searchAll(F.q), box = $("#results");
       if (norm(F.q).length < 2) { box.innerHTML = ""; return; }
-      box.innerHTML = res.length ? '<p class="small muted">' + res.length + " result" + (res.length > 1 ? "s" : "") + (res.length > 12 ? ", showing the first 12" : "") + '</p><ul>' + res.slice(0, 12).map(function (x) { return '<li><a href="' + x.href + '"><b>' + x.t + '</b><span>' + x.d + "</span></a></li>"; }).join("") + "</ul>" : '<p class="small muted">Nothing found. Try another word, for example “crime”, “tackle” or “benefit”.</p>';
+      box.innerHTML = res.length ? '<p class="small muted">' + res.length + " result" + (res.length > 1 ? "s" : "") + (res.length > 12 ? ", showing the first 12" : "") + '</p><ul>' + res.slice(0, 12).map(function (x) { return '<li><a href="' + x.href + '"><b>' + x.t + '</b><span>' + x.d + "</span></a></li>"; }).join("") + "</ul>" + (res.length > 12 ? '<p class="small"><a href="#/find">Search all word partners in the finder</a></p>' : "") : '<p class="small muted">Nothing found. Try another word, for example “crime”, “tackle” or “benefit”.</p>';
     }
     q.addEventListener("input", show); show();
   }
@@ -293,15 +312,15 @@
     return t.ex3.map(function (it, i) { return { sec: "ex3", i: i, it: it }; });
   }
   function topicHead(t, sub) {
-    return '<p class="crumbs small"><a href="#/">All topics</a>' + (sub ? ' · <a href="#/t/' + t.id + '">' + esc(t.title) + "</a>" : "") + '</p>' +
+    return '<p class="crumbs small"><a href="#/topics">Topics</a>' + (sub ? ' · <a href="#/t/' + t.id + '">' + esc(t.title) + "</a>" : "") + '</p>' +
       '<div class="p-head"><span class="lvl-tag range">' + esc(t.range || "B2–C1") + '</span>' + (t.star ? '<span class="trk-tag">★ Common topic</span>' : "") + (t.verified === false ? '<span class="draft" title="Dave has not checked this lesson yet">Draft content</span>' : "") + '<h1>' + esc(sub || t.title) + '</h1></div>';
   }
-  function wordRow(t, it) {
-    var sv = isSaved(t, it.n);
-    return '<li class="wrow" id="w' + it.n + '"><div class="wr-top"><span class="wr-w">' + esc(it.w) + '</span><span class="lvl-tag" data-level="' + it.lvl + '">' + it.lvl + '</span>' +
+  function wordRow(t, it, opt) { // opt (word bank pages): show the topic, and the pattern unless opt.type is false
+    var sv = isSaved(t, it.n), c = CTBY[it.c], showType = !opt || opt.type;
+    return '<li class="wrow"' + (opt ? "" : ' id="w' + it.n + '"') + ' data-t="' + t.id + '"><div class="wr-top"><span class="wr-w">' + esc(it.w) + '</span><span class="lvl-tag" data-level="' + it.lvl + '">' + it.lvl + '</span>' +
       '<span class="wr-btns">' + (SPEECH ? '<button type="button" class="ibtn" data-say="' + it.n + '" aria-label="Listen: ' + esc(it.w) + '" title="Listen">' + ICON_PLAY + '</button>' : "") +
       '<button type="button" class="ibtn star" data-star="' + it.n + '" aria-pressed="' + sv + '" aria-label="Save ' + esc(it.w) + ' to My words" title="Save to My words">' + ICON_STAR + '</button></span></div>' +
-      '<p class="wr-m">' + esc(it.m) + '</p><p class="wr-p"><span class="sr">Pattern: </span>' + esc(it.p) + '</p><p class="wr-ex">' + hl(it.ex) + '</p>' +
+      '<p class="wr-m">' + esc(it.m) + '</p><p class="wr-p"><span class="sr">Pattern: </span>' + esc(it.p) + (showType && c ? ' <a class="ctag" href="#/c/' + c.id + '">' + esc(c.name) + "</a>" : "") + '</p><p class="wr-ex">' + hl(it.ex) + '</p>' +
       (it.watch ? '<p class="wr-watch"><b>Watch out:</b> ' + esc(it.watch) + '</p>' : "") + '</li>';
   }
   function modelHtml(t) {
@@ -339,7 +358,7 @@
       '</article>' +
       '<section class="lsec exsec" id="l-ex" aria-labelledby="h-ex"><h2 id="h-ex">Exercises</h2><p class="small muted">Do them in any order. Sentences you get wrong come back in <a href="#/review">Review</a> after 1, 3 and 7 days.</p><ol class="exlist">' + exs + "</ol></section>" +
       '<div class="actions">' + (nx ? '<a class="btn" href="#/t/' + nx.id + '">Next topic: ' + esc(nx.short || nx.title) + "</a>" : "") + (unit ? '<a class="btn" href="#/u/' + unit.id + '">Essay language: ' + esc(unit.title) + "</a>" : "") + '<a class="btn ghost" href="#/t/' + t.id + '/list">Printable word list</a></div>' +
-      '<p class="small" style="margin-top:18px"><a href="#/">← All topics</a></p></div>';
+      '<p class="small" style="margin-top:18px"><a href="#/topics">← All topics</a></p></div>';
     app.innerHTML = html;
     $$("[data-jump]").forEach(function (b) { b.addEventListener("click", function () { var el = document.getElementById(b.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth" }); }); });
     wireWords(t, $("#l-words"));
@@ -394,7 +413,7 @@
 
   /* --- printable word list --- */
   function listPage(t) {
-    app.innerHTML = '<div class="wrap narrow wlist-page"><p class="crumbs small"><a href="#/">All topics</a> · <a href="#/t/' + t.id + '">' + esc(t.title) + '</a></p>' +
+    app.innerHTML = '<div class="wrap narrow wlist-page"><p class="crumbs small"><a href="#/topics">Topics</a> · <a href="#/t/' + t.id + '">' + esc(t.title) + '</a></p>' +
       '<h1>' + esc(t.title) + ': word list</h1><p class="small muted">Vocabulary Hub by Dave Nab · davenab.com/vocabulary-hub</p>' +
       '<div class="actions noprint"><button class="btn primary" type="button" id="pr">Print</button><a class="btn" href="#/t/' + t.id + '">Back to the lesson</a></div>' +
       t.groups.map(function (g) { return '<h2>' + esc(g.name) + '</h2><table class="wtable"><thead><tr><th>Word partner</th><th>Pattern</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' +
@@ -404,41 +423,204 @@
     focusTitle();
   }
 
-  /* --- My words + word bank --- */
-  function wordsPage() {
-    var opts = T.map(function (t) { return '<option value="' + t.id + '"' + (F.wt === t.id ? " selected" : "") + ">" + esc(t.short) + "</option>"; }).join("");
-    app.innerHTML = '<div class="wrap narrow words-page"><p class="eyebrow">Saved on this device</p><h1>My words</h1>' +
-      '<p class="muted">Every word partner in the topic lessons. Tap the star to save one: saved words come back in <a href="#/review">Review</a> after 1, 3 and 7 days, where you type them from memory.</p>' +
-      '<div class="wfilters"><label class="search"><span class="sr">Search word partners</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="wq" type="search" placeholder="Search" value="' + esc(F.wq) + '" autocomplete="off"></label>' +
-      '<label class="sel"><span class="sr">Topic</span><select id="wt"><option value="">All topics</option>' + opts + '</select></label>' +
-      '<button type="button" class="chip" id="ws" aria-pressed="' + F.saved + '">★ Saved only</button></div>' +
-      '<p class="small muted" id="wn" aria-live="polite"></p><div id="wout"></div>' +
-      '<div class="actions"><a class="btn" id="wprint" href="#/t/' + (F.wt || (T[0] && T[0].id)) + '/list">Printable list for this topic</a></div></div>';
+  /* =====================================================================
+     TOPICS PAGE (#/topics): five themes with filter chips
+     ===================================================================== */
+  var THEMES = [
+    { id: "study-work", name: "Education and work", about: "Schools, universities, jobs and the economy.", ids: ["education", "universities", "work", "business"] },
+    { id: "science-tech", name: "Science and technology", about: "Technology, social media, research and the news.", ids: ["technology", "social-media", "science", "media"] },
+    { id: "env-health", name: "Environment and health", about: "Climate, animals, health, diet and sport.", ids: ["environment", "animals", "health", "food-sport"] },
+    { id: "gov-law", name: "Government, law and cities", about: "Public spending, crime, cities and migration.", ids: ["government", "crime", "cities", "globalisation"] },
+    { id: "people", name: "People and society", about: "Family, older people, culture and how we live.", ids: ["family", "ageing", "society", "arts-tourism"] }
+  ];
+  function themeTopics(th) { return th.ids.map(function (id) { return BY[id]; }).filter(isTopic); }
+  function topicsPage() {
+    var star = T.filter(function (t) { return t.star; }).length;
+    var chips = [["", "All " + T.length], ["star", "★ Most common (" + star + ")"]].concat(THEMES.map(function (th) { return [th.id, th.name]; }));
+    app.innerHTML = '<div class="wrap"><p class="crumbs small"><a href="#/">Vocabulary Hub</a></p><p class="eyebrow">Study by topic</p><h1>' + T.length + ' IELTS writing topics</h1>' +
+      '<p class="lead-in">' + esc((D.home || {}).topicsAbout || "Each topic lesson gives you about 24 word partners for that topic, a model paragraph and three short exercises.") + '</p>' +
+      '<div class="chips" role="group" aria-label="Show topics">' + chips.map(function (c) { return '<button type="button" class="chip" data-th="' + c[0] + '" aria-pressed="' + (F.th === c[0]) + '">' + esc(c[1]) + "</button>"; }).join("") + '</div>' +
+      '<div id="tout" aria-live="polite"></div></div>';
     function draw() {
-      var q = norm(F.wq), list = [];
+      var html = "";
+      if (F.th === "star") html = '<p class="small muted tnote">The topics that come up most often in IELTS Writing Task 2.</p><ul class="tgrid">' + T.filter(function (t) { return t.star; }).map(cardHtml).join("") + "</ul>";
+      else {
+        var used = {};
+        THEMES.filter(function (th) { return !F.th || th.id === F.th; }).forEach(function (th) {
+          var ts = themeTopics(th); ts.forEach(function (t) { used[t.id] = 1; });
+          html += '<section class="tsec"><h2 class="tgroup">' + esc(th.name) + '</h2><p class="small muted tnote">' + esc(th.about) + '</p><ul class="tgrid">' + ts.map(cardHtml).join("") + "</ul></section>";
+        });
+        var rest = F.th ? [] : T.filter(function (t) { return !used[t.id]; });
+        if (rest.length) html += '<section class="tsec"><h2 class="tgroup">More topics</h2><ul class="tgrid">' + rest.map(cardHtml).join("") + "</ul></section>";
+      }
+      $("#tout").innerHTML = html;
+    }
+    $$("[data-th]").forEach(function (b) { b.addEventListener("click", function () {
+      F.th = b.dataset.th; $$("[data-th]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); draw();
+    }); });
+    draw(); focusTitle();
+  }
+
+  /* =====================================================================
+     ESSAY LANGUAGE PAGE (#/essay, #/quick)
+     ===================================================================== */
+  var COLL_UNITS = ["make-do-take-have", "adverb-adjective"];
+  function isCollUnit(u) { return u && COLL_UNITS.indexOf(u.id) > -1; }
+  function essayPage(jump) {
+    var M = D.home || {};
+    var essay = D.units.filter(function (u) { return visible(u) && !u.quick && !isCollUnit(u); }), quick = D.units.filter(function (u) { return visible(u) && u.quick; });
+    app.innerHTML = '<div class="wrap"><p class="crumbs small"><a href="#/">Vocabulary Hub</a></p><p class="eyebrow">For any topic</p><h1>Essay language</h1>' +
+      '<p class="lead-in">' + esc(M.essayAbout || "Words for the jobs every essay has to do, whatever the topic: giving reasons, describing problems and solutions, comparing, reporting research and judging evidence.") + '</p>' +
+      '<section class="gsec first" aria-labelledby="h-essay"><h2 id="h-essay" class="tgroup">Lessons for every essay</h2><div class="trk"><ol class="lrows">' + essay.map(rowHtml).join("") + '</ol></div></section>' +
+      (quick.length ? '<section class="gsec" id="quick" aria-labelledby="h-quick"><div class="gsec-head"><h2 id="h-quick">Quick fixes</h2><p>' + esc(M.quickAbout || "Five-minute lessons on words that students often mix up.") + '</p></div><div class="trk"><ol class="lrows">' + quick.map(rowHtml).join("") + '</ol></div></section>' : "") +
+      '<p class="small muted" style="margin-top:22px">Looking for <i>make, do, take</i> and <i>have</i>, or adverb + adjective pairs like <i>highly effective</i>? They are in <a href="#/collocations">Collocations</a>.</p></div>';
+    wireRows();
+    var el = jump && document.getElementById(jump);
+    if (el) el.scrollIntoView(); else { window.scrollTo(0, 0); focusTitle(); }
+  }
+  function wireRows() { $$(".lrow").forEach(function (row) { row.addEventListener("click", function (e) { if (e.target.closest("a")) return; var a = $(".ltitle", row); if (a) a.click(); }); }); }
+
+  /* =====================================================================
+     COLLOCATIONS (#/collocations, #/c/<type>, #/c/<type>/practice, #/find)
+     Every topic word partner has a type ("c" in topics.json, from _tools/vocab-topics/types.tsv).
+     Practice reuses the topics' gap sentences, so missed ones go to Review under the topic's key.
+     ===================================================================== */
+  var CT = [
+    { id: "verb-noun", name: "Verb + noun", what: "A verb and the noun it acts on. Many nouns choose their own verb, and it is often not the verb you would translate from your language.",
+      errs: [["do a mistake", "make a mistake"], ["rise awareness", "raise awareness"], ["make research", "do research / carry out research"]],
+      tip: "When you learn a noun, learn the verb that goes with it: <i>pose a threat</i>, <i>meet a demand</i>, <i>reach a decision</i>." },
+    { id: "adj-noun", name: "Adjective + noun", what: "An adjective that usually goes with a noun. Choosing the expected adjective sounds natural; a near synonym often doesn’t.",
+      errs: [["strong rain", "heavy rain"], ["big damage", "serious damage"], ["a big amount of", "a large amount of"]],
+      tip: "Before you write <i>big</i>, <i>good</i> or <i>bad</i>, ask which adjective the noun normally takes: <i>a sharp rise</i>, <i>a growing concern</i>, <i>a heavy burden</i>." },
+    { id: "noun-noun", name: "Noun + noun", what: "Two nouns together, or a noun + of + noun. In two-noun pairs the first noun works like an adjective, and it is usually singular.",
+      errs: [["the pollution of the air", "air pollution"], ["students loans", "student loans"], ["a five-years plan", "a five-year plan"]],
+      tip: "Keep the first noun singular: <i>the crime rate</i>, <i>a five-year plan</i>. With <i>of</i>, keep the fixed words: <i>a lack of</i>, <i>the cost of living</i>." },
+    { id: "adverb", name: "Adverb + adjective or verb", what: "An adverb that goes with a particular adjective, verb or participle. These pairs make a claim more precise.",
+      errs: [["very essential", "absolutely essential (or just essential)"], ["largely accepted", "widely accepted"]],
+      tip: "Some adjectives, like <i>essential</i> or <i>impossible</i>, don’t take <i>very</i>. Use <i>absolutely</i>, or no adverb at all. More pairs are in the lesson <a href=\"#/u/adverb-adjective\">Adverb + adjective</a>." },
+    { id: "prep", name: "With a preposition", what: "A noun, verb or adjective that always takes a particular preposition or particle. The preposition is part of the word partner.",
+      errs: [["an impact to", "an impact on"], ["the reason of", "the reason for"], ["a solution of", "a solution to"]],
+      tip: "Learn the preposition with the word, and check it in an example sentence: <i>access to</i>, <i>cope with</i>, <i>a rise in</i>." },
+    { id: "phrase", name: "Fixed phrases", what: "Phrases and sentence starters that work as one unit. Learn them whole and don’t change the words.",
+      errs: [["On the other side,", "On the other hand,"], ["In my point of view,", "In my view, / From my point of view,"], ["As a conclusion,", "In conclusion,"]],
+      tip: "Don’t overuse them. One or two fixed phrases in a paragraph is enough; the topic word partners matter more." }
+  ];
+  var CTBY = {}; CT.forEach(function (c) { CTBY[c.id] = c; });
+  function ctItems(id) { var out = []; T.forEach(function (t) { t.items.forEach(function (it) { if (it.c === id) out.push({ t: t, it: it }); }); }); return out; }
+  function ctSample(id, n) { var seen = {}, out = []; ctItems(id).forEach(function (x) { if (out.length < n && !seen[x.t.id]) { seen[x.t.id] = 1; out.push(x.it.w); } }); return out; }
+  function ctBest(id) { var r = S.units["coll-" + id]; return r && r.best != null ? r.best : null; }
+
+  function collHome() {
+    var total = T.reduce(function (n, t) { return n + t.items.length; }, 0);
+    var lessons = COLL_UNITS.map(function (id) { return BY[id]; }).filter(function (u) { return u && visible(u); });
+    app.innerHTML = '<div class="wrap"><p class="crumbs small"><a href="#/">Vocabulary Hub</a></p><p class="eyebrow">Study by pattern</p><h1>Collocations: words that go together</h1>' +
+      '<p class="lead-in">A collocation is two or more words that people usually use together, like <i>heavy traffic</i>, <i>tackle a problem</i> or <i>have an impact on</i>. You could say <i>big traffic</i>, and people would understand you, but it sounds wrong. All ' + total + ' word partners in this hub are sorted into six patterns, so you can study the pattern as well as the topic.</p>' +
+      '<div class="panel why-c"><h2>Why collocations matter in IELTS</h2><p>The IELTS Writing band descriptors name collocation directly under Lexical Resource. For band 7: “An awareness of style and collocation is evident, though inappropriacies occur.” Band 8 allows only “occasional inaccuracies in word choice and collocation.” Natural word partners are one of the clearest differences between a band 6 and a band 7 essay.</p>' +
+      '<p class="small muted">Source: <a href="https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf" rel="noopener">IELTS Writing Task 2 band descriptors</a> (public version, updated May 2023).</p></div>' +
+      '<section class="gsec first" aria-labelledby="h-pat"><div class="gsec-head"><h2 id="h-pat">Six patterns</h2><p>Each page explains the pattern, shows the common mistakes, lists every word partner of that type and gives you a 10-question practice.</p></div>' +
+      '<ul class="cgrid">' + CT.map(function (c) {
+        var n = ctItems(c.id).length, b = ctBest(c.id);
+        return '<li><a href="#/c/' + c.id + '"><span class="cg-name">' + esc(c.name) + '</span><span class="cg-ex">' + ctSample(c.id, 3).map(esc).join(", ") + '</span><span class="tc-meta"><span>' + n + ' word partners</span>' + (b != null ? '<span class="score">Best ' + b + "%</span>" : "") + "</span></a></li>";
+      }).join("") + '</ul></section>' +
+      '<section class="gsec" aria-labelledby="h-find"><div class="panel continue"><div class="grow"><h2 id="h-find" class="h-inline">Collocation finder</h2><p class="small muted">Search all ' + total + ' word partners and filter them by pattern, topic and level.</p></div><a class="btn primary" href="#/find">Open the finder</a></div></section>' +
+      (lessons.length ? '<section class="gsec" aria-labelledby="h-cl"><div class="gsec-head"><h2 id="h-cl">Collocation lessons</h2><p>Full lessons with exercises on two sets of collocations that cause many mistakes.</p></div><div class="trk"><ol class="lrows">' + lessons.map(rowHtml).join("") + "</ol></div></section>" : "") +
+      '<section class="gsec" aria-labelledby="h-how"><div class="gsec-head"><h2 id="h-how">How to learn collocations</h2></div><ul class="rules tips">' +
+        '<li><b>Learn the whole chunk.</b> Write down <i>have a significant impact on</i>, not just <i>impact</i>.</li>' +
+        '<li><b>Notice the small words.</b> The preposition and the article are part of the collocation: <i>a rise in</i>, <i>the cost of living</i>.</li>' +
+        '<li><b>Check before you use it.</b> Look at the example sentences in a learner’s dictionary, or search the hub. If you can’t find your combination anywhere, choose another.</li>' +
+        '<li><b>Use it soon.</b> Save word partners with the star. They come back in <a href="#/review">Review</a>, where you type them from memory.</li></ul>' +
+        '<p class="small muted">Going further: the <a href="https://pearsonpte.com/organizations/researchers/academic-collocation-list/" rel="noopener">Academic Collocation List</a> (Pearson) lists 2,469 frequent collocations in academic writing.</p></section></div>';
+    wireRows(); focusTitle();
+  }
+
+  function collPage(c) {
+    var n = ctItems(c.id).length, b = ctBest(c.id);
+    app.innerHTML = '<div class="wrap narrow lesson"><p class="crumbs small"><a href="#/collocations">Collocations</a></p>' +
+      '<div class="p-head"><span class="trk-tag">Collocation pattern</span><h1>' + esc(c.name) + '</h1></div>' +
+      '<p class="lead-in">' + c.what + " Examples from the hub: <i>" + ctSample(c.id, 4).map(esc).join("</i>, <i>") + "</i>.</p>" +
+      '<section class="lsec"><h2>Common mistakes</h2><ul class="mlist">' + c.errs.map(function (e) { return "<li><p><s>" + esc(e[0]) + "</s> <ins>" + esc(e[1]) + "</ins></p></li>"; }).join("") + '</ul><p class="small" style="margin-top:10px">' + c.tip + "</p></section>" +
+      '<div class="panel continue"><div class="grow"><p><b>Practise this pattern</b></p><p class="small muted">10 essay sentences from different topics. Type the missing word; you get a hint and a second try.' + (b != null ? " Your best: <b>" + b + "%</b>." : "") + '</p></div><a class="btn primary" href="#/c/' + c.id + '/practice">Start practice</a></div>' +
+      '<section class="lsec" style="margin-top:22px"><h2>All ' + n + ' word partners</h2><div id="wbank"></div></section>' +
+      '<p class="small"><a href="#/collocations">← All six patterns</a></p></div>';
+    bankUI($("#wbank"), { type: c.id });
+    focusTitle();
+  }
+
+  function collPractice(c) {
+    var pool = [];
+    T.forEach(function (t) { t.items.forEach(function (it) { if (it.c === c.id && t.gaps[it.n]) pool.push({ sec: "gaps", i: it.n, it: t.gaps[it.n], u: t }); }); });
+    app.innerHTML = '<div class="wrap narrow player"><p class="crumbs small"><a href="#/collocations">Collocations</a> · <a href="#/c/' + c.id + '">' + esc(c.name) + '</a></p><div class="p-head"><span class="trk-tag">Practice</span><h1>' + esc(c.name) + '</h1></div><p class="lead-in">Type the missing word. Each sentence comes from a different topic lesson.</p><div id="stage"></div></div>';
+    var stage = $("#stage");
+    function start() {
+      runItems(stage, null, shuffle(pool).slice(0, 10), "practice", function (score, total) {
+        var p = pct(score, total), r = rec("coll-" + c.id); r.best = Math.max(r.best == null ? 0 : r.best, p); r.at = today(); save();
+        var i = CT.indexOf(c), nx = CT[(i + 1) % CT.length];
+        stage.innerHTML = '<div class="stage"><p class="small muted">Your score</p><p class="big">' + p + '%</p><p>' + (p >= 80 ? "Great work." : p >= 50 ? "Good effort. Read the word partners again for the ones you missed." : "These are still new. Read the word partners, then try again.") + (score < total ? " Sentences you missed are saved for Review." : "") + '</p>' +
+          '<div class="actions"><button class="btn primary" type="button" id="again">Practise again with new sentences</button><a class="btn" href="#/c/' + c.id + '">Back to ' + esc(c.name) + '</a></div><p class="small" style="margin-top:10px">Next pattern: <a href="#/c/' + nx.id + '">' + esc(nx.name) + "</a></p></div>";
+        $("#again").addEventListener("click", start); focusTitle();
+      }, false);
+    }
+    start(); focusTitle();
+  }
+
+  /* --- word bank: the finder (#/find), My words (#/words) and each pattern page share it --- */
+  function bankUI(root, o) { // o: { type: fixed pattern } or { saved: true } or {}
+    var B = o.type ? (F.pb = F.pb && F.pb.type === o.type ? F.pb : { type: o.type, q: "", t: "", l: "" }) : o.saved ? (F.wb = F.wb || { q: "", t: "", c: "", l: "" }) : (F.fb = F.fb || { q: "", t: "", c: "", l: "" });
+    var topt = T.map(function (t) { return '<option value="' + t.id + '"' + (B.t === t.id ? " selected" : "") + ">" + esc(t.short) + "</option>"; }).join("");
+    var copt = CT.map(function (c) { return '<option value="' + c.id + '"' + (B.c === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("");
+    var lopt = ["B1", "B2", "C1"].map(function (l) { return '<option value="' + l + '"' + (B.l === l ? " selected" : "") + ">" + l + "</option>"; }).join("");
+    root.innerHTML = '<div class="wfilters"><label class="search"><span class="sr">Search word partners</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-f="q" type="search" placeholder="Search, e.g. impact, rise, crime" value="' + esc(B.q) + '" autocomplete="off"></label>' +
+      (o.type ? "" : '<label class="sel"><span class="sr">Pattern</span><select data-f="c"><option value="">All patterns</option>' + copt + "</select></label>") +
+      '<label class="sel"><span class="sr">Topic</span><select data-f="t"><option value="">All topics</option>' + topt + '</select></label>' +
+      '<label class="sel"><span class="sr">Level</span><select data-f="l"><option value="">All levels</option>' + lopt + '</select></label></div>' +
+      '<p class="small muted bn" aria-live="polite"></p><div class="bout"></div>' + (o.saved ? '<div class="actions"><a class="btn bprint" hidden href="#/">Printable list for this topic</a></div>' : "");
+    var LIMIT = 150;
+    function draw() {
+      var q = norm(B.q), list = [];
       T.forEach(function (t) {
-        if (F.wt && t.id !== F.wt) return;
+        if (B.t && t.id !== B.t) return;
         t.items.forEach(function (it) {
-          if (F.saved && !isSaved(t, it.n)) return;
+          if (o.type && it.c !== o.type) return;
+          if (!o.type && B.c && it.c !== B.c) return;
+          if (B.l && it.lvl !== B.l) return;
+          if (o.saved && !isSaved(t, it.n)) return;
           if (q && norm(it.w + " " + it.m + " " + plain(it.ex)).indexOf(q) < 0) return;
           list.push({ t: t, it: it });
         });
       });
-      $("#wn").textContent = list.length + " word partner" + (list.length === 1 ? "" : "s") + (F.saved ? " saved" : "") + (list.length > 120 ? ", showing the first 120. Choose a topic or search to see the rest." : "");
-      $("#wout").innerHTML = list.length ? '<ul class="wlist">' + list.slice(0, 120).map(function (x) { return wordRow(x.t, x.it).replace('<p class="wr-m">', '<p class="wr-t small"><a href="#/t/' + x.t.id + "/w/" + x.it.n + '">' + esc(x.t.short) + '</a></p><p class="wr-m">'); }).join("") + "</ul>" :
-        '<p class="notice">' + (F.saved ? "You haven’t saved any words" + (F.wt ? " in this topic" : "") + " yet. Tap the star next to a word partner to save it." : "Nothing matches your search.") + "</p>";
-      $("#wprint").hidden = !F.wt; $("#wprint").setAttribute("href", "#/t/" + F.wt + "/list");
+      $(".bn", root).textContent = list.length + " word partner" + (list.length === 1 ? "" : "s") + (o.saved ? " saved" : "") + (list.length > LIMIT ? ", showing the first " + LIMIT + ". Choose a topic or search to see the rest." : "");
+      var html = "", cur = null;
+      list.slice(0, LIMIT).forEach(function (x) {
+        if (x.t !== cur) { if (cur) html += "</ul>"; cur = x.t; html += '<h3 class="bgroup"><a href="#/t/' + x.t.id + '">' + esc(x.t.short) + '</a></h3><ul class="wlist">'; }
+        html += wordRow(x.t, x.it, { type: !o.type });
+      });
+      if (cur) html += "</ul>";
+      $(".bout", root).innerHTML = html || '<p class="notice">' + (o.saved ? "No saved words" + (B.q || B.t || B.c || B.l ? " match these filters." : " yet. Tap the star next to any word partner to save it, in a topic lesson, a collocation page or the <a href=\"#/find\">finder</a>.") : "Nothing matches. Try another word or clear the filters.") + "</p>";
+      var pr = $(".bprint", root); if (pr) { pr.hidden = !B.t; pr.setAttribute("href", "#/t/" + B.t + "/list"); }
     }
-    $("#wq").addEventListener("input", function (e) { F.wq = e.target.value; draw(); });
-    $("#wt").addEventListener("change", function (e) { F.wt = e.target.value; draw(); });
-    $("#ws").addEventListener("click", function () { F.saved = !F.saved; this.setAttribute("aria-pressed", F.saved); draw(); });
-    $("#wout").addEventListener("click", function (e) {
+    root.addEventListener("input", function (e) { var f = e.target.dataset && e.target.dataset.f; if (f) { B[f] = e.target.value; draw(); } });
+    root.addEventListener("change", function (e) { var f = e.target.dataset && e.target.dataset.f; if (f && f !== "q") { B[f] = e.target.value; draw(); } });
+    root.addEventListener("click", function (e) {
       var b = e.target.closest("[data-star],[data-say]"); if (!b) return;
-      var row = b.closest(".wrow"), link = $(".wr-t a", row), id = link.getAttribute("href").split("/")[2], t = BY[id], n = +(b.dataset.star || b.dataset.say);
+      var t = BY[b.closest(".wrow").dataset.t], n = +(b.dataset.star != null ? b.dataset.star : b.dataset.say);
       if (b.dataset.say != null) { speak(t.items[n].w + ". " + plain(t.items[n].ex)); return; }
-      var on = toggleSave(t, n); b.setAttribute("aria-pressed", on); if (F.saved && !on) draw();
+      var on = toggleSave(t, n); b.setAttribute("aria-pressed", on); if (o.saved && !on) draw();
     });
-    draw(); focusTitle();
+    draw();
+  }
+  function findPage() {
+    app.innerHTML = '<div class="wrap narrow words-page"><p class="crumbs small"><a href="#/collocations">Collocations</a></p><h1>Collocation finder</h1>' +
+      '<p class="muted">Every word partner in the hub. Filter by pattern, topic and level, or search for a word. Tap the star to save one to <a href="#/words">My words</a>.</p><div id="wbank"></div></div>';
+    bankUI($("#wbank"), {}); focusTitle();
+  }
+  function wordsPage() {
+    var n = savedCount();
+    app.innerHTML = '<div class="wrap narrow words-page"><p class="eyebrow">Saved on this device</p><h1>My words</h1>' +
+      '<p class="muted">The word partners you saved with the star. They come back in <a href="#/review">Review</a> after 1, 3 and 7 days, where you type them from memory. To browse every word partner, use the <a href="#/find">collocation finder</a>.</p>' +
+      (n ? '<div id="wbank"></div>' : '<p class="notice">You haven’t saved any words yet. Tap the star next to a word partner in a <a href="#/topics">topic lesson</a>, on a <a href="#/collocations">collocation page</a> or in the <a href="#/find">finder</a>.</p>') +
+      '<ul class="toollinks" style="margin-top:22px"><li><a href="#/progress"><b>My progress</b><span>Topics and lessons you’ve finished, and your scores</span></a></li><li><a href="#/review"><b>Review</b><span>Saved words and missed sentences, after 1, 3 and 7 days</span></a></li></ul></div>';
+    if (n) bankUI($("#wbank"), { saved: true });
+    focusTitle();
   }
 
   /* =====================================================================
@@ -460,8 +642,8 @@
       (R.watch ? '<p class="small watch"><b>Watch out:</b> ' + R.watch + "</p>" : "") + "</div>";
   }
   function lessonHead(u, sub) {
-    var kind = u.quick ? "Quick fix" : "Essay language";
-    return '<p class="crumbs small"><a href="#/">All lessons</a> · <a href="#/' + (u.quick ? "quick" : "essay") + '">' + kind + '</a>' + (sub ? ' · <a href="#/u/' + u.id + '">' + esc(u.title) + "</a>" : "") + '</p>' +
+    var kind = u.quick ? "Quick fix" : isCollUnit(u) ? "Collocation lesson" : "Essay language";
+    return '<p class="crumbs small"><a href="#/' + (isCollUnit(u) ? "collocations" : "essay") + '">' + (isCollUnit(u) ? "Collocations" : "Essay language") + '</a>' + (u.quick ? ' · <a href="#/quick">Quick fixes</a>' : "") + (sub ? ' · <a href="#/u/' + u.id + '">' + esc(u.title) + "</a>" : "") + '</p>' +
       '<div class="p-head"><span class="lvl-tag" data-level="' + u.level + '">' + u.level + '</span><span class="trk-tag">' + kind + '</span>' + (u.verified === false ? '<span class="draft" title="Dave has not checked this lesson yet">Draft content</span>' : "") + '<h1>' + (sub ? esc(sub) : esc(u.title)) + '</h1></div>';
   }
   function nextUnit(u) {
@@ -492,7 +674,7 @@
       '</article>' +
       '<section class="lsec exsec" id="l-ex" aria-labelledby="h-ex"><h2 id="h-ex">Exercises</h2><p class="small muted">Do them in any order. Questions you get wrong come back in <a href="#/review">Review</a> after 1, 3 and 7 days.</p><ol class="exlist">' + exs + "</ol></section>" +
       '<div class="actions">' + (next ? '<a class="btn" href="#/u/' + next.id + '">Next lesson: ' + esc(next.title) + "</a>" : "") + '<button class="btn ghost" type="button" id="print">Print this lesson</button></div>' +
-      '<p class="small" style="margin-top:18px"><a href="#/">← All lessons</a></p></div>';
+      '<p class="small" style="margin-top:18px"><a href="#/' + (isCollUnit(u) ? "collocations" : "essay") + '">← All ' + (isCollUnit(u) ? "collocations" : "lessons") + '</a></p></div>';
     app.innerHTML = html;
     $$("[data-jump]").forEach(function (b) { b.addEventListener("click", function () { var t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth" }); }); });
     $$("[data-sayw]").forEach(function (b) { b.addEventListener("click", function () { speak(b.dataset.sayw); }); });
@@ -624,7 +806,7 @@
       var box = $("#item");
       RENDER[it.t](box, it, mode, function (s) {
         score += s;
-        if (s < 1 && mode !== "test") { addReview(u, ref.sec, ref.i); save(); }
+        if (s < 1 && mode !== "test") { addReview(ref.u || u, ref.sec, ref.i); save(); }
         if (ref.sec === "discover" && it.insight && s > 0) { var fb = $("#fb"); fb.innerHTML += '<p><b>Key point:</b> ' + it.insight + "</p>"; }
         i++;
         var nx = $("#nx"); nx.hidden = false; var b = $("button", nx); b.addEventListener("click", next); b.focus({ preventScroll: true });
@@ -844,7 +1026,7 @@
     var html = '<div class="wrap narrow player"><p class="eyebrow">Spaced review</p><h1>Review</h1>';
     if (!keys.length) {
       var next = Object.keys(S.review).filter(findItem).map(function (k) { return S.review[k].due; }).sort()[0];
-      html += '<div class="stage"><p>' + (total ? "Nothing is due today. You have <b>" + total + "</b> card" + (total > 1 ? "s" : "") + " scheduled; the next ones are due on <b>" + next + "</b>." : "Nothing to review yet. Save word partners with the star, or get a question wrong in a lesson, and they come back here after 1, 3 and 7 days.") + '</p><div class="actions">' + (total ? '<button class="btn" type="button" id="early">Review all ' + total + " now</button>" : "") + '<a class="btn primary" href="#/">Go to the topics</a></div></div></div>';
+      html += '<div class="stage"><p>' + (total ? "Nothing is due today. You have <b>" + total + "</b> card" + (total > 1 ? "s" : "") + " scheduled; the next ones are due on <b>" + next + "</b>." : "Nothing to review yet. Save word partners with the star, or get a question wrong in a lesson, and they come back here after 1, 3 and 7 days.") + '</p><div class="actions">' + (total ? '<button class="btn" type="button" id="early">Review all ' + total + " now</button>" : "") + '<a class="btn primary" href="#/topics">Go to the topics</a></div></div></div>';
       app.innerHTML = html; if ($("#early")) $("#early").addEventListener("click", function () { reviewPage(true); }); focusTitle(); return;
     }
     keys = shuffle(keys).slice(0, 12);
@@ -854,7 +1036,7 @@
     (function next() {
       if (i >= keys.length) {
         save(); setNav("review");
-        stage.innerHTML = '<div class="stage"><p class="small muted">Review finished</p><p class="big">' + right + " / " + keys.length + '</p><p>Nice work. Short, regular reviews like this help you remember words for longer.</p><div class="actions"><a class="btn primary" href="#/">Back to the topics</a><a class="btn" href="#/words">My words</a></div></div>';
+        stage.innerHTML = '<div class="stage"><p class="small muted">Review finished</p><p class="big">' + right + " / " + keys.length + '</p><p>Nice work. Short, regular reviews like this help you remember words for longer.</p><div class="actions"><a class="btn primary" href="#/topics">Back to the topics</a><a class="btn" href="#/words">My words</a></div></div>';
         return;
       }
       var k = keys[i], f = findItem(k);
@@ -902,6 +1084,7 @@
     var html = '<div class="wrap narrow player"><p class="eyebrow">About</p><h1>About the ' + esc(H.name) + '</h1>' +
       '<h2>Words for the topics you write about</h2><p>Good essay vocabulary isn’t long, rare words. It is the right word partners for the topic: <i>tackle a problem</i>, <i>place too much emphasis on</i>, <i>a shortage of qualified teachers</i>. The IELTS Writing band descriptors reward exactly this under Lexical Resource: “less common items” and “collocation”, used accurately. So each lesson teaches about 24 word partners for one common IELTS Writing Task 2 topic, with the grammar pattern that goes with each one.</p>' +
       '<h2>How a topic lesson works</h2><p>Each topic page starts with <b>the language</b>: three Task 2 questions on the topic, the word partners in four groups (describing the issue, problems and effects, solutions and arguments, judging and giving an opinion), band 6 sentences rewritten at band 7, a model body paragraph, an ideas bank and common mistakes. You can just read it. Underneath are <b>three optional exercises</b>: <b>Meaning check</b> (match words and meanings), <b>Word partners</b> (type the missing word in essay sentences, with a hint and a second try) and <b>Upgrade and correct</b> (make a plain paragraph stronger, then fix common mistakes). The <b>writing task</b> asks for one body paragraph, with a checklist, the model and optional AI feedback.</p>' +
+      '<h2>Collocations</h2><p>Every word partner in the topic lessons also belongs to one of six collocation patterns: verb + noun, adjective + noun, noun + noun, adverb + adjective or verb, word + preposition, and fixed phrases. The <a href="#/collocations">Collocations</a> section explains each pattern and its common mistakes, lists every word partner of that type and gives you a 10-sentence practice drawn from the topics. The <a href="#/find">collocation finder</a> searches all of them by pattern, topic and level.</p>' +
       '<p>Tap the star on any word partner to save it to <b>My words</b>. Saved words, and sentences you get wrong, come back in <b>Review</b> after 1, 3 and 7 days. In Review you type the word from memory, because recalling a word fixes it in memory better than recognising it.</p>' +
       '<h2>Why these topics?</h2><p>The 20 topics follow the themes of the Task 2 questions in the official Cambridge IELTS books and the topics candidates report most often: education, technology, the environment and health come up most, followed by work, government, crime and family. The <b>Essay language</b> lessons cover the words every essay needs whatever the topic, and the <b>Quick fixes</b> cover words students often mix up. <a href="#/check">Sources and answers for teachers</a>.</p>' +
       '<h2>Your privacy</h2><ul><li>No sign-in. Your progress and saved words are kept only in this browser, on this device (localStorage, key <code>' + KEY + '</code>).</li><li>The listen button uses your device’s own voice. Nothing is sent anywhere.</li><li>You can delete everything any time on <a href="#/progress">My progress</a> (“Clear my data”).</li>' +

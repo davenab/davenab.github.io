@@ -10,7 +10,7 @@ Q discuss: Some people think children learn best in a strict, teacher-led classr
 Q problem: In many countries, a growing number of students leave school without basic reading and maths skills. What are the causes of this problem, and what measures could be taken to solve it?
 
 # Describing the issue
-the school curriculum | the curriculum + of / in a country | the subjects and topics a school teaches | Critics argue that [[{the} school curriculum]] has not kept up with modern life. | B2 | Curriculum is one word; the plural is curricula or curriculums.
+the school curriculum | the curriculum + of / in a country | the subjects and topics a school teaches | Critics argue that [[the school {curriculum}]] has not kept up with modern life. | B2 | Curriculum is one word; the plural is curricula or curriculums.
 academic achievement | high / low academic achievement | success in school subjects and exams | Parents often judge a school by the [[{academic} achievement]] of its students. | B2 |
 place too much emphasis on | place emphasis on + noun | give too much importance to | Many schools [[{place/put} too much emphasis on]] exam results. | B2 | Say emphasis on, not emphasis in.
 rote learning | rely on rote learning | learning facts by repeating them, not by understanding | Students who rely on [[{rote} learning]] often forget the material after the exam. | C1 |
