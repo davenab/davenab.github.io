@@ -1,0 +1,61 @@
+id: family
+title: Family, children and parenting
+short: Family
+sub: Parenting styles, childcare, family roles and growing up today
+star: yes
+unit: comparing-contrasting
+
+Q agree: Parents, not teachers, have the greatest influence on a child's development. To what extent do you agree or disagree?
+Q discuss: Some people think children should start school as early as possible, while others believe they should stay at home with their families until they are older. Discuss both views and give your own opinion.
+Q problem: In many countries, parents spend less time with their children than in the past. What are the causes, and what effects does this have?
+
+# Describing the issue
+the nuclear family | the traditional nuclear family | two parents and their children | [[The nuclear {family}]] is less common than it was fifty years ago. | C1 |
+the extended family | live with the extended family | grandparents, aunts, uncles and cousins | In many cultures, [[the extended {family}]] helps to raise children. | B2 |
+bring up children | bring up / raise children | look after children until they are adults | It is expensive to [[{bring} up children]] in a big city. | B2 | bring up is a phrasal verb; you can also say raise.
+parenting style | a strict / relaxed parenting style | the way parents look after and guide children | A warm but firm [[parenting {style}]] usually works best. | B2 |
+early childhood | early childhood education / development | the first years of a child's life | [[Early {childhood}]] is a key time for language development. | B2 |
+dual-income families | dual-income families / households | families where both parents work | [[{Dual-income} families]] often rely on childcare. | C1 |
+
+# Problems and effects
+spend quality time with | spend quality time with + someone | spend time giving full attention to someone | Busy parents may not [[spend quality {time} with]] their children. | B2 |
+long working hours | long working hours | many hours at work each day | [[Long working {hours}]] leave parents tired at the end of the day. | B2 |
+childcare costs | rising childcare costs | money paid for someone to look after children | High [[childcare {costs}]] stop some parents from returning to work. | B2 |
+a generation gap | a generation gap between X and Y | differences in ideas between older and younger people | Technology has widened [[the generation {gap}]]. | B2 |
+behavioural problems | develop behavioural problems | difficulties with how a child acts | Lack of attention can lead to [[{behavioural} problems]]. | C1 | Australian spelling: behavioural.
+lack parental guidance | lack parental guidance / supervision | not have enough direction from parents | Teenagers who [[lack parental {guidance}]] may make risky choices. | C1 |
+
+# Solutions and arguments
+paid parental leave | offer / extend paid parental leave | paid time off work after a baby is born | Longer [[paid parental {leave}]] helps parents bond with a new baby. | C1 | parental leave, not parent leave.
+affordable childcare | provide affordable childcare | childcare that families can pay for | [[Affordable {childcare}]] lets both parents work. | B2 |
+set boundaries | set clear boundaries for children | make rules about what is allowed | Parents need to [[set clear {boundaries}]] for screen time. | B2 |
+instil values | instil values / discipline in children | slowly teach important ideas | Parents [[{instil} values]] such as honesty and respect. | C1 | Australian spelling: instil (one l).
+lead by example | lead by example | show good behaviour through your own actions | Parents who read for pleasure [[lead by {example}]]. | B2 |
+a supportive environment | create a supportive environment | a place where people feel safe and encouraged | Children do best in [[a {supportive} environment]] at home and at school. | B2 |
+
+# Judging and giving an opinion
+play a crucial role in | play a crucial / key role in + noun | be very important for | Parents [[play a crucial {role} in]] children's language development. | B2 |
+shape a child's character | shape / form a child's character | influence the kind of person a child becomes | Early experiences [[shape a child's {character}]]. | C1 |
+emotional wellbeing | emotional wellbeing / development | feeling happy and secure | Time with parents is vital for children's [[emotional {wellbeing}]]. | C1 | wellbeing is usually one word in Australia.
+a sense of security | give children a sense of security | a feeling of being safe | A stable routine gives young children [[a sense of {security}]]. | B2 |
+strike a balance between | strike a balance between work and family | find the right amount of two different things | Many parents find it hard to [[strike a {balance} between]] work and family. | C1 |
+it is widely believed that | it is widely believed / accepted that + clause | many people think that | [[It is widely {believed} that]] the first five years shape a child's future. | B2 |
+
+UP: Parents work a lot and don't see their children much. => Long working hours mean that many parents struggle to spend quality time with their children.
+UP: Parents teach children what is right and wrong. => Parents instil values such as honesty and respect, mostly by leading by example.
+UP: Looking after children is very expensive. => Rising childcare costs stop many parents from returning to work.
+
+MQ: Some people think that parents have a greater influence on a child's development than teachers. To what extent do you agree or disagree?
+MODEL: I largely agree that parents have the greater influence. Parents [[play a crucial role in]] [[early childhood]], long before a child starts school, and the values they [[instil values=instil values]] through daily routines often last a lifetime. Children also learn by watching, so parents who [[lead by example]] [[shape a child's character]] more than any lesson can. Teachers matter too, especially for academic skills, but a stable home that gives children [[a sense of security]] supports their [[emotional wellbeing]] in a way that school alone cannot.
+
+IDEA+: Children spend more time with their families than at school, especially in the early years.
+IDEA+: Parents pass on language, values and habits from birth.
+IDEA-: Teachers are trained professionals who can spot problems that parents may miss.
+IDEA-: In dual-income families, children may spend many hours in childcare and at school.
+
+X: Busy parents often fail to spend quality time {for} their children. => with | We say spend time with someone.
+X: Parents should {instill} values like honesty. => instil | Australian and British spelling: instil.
+X: Parents play a crucial role {on} language development. => in | We say play a role in something.
+X: High childcare {cost} stop many parents returning to work. => costs | The verb stop is plural, so use costs.
+
+EDIT: Parents {are very important|play a crucial role} in children's lives, but many {work a lot|have long working hours} and cannot {spend good time|spend quality time} with them. Governments should offer {money for time off after a baby|paid parental leave} and {cheaper childcare|affordable childcare}.

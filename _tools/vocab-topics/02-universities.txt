@@ -1,0 +1,60 @@
+id: universities
+title: Universities, skills and online learning
+short: Universities
+sub: Tertiary study, fees, graduate jobs and learning online
+unit: comparing-contrasting
+
+Q agree: University education should be free for all students. To what extent do you agree or disagree?
+Q discuss: Some people believe that online courses are as effective as studying on campus, while others think face-to-face learning is still essential. Discuss both views and give your own opinion.
+Q problem: Many university graduates cannot find jobs that match their qualifications. Why is this happening, and what can be done about it?
+
+# Describing the issue
+tertiary education | tertiary + education / study / sector | study at university or college after school | The number of young people in [[{tertiary} education]] has risen sharply. | C1 | Tertiary means after secondary school.
+pursue a degree | pursue a degree / a career / a goal | work towards finishing a degree | Many mature-age students [[{pursue} a degree]] while working full time. | B2 |
+tuition fees | pay / charge / raise tuition fees | money paid to a university for teaching | Rising [[{tuition} fees]] discourage some students from applying. | B2 | Usually plural: fees.
+a graduate | a recent graduate / a university graduate | someone who has finished a degree | Even [[a recent {graduate}]] may need several years to find a suitable job. | B1 | The verb is graduate from: She graduated from Monash.
+distance learning | distance learning / online learning | studying from home without going to classes | [[{Distance} learning]] allows people in remote areas to gain qualifications. | B2 |
+a flexible schedule | a flexible schedule / timetable | a plan for study or work that can change | Online courses offer [[a {flexible} schedule]] for students with jobs or children. | B2 |
+
+# Problems and effects
+student debt | student debt / a student loan | money a student owes after paying for study | Many graduates spend years paying off [[{student} debt]]. | B2 |
+an oversupply of graduates | an oversupply of + noun | more people with degrees than jobs for them | [[An {oversupply} of graduates]] means some must accept lower-skilled work. | C1 |
+a mismatch between | a mismatch between X and Y | a situation where two things do not fit together | There is often [[a {mismatch} between]] what universities teach and what employers need. | C1 |
+lack self-discipline | lack + motivation / self-discipline | not be able to make yourself work without help | Students who [[{lack} self-discipline]] often fail to finish online courses. | B2 | lack is a verb here: no of after it.
+social isolation | feel / suffer from social isolation | being alone and having little contact with others | Studying only online can lead to [[{social} isolation]]. | B2 |
+a high dropout rate | a high / low dropout rate | many students leave before they finish | Free online courses have [[a high {dropout} rate]]. | C1 | dropout is the noun; drop out is the verb.
+
+# Solutions and arguments
+practical work experience | gain practical work experience | experience of real jobs while studying | Internships help students [[gain practical work {experience}]]. | B2 | experience (uncountable): no s.
+transferable skills | develop transferable skills | skills that are useful in many different jobs | Group projects develop [[{transferable} skills]] such as communication and teamwork. | C1 |
+widen access to | widen / improve access to + noun | make something available to more people | Scholarships [[{widen} access to]] higher education for poorer families. | C1 |
+government subsidies | government subsidies / funding | money the government pays to reduce costs | [[Government {subsidies}]] could keep fees low for essential courses such as nursing. | C1 |
+blended learning | a blended learning course | a mix of online study and classroom teaching | [[{Blended} learning]] combines the flexibility of online study with face-to-face support. | C1 |
+lifelong learning | lifelong learning / a lifelong learner | continuing to learn throughout your adult life | Online courses make [[{lifelong} learning]] possible for older workers. | B2 |
+
+# Judging and giving an opinion
+a worthwhile investment | a worthwhile investment / a sound investment | something that is worth the time or money | For most people, a degree is still [[a {worthwhile} investment]]. | B2 |
+in high demand | be in high demand | wanted by many people or employers | Graduates in engineering and nursing are [[in high {demand}]]. | B2 |
+open up opportunities | open up + opportunities / possibilities | create new chances | A second language can [[{open} up opportunities]] to work overseas. | B2 |
+a level playing field | create a level playing field | a fair situation where everyone has the same chance | Free tuition would help create [[a level playing {field}]] for rich and poor students. | C1 |
+no substitute for | there is no substitute for + noun | nothing is as good as | There is [[no {substitute} for]] face-to-face discussion with a tutor. | C1 |
+a burden on taxpayers | place a burden on + noun | a cost that taxpayers have to carry | Critics say free degrees would place [[a heavy {burden} on taxpayers]]. | C1 |
+
+UP: University is very expensive so many people have a lot of debt. => Rising tuition fees leave many graduates with years of student debt.
+UP: Online study is good because you can study when you want. => Online courses offer a flexible schedule, which suits students who work or have children.
+UP: Universities do not teach what companies want. => There is a mismatch between what universities teach and what employers need.
+
+MQ: Some people think university education should be free for everyone. To what extent do you agree or disagree?
+MODEL: Supporters of free university argue that rising [[tuition fees]] leave young people with years of [[student debt]], and that free study would create [[a level playing field]] for students from poorer families. On the other hand, free degrees would place [[a heavy burden on taxpayers=a burden on taxpayers]], many of whom never attended university themselves. In my view, [[government subsidies]] should be targeted at courses that are [[in high demand]], such as nursing and teaching, so that public money remains [[a worthwhile investment]].
+
+IDEA+: Graduates earn more and pay more tax, so the public gets its money back over time.
+IDEA+: Online and blended courses widen access for people in rural areas and for working parents.
+IDEA-: An oversupply of graduates pushes many into jobs that do not need a degree.
+IDEA-: Online students may lack self-discipline and suffer from social isolation.
+
+X: Many mature-age students {pursuit} a degree while working. => pursue | pursue is the verb; pursuit is the noun.
+X: Students who lack {of} motivation often drop out. => (delete) | lack is a verb, so no of is needed.
+X: Internships give students valuable work {experiences} before graduation. => experience | Work experience is uncountable.
+X: Scholarships widen access {for} higher education. => to | We say access to something.
+
+EDIT: Universities are getting {very expensive|more costly}, and many graduates {owe a lot of money|carry years of student debt}. Also, there are {too many graduates|an oversupply of graduates}, so some cannot find good jobs. I think universities should help students {get skills for many jobs|develop transferable skills} and give them more {real work practice|practical work experience}.

@@ -1,0 +1,60 @@
+id: media
+title: Media, news and advertising
+short: Media
+sub: News sources, press freedom, celebrity culture and advertising to children
+unit: evaluating-evidence
+
+Q agree: Advertising aimed at children should be banned. To what extent do you agree or disagree?
+Q discuss: Some people think newspapers are the best source of news, while others prefer to get news from the internet. Discuss both views and give your own opinion.
+Q problem: Many people no longer trust the news media. Why is this, and what can be done to rebuild trust?
+
+# Describing the issue
+the mass media | the mass media / the news media | television, newspapers, radio and news websites | [[The mass {media}]] shapes how people see the world. | B2 | media can take a singular or a plural verb.
+news coverage | extensive / balanced news coverage of + noun | the way news reports an event | The election received wide [[news {coverage}]]. | C1 |
+a reliable source of information | a reliable / trustworthy source of information | a place where you can get correct facts | Public broadcasters are often seen as [[a {reliable} source of information]]. | B2 |
+target audience | a target audience / market | the group of people a message is aimed at | Children are the [[target {audience}]] for many snack advertisements. | B2 |
+advertising campaigns | launch an advertising campaign | a planned set of advertisements | Successful [[advertising {campaigns}]] create a strong brand image. | B2 |
+press freedom | protect press freedom | the right of journalists to report without control | [[Press {freedom}]] is essential in a democracy. | C1 |
+
+# Problems and effects
+biased reporting | biased / one-sided reporting | news that unfairly supports one side | [[{Biased} reporting]] can divide society. | C1 |
+sensational headlines | use sensational headlines | titles that make news sound more shocking than it is | Some newspapers rely on [[sensational {headlines}]] to sell copies. | C1 |
+invade the privacy of | invade the privacy of + someone | report on someone's private life without permission | Photographers often [[invade the {privacy} of]] celebrities. | B2 |
+manipulate consumers | manipulate + consumers / public opinion | influence people in an unfair way | Some advertisements [[{manipulate} consumers]] into buying things they do not need. | C1 |
+pester power | the pester power of children | children asking parents again and again to buy things | Advertisers rely on [[{pester} power]] to sell toys. | C1 |
+misleading claims | make misleading claims about + noun | statements that make people believe something false | Some diet products [[make misleading {claims}]]. | C1 |
+
+# Solutions and arguments
+restrict advertising | restrict / limit advertising aimed at children | control when and where ads appear | Several countries [[{restrict} advertising]] during children's TV programs. | B2 |
+independent journalism | support independent journalism | news that is not controlled by governments or owners | Public funding can protect [[{independent} journalism]]. | C1 |
+a code of conduct | follow a strict code of conduct | a set of rules about how to behave | Journalists should follow [[a code of {conduct}]]. | C1 |
+verify information | verify information / facts | check that something is true | Good reporters [[{verify} information]] before publishing it. | C1 |
+critical thinking skills | develop critical thinking skills | the ability to question and judge information | Students need [[critical thinking {skills}]] to judge what they read online. | B2 |
+hold the powerful to account | hold the powerful / the government to account | make powerful people explain their actions | A free press helps [[hold the powerful to {account}]]. | C1 |
+
+# Judging and giving an opinion
+shape public opinion | shape / influence public opinion | affect what people think | Television news can [[{shape} public opinion]] on climate change. | C1 |
+vulnerable to | be vulnerable to + noun | easily harmed or influenced | Young children are [[{vulnerable} to]] persuasive advertising. | C1 |
+a watchdog role | play a watchdog role | checking that powerful people behave properly | The press plays [[a {watchdog} role]] in a democracy. | C1 |
+in the public eye | live in the public eye | known and watched by many people | People [[in the public {eye}]] still deserve some privacy. | C1 |
+freedom of expression | the right to freedom of expression | the right to say what you think | Bans on advertising may limit [[freedom of {expression}]]. | C1 |
+take something with a grain of salt | take news with a grain of salt | not believe something completely | Readers should [[take online claims with a grain of {salt}]]. | C1 | Australian and US English: a grain of salt. British English also says a pinch of salt.
+
+UP: Some news is not fair and only shows one side. => Biased reporting can mislead readers and divide society.
+UP: Ads make children want things and they ask their parents again and again. => Advertisers rely on pester power, as young children are vulnerable to persuasive messages.
+UP: Journalists should check facts. => Responsible journalists verify information before publishing it.
+
+MQ: Some people think advertising aimed at children should be banned. To what extent do you agree or disagree?
+MODEL: I strongly agree that advertising aimed at young children should be banned. Children are [[vulnerable to]] persuasive messages because they cannot easily tell the difference between entertainment and selling, and advertisers deliberately use [[pester power]] to [[manipulate consumers]] through their parents. Many advertisements also [[make misleading claims]] about sugary snacks and toys. Although some argue that a ban would limit [[freedom of expression]], I believe that governments should [[restrict advertising]] during children's programs at the very least.
+
+IDEA+: Many people trust newspapers and public broadcasters because journalists follow a code of conduct.
+IDEA+: Online news is fast, free and offers many different perspectives.
+IDEA-: Online stories are often not verified and may be biased or sensational.
+IDEA-: Celebrity news invades the privacy of people in the public eye.
+
+X: Young children are vulnerable {for} advertising. => to | We say vulnerable to something.
+X: Good journalists {verificate} information before publishing it. => verify | The verb is verify.
+X: The press helps hold the powerful to {count}. => account | The fixed phrase is hold someone to account.
+X: Some products make {misleaded} claims about health. => misleading | Use the adjective misleading.
+
+EDIT: Some newspapers {only show one side|use biased reporting} and {use shocking titles|rely on sensational headlines} to sell copies. Advertisers also {trick people|manipulate consumers} into buying things. I think journalists should {check facts|verify information} and schools should teach {thinking skills|critical thinking skills}.

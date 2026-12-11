@@ -6,6 +6,15 @@
     "lead": "Short units on collocations and academic vocabulary for IELTS and university. Test yourself, notice the words in a real text, work out the patterns, practise, then see how much you’ve improved. No sign-in."
   },
   "searchHint": "Search, e.g. evidence, deadline, research",
+  "home": {
+    "eyebrow": "Free · IELTS Writing Task 2 and university essays · B1–C1",
+    "title": "Words for the topics you’ll <span class='hl'>write about</span>",
+    "lead": "Choose an essay topic and learn the word partners examiners look for, like <i>tackle a problem</i> or <i>place too much emphasis on</i>. Each lesson shows the words in a model paragraph, with short exercises and spaced review. No sign-in.",
+    "searchHint": "Search, e.g. pollution, tackle, a shortage of",
+    "topicsAbout": "Each topic lesson gives you about 24 word partners for that topic, with their grammar patterns, a model paragraph and three short exercises.",
+    "essayAbout": "Words for the jobs every essay has to do, whatever the topic: giving reasons, describing problems and solutions, comparing, reporting research and judging evidence.",
+    "quickAbout": "Five-minute lessons on words that students often mix up."
+  },
   "levels": {
     "A2": {
       "name": "Elementary",
@@ -28,27 +37,10 @@
       "about": "You can write well-structured, detailed academic texts and use language flexibly."
     }
   },
-  "soon": {
-    "A2": [
-      "Adjectives for opinions",
-      "Linking words: and, but, because, so"
-    ],
-    "B1": [
-      "Giving opinions: In my view…",
-      "Comparing numbers in graphs"
-    ],
-    "B2": [
-      "Environment and sustainability"
-    ],
-    "C1": [
-      "Hedging language",
-      "Argument and debate"
-    ]
-  },
   "related": [
     {
       "t": "Grammar Hub",
-      "d": "Grammar units with test–teach–test, A2–C1",
+      "d": "Grammar for better essays, B1–C1",
       "u": "../grammar-hub/"
     },
     {
@@ -68,7 +60,7 @@
       "level": "B1",
       "quick": true,
       "minutes": 4,
-      "verified": false,
+      "verified": true,
       "title": "Affect or effect?",
       "cando": "Use affect (verb) and effect (noun) correctly.",
       "tags": [
@@ -264,7 +256,7 @@
       "level": "B2",
       "quick": true,
       "minutes": 4,
-      "verified": false,
+      "verified": true,
       "title": "e.g. or i.e.?",
       "cando": "Give examples and explanations correctly in academic writing.",
       "tags": [
@@ -462,7 +454,7 @@
       "id": "study-life",
       "level": "A2",
       "minutes": 10,
-      "verified": false,
+      "verified": true,
       "title": "Study life collocations",
       "cando": "Talk about classes, assignments and exams with natural word partners.",
       "tags": [
@@ -765,13 +757,14 @@
           "My sentences are about my real study life."
         ],
         "model": "I attend three lectures a week and I always take notes on my laptop. Next week, I have to hand in my first assignment. I want to meet the deadline, so I’m starting early. In June, I’ll sit two exams, so I’ll revise for them in May."
-      }
+      },
+      "archived": true
     },
     {
       "id": "make-do-take-have",
       "level": "B1",
       "minutes": 10,
-      "verified": false,
+      "verified": true,
       "title": "Make, do, take or have?",
       "cando": "Choose the right verb in common collocations: make progress, do research, take part…",
       "tags": [
@@ -1102,7 +1095,7 @@
       "id": "describing-trends",
       "level": "B1",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Describing trends and changes",
       "cando": "Describe graphs and changes: rise sharply, a slight fall, remain stable.",
       "tags": [
@@ -1435,7 +1428,7 @@
       "id": "cause-effect",
       "level": "B1",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Cause and effect",
       "cando": "Explain causes and results: lead to, result in, due to, have an effect on.",
       "tags": [
@@ -1747,7 +1740,7 @@
       "id": "research-data",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Talking about research and data",
       "cando": "Use key academic words for research: conduct a study, collect data, the findings indicate…",
       "tags": [
@@ -2084,7 +2077,7 @@
       "id": "problems-solutions",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Problems and solutions",
       "cando": "Discuss problems and solutions in essays: tackle an issue, pose a challenge, implement a policy.",
       "tags": [
@@ -2388,7 +2381,7 @@
       "id": "word-formation",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Word formation: academic suffixes",
       "cando": "Build academic nouns, verbs and adjectives with common suffixes.",
       "tags": [
@@ -2712,7 +2705,7 @@
       "id": "comparing-contrasting",
       "level": "B2",
       "minutes": 12,
-      "verified": false,
+      "verified": true,
       "title": "Comparing and contrasting",
       "cando": "Compare and contrast ideas, results and sources in academic writing.",
       "tags": [
@@ -3032,7 +3025,7 @@
       "id": "reporting-verbs",
       "level": "C1",
       "minutes": 14,
-      "verified": false,
+      "verified": true,
       "title": "Reporting verbs: how strong is the claim?",
       "cando": "Report sources accurately with verbs like suggest, argue, demonstrate and acknowledge.",
       "tags": [
@@ -3369,7 +3362,7 @@
       "id": "evaluating-evidence",
       "level": "C1",
       "minutes": 14,
-      "verified": false,
+      "verified": true,
       "title": "Evaluating evidence",
       "cando": "Judge sources and evidence with collocations like compelling evidence and widely accepted.",
       "tags": [
@@ -3706,7 +3699,7 @@
       "id": "adverb-adjective",
       "level": "C1",
       "minutes": 14,
-      "verified": false,
+      "verified": true,
       "title": "Adverb + adjective collocations",
       "cando": "Use precise adverb + adjective partners like highly significant and widely available.",
       "tags": [
@@ -4024,5 +4017,12 @@
         "model": "The survey used a relatively small sample of 80 students. Results were broadly similar for men and women. However, time spent on social media was closely linked to lower sleep quality, and the difference was statistically significant. As phones become increasingly common in classrooms, teachers should be fully aware of these effects."
       }
     }
+  ],
+  "sources": [
+    "Topic themes: Task 2 questions in the official Cambridge IELTS books, grouped by UsingEnglish.com (76 tasks; society, work and economics, psychology and education most frequent). Read 11 December 2026.",
+    "Candidate topic reports (not official): Cathoven (updated 29 April 2026), All Things IELTS (reviewed 4 August 2026), IELTS777. Education, technology, environment and health are reported most often.",
+    "IDP IELTS and British Council guidance on common Task 2 topics, and IELTS Liz topic lists. Read 11 December 2026.",
+    "IELTS Writing Task 2 band descriptors (public version): Lexical Resource rewards less common items, awareness of style and collocation, and accurate word choice.",
+    "Learning design: retrieval practice and spaced review (1, 3 and 7 days), and learning words as collocations with their grammar patterns, not alone."
   ]
 }
