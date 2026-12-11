@@ -1139,7 +1139,7 @@ def assemble_coach():
     head, body = src[:k], src[k:]
     head = re.sub(r"<title>.*?</title>\n?", "", head, count=1)
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
-    body = body.replace('<a class="brand" href="https://davenab.com/" target="_blank" rel="noopener">', '<a class="brand" href="/">')
+    body = body.replace('<a class="brand" href="https://davenab.com/" target="_blank" rel="noopener"><span class="dn">DN</span>', '<a class="brand" href="/feedback-coach/">')  # the site bar above already shows the DN logo
     body = body.replace('href="https://davenab.com/apps/" target="_blank" rel="noopener">More free apps ↗', 'href="/apps/">More free apps')
     body = body.replace('href="https://davenab.com/resources/students/" target="_blank" rel="noopener">Student resources ↗', 'href="/resources/students/">Student resources')
     body = body.replace("<script>\n" + cur, f'<script>window.COACH_API = "{COACH_API}";</script>\n<script>\n' + cur, 1)
