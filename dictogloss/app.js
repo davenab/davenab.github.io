@@ -212,7 +212,7 @@
     var levels = []; INDEX.forEach(function (p) { if (levels.indexOf(p.level) < 0) levels.push(p.level); });
     h += '<h2>Choose a passage</h2>' + levels.map(function (lv) { return '<h3 class="lvhead">' + esc(LV[lv] || lv) + '</h3><div class="plist">' + INDEX.filter(function (p) { return p.level === lv; }).map(function (p) {
       return '<article class="card pcard"><h3>' + esc(p.title) + "</h3>" +
-        '<p class="meta">' + esc(p.topic) + " · about " + p.words + " words · " + esc(p.level) + (p.verified ? "" : ' · <span class="draft">Draft content</span>') + "</p>" +
+        '<p class="meta">' + esc(p.topic) + " · about " + p.words + " words · " + esc(p.level) + "</p>" +
         "<p class=\"small\" style=\"margin:0\"><b>Listen for:</b> " + p.targetGrammar.map(esc).join(", ") + "</p>" +
         '<button class="btn primary" type="button" data-start="' + esc(p.id) + '">Start<span class="sr">: ' + esc(p.title) + "</span></button></article>";
     }).join("") + "</div>"; }).join("") + "</div>";
@@ -238,7 +238,7 @@
   }
   function header(p) {
     var i = STAGES.indexOf(D.stage);
-    return '<p class="steplabel">' + esc(p.title) + " · Step " + (i + 1) + " of " + STAGES.length + ": " + STAGE_NAMES[D.stage] + (p.verified ? "" : ' · <span class="draft">Draft content</span>') + "</p>" +
+    return '<p class="steplabel">' + esc(p.title) + " · Step " + (i + 1) + " of " + STAGES.length + ": " + STAGE_NAMES[D.stage] + "</p>" +
       '<div class="steps" aria-hidden="true">' + STAGES.map(function (s, k) { return '<span class="' + (k < i ? "done" : k === i ? "now" : "") + '"></span>'; }).join("") + "</div>";
   }
   function renderStage(p) {
@@ -653,7 +653,7 @@
     app.innerHTML = '<div class="wrap page"><h1>About this app</h1>' +
       '<div class="card"><h2>What is a dictogloss?</h2><p>You hear a short academic passage twice, note key words, and rebuild it in full sentences. Then you compare your version with the original. It trains listening for detail and grammar together, which helps with lecture notes and summaries at university.</p></div>' +
       '<div class="card"><h2>How the feedback works</h2><ul>' +
-      "<li>The passages were drafted with AI and are checked by the teacher, Dave Nab. Passages marked “Draft content” have not been checked yet.</li>" +
+      "<li>The passages were drafted with AI and checked by the teacher, Dave Nab.</li>" +
       "<li>When you ask for feedback, these things are sent to an AI service (Cloudflare Workers AI): the original passage, its key ideas, the target grammar, the list of correction codes, and your text. Nothing else. No name or other details.</li>" +
       "<li>Your text is <b>not stored or logged</b> by the service. It is used once to make the feedback, then forgotten.</li>" +
       "<li>The feedback gives <b>hints, not answers</b>, because rebuilding the meaning yourself is the skill you are learning.</li>" +

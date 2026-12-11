@@ -216,7 +216,7 @@
       '<li><button type="button" class="tile" data-act="text" data-id="" aria-pressed="' + (!SETUP.textId) + '"><b>Choose one for me</b><span>A text you have practised least.</span></button></li>' +
       list.map(function (t) {
         var n = activeErrors(t, f).length, d = timesDone(t.id);
-        return '<li><button type="button" class="tile" data-act="text" data-id="' + esc(t.id) + '" aria-pressed="' + (SETUP.textId === t.id) + '"><b>' + esc(t.title) + "</b><span>" + esc(t.level) + " · " + esc(t.topic) + " · " + plural(n, "error") + " to fix" + (t.verified ? "" : " · Draft") + (d ? " · done " + plural(d, "time") : "") + "</span></button></li>";
+        return '<li><button type="button" class="tile" data-act="text" data-id="' + esc(t.id) + '" aria-pressed="' + (SETUP.textId === t.id) + '"><b>' + esc(t.title) + "</b><span>" + esc(t.level) + " · " + esc(t.topic) + " · " + plural(n, "error") + " to fix" + (d ? " · done " + plural(d, "time") : "") + "</span></button></li>";
       }).join("") + "</ul>";
     return '<h1>Set up your practice</h1>' +
       '<p class="muted">One session takes about 8 to 12 minutes.</p>' +
