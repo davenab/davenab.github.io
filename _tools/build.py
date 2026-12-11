@@ -301,28 +301,28 @@ FEATURE = {
  "Level Check": ("L", "A 30-minute grammar and vocabulary test, B1 to C1: your level, a skills profile and what to study next.", "Check my level"),
  "Grammar Hub": ("G", "B1–C1 grammar for essay writing: clear explanations and examples, with optional exercises and a writing task.", "Open the lessons"),
  "Vocabulary Hub": ("V", "IELTS Writing Task 2 vocabulary for 20 essay topics, B1–C1, with essay language and a searchable word bank.", "Learn words"),
- "Dictogloss": ("Dg", "Hear a short academic talk twice, take notes, rebuild it in your own sentences and get hints on meaning and grammar.", "Start listening"),
+ "Dictogloss": ("Dg", "Listen to a short talk twice, write key words, then write it again in your own sentences.", "Start listening"),
  "Notetaking Trainer": ("N", "Take notes on a short TED talk or news story, then check them against the key ideas.", "Take notes"),
  "Grammar Self-Correction Trainer": ("Gc", "Find and fix grammar errors yourself, with correction codes and step-by-step hints.", "Fix errors"),
  "Nominalisation and Hedging Trainer": ("Nh", "Sound more academic: turn verbs into nouns, and match claims to the evidence.", "Practise"),
- "APA Trainer": ("“ ”", "Build and fix APA 7th in-text citations, and choose reporting verbs that fit.", "Start practising"),
+ "APA Trainer": ("“ ”", "Short lessons on APA in-text citations, then practice: build and fix citations and choose reporting verbs.", "Start learning"),
  "APA Reference Guide": ("R", "Find your source type and see the APA 7th pattern, an example and the in-text citation.", "Find a source"),
 }
 APPS = [
- *([("write","Writing","Feedback-to-Mastery Coach","Students paste their teacher’s feedback. The coach explains what it means, helps them find the exact skill behind it, then teaches it step by step: a short lesson, guided practice with hints, and a new task they complete on their own.",["Cohesion","Paraphrasing","Paragraph development"])] if COACH_ON else []),
- ("gram","Grammar","Level Check","A 30-minute placement test from B1 to C1: grammar, academic vocabulary and short academic texts. Students get their level, a skills profile and the hub units to study next. Teachers paste students’ result codes into a class summary.",["Placement","B1–C1","Class summary"]),
- ("gram","Grammar","Grammar Hub","Grammar lessons for B1 to C1 students, chosen for essay writing. Each lesson opens with the rule, examples, common mistakes and an essay extract, then offers three optional exercises (a quick check, practice with hints and paragraph editing, and a test) and a short writing task. Missed questions come back for spaced review.",["Essay writing","Optional exercises","B1–C1"]),
- ("vocab","Vocabulary","Vocabulary Hub","IELTS Writing Task 2 vocabulary for 20 common essay topics, B1–C1: word partners (collocations) with model paragraphs, exercises and spaced review, plus essay language for trends, cause and effect, research, reporting verbs and evaluating evidence, with a searchable word bank.",["Topic vocabulary","Collocations","B1–C1"]),
- ("listen","Listening","Dictogloss","Students hear a short academic passage twice, note key words and rebuild it in full sentences. AI feedback checks which key ideas they kept and points to grammar slips with correction codes, without giving the answer. They revise once, then compare with the original and set a goal.",["Listening for meaning","Grammar in context","AI hints"]),
- ("listen","Listening","Notetaking Trainer","Students watch a short TED talk or listen to a news story and take notes their way. Then they check their own notes against the key ideas, answer questions from their notes and set a goal.",["Key ideas","Signposting","Self-checking"]),
- ("gram","Grammar","Grammar Self-Correction Trainer","The app shows where each error is and what type it is, using correction codes teachers already use, like <b>vf</b> (verb form) or <b>art</b> (article). Students do the fixing, and hints step up only when they ask for one.",["Self-correction","Error codes","Step-by-step hints"]),
- ("gram","Grammar","Nominalisation and Hedging Trainer","A short lesson for each skill (what it is, why we use it and how to make it, with examples), then practice in 5 steps from single words to full sentences: turn verbs into nouns (“analyse” → “analysis”) and make claims fit the evidence (“may suggest”).",["Nominalisation","Hedging","Academic style"]),
- ("write","Writing","APA Trainer","Short drills for APA 7th in-text citations. Students build and fix citations themselves, learn when to use “as cited in”, choose reporting verbs that represent a source fairly, and vary how they cite. Every answer comes with the rule in one line.",["In-text citation","Secondary sources","Reporting verbs"]),
- ("write","Writing","APA Reference Guide","A searchable APA 7th referencing guide. Students search for their source (journal article, book, web page, online newspaper, report, YouTube, AI and more), choose who wrote it, and see the pattern, an example and the in-text citation.",["Reference list","Source types","Free guide"]),
- ("read","Reading","Skim &amp; Scan Timer","Timed skimming and scanning tasks with a main-idea check, so speed never comes at the cost of understanding. Reading speed is tracked over time.",["Skimming","Scanning","Progress tracking"]),
- ("write","Writing","Paragraph X-Ray","Students paste a paragraph and see it labelled: topic sentence, evidence, analysis and link. The app flags which parts are missing or weak.",["Paragraph structure","Self-review"]),
- ("write","Writing","Synthesis Builder","Students combine two short sources in one piece of writing and get feedback on how well they integrate the ideas and cite them.",["Source integration","Citation","Paraphrasing"]),
- ("vocab","Vocabulary","Register Swapper","Students turn informal language into academic language (“a lot of” → “a considerable number of”) and learn why each choice fits the academic register.",["Academic register","Word choice"]),
+ *([("write","Writing","Feedback-to-Mastery Coach","Paste your teacher’s feedback. The coach explains it, teaches you the skill in small steps, then gives you a new task to try alone.",["Cohesion","Paraphrasing","Paragraph development"])] if COACH_ON else []),
+ ("gram","Grammar","Level Check","A 30-minute test of grammar, vocabulary and reading, B1 to C1. You get your level and the units to study next.",["Placement","B1–C1","Class summary"]),
+ ("gram","Grammar","Grammar Hub","Short grammar lessons for essay writing. Each lesson starts with the rule and examples. Exercises and a writing task are optional.",["Essay writing","Optional exercises","B1–C1"]),
+ ("vocab","Vocabulary","Vocabulary Hub","Word partners for 20 IELTS Task 2 topics, with model paragraphs and exercises. Plus useful essay language and a word bank.",["Topic vocabulary","Collocations","B1–C1"]),
+ ("listen","Listening","Dictogloss","Listen to a short talk twice and write key words. Then write it again in your own sentences and get hints.",["Listening for meaning","Grammar in context","AI hints"]),
+ ("listen","Listening","Notetaking Trainer","Watch a short talk or news story and take notes your way. Then check your notes against the key ideas.",["Key ideas","Signposting","Self-checking"]),
+ ("gram","Grammar","Grammar Self-Correction Trainer","Learn what each error code means (like <b>art</b> for articles). Then find and fix the errors yourself, with hints if you need them.",["Self-correction","Error codes","Step-by-step hints"]),
+ ("gram","Grammar","Nominalisation and Hedging Trainer","A short lesson for each skill, then 5 steps of practice. Turn verbs into nouns (“analyse” → “analysis”) and make claims careful (“may suggest”).",["Nominalisation","Hedging","Academic style"]),
+ ("write","Writing","APA Trainer","A short lesson for each topic, then practice step by step. Build and fix citations, use “as cited in” and choose good reporting verbs.",["In-text citation","Secondary sources","Reporting verbs"]),
+ ("write","Writing","APA Reference Guide","Search for your source type (article, book, web page, YouTube, AI and more). See the APA pattern, an example and the in-text citation.",["Reference list","Source types","Free guide"]),
+ ("read","Reading","Skim &amp; Scan Timer","Timed skimming and scanning tasks with a main-idea check. Watch your reading speed improve.",["Skimming","Scanning","Progress tracking"]),
+ ("write","Writing","Paragraph X-Ray","Paste a paragraph and see its parts: topic sentence, evidence, analysis and link. See what is missing.",["Paragraph structure","Self-review"]),
+ ("write","Writing","Synthesis Builder","Combine two short sources in your writing. Get feedback on how well you join and cite the ideas.",["Source integration","Citation","Paraphrasing"]),
+ ("vocab","Vocabulary","Register Swapper","Turn informal words into academic words (“a lot of” → “a considerable number of”) and learn why.",["Academic register","Word choice"]),
 ]
 
 # Level and session time shown on each live app card (/apps/). Times are estimates for one sitting.
@@ -331,7 +331,7 @@ META = {
  "Grammar Hub": ("B1–C1", "10–20 min a lesson"), "Vocabulary Hub": ("A2–C1", "10–15 min a unit"),
  "Dictogloss": ("B1–C1", "about 15 min"), "Notetaking Trainer": ("B1–C1", "15–25 min"),
  "Grammar Self-Correction Trainer": ("B1–C1", "10–15 min a text"), "Nominalisation and Hedging Trainer": ("B1–C1", "4 min lesson, 5 min a step"),
- "APA Trainer": ("B2–C1", "5–10 min a set"), "APA Reference Guide": ("All levels", "use any time"),
+ "APA Trainer": ("B1–C1", "3–4 min lesson, 5–8 min a step"), "APA Reference Guide": ("All levels", "use any time"),
 }
 def meta(t):
     if t not in META or t not in LIVE: return ""
@@ -1071,23 +1071,23 @@ def apps(L):
     return f'''
 <header class="page-hero"><div class="wrap">
   {crumb(L, "Apps")}
-  <span class="eyebrow fade-up" style="--d:.05s">Learning design × AI in education</span>
-  <h1 class="rise" style="margin-top:20px">{words("Small, smart tools that help students |think, not just get answers.|")}</h1>
-  <p class="lead fade-up" style="--d:.7s">AI-supported apps for academic English. Each app targets one real skill students need at university, gives feedback that makes them do the thinking, and runs in any browser with no sign-in.</p>
+  <span class="eyebrow fade-up" style="--d:.05s">Free apps for academic English</span>
+  <h1 class="rise" style="margin-top:20px">{words("Learn the rule. |Then practise it.|")}</h1>
+  <p class="lead fade-up" style="--d:.7s">Each app teaches one skill for university. Read a short lesson, then practise. Free, with no sign-in.</p>
 </div></header>
 <section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-  <div class="sec-head" style="margin-bottom:28px"><div><h2 class="subhead" style="margin:0">The apps</h2><p style="margin-top:8px">New apps are added as they’re built and tested with students.</p></div>
+  <div class="sec-head" style="margin-bottom:28px"><div><h2 class="subhead" style="margin:0">The apps</h2><p style="margin-top:8px">Choose a skill. New apps are added when they are ready.</p></div>
     <div class="filters" role="group" aria-label="Filter apps by skill"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="listen">Listening</button><button aria-pressed="false" data-f="read">Reading</button><button aria-pressed="false" data-f="write">Writing</button><button aria-pressed="false" data-f="gram">Grammar</button><button aria-pressed="false" data-f="vocab">Vocabulary</button></div></div>
   <!-- HOW TO UPDATE AN APP: put it in /<slug>/index.html, set status to <span class="status live">Live</span>, replace "Coming soon" with <a href="../<slug>/">Try it →</a>. -->
   <p class="start-here">Not sure where to start? <a href="{L(LIVE["Level Check"])}">Take Level Check {ARR}</a> It takes 30 minutes and tells you which units to study next.</p>
   <div class="grid">{cards}</div>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">Design approach</span><h2 class="reveal">Three principles shape every app.</h2></div></div>
+  <div class="sec-head"><div><span class="eyebrow reveal">How the apps work</span><h2 class="reveal">Three ideas behind every app.</h2></div></div>
   <div class="principles">
-    <div class="pr reveal"><h3>Feedback that makes students think</h3><p>The apps give hints, codes and comparisons instead of correct answers, so students do the thinking and remember more.</p></div>
-    <div class="pr reveal" style="--d:.06s"><h3>One skill, done well</h3><p>Each tool targets a specific academic skill, like signposting, paragraph structure or hedging, and fits into existing lessons or self-study.</p></div>
-    <div class="pr reveal" style="--d:.12s"><h3>Open and private</h3><p>No accounts and no installs: open the link and start. Student work stays on their own device.</p></div>
+    <div class="pr reveal"><h3>You do the thinking</h3><p>The apps give hints, not answers. You think more, so you remember more.</p></div>
+    <div class="pr reveal" style="--d:.06s"><h3>One skill at a time</h3><p>Each app teaches one skill, like citations or hedging. Use it in class or at home.</p></div>
+    <div class="pr reveal" style="--d:.12s"><h3>Free and private</h3><p>No account and nothing to install. Your work stays on your device.</p></div>
   </div>
 </div></section>
 '''
