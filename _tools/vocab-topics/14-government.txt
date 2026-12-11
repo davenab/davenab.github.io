@@ -1,0 +1,61 @@
+id: government
+title: Government and public spending
+short: Government
+sub: Taxes, public services, infrastructure and what governments should pay for
+star: yes
+unit: problems-solutions
+
+Q agree: Governments should spend more on public services such as hospitals and schools, even if it means higher taxes. To what extent do you agree or disagree?
+Q discuss: Some people think the government should pay for things like libraries and museums, while others think these should be paid for by users. Discuss both views and give your own opinion.
+Q problem: In many cities, public transport and roads cannot cope with the growing population. What problems does this cause, and what can governments do?
+
+# Describing the issue
+public spending | cut / increase public spending on + noun | money the government spends | [[Public {spending}]] on health has risen every year. | B2 |
+public services | essential public services | services such as hospitals, schools and police | Higher taxes can pay for better [[public {services}]]. | B2 |
+taxpayers' money | spend / waste taxpayers' money | money collected from people who pay tax | Voters expect [[{taxpayers'} money]] to be spent wisely. | B2 | The apostrophe goes after the s: taxpayers'.
+invest in infrastructure | invest in infrastructure such as + noun | spend money on roads, railways, water and power systems | The government plans to [[invest in {infrastructure}]] in growing suburbs. | C1 |
+the national budget | balance / cut the national budget | the government's plan for income and spending | Defence takes a large share of [[the national {budget}]]. | B2 |
+priorities | set spending priorities | decisions about what is most important | Governments must [[set clear {priorities}]] when money is limited. | B2 |
+
+# Problems and effects
+a budget deficit | run a budget deficit | spending more than the government earns | Years of tax cuts left the country with [[a large budget {deficit}]]. | C1 |
+underfunded | chronically underfunded | not given enough money | Many rural hospitals are [[chronically {underfunded}]]. | C1 |
+a heavy tax burden | place a heavy tax burden on + noun | high taxes that are hard to pay | Higher income tax would place [[a heavy tax {burden}]] on middle-income families. | C1 |
+cut red tape | cut red tape for + noun | reduce slow official rules and paperwork | Small businesses want governments to [[cut red {tape}]]. | C1 |
+mismanagement of funds | the mismanagement of public funds | spending money badly | Audits sometimes reveal the [[{mismanagement} of funds]]. | C1 |
+cope with demand | struggle to cope with demand | manage the number of people who need a service | Public hospitals struggle to [[cope with {demand}]] in winter. | B2 |
+
+# Solutions and arguments
+raise taxes | raise / increase taxes on + noun | make people pay more tax | The government may need to [[{raise} taxes]] to fund aged care. | B2 |
+allocate resources | allocate resources to + noun | decide where money and staff should go | Governments must [[{allocate} resources]] fairly between cities and rural areas. | C1 |
+a user-pays system | introduce a user-pays system | a system where people pay for the services they use | Toll roads are an example of [[a {user-pays} system]]. | C1 | User-pays is a common term in Australia.
+improve efficiency | improve the efficiency of + noun | do more with the same money | New technology can [[improve the {efficiency}]] of public services. | B2 |
+long-term planning | long-term planning for + noun | planning for many years ahead | Cities need [[{long-term} planning]] for transport. | B2 |
+public-private partnerships | form public-private partnerships | projects shared by government and companies | [[{Public-private} partnerships]] have built several new motorways. | C1 |
+
+# Judging and giving an opinion
+the welfare of citizens | protect the welfare of citizens | the health and happiness of the people | A government's first duty is [[the {welfare} of citizens]]. | C1 |
+a good use of public money | a good / poor use of public money | a sensible way to spend government funds | Free public libraries are [[a good {use} of public money]]. | B2 |
+benefit society as a whole | benefit society as a whole | be good for everyone, not only some people | Education and research [[benefit society as a {whole}]]. | B2 |
+value for money | provide value for money | good quality compared with the cost | Taxpayers want projects that offer [[value for {money}]]. | B2 |
+it is the government's responsibility to | it is the government's responsibility to + verb | the government has a duty to | [[It is the government's {responsibility} to]] provide clean water. | B2 |
+essential | essential services / it is essential that | absolutely necessary | Police and fire services are [[{essential} services]]. | B2 |
+
+UP: The government doesn't give hospitals enough money. => Many public hospitals are chronically underfunded and struggle to cope with demand.
+UP: People should pay for the things they use. => A user-pays system ensures that people who use a service contribute to its cost.
+UP: The government should spend money carefully. => Governments must allocate resources wisely and provide value for money for taxpayers.
+
+MQ: Some people think governments should spend more on public services such as hospitals and schools, even if this means higher taxes. To what extent do you agree or disagree?
+MODEL: I agree that governments should spend more on [[public services]], even if they have to [[raise taxes]]. Many public hospitals are [[chronically underfunded]] and struggle to [[cope with demand]], which means long waits for patients. Good schools and hospitals also [[benefit society as a whole]], because a healthy, educated population is more productive. However, higher taxes are only fair if governments [[allocate resources]] wisely and provide [[value for money]], so strong independent checks on spending are essential.
+
+IDEA+: Public services protect people who cannot afford private hospitals or schools.
+IDEA+: Spending on infrastructure creates jobs and supports long-term growth.
+IDEA-: Higher taxes place a heavy tax burden on families and businesses.
+IDEA-: A user-pays system may be fairer for services that not everyone uses, such as toll roads.
+
+X: Voters expect {taxpayer} money to be spent wisely. => taxpayers' | Use the possessive: taxpayers' money.
+X: Public hospitals struggle to cope {to} demand in winter. => with | We say cope with something.
+X: Governments must allocate resources {for} rural areas fairly. => to | We say allocate resources to something.
+X: Free libraries are a good use of public {moneys}. => money | money is uncountable in this phrase.
+
+EDIT: Many hospitals {don't have enough money|are chronically underfunded} and {can't deal with all the patients|struggle to cope with demand}. The government should {get more tax|raise taxes} and {spend money on roads and trains|invest in infrastructure}. Most importantly, projects should {be worth the cost|provide value for money}.

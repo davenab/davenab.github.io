@@ -1,0 +1,59 @@
+id: globalisation
+title: Globalisation, language and migration
+short: Globalisation
+sub: Global trade, migration, cultural identity and learning languages
+
+Q agree: Globalisation has done more harm than good to local cultures. To what extent do you agree or disagree?
+Q discuss: Some people believe everyone should learn English as a global language, while others think this threatens local languages. Discuss both views and give your own opinion.
+Q problem: Many people move to other countries to live and work. What are the advantages and disadvantages of this for the countries they leave?
+
+# Describing the issue
+globalisation | the effects of globalisation | the world becoming more connected through trade and culture | [[The effects of {globalisation}]] can be seen in every city. | B2 | Australian spelling: globalisation.
+international trade | expand international trade | buying and selling between countries | [[International {trade}]] has lowered the price of many goods. | B2 |
+multinational companies | large multinational companies | businesses that work in many countries | [[{Multinational} companies]] now operate in almost every country. | B2 |
+a global language | English as a global language | a language used around the world | English has become [[a global {language}]] for business and science. | B2 |
+migrate to | migrate to + country / city | move to live in another place | Many young people [[{migrate} to]] cities or other countries for work. | B2 |
+cultural diversity | celebrate cultural diversity | many different cultures living together | Australia is known for its [[cultural {diversity}]]. | B2 |
+
+# Problems and effects
+cultural identity | lose / protect cultural identity | the traditions and beliefs that make a group unique | Some people fear that young people will lose their [[cultural {identity}]]. | C1 |
+endangered languages | protect endangered languages | languages that may soon disappear | Many Aboriginal languages are [[{endangered} languages]]. | C1 |
+a brain drain | suffer from a brain drain | skilled people leaving their country | Poorer countries often [[suffer from a brain {drain}]]. | C1 |
+cultural homogenisation | the risk of cultural homogenisation | cultures becoming the same everywhere | Global brands may lead to [[cultural {homogenisation}]]. | C1 | Australian spelling: homogenisation.
+exploit cheap labour | exploit cheap labour in + place | use workers unfairly for low pay | Some companies [[exploit cheap {labour}]] in developing countries. | C1 | Australian spelling: labour.
+integrate into | integrate into a new society | become part of a new community | Learning the language helps migrants [[{integrate} into]] a new society. | C1 |
+
+# Solutions and arguments
+preserve traditions | preserve local traditions / customs | keep old customs alive | Festivals help communities [[preserve {traditions}]]. | B2 |
+promote bilingualism | promote bilingualism in schools | encourage people to speak two languages | Schools can [[promote {bilingualism}]] by teaching local languages. | C1 |
+fair trade | buy fair trade products | trade that pays producers a fair price | [[Fair {trade}]] products protect farmers in poorer countries. | B2 |
+language support | provide language support for migrants | help with learning a new language | Free [[language {support}]] helps newcomers find work. | B2 |
+skilled migration | encourage skilled migration | people with useful skills moving to a country | [[Skilled {migration}]] helps fill gaps in the workforce. | C1 |
+cultural exchange | promote cultural exchange | sharing ideas and customs between countries | Student programs [[promote cultural {exchange}]]. | B2 |
+
+# Judging and giving an opinion
+broaden horizons | broaden your horizons | learn about new things and ideas | Living abroad can [[broaden your {horizons}]]. | B2 |
+a double-edged sword | be a double-edged sword | something with both good and bad effects | Globalisation is [[a {double-edged} sword]]. | C1 |
+enrich society | enrich society / a culture | make something richer and better | Migrants [[{enrich} society]] with new food, music and ideas. | C1 |
+open up opportunities | open up new opportunities for + someone | create new chances | Speaking English can [[open up new {opportunities}]] for students. | B2 |
+at the expense of | at the expense of + noun | causing harm to something else | Growth should not come [[at the {expense} of]] local cultures. | C1 |
+on balance | on balance, + clause | after thinking about both sides | [[On {balance}]], I believe globalisation has been positive. | B2 |
+
+UP: Lots of clever people leave poor countries. => Many developing countries suffer from a brain drain as skilled workers migrate abroad.
+UP: Globalisation has good and bad sides. => Globalisation is a double-edged sword for local cultures.
+UP: Migrants bring new things to a country. => Migrants enrich society and increase cultural diversity.
+
+MQ: Globalisation has done more harm than good to local cultures. To what extent do you agree or disagree?
+MODEL: I partly disagree. It is true that [[multinational companies]] and global media can lead to [[cultural homogenisation]], and some [[endangered languages]] may disappear. However, [[globalisation]] has also increased [[cultural diversity]], as people [[migrate to]] new countries and bring their food, music and customs with them. Travel and the internet also [[broaden your horizons=broaden horizons]] and [[promote cultural exchange]]. [[On balance]], I believe communities can preserve their traditions while enjoying the benefits of a connected world.
+
+IDEA+: Globalisation increases cultural diversity and cultural exchange.
+IDEA+: International trade creates jobs and lowers prices.
+IDEA-: Local traditions and endangered languages may disappear.
+IDEA-: Multinational companies may exploit cheap labour in poorer countries.
+
+X: The effects of {globalization} can be seen everywhere. => globalisation | Australian and British spelling: globalisation.
+X: Learning English helps migrants integrate {in} a new society. => into | We say integrate into something.
+X: Poorer countries often suffer from a brain {drainage}. => drain | The collocation is a brain drain.
+X: Living abroad can broaden your {horizon}. => horizons | The idiom uses the plural: broaden your horizons.
+
+EDIT: {Globalisation has good and bad sides|Globalisation is a double-edged sword}. Many clever workers leave poor countries, so there is {a loss of smart people|a brain drain}. However, migrants {make society better|enrich society} and {help people learn about other cultures|promote cultural exchange}. {After thinking about it|On balance}, I think the benefits are greater.
