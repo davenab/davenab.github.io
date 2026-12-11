@@ -11,7 +11,7 @@
         "Linking words: cause and result",
         "Passive voice"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "sleep-learning",
@@ -23,7 +23,7 @@
         "Relative clauses",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "plastic-recycling",
@@ -34,7 +34,7 @@
       "targetGrammar": [
         "Passive voice"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "remote-work",
@@ -46,7 +46,7 @@
         "Comparatives",
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "household-water",
@@ -57,7 +57,7 @@
       "targetGrammar": [
         "Articles"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "language-learning",
@@ -69,7 +69,7 @@
         "Present perfect and past simple",
         "Relative clauses"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "public-transport",
@@ -80,7 +80,7 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "food-waste",
@@ -92,7 +92,7 @@
         "Passive voice",
         "Articles"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "coral-reefs",
@@ -103,7 +103,7 @@
       "targetGrammar": [
         "Present perfect and past simple"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "note-taking-methods",
@@ -115,7 +115,7 @@
         "Linking words: contrast",
         "Comparatives"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "urban-heat",
@@ -127,7 +127,7 @@
         "Articles",
         "Relative clauses"
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "fast-fashion",
@@ -139,7 +139,7 @@
         "Linking words: cause and result",
         "Passive voice"
       ],
-      "verified": false
+      "verified": true
     }
   ]
 }

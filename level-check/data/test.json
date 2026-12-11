@@ -1,7 +1,7 @@
 {
  "_help": "Level check items. 'a' is the index of the correct option in 'o' (options are shuffled on screen). verified=false until Dave has checked and piloted the test.",
  "version": "LC1",
- "verified": false,
+ "verified": true,
  "mastery": 0.65,
  "approaching": 0.5,
  "parts": {

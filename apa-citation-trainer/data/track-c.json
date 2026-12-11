@@ -38,7 +38,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "Which verb is used for results from research?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-02",
@@ -71,7 +71,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "Which verb puts forward an idea carefully?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-03",
@@ -104,7 +104,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "“Maintain” means to keep saying that something is true.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-04",
@@ -137,7 +137,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "“Reveal” is used when research shows something new.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-05",
@@ -170,7 +170,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "Which verb is used for results from research?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-06",
@@ -203,7 +203,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "“Assert” means to say something firmly and confidently.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-07",
@@ -236,7 +236,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "“Maintain” means to keep saying that something is true.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-08",
@@ -269,7 +269,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "Which verb needs evidence from research?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-09",
@@ -302,7 +302,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "Which verb puts forward an idea carefully?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C1-10",
@@ -335,7 +335,7 @@
           "rule": "Tentative: suggest, propose. Neutral: state, report, note, describe. Strong: argue, claim, assert, maintain. Findings: find, show, demonstrate.",
           "errorDiagnosis": [],
           "hint": "Which verb shows a firm opinion with reasons?",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -375,7 +375,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "The author has evidence from an experiment.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-02",
@@ -409,7 +409,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "The author is not sure yet. The idea is not tested.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-03",
@@ -443,7 +443,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "This is a strong opinion with reasons, not research results.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-04",
@@ -477,7 +477,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "The author simply explains how something works.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-05",
@@ -511,7 +511,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "The author has survey results.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-06",
@@ -545,7 +545,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "A new idea, offered carefully.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-07",
@@ -579,7 +579,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "The author just presents facts, with no opinion.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C2-08",
@@ -613,7 +613,7 @@
           "rule": "Choose a verb that represents what the author really did: findings, a strong opinion, a neutral report or a careful proposal.",
           "errorDiagnosis": [],
           "hint": "The author keeps holding a strong view over time.",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -643,7 +643,7 @@
           "rule": "Use “According to Author (year), …” OR “Author (year) argues that …”, never both.",
           "errorDiagnosis": [],
           "hint": "“According to” already reports the idea. Does it need a reporting verb too?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-02",
@@ -667,7 +667,7 @@
           "rule": "“Suggest” is followed by a that-clause, not “to + verb”.",
           "errorDiagnosis": [],
           "hint": "After “suggest”, what kind of word comes next?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-03",
@@ -691,7 +691,7 @@
           "rule": "“Describe” takes a noun phrase (describe something), not a that-clause.",
           "errorDiagnosis": [],
           "hint": "“Describe” needs an object: describe something.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-04",
@@ -715,7 +715,7 @@
           "rule": "“Discuss” takes a noun phrase (discuss something), with no “about” and no that-clause.",
           "errorDiagnosis": [],
           "hint": "Do we say “discuss about”?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-05",
@@ -739,7 +739,7 @@
           "rule": "Verbs like describe, discuss and outline take a noun phrase. Verbs like argue, find, suggest and note can take a that-clause.",
           "errorDiagnosis": [],
           "hint": "Try each verb with “… that students need more sleep.”",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-06",
@@ -763,7 +763,7 @@
           "rule": "After “According to”, write a narrative citation: According to Pillai (2020), …",
           "errorDiagnosis": [],
           "hint": "After “According to”, the author's name is part of the sentence.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-07",
@@ -787,7 +787,7 @@
           "rule": "“As Author (year) notes, …” is followed by a comma and a full clause, with no “that”.",
           "errorDiagnosis": [],
           "hint": "“As … notes,” already introduces the idea.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "C3-08",
@@ -811,7 +811,7 @@
           "rule": "“Outline” takes a noun phrase: outline something.",
           "errorDiagnosis": [],
           "hint": "“Outline” needs an object: outline something.",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -847,7 +847,7 @@
             "argues": "present",
             "argued": "past"
           },
-          "verified": false
+          "verified": true
         },
         {
           "id": "C4-02",
@@ -877,7 +877,7 @@
             "suggest": "present",
             "suggested": "past"
           },
-          "verified": false
+          "verified": true
         },
         {
           "id": "C4-03",
@@ -907,7 +907,7 @@
             "show": "present",
             "showed": "past"
           },
-          "verified": false
+          "verified": true
         },
         {
           "id": "C4-04",
@@ -937,7 +937,7 @@
             "notes": "present",
             "has noted": "past"
           },
-          "verified": false
+          "verified": true
         },
         {
           "id": "C4-05",
@@ -967,7 +967,7 @@
             "maintain": "present",
             "have maintained": "past"
           },
-          "verified": false
+          "verified": true
         },
         {
           "id": "C4-06",
@@ -997,7 +997,7 @@
             "find": "present",
             "found": "past"
           },
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -1040,7 +1040,7 @@
             "Is the grammar after the verb right (that-clause or noun phrase)?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "C5-02",
@@ -1077,7 +1077,7 @@
             "Is the grammar after the verb right (that-clause or noun phrase)?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "C5-03",
@@ -1114,7 +1114,7 @@
             "Is the grammar after the verb right (that-clause or noun phrase)?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "C5-04",
@@ -1151,7 +1151,7 @@
             "Is the grammar after the verb right (that-clause or noun phrase)?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "C5-05",
@@ -1190,7 +1190,7 @@
             "Is the grammar after the verb right (that-clause or noun phrase)?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         }
       ]
     }
