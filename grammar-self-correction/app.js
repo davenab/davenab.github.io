@@ -316,8 +316,18 @@
     return "";
   }
 
+  function ruleBox(X) {
+    if (X.mode !== "practice") return "";
+    if (!X.focus.length) return '<p class="small muted">Not sure what a code means? <a href="#/codes">Open the code key</a>.</p>';
+    return '<section class="card rulebox"><h2>Before you start</h2>' + X.focus.map(function (k) {
+      var c = code(k); if (!c || !c.name) return "";
+      return '<div class="rb"><h3><span class="codetag">' + esc(c.code) + "</span> " + esc(c.name) + "</h3><p>" + esc(c.meaning) + "</p>" +
+        (c.rule ? '<p><b>Rule:</b> ' + esc(c.rule) + "</p>" : "") +
+        (c.wrong && c.right ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") + "</div>";
+    }).join("") + "</section>";
+  }
   function viewRead(X) {
-    return '<h1>' + esc(X.text.title) + "</h1>" +
+    return '<h1>' + esc(X.text.title) + "</h1>" + ruleBox(X) +
       '<p class="lead">Read the paragraph once, just for meaning. Do not look for errors yet.</p>' +
       '<p class="para plain">' + esc(X.display) + "</p>" +
       '<div class="btnrow"><button type="button" class="btn primary" data-act="readDone">' + (X.level === "hunt" ? "I have read it. Let me hunt" : X.level === "sentence" ? "I have read it. Show me the sentences" : "I have read it. Show the errors") + "</button></div>" +

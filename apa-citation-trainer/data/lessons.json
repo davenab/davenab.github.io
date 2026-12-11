@@ -1,0 +1,456 @@
+{
+  "_help": "Short lessons shown before practice. **bold** and [[highlight]] work in all text. lessons.X: one lesson per track. steps.X.N: the 'Before you start' box for step N of track X.",
+  "lessons": {
+    "A": {
+      "title": "Citation formats",
+      "minutes": 4,
+      "what": "A citation tells the reader **who** had the idea and **when**. In APA, you write the author's surname and the year.",
+      "whatEx": [
+        "Short study sessions help students remember more [[(Duarte, 2020)]]."
+      ],
+      "why": [
+        "It shows the idea is not yours. This avoids plagiarism.",
+        "The reader can find the source in your reference list.",
+        "It makes your essay stronger. Your ideas have support."
+      ],
+      "formsTitle": "Two forms",
+      "forms": [
+        [
+          "Idea first (parenthetical)",
+          "Name and year both go in brackets, at the end.",
+          "Phones reduce sleep [[(Mensah, 2022)]]."
+        ],
+        [
+          "Author first (narrative)",
+          "The name is part of the sentence. Only the year goes in brackets.",
+          "[[Mensah (2022)]] found that phones reduce sleep."
+        ]
+      ],
+      "rulesTitle": "The main rules",
+      "rules": [
+        [
+          "One author",
+          "Surname, comma, year.",
+          "(Okafor, 2021)"
+        ],
+        [
+          "Two authors",
+          "Use **&** in brackets. Use **and** in the sentence.",
+          "(Kaur & Novak, 2020) · Kaur and Novak (2020)"
+        ],
+        [
+          "Three or more",
+          "First author + **et al.**",
+          "(Abebe et al., 2022)"
+        ],
+        [
+          "A quotation",
+          "Add the page: **p.** for one page, **pp.** for more.",
+          "(Halvorsen, 2016, p. 88)"
+        ],
+        [
+          "Several sources",
+          "A–Z order, with a **semicolon** between them.",
+          "(Delgado, 2018; Mwangi, 2021)"
+        ],
+        [
+          "No date",
+          "Write **n.d.**",
+          "(Varga, n.d.)"
+        ]
+      ],
+      "careful": "No first names or initials. The full stop goes **after** the bracket.",
+      "carefulEx": [
+        [
+          "(Sara Okafor, 2021)",
+          "(Okafor, 2021)"
+        ],
+        [
+          "… remember more. (Duarte, 2020)",
+          "… remember more (Duarte, 2020)."
+        ]
+      ],
+      "check": [
+        {
+          "q": "Three authors: Abebe, Lund and Sato (2022). Which is correct?",
+          "options": [
+            "(Abebe, Lund & Sato, 2022)",
+            "(Abebe et al., 2022)",
+            "(Abebe et al. 2022)"
+          ],
+          "a": "(Abebe et al., 2022)",
+          "why": "Three or more authors: first author + et al., then a comma and the year."
+        },
+        {
+          "q": "Two authors, name in the sentence. Which is correct?",
+          "options": [
+            "Kaur & Novak (2020) found …",
+            "Kaur and Novak (2020) found …"
+          ],
+          "a": "Kaur and Novak (2020) found …",
+          "why": "In the sentence, use “and”. Use & only inside brackets."
+        }
+      ]
+    },
+    "B": {
+      "title": "Secondary citation",
+      "minutes": 3,
+      "what": "Sometimes you read about a study in **another book**. You did not read the original. Then you use **“as cited in”**.",
+      "whatEx": [
+        "Students study better in short sessions [[(Varga, 2014, as cited in Osei, 2021)]]."
+      ],
+      "why": [
+        "It is honest. It shows which source you really read.",
+        "It gives credit to the person who had the idea first."
+      ],
+      "formsTitle": "How to write it",
+      "forms": [
+        [
+          "In brackets",
+          "Original author, year, **as cited in**, the source you read.",
+          "(Varga, 2014, as cited in Osei, 2021)"
+        ],
+        [
+          "In the sentence",
+          "Same order. The bracket comes after the original author.",
+          "Varga (2014, as cited in Osei, 2021) found …"
+        ]
+      ],
+      "rulesTitle": "Two rules to remember",
+      "rules": [
+        [
+          "Reference list",
+          "Only the source **you read** goes in your reference list.",
+          "Only Osei (2021)"
+        ],
+        [
+          "Use it rarely",
+          "If you can get the original, read it and cite it directly.",
+          "Library has Varga's article → cite Varga (2014)"
+        ]
+      ],
+      "careful": "The original author comes **first**. The source you read comes **after** “as cited in”.",
+      "carefulEx": [
+        [
+          "(Osei, 2021, as cited in Varga, 2014)",
+          "(Varga, 2014, as cited in Osei, 2021)"
+        ]
+      ],
+      "check": [
+        {
+          "q": "You read Osei (2021). Osei describes a study by Varga (2014). Which goes in your reference list?",
+          "options": [
+            "Only Varga (2014)",
+            "Only Osei (2021)",
+            "Both"
+          ],
+          "a": "Only Osei (2021)",
+          "why": "Only the source you actually read goes in the reference list."
+        },
+        {
+          "q": "Which citation is correct?",
+          "options": [
+            "(Varga, 2014, as cited in Osei, 2021)",
+            "(Osei, 2021, as cited in Varga, 2014)"
+          ],
+          "a": "(Varga, 2014, as cited in Osei, 2021)",
+          "why": "The original author comes first."
+        }
+      ]
+    },
+    "C": {
+      "title": "Reporting verbs",
+      "minutes": 4,
+      "what": "A reporting verb tells the reader **what the author did**. Did they find something? Argue? Suggest?",
+      "whatEx": [
+        "Haddad (2019) [[argued]] that cities need more green space."
+      ],
+      "why": [
+        "“Says” is too simple for an essay.",
+        "The verb shows how strong or careful the author is.",
+        "It is fair to the author. You report them correctly."
+      ],
+      "formsTitle": "Four groups",
+      "forms": [
+        [
+          "Tentative (careful)",
+          "The author is not completely sure.",
+          "suggest, propose"
+        ],
+        [
+          "Neutral",
+          "The author just gives information.",
+          "state, report, note, describe"
+        ],
+        [
+          "Strong",
+          "The author gives a strong opinion.",
+          "argue, claim, assert, maintain"
+        ],
+        [
+          "Findings",
+          "The author has evidence from a study.",
+          "find, show, demonstrate"
+        ]
+      ],
+      "rulesTitle": "Grammar",
+      "rules": [
+        [
+          "Verb + that",
+          "argue that, find that, suggest that",
+          "Lee (2020) found [[that]] …"
+        ],
+        [
+          "Verb + noun",
+          "describe, discuss: no “that”",
+          "Okafor (2020) described [[the process]]."
+        ],
+        [
+          "According to",
+          "Do **not** add another verb.",
+          "According to Haddad (2019), cities need …"
+        ],
+        [
+          "One or more authors",
+          "One: argues. Two or et al.: argue.",
+          "Abebe et al. (2022) [[show]] …"
+        ]
+      ],
+      "careful": "Match the verb to the source. An experiment **shows**. An opinion is **argued**.",
+      "carefulEx": [
+        [
+          "Petrova (2021) says that …",
+          "Petrova (2021) suggests that …"
+        ]
+      ],
+      "check": [
+        {
+          "q": "An author did an experiment and got clear results. Which verb is fair?",
+          "options": [
+            "suggested",
+            "showed",
+            "said"
+          ],
+          "a": "showed",
+          "why": "A study with evidence: use a findings verb like show or find."
+        },
+        {
+          "q": "Which sentence is correct?",
+          "options": [
+            "According to Haddad (2019) argues that …",
+            "According to Haddad (2019), cities …"
+          ],
+          "a": "According to Haddad (2019), cities …",
+          "why": "“According to” already reports. Don't add a verb."
+        }
+      ]
+    },
+    "D": {
+      "title": "Variety in citing",
+      "minutes": 3,
+      "what": "Don't end every sentence the same way. Mix **author-first** and **idea-first** citations.",
+      "whatEx": [
+        "[[Mensah (2022)]] found that teens use phones more at night. This affects sleep [[(Lund, 2021)]]."
+      ],
+      "why": [
+        "Your writing is easier to read.",
+        "It shows good control of academic English.",
+        "You choose the focus: the author or the idea."
+      ],
+      "formsTitle": "Patterns to mix",
+      "forms": [
+        [
+          "Author first",
+          "Focus on who said it.",
+          "Lee (2020) argues that …"
+        ],
+        [
+          "Idea first",
+          "Focus on the idea.",
+          "… is common (Lee, 2020)."
+        ],
+        [
+          "According to",
+          "A short way to report.",
+          "According to Lee (2020), …"
+        ],
+        [
+          "As … notes",
+          "Good for agreeing with a source.",
+          "As Lee (2020) notes, …"
+        ],
+        [
+          "A study by",
+          "Good for research.",
+          "A study by Lee (2020) found …"
+        ]
+      ],
+      "rulesTitle": "Two sources that agree",
+      "rules": [
+        [
+          "In brackets",
+          "A–Z order, semicolon.",
+          "(Mwangi, 2019; Tran, 2021)"
+        ],
+        [
+          "In the sentence",
+          "Name both.",
+          "Both Mwangi (2019) and Tran (2021) found …"
+        ]
+      ],
+      "careful": "Change the pattern, not the meaning. Keep the same idea and the same year.",
+      "carefulEx": [
+        [
+          "(Lee, 2020) … (Kim, 2019) … (Tran, 2021)",
+          "Lee (2020) argues … According to Kim (2019), … (Tran, 2021)"
+        ]
+      ],
+      "check": [
+        {
+          "q": "Which pattern is this? “As Lee (2020) notes, cities are getting hotter.”",
+          "options": [
+            "Idea first",
+            "Author first"
+          ],
+          "a": "Author first",
+          "why": "The author's name is part of the sentence."
+        },
+        {
+          "q": "Two sources agree. Which is correct?",
+          "options": [
+            "(Tran, 2021; Mwangi, 2019)",
+            "(Mwangi, 2019; Tran, 2021)",
+            "(Mwangi, 2019, Tran, 2021)"
+          ],
+          "a": "(Mwangi, 2019; Tran, 2021)",
+          "why": "A–Z order by surname, with a semicolon."
+        }
+      ]
+    }
+  },
+  "steps": {
+    "A": {
+      "1": {
+        "do": "Read the source card. Then **choose** the correct citation.",
+        "ex": [
+          "Source: Okafor, 2021 → **(Okafor, 2021)**"
+        ],
+        "tip": "Check the commas and the brackets."
+      },
+      "2": {
+        "do": "**Tap the tiles** in order to build the citation.",
+        "ex": [
+          "Moreau · , · 2019 → **(Moreau, 2019)**"
+        ],
+        "tip": "You can type it instead if you like."
+      },
+      "3": {
+        "do": "One citation has a mistake. **Tap the wrong part**, then fix it.",
+        "ex": [
+          "(Ferreira and Osei, 2020) → **(Ferreira & Osei, 2020)**"
+        ],
+        "tip": "Look at and / &, et al., commas and pages."
+      },
+      "4": {
+        "do": "Look at the gap. Does it need the **name in the sentence** or **everything in brackets**?",
+        "ex": [
+          "___ found that … → **Mensah (2022)** found that …"
+        ],
+        "tip": "If a verb comes next, the name is part of the sentence."
+      }
+    },
+    "B": {
+      "1": {
+        "do": "Read the story. Who had the idea? Which source did **you** read?",
+        "ex": [
+          "You read Osei (2021). Osei talks about Varga (2014). → **Original: Varga. You read: Osei.**"
+        ]
+      },
+      "2": {
+        "do": "**Tap the tiles** to build an “as cited in” citation.",
+        "ex": [
+          "→ **(Varga, 2014, as cited in Osei, 2021)**"
+        ],
+        "tip": "Original author first."
+      },
+      "3": {
+        "do": "One citation has a mistake. **Tap the wrong part**, then fix it.",
+        "ex": [
+          "(Osei, 2021, as cited in Varga, 2014) → **(Varga, 2014, as cited in Osei, 2021)**"
+        ]
+      },
+      "4": {
+        "do": "Choose what goes in your **reference list**.",
+        "ex": [
+          "You read only Osei. → **Only Osei (2021)**"
+        ]
+      },
+      "5": {
+        "do": "Decide: do you need “as cited in”, or can you read the original?",
+        "ex": [
+          "The library has the original. → **Read it. Cite it directly.**"
+        ]
+      }
+    },
+    "C": {
+      "1": {
+        "do": "Put each verb in its group: **tentative, neutral, strong** or **findings**.",
+        "ex": [
+          "suggest → **Tentative** · argue → **Strong** · find → **Findings**"
+        ]
+      },
+      "2": {
+        "do": "Read what the author did. **Choose a fair verb.**",
+        "ex": [
+          "An experiment with clear results → **showed**"
+        ]
+      },
+      "3": {
+        "do": "Choose the sentence with **correct grammar**.",
+        "ex": [
+          "✗ described that … → ✓ **described the process**"
+        ],
+        "tip": "No extra verb after “According to”."
+      },
+      "4": {
+        "do": "Choose the verb form that fits. **Check the subject.**",
+        "ex": [
+          "Moreau (2019) **argues** · Abebe et al. (2022) **argue**"
+        ]
+      },
+      "5": {
+        "do": "**Rewrite** the sentence with a better verb than “says”.",
+        "ex": [
+          "Lee (2020) says that … → Lee (2020) **found** that …"
+        ],
+        "tip": "Read what the author did first."
+      }
+    },
+    "D": {
+      "1": {
+        "do": "Read the sentence. **Name the pattern.**",
+        "ex": [
+          "Mensah (2022) found that … → **Author first**"
+        ]
+      },
+      "2": {
+        "do": "**Rewrite** the sentence in a new pattern. Keep the meaning.",
+        "ex": [
+          "… reduces sleep (Lund, 2021). → **Lund (2021) found that** … reduces sleep."
+        ]
+      },
+      "3": {
+        "do": "Two sources agree. Write **one sentence** that cites both.",
+        "ex": [
+          "→ … (Mwangi, 2019; Tran, 2021)."
+        ]
+      },
+      "4": {
+        "do": "Every sentence ends with (Author, year). **Rewrite two or three** to mix the patterns.",
+        "ex": [
+          "→ Lee (2020) argues … According to Kim (2019), …"
+        ]
+      }
+    }
+  }
+}

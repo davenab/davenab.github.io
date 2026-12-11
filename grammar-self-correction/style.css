@@ -267,3 +267,17 @@ th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid
 .trend{list-style:none;padding:0;margin:0}
 .trend li{padding:8px 0;border-bottom:1px solid var(--border)}
 @media print{.chart .mk-bar{fill:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart details{display:none}}
+
+/* rule box before the text (Dec 2026) */
+.rulebox{margin:12px 0 18px}
+.rulebox h2{margin-top:0}
+.rb + .rb{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
+.rb h3{margin:0 0 4px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.rb p{margin:0 0 6px}
+.codetag{display:inline-block;min-width:2em;text-align:center;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--mark-bg);color:var(--mark)}
+.wr{display:grid;gap:6px;margin-top:6px}
+.wr p{margin:0;padding:8px 12px;border-radius:10px}
+.wr span{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.wr .w{background:var(--mark-bg);border-left:4px solid var(--mark)}
+.wr .r{background:var(--ok-bg);border-left:4px solid var(--ok)}
+@media (min-width:640px){.wr{grid-template-columns:1fr 1fr}}
