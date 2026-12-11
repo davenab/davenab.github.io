@@ -1,0 +1,61 @@
+id: work
+title: Work and careers
+short: Work
+sub: Job security, working from home, work-life balance and changing careers
+star: yes
+unit: comparing-contrasting
+
+Q agree: It is better to work for one company for your whole career than to change jobs often. To what extent do you agree or disagree?
+Q discuss: Some people think working from home benefits both employers and employees, while others think it creates more problems. Discuss both views and give your own opinion.
+Q problem: Many people today feel stressed at work. What are the causes, and what can employers and employees do about it?
+
+# Describing the issue
+job security | offer / lack job security | knowing that you will not lose your job | Permanent contracts give workers greater [[job {security}]]. | B2 |
+job satisfaction | high / low job satisfaction | the feeling of enjoying your work | Many people value [[job {satisfaction}]] more than a high salary. | B2 |
+work-life balance | achieve / maintain a healthy work-life balance | the right amount of time for work and for the rest of life | Flexible hours help parents [[achieve a healthy work-life {balance}]]. | B2 |
+work remotely | work remotely / from home | work from home or another place, not the office | Since 2020, many office staff [[{work} remotely]] at least two days a week. | B2 |
+climb the career ladder | climb the career ladder | move to better jobs in your career | Some employees [[{climb} the career ladder]] by changing companies. | C1 |
+the job market | a competitive job market | the jobs available and the people looking for them | Young people face a highly competitive [[job {market}]]. | B2 |
+
+# Problems and effects
+work long hours | work long / unpaid hours | spend many hours at work | Junior doctors often [[{work} long hours]] without a break. | B1 |
+suffer from burnout | suffer from burnout | be so tired and stressed by work that you cannot cope | Nurses who work double shifts often [[suffer from {burnout}]]. | C1 |
+a heavy workload | a heavy / manageable workload | a large amount of work to do | Teachers often complain of [[a heavy {workload}]]. | B2 | workload is one word.
+blur the line between | blur the line / boundary between X and Y | make the difference between two things less clear | Working from home can [[{blur} the line between]] work and family life. | C1 |
+feel undervalued | feel undervalued / underpaid | feel that your work is not respected | Staff who [[feel {undervalued}]] are more likely to resign. | C1 |
+job insecurity | job insecurity / casual contracts | not knowing if your job will continue | Short-term contracts create [[job {insecurity}]]. | C1 |
+
+# Solutions and arguments
+flexible working arrangements | offer flexible working arrangements | choices about when and where people work | Many firms now offer [[flexible working {arrangements}]]. | C1 |
+acquire new skills | acquire / develop new skills | learn new abilities | Changing jobs allows people to [[{acquire} new skills]]. | C1 |
+career prospects | good / poor career prospects | chances of success in a career | Training courses improve employees' [[career {prospects}]]. | B2 |
+staff retention | improve staff retention | keeping employees in a company | Good pay and respect help [[staff {retention}]]. | C1 |
+cut commuting time | cut / reduce commuting time | spend less time travelling to work | Working from home can [[cut {commuting} time]] by hours each week. | B2 |
+provide support for | provide support for + noun | give help to | Employers should [[provide {support} for]] staff with mental health problems. | B2 | provide support for someone, or provide someone with support.
+
+# Judging and giving an opinion
+loyalty to an employer | show loyalty to an employer | staying with and supporting a company | Some companies reward [[{loyalty} to an employer]] with extra leave. | B2 |
+broaden your experience | broaden / widen your experience | gain experience in many areas | Moving between companies can [[{broaden} your experience]]. | C1 |
+a stepping stone | a stepping stone to + noun | a stage that helps you reach something better | A junior role can be [[a stepping {stone}]] to a management position. | C1 |
+mutually beneficial | a mutually beneficial arrangement | good for both sides | Flexible hours can be [[{mutually} beneficial]] for staff and employers. | C1 |
+a sense of purpose | give someone a sense of purpose | a feeling that your life or work is meaningful | Meaningful work gives people [[a sense of {purpose}]]. | B2 |
+there is no one-size-fits-all | there is no one-size-fits-all solution | one answer does not suit everyone | [[There is no {one-size-fits-all}]] answer to the question of remote work. | C1 |
+
+UP: People work too much and are very tired. => Employees who work long hours with a heavy workload are at risk of burnout.
+UP: Working at home is good because you don't travel. => Working remotely can cut commuting time and help staff achieve a healthy work-life balance.
+UP: If you change jobs, you learn more. => Changing jobs allows people to acquire new skills and broaden their experience.
+
+MQ: Some people think it is better to stay with one employer for your whole career, while others believe it is better to change jobs regularly. Discuss both views and give your own opinion.
+MODEL: Staying with one company has clear advantages. It usually brings [[job security]], and employees who show [[loyalty=loyalty to an employer]] to their employer may be rewarded with promotion. On the other hand, people who change jobs regularly can [[acquire new skills]] and [[broaden their experience=broaden your experience]], which often improves their [[career prospects]]. In my opinion, a job should be seen as [[a stepping stone]] rather than a destination, because changing roles every few years keeps work interesting and gives people [[a sense of purpose]].
+
+IDEA+: Long-term employees understand the company well and build strong relationships.
+IDEA+: Working from home cuts commuting time and can boost productivity.
+IDEA-: Staying in one job for too long can make skills out of date.
+IDEA-: Remote work can blur the line between work and family life and cause isolation.
+
+X: Flexible hours help parents achieve a better work-life {balanced}. => balance | Use the noun: work-life balance.
+X: Employers should provide support {to} staff who are stressed. => for | We say provide support for someone.
+X: Changing companies can help you climb the career {stairs}. => ladder | The fixed phrase is the career ladder.
+X: Teachers often have a heavy {workloads}. => workload | After a, use the singular: a heavy workload.
+
+EDIT: Many people {work too much|work long hours} and {have too many tasks|have a heavy workload}, which can lead to {being very tired|burnout}. Working from home can help because it {saves travel time|cuts commuting time}. Companies should offer {more choice about hours|flexible working arrangements}.

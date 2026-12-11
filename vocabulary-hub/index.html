@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vocabulary Hub: Academic Vocabulary and Collocations A2–C1 | Dave Nab</title>
-<meta name="description" content="Free interactive academic vocabulary and collocation exercises for IELTS and university students, A2 to C1: study collocations, make/do/take, describing trends, cause and effect, research words, reporting verbs and evaluating evidence. No sign-in.">
+<title>Vocabulary Hub: IELTS Writing Vocabulary by Topic (B1–C1) | Dave Nab</title>
+<meta name="description" content="Free IELTS Writing Task 2 vocabulary by topic, B1–C1: word partners (collocations) for 20 common essay topics such as education, technology, the environment, health, work and crime, with model paragraphs, exercises and spaced review. No sign-in.">
 <link rel="canonical" href="https://davenab.com/vocabulary-hub/">
 <meta property="og:title" content="Vocabulary Hub by Dave Nab">
-<meta property="og:description" content="Free interactive academic vocabulary and collocation exercises for IELTS and university students, A2 to C1: study collocations, make/do/take, describing trends, cause and effect, research words, reporting verbs and evaluating evidence. No sign-in.">
+<meta property="og:description" content="Free IELTS Writing Task 2 vocabulary by topic, B1–C1: word partners (collocations) for 20 common essay topics such as education, technology, the environment, health, work and crime, with model paragraphs, exercises and spaced review. No sign-in.">
 <meta property="og:image" content="https://davenab.com/assets/og/davenab-share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFFF00'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%2314181f'%3EDN%3C/text%3E%3C/svg%3E">
@@ -16,15 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,500&display=swap">
 <link rel="stylesheet" href="../assets/hub/hub.css">
+<link rel="stylesheet" href="vocab.css">
 </head>
 <body class="hub-vocab">
 <a class="skip" href="#app">Skip to main content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#/" aria-label="Vocabulary Hub, all units"><span class="brand-mark" aria-hidden="true">V</span>Vocabulary Hub</a>
+    <a class="brand" href="#/" aria-label="Vocabulary Hub, all topics"><span class="brand-mark" aria-hidden="true">V</span>Vocabulary Hub</a>
     <nav class="appnav" aria-label="Vocabulary Hub">
-    <a href="#/" data-r="home">Units</a>
-    <a href="#/words" data-r="words">Word bank</a>
+    <a href="#/" data-r="home">Topics</a>
+    <a href="#/words" data-r="words">My words <span class="count" id="saved-count" hidden>0</span></a>
     <a href="#/review" data-r="review">Review <span class="count" id="due-count" hidden>0</span></a>
     <a href="#/progress" data-r="progress">My progress</a>
     <a href="#/about" data-r="about">About</a>
@@ -48,9 +49,9 @@
   </div>
 </footer>
 
-<script>window.HUB = { id: "vocab", name: "Vocabulary Hub", data: "data/units.json" };</script>
+<script>window.HUB = { id: "vocab", name: "Vocabulary Hub", data: "data/units.json", topics: "data/topics.json" };</script>
 <script src="../assets/hub/config.js"></script>
 <script src="/assets/appbar.js"></script>
-<script src="../assets/hub/hub.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
