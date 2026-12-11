@@ -35,9 +35,10 @@
        "w": "the school curriculum",
        "p": "the curriculum + of / in a country",
        "m": "the subjects and topics a school teaches",
-       "ex": "Critics argue that [[{the} school curriculum]] has not kept up with modern life.",
+       "ex": "Critics argue that [[the school {curriculum}]] has not kept up with modern life.",
        "lvl": "B2",
-       "watch": "Curriculum is one word; the plural is curricula or curriculums."
+       "watch": "Curriculum is one word; the plural is curricula or curriculums.",
+       "c": "noun-noun"
       },
       {
        "w": "academic achievement",
@@ -45,7 +46,8 @@
        "m": "success in school subjects and exams",
        "ex": "Parents often judge a school by the [[{academic} achievement]] of its students.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "place too much emphasis on",
@@ -53,7 +55,8 @@
        "m": "give too much importance to",
        "ex": "Many schools [[{place/put} too much emphasis on]] exam results.",
        "lvl": "B2",
-       "watch": "Say emphasis on, not emphasis in."
+       "watch": "Say emphasis on, not emphasis in.",
+       "c": "prep"
       },
       {
        "w": "rote learning",
@@ -61,7 +64,8 @@
        "m": "learning facts by repeating them, not by understanding",
        "ex": "Students who rely on [[{rote} learning]] often forget the material after the exam.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a teacher-centred approach",
@@ -69,7 +73,8 @@
        "m": "a style where the teacher talks and students listen",
        "ex": "[[A teacher-centred {approach}]] can make lessons efficient but passive.",
        "lvl": "C1",
-       "watch": "Australian spelling: centred, not centered."
+       "watch": "Australian spelling: centred, not centered.",
+       "c": "adj-noun"
       },
       {
        "w": "compulsory education",
@@ -77,7 +82,8 @@
        "m": "schooling that the law says children must attend",
        "ex": "In Australia, [[{compulsory} education]] usually lasts until the age of 17.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -90,7 +96,8 @@
        "m": "make less progress than others",
        "ex": "Children who miss lessons often [[{fall} behind]] their peers.",
        "lvl": "B2",
-       "watch": "Not fall back, which means move backwards."
+       "watch": "Not fall back, which means move backwards.",
+       "c": "prep"
       },
       {
        "w": "drop out of school",
@@ -98,7 +105,8 @@
        "m": "leave before finishing a course",
        "ex": "Teenagers who [[{drop} out of school]] often struggle to find stable work.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "exam pressure",
@@ -106,7 +114,8 @@
        "m": "stress caused by having to do well in tests",
        "ex": "Intense [[{exam} pressure]] can damage young people’s mental health.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "overcrowded classrooms",
@@ -114,7 +123,8 @@
        "m": "rooms with too many students for good teaching",
        "ex": "In [[{overcrowded} classrooms]], teachers cannot give each child enough attention.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a shortage of qualified teachers",
@@ -122,7 +132,8 @@
        "m": "not enough trained teachers",
        "ex": "Rural schools often face [[a {shortage} of qualified teachers]].",
        "lvl": "B2",
-       "watch": "Use a shortage of + noun, not a shortage in."
+       "watch": "Use a shortage of + noun, not a shortage in.",
+       "c": "noun-noun"
       },
       {
        "w": "disruptive behaviour",
@@ -130,7 +141,8 @@
        "m": "actions that stop a class from working",
        "ex": "[[{Disruptive} behaviour]] by a few students can waste a great deal of teaching time.",
        "lvl": "B2",
-       "watch": "Australian spelling: behaviour."
+       "watch": "Australian spelling: behaviour.",
+       "c": "adj-noun"
       }
      ]
     },
@@ -143,7 +155,8 @@
        "m": "give someone the skills or knowledge they need",
        "ex": "Schools should [[{equip} students with]] practical skills such as managing money.",
        "lvl": "B2",
-       "watch": "Not equip students skills: you need with."
+       "watch": "Not equip students skills: you need with.",
+       "c": "prep"
       },
       {
        "w": "foster critical thinking",
@@ -151,7 +164,8 @@
        "m": "help a skill or quality develop",
        "ex": "Group projects can [[{foster} critical thinking]] and teamwork.",
        "lvl": "C1",
-       "watch": "Foster a skill, not foster students."
+       "watch": "Foster a skill, not foster students.",
+       "c": "verb-noun"
       },
       {
        "w": "vocational training",
@@ -159,7 +173,8 @@
        "m": "practical training for a particular job",
        "ex": "[[{Vocational} training]] prepares students for skilled trades such as plumbing.",
        "lvl": "B2",
-       "watch": "Not vocation training."
+       "watch": "Not vocation training.",
+       "c": "adj-noun"
       },
       {
        "w": "extracurricular activities",
@@ -167,7 +182,8 @@
        "m": "sport, music and clubs outside normal lessons",
        "ex": "[[{Extracurricular} activities]] help children build confidence.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "invest in teacher training",
@@ -175,7 +191,8 @@
        "m": "spend money to improve something",
        "ex": "Governments should [[{invest} in teacher training]] rather than new buildings.",
        "lvl": "B2",
-       "watch": "invest in, not invest on."
+       "watch": "invest in, not invest on.",
+       "c": "prep"
       },
       {
        "w": "reduce class sizes",
@@ -183,7 +200,8 @@
        "m": "have fewer students in each class",
        "ex": "[[{Reducing} class sizes]] allows teachers to give individual feedback.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     },
@@ -196,7 +214,8 @@
        "m": "an education that develops many different skills",
        "ex": "Sport and music are part of [[a {well-rounded} education]].",
        "lvl": "C1",
-       "watch": "Use a hyphen: well-rounded."
+       "watch": "Use a hyphen: well-rounded.",
+       "c": "adj-noun"
       },
       {
        "w": "be better suited to",
@@ -204,7 +223,8 @@
        "m": "be more appropriate for",
        "ex": "Some students are [[{better} suited to]] hands-on learning than to lectures.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "in the long run",
@@ -212,7 +232,8 @@
        "m": "over a long period of time, in the future",
        "ex": "Free university education may cost a lot, but [[in the long {run}]] it benefits the whole economy.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "lay the foundations for",
@@ -220,7 +241,8 @@
        "m": "create the base that something can grow from",
        "ex": "Good primary schools [[{lay} the foundations for]] lifelong learning.",
        "lvl": "C1",
-       "watch": "lay (put), not lie."
+       "watch": "lay (put), not lie.",
+       "c": "verb-noun"
       },
       {
        "w": "outweigh the drawbacks",
@@ -228,7 +250,8 @@
        "m": "be more important than the disadvantages",
        "ex": "In my view, the benefits of a broad curriculum [[{outweigh} the drawbacks]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "strike a balance between",
@@ -236,7 +259,8 @@
        "m": "find the right amount of two different things",
        "ex": "The best schools [[{strike} a balance between]] academic and practical subjects.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     }
@@ -331,7 +355,8 @@
        "m": "study at university or college after school",
        "ex": "The number of young people in [[{tertiary} education]] has risen sharply.",
        "lvl": "C1",
-       "watch": "Tertiary means after secondary school."
+       "watch": "Tertiary means after secondary school.",
+       "c": "verb-noun"
       },
       {
        "w": "pursue a degree",
@@ -339,7 +364,8 @@
        "m": "work towards finishing a degree",
        "ex": "Many mature-age students [[{pursue} a degree]] while working full time.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "tuition fees",
@@ -347,15 +373,17 @@
        "m": "money paid to a university for teaching",
        "ex": "Rising [[{tuition} fees]] discourage some students from applying.",
        "lvl": "B2",
-       "watch": "Usually plural: fees."
+       "watch": "Usually plural: fees.",
+       "c": "noun-noun"
       },
       {
-       "w": "a graduate",
+       "w": "a recent graduate",
        "p": "a recent graduate / a university graduate",
        "m": "someone who has finished a degree",
        "ex": "Even [[a recent {graduate}]] may need several years to find a suitable job.",
        "lvl": "B1",
-       "watch": "The verb is graduate from: She graduated from Monash."
+       "watch": "The verb is graduate from: She graduated from Monash.",
+       "c": "adj-noun"
       },
       {
        "w": "distance learning",
@@ -363,7 +391,8 @@
        "m": "studying from home without going to classes",
        "ex": "[[{Distance} learning]] allows people in remote areas to gain qualifications.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a flexible schedule",
@@ -371,7 +400,8 @@
        "m": "a plan for study or work that can change",
        "ex": "Online courses offer [[a {flexible} schedule]] for students with jobs or children.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -384,7 +414,8 @@
        "m": "money a student owes after paying for study",
        "ex": "Many graduates spend years paying off [[{student} debt]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "an oversupply of graduates",
@@ -392,7 +423,8 @@
        "m": "more people with degrees than jobs for them",
        "ex": "[[An {oversupply} of graduates]] means some must accept lower-skilled work.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a mismatch between",
@@ -400,7 +432,8 @@
        "m": "a situation where two things do not fit together",
        "ex": "There is often [[a {mismatch} between]] what universities teach and what employers need.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "lack self-discipline",
@@ -408,7 +441,8 @@
        "m": "not be able to make yourself work without help",
        "ex": "Students who [[{lack} self-discipline]] often fail to finish online courses.",
        "lvl": "B2",
-       "watch": "lack is a verb here: no of after it."
+       "watch": "lack is a verb here: no of after it.",
+       "c": "verb-noun"
       },
       {
        "w": "social isolation",
@@ -416,7 +450,8 @@
        "m": "being alone and having little contact with others",
        "ex": "Studying only online can lead to [[{social} isolation]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a high dropout rate",
@@ -424,7 +459,8 @@
        "m": "many students leave before they finish",
        "ex": "Free online courses have [[a high {dropout} rate]].",
        "lvl": "C1",
-       "watch": "dropout is the noun; drop out is the verb."
+       "watch": "dropout is the noun; drop out is the verb.",
+       "c": "adj-noun"
       }
      ]
     },
@@ -437,7 +473,8 @@
        "m": "experience of real jobs while studying",
        "ex": "Internships help students [[gain practical work {experience}]].",
        "lvl": "B2",
-       "watch": "experience (uncountable): no s."
+       "watch": "experience (uncountable): no s.",
+       "c": "adj-noun"
       },
       {
        "w": "transferable skills",
@@ -445,7 +482,8 @@
        "m": "skills that are useful in many different jobs",
        "ex": "Group projects develop [[{transferable} skills]] such as communication and teamwork.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "widen access to",
@@ -453,7 +491,8 @@
        "m": "make something available to more people",
        "ex": "Scholarships [[{widen} access to]] higher education for poorer families.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "government subsidies",
@@ -461,7 +500,8 @@
        "m": "money the government pays to reduce costs",
        "ex": "[[Government {subsidies}]] could keep fees low for essential courses such as nursing.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "blended learning",
@@ -469,7 +509,8 @@
        "m": "a mix of online study and classroom teaching",
        "ex": "[[{Blended} learning]] combines the flexibility of online study with face-to-face support.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "lifelong learning",
@@ -477,7 +518,8 @@
        "m": "continuing to learn throughout your adult life",
        "ex": "Online courses make [[{lifelong} learning]] possible for older workers.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -490,7 +532,8 @@
        "m": "something that is worth the time or money",
        "ex": "For most people, a degree is still [[a {worthwhile} investment]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "in high demand",
@@ -498,7 +541,8 @@
        "m": "wanted by many people or employers",
        "ex": "Graduates in engineering and nursing are [[in high {demand}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "open up opportunities",
@@ -506,7 +550,8 @@
        "m": "create new chances",
        "ex": "A second language can [[{open} up opportunities]] to work overseas.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a level playing field",
@@ -514,7 +559,8 @@
        "m": "a fair situation where everyone has the same chance",
        "ex": "Free tuition would help create [[a level playing {field}]] for rich and poor students.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "no substitute for",
@@ -522,7 +568,8 @@
        "m": "nothing is as good as",
        "ex": "There is [[no {substitute} for]] face-to-face discussion with a tutor.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "a burden on taxpayers",
@@ -530,7 +577,8 @@
        "m": "a cost that taxpayers have to carry",
        "ex": "Critics say free degrees would place [[a heavy {burden} on taxpayers]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     }
@@ -625,7 +673,8 @@
        "m": "new developments in technology",
        "ex": "[[{Technological} advances]] have changed the way we work and communicate.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "artificial intelligence",
@@ -633,7 +682,8 @@
        "m": "computer systems that can do tasks that usually need human thinking",
        "ex": "[[Artificial {intelligence}]] can now write text and recognise faces.",
        "lvl": "B2",
-       "watch": "Australian spelling: recognise."
+       "watch": "Australian spelling: recognise.",
+       "c": "adj-noun"
       },
       {
        "w": "the automation of",
@@ -641,7 +691,8 @@
        "m": "using machines to do work that people used to do",
        "ex": "[[The {automation} of]] factories has reduced the need for manual workers.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "digital devices",
@@ -649,7 +700,8 @@
        "m": "phones, tablets and computers",
        "ex": "Children now use [[{digital} devices]] from a very young age.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "screen time",
@@ -657,7 +709,8 @@
        "m": "the time a person spends looking at screens",
        "ex": "Doctors recommend that parents limit their children's [[{screen} time]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "be heavily dependent on",
@@ -665,7 +718,8 @@
        "m": "need something very much and find it hard to live without it",
        "ex": "Modern economies are [[heavily {dependent} on]] the internet.",
        "lvl": "B2",
-       "watch": "dependent on, not dependent of."
+       "watch": "dependent on, not dependent of.",
+       "c": "adverb"
       }
      ]
     },
@@ -678,15 +732,17 @@
        "m": "do work that people used to do",
        "ex": "Self-service machines are beginning to [[{replace} human workers]] in supermarkets.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "job losses",
        "p": "widespread / large-scale job losses",
        "m": "people losing their jobs",
-       "ex": "Automation may cause [[{job} losses]] in transport and manufacturing.",
+       "ex": "Automation may cause [[job {losses}]] in transport and manufacturing.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a sedentary lifestyle",
@@ -694,7 +750,8 @@
        "m": "a way of living with very little physical activity",
        "ex": "Too much screen time encourages [[a {sedentary} lifestyle]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "erode privacy",
@@ -702,7 +759,8 @@
        "m": "slowly reduce how private people's lives are",
        "ex": "Apps that track users' locations can [[{erode} privacy]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "the digital divide",
@@ -710,7 +768,8 @@
        "m": "the gap between people who have technology and people who do not",
        "ex": "Elderly and low-income people are on the wrong side of [[the digital {divide}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a short attention span",
@@ -718,7 +777,8 @@
        "m": "be unable to concentrate for long",
        "ex": "Constant notifications may give young people [[a short attention {span}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -731,7 +791,8 @@
        "m": "make work simpler and faster",
        "ex": "Software can [[{streamline} tasks]] such as paying bills and booking appointments.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "boost productivity",
@@ -739,7 +800,8 @@
        "m": "help people or businesses produce more",
        "ex": "Video meetings can [[{boost} productivity]] by reducing travel time.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "retrain workers",
@@ -747,7 +809,8 @@
        "m": "teach people new skills for a different job",
        "ex": "Governments should help companies [[{retrain} workers]] whose jobs are automated.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "digital literacy",
@@ -755,7 +818,8 @@
        "m": "the ability to use technology safely and well",
        "ex": "Schools should teach [[{digital} literacy]], including how to spot fake news.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "set clear limits",
@@ -763,7 +827,8 @@
        "m": "decide how much is allowed",
        "ex": "Parents can [[{set} clear limits]] on how long children spend online.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "regulate technology companies",
@@ -771,7 +836,8 @@
        "m": "control an industry with laws and rules",
        "ex": "Governments need to [[{regulate} technology companies]] more strictly.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     },
@@ -784,7 +850,8 @@
        "m": "something with both good and bad effects",
        "ex": "The smartphone is [[a double-edged {sword}]]: it connects us but also distracts us.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "make life more convenient",
@@ -792,7 +859,8 @@
        "m": "make daily tasks easier",
        "ex": "Online shopping and banking [[make life more {convenient}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "at the expense of",
@@ -800,7 +868,8 @@
        "m": "causing harm to something else",
        "ex": "Some children play online games [[at the {expense} of]] sleep and exercise.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "pose a threat to",
@@ -808,7 +877,8 @@
        "m": "be a danger to",
        "ex": "Cyber attacks [[{pose} a threat to]] banks and hospitals.",
        "lvl": "C1",
-       "watch": "pose a threat, not make a threat."
+       "watch": "pose a threat, not make a threat.",
+       "c": "verb-noun"
       },
       {
        "w": "an inevitable consequence",
@@ -816,7 +886,8 @@
        "m": "a result that cannot be avoided",
        "ex": "Some job losses are [[an {inevitable} consequence]] of technological progress.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the benefits far outweigh",
@@ -824,7 +895,8 @@
        "m": "the good effects are much bigger than the bad ones",
        "ex": "In my opinion, [[the benefits far {outweigh}]] the risks.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adverb"
       }
      ]
     }
@@ -919,7 +991,8 @@
        "m": "websites and apps where people share content",
        "ex": "[[Social media {platforms}]] such as Instagram and TikTok have billions of users.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "stay in touch with",
@@ -927,7 +1000,8 @@
        "m": "continue to communicate with someone",
        "ex": "Social media helps migrants [[stay in {touch} with]] relatives overseas.",
        "lvl": "B1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "online interaction",
@@ -935,7 +1009,8 @@
        "m": "communicating with other people",
        "ex": "[[Online {interaction}]] cannot fully replace meeting friends in person.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "user-generated content",
@@ -943,7 +1018,8 @@
        "m": "posts, photos and videos made by ordinary users",
        "ex": "Most of what appears on social media is [[{user-generated} content]].",
        "lvl": "C1",
-       "watch": "Use a hyphen: user-generated."
+       "watch": "Use a hyphen: user-generated.",
+       "c": "adj-noun"
       },
       {
        "w": "go viral",
@@ -951,7 +1027,8 @@
        "m": "spread very quickly to many people online",
        "ex": "A single post can [[{go} viral]] within hours.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "an online presence",
@@ -959,7 +1036,8 @@
        "m": "being visible and active on the internet",
        "ex": "Small businesses need [[an online {presence}]] to attract customers.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -972,7 +1050,8 @@
        "m": "false stories that look like real news",
        "ex": "[[{Fake} news]] can influence how people vote.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "be a victim of cyberbullying",
@@ -980,7 +1059,8 @@
        "m": "be hurt or frightened by someone online",
        "ex": "One in five teenagers says they have [[been a {victim} of cyberbullying]].",
        "lvl": "B2",
-       "watch": "Cyberbullying is one word."
+       "watch": "Cyberbullying is one word.",
+       "c": "noun-noun"
       },
       {
        "w": "low self-esteem",
@@ -988,7 +1068,8 @@
        "m": "a poor opinion of yourself",
        "ex": "Comparing yourself with edited photos can lead to [[low {self-esteem}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "be addicted to",
@@ -996,7 +1077,8 @@
        "m": "be unable to stop doing something",
        "ex": "Some teenagers are [[{addicted} to]] checking their phones.",
        "lvl": "B2",
-       "watch": "addicted to + -ing: addicted to checking."
+       "watch": "addicted to + -ing: addicted to checking.",
+       "c": "prep"
       },
       {
        "w": "invade people's privacy",
@@ -1004,7 +1086,8 @@
        "m": "go into a person's private life without permission",
        "ex": "Sharing photos without consent can [[{invade} people's privacy]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "an echo chamber",
@@ -1012,7 +1095,8 @@
        "m": "a space where people only hear opinions like their own",
        "ex": "Algorithms can trap users in [[an echo {chamber}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -1025,7 +1109,8 @@
        "m": "help people know and care about something",
        "ex": "Campaigns can [[{raise} awareness of]] online safety.",
        "lvl": "B2",
-       "watch": "raise awareness, not rise awareness."
+       "watch": "raise awareness, not rise awareness.",
+       "c": "verb-noun"
       },
       {
        "w": "fact-check a story",
@@ -1033,7 +1118,8 @@
        "m": "check whether information is true",
        "ex": "Readers should [[{fact-check} a story]] before sharing it.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "tighten regulations",
@@ -1041,7 +1127,8 @@
        "m": "make rules stricter",
        "ex": "Governments should [[{tighten} regulations]] on harmful content.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "hold companies accountable",
@@ -1049,7 +1136,8 @@
        "m": "make someone take responsibility",
        "ex": "Laws should [[hold companies {accountable}]] for the content they promote.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "age restrictions",
@@ -1057,7 +1145,8 @@
        "m": "rules about how old a user must be",
        "ex": "Stricter [[age {restrictions}]] could protect young children.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "media literacy",
@@ -1065,7 +1154,8 @@
        "m": "the ability to judge information in the media",
        "ex": "Teaching [[{media} literacy]] helps students recognise false stories.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -1078,7 +1168,8 @@
        "m": "a feeling of belonging to a group",
        "ex": "Online groups can give isolated people [[a sense of {community}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a powerful tool",
@@ -1086,7 +1177,8 @@
        "m": "something that is very useful for a purpose",
        "ex": "Social media is [[a powerful {tool}]] for organising protests and charity events.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "harmful content",
@@ -1094,7 +1186,8 @@
        "m": "material that can hurt people, especially children",
        "ex": "Platforms must remove [[{harmful} content]] quickly.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "superficial relationships",
@@ -1102,7 +1195,8 @@
        "m": "relationships that are not deep or close",
        "ex": "Hundreds of online friends may only mean [[{superficial} relationships]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "on balance",
@@ -1110,7 +1204,8 @@
        "m": "after thinking about all the points",
        "ex": "[[On {balance}]], I think the benefits of social media are greater than the risks.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "it is hard to deny that",
@@ -1118,7 +1213,8 @@
        "m": "it is clearly true that",
        "ex": "[[It is hard to {deny} that]] social media has changed how we communicate.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -1212,7 +1308,8 @@
        "m": "careful study to discover new facts",
        "ex": "Universities [[{carry} out scientific research]] into new treatments.",
        "lvl": "B2",
-       "watch": "carry out or conduct research, not make research."
+       "watch": "carry out or conduct research, not make research.",
+       "c": "verb-noun"
       },
       {
        "w": "make a breakthrough",
@@ -1220,7 +1317,8 @@
        "m": "discover something important after a long time",
        "ex": "Scientists hope to [[{make} a breakthrough]] in cancer treatment soon.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "space exploration",
@@ -1228,7 +1326,8 @@
        "m": "travelling into space to learn about it",
        "ex": "[[Space {exploration}]] has given us satellites and weather forecasts.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "fund research",
@@ -1236,7 +1335,8 @@
        "m": "pay for research",
        "ex": "Governments [[{fund} research]] that private companies find too risky.",
        "lvl": "B2",
-       "watch": "research into a subject."
+       "watch": "research into a subject.",
+       "c": "verb-noun"
       },
       {
        "w": "cutting-edge technology",
@@ -1244,7 +1344,8 @@
        "m": "the newest and most advanced technology",
        "ex": "The laboratory uses [[{cutting-edge} technology]] to study the brain.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a scientific discovery",
@@ -1252,7 +1353,8 @@
        "m": "finding something new through science",
        "ex": "The vaccine was the result of [[a {scientific} discovery]] made decades earlier.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -1265,7 +1367,8 @@
        "m": "money spent badly by the government",
        "ex": "Critics call space missions [[a {waste} of public money]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "raise ethical concerns",
@@ -1273,7 +1376,8 @@
        "m": "worries about whether something is morally right",
        "ex": "Genetic engineering [[{raises} ethical concerns]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "conflict of interest",
@@ -1281,7 +1385,8 @@
        "m": "a situation where someone may not be fair because of their own gain",
        "ex": "Research paid for by drug companies may involve [[a {conflict} of interest]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "pressing problems",
@@ -1289,7 +1394,8 @@
        "m": "problems that need attention now",
        "ex": "Some argue that money should go to [[{pressing} problems]] such as poverty.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a shortage of skilled scientists",
@@ -1297,7 +1403,8 @@
        "m": "not enough trained scientists",
        "ex": "Many countries face [[a shortage of {skilled} scientists]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "lag behind",
@@ -1305,7 +1412,8 @@
        "m": "be slower or less developed than others",
        "ex": "Countries that cut research budgets [[{lag} behind]] in innovation.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -1318,7 +1426,8 @@
        "m": "give money for a special purpose",
        "ex": "Governments should [[{allocate} funding to]] medical research.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "encourage innovation",
@@ -1326,7 +1435,8 @@
        "m": "help new ideas and products develop",
        "ex": "Tax breaks can [[{encourage} innovation]] in private companies.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "inspire the next generation",
@@ -1334,7 +1444,8 @@
        "m": "make young people want to do something",
        "ex": "Space missions can [[{inspire} the next generation]] of scientists.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "hands-on experiments",
@@ -1342,7 +1453,8 @@
        "m": "practical activities where students do things themselves",
        "ex": "Students learn more from [[{hands-on} experiments]] than from textbooks.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "international collaboration",
@@ -1350,7 +1462,8 @@
        "m": "countries working together",
        "ex": "The space station is a symbol of [[international {collaboration}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "practical applications",
@@ -1358,7 +1471,8 @@
        "m": "real uses in everyday life",
        "ex": "Space research has many [[practical {applications}]], such as GPS.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -1371,7 +1485,8 @@
        "m": "help us know more about something",
        "ex": "Telescopes [[{advance} our understanding of]] the universe.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "benefit humanity",
@@ -1379,7 +1494,8 @@
        "m": "be good for all people",
        "ex": "Medical research can [[{benefit} humanity]] for generations.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a long-term investment",
@@ -1387,7 +1503,8 @@
        "m": "spending now that brings benefits later",
        "ex": "Basic research is [[a {long-term} investment]] in the future.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "justify the cost",
@@ -1395,7 +1512,8 @@
        "m": "give a good reason for the money spent",
        "ex": "It is hard to [[{justify} the cost]] of sending people to Mars.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "pay off",
@@ -1403,7 +1521,8 @@
        "m": "bring good results later",
        "ex": "Money spent on basic science can [[{pay} off]] decades later.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "be driven by profit",
@@ -1411,7 +1530,8 @@
        "m": "do things mainly to make money",
        "ex": "Private research is often [[{driven} by profit]] rather than public need.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     }
@@ -1506,7 +1626,8 @@
        "m": "long-term changes to the world's weather, caused by human activity",
        "ex": "Governments must work together to [[{tackle} climate change]].",
        "lvl": "B2",
-       "watch": "tackle or combat climate change, not fight against climate change (too informal)."
+       "watch": "tackle or combat climate change, not fight against climate change (too informal).",
+       "c": "verb-noun"
       },
       {
        "w": "greenhouse gas emissions",
@@ -1514,7 +1635,8 @@
        "m": "gases such as carbon dioxide that warm the planet",
        "ex": "Transport is a major source of [[greenhouse gas {emissions}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "fossil fuels",
@@ -1522,7 +1644,8 @@
        "m": "coal, oil and gas",
        "ex": "Many countries still [[rely on fossil {fuels}]] for most of their electricity.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "renewable energy",
@@ -1530,7 +1653,8 @@
        "m": "energy from the sun, wind or water",
        "ex": "Australia has huge potential for [[{renewable} energy]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a carbon footprint",
@@ -1538,7 +1662,8 @@
        "m": "the amount of carbon dioxide a person or activity produces",
        "ex": "Flying less is one way to [[reduce your carbon {footprint}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "extreme weather events",
@@ -1546,7 +1671,8 @@
        "m": "very serious storms, floods, heatwaves or droughts",
        "ex": "[[Extreme weather {events}]] such as bushfires are becoming more common.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -1559,7 +1685,8 @@
        "m": "dirty air caused by smoke and gases",
        "ex": "[[Air {pollution}]] causes millions of early deaths every year.",
        "lvl": "B1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "widespread deforestation",
@@ -1567,7 +1694,8 @@
        "m": "cutting down large areas of forest",
        "ex": "[[Widespread {deforestation}]] destroys the homes of countless species.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "rising sea levels",
@@ -1575,7 +1703,8 @@
        "m": "the ocean slowly getting higher",
        "ex": "[[Rising sea {levels}]] threaten low-lying Pacific islands.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "single-use plastics",
@@ -1583,7 +1712,8 @@
        "m": "plastic items used once and thrown away",
        "ex": "[[{Single-use} plastics]] end up in rivers and oceans.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "be under threat",
@@ -1591,7 +1721,8 @@
        "m": "be in danger",
        "ex": "The Great Barrier Reef is [[under {threat}]] from warmer seas.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "irreversible damage",
@@ -1599,7 +1730,8 @@
        "m": "harm that cannot be repaired",
        "ex": "Oil spills can cause [[{irreversible} damage]] to coastlines.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -1612,7 +1744,8 @@
        "m": "change from one thing to another",
        "ex": "Households can [[{switch} to]] solar power.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "impose a tax on",
@@ -1620,7 +1753,8 @@
        "m": "officially introduce a tax",
        "ex": "Governments could [[{impose} a tax on]] petrol and diesel.",
        "lvl": "C1",
-       "watch": "impose a tax on something."
+       "watch": "impose a tax on something.",
+       "c": "verb-noun"
       },
       {
        "w": "invest in public transport",
@@ -1628,7 +1762,8 @@
        "m": "spend money on buses and trains",
        "ex": "Cities should [[{invest} in public transport]] to reduce traffic.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "recycle household waste",
@@ -1636,7 +1771,8 @@
        "m": "process used materials so they can be used again",
        "ex": "Councils make it easy for residents to [[{recycle} household waste]].",
        "lvl": "B1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "energy-efficient appliances",
@@ -1644,7 +1780,8 @@
        "m": "machines that use less energy to do the same job",
        "ex": "[[{Energy-efficient} appliances]] lower both bills and emissions.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "raise public awareness",
@@ -1652,7 +1789,8 @@
        "m": "help the public understand an issue",
        "ex": "Campaigns can [[raise public {awareness}]] of food waste.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     },
@@ -1665,7 +1803,8 @@
        "m": "have an important effect",
        "ex": "Small changes by millions of people can [[make a real {difference}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a collective responsibility",
@@ -1673,7 +1812,8 @@
        "m": "a duty that everyone shares",
        "ex": "Protecting the planet is [[a {collective} responsibility]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "for future generations",
@@ -1681,7 +1821,8 @@
        "m": "for people who will live later",
        "ex": "We must protect forests [[for future {generations}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "at a fraction of the cost",
@@ -1689,7 +1830,8 @@
        "m": "much more cheaply",
        "ex": "Solar panels now produce electricity [[at a {fraction} of the cost]] of ten years ago.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "the most effective way to",
@@ -1697,7 +1839,8 @@
        "m": "the method that works best",
        "ex": "[[The most {effective} way]] to cut emissions is to stop burning coal.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "a drop in the ocean",
@@ -1705,7 +1848,8 @@
        "m": "a very small amount compared with what is needed",
        "ex": "Some say recycling is [[a drop in the {ocean}]] compared with industrial pollution.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -1800,7 +1944,8 @@
        "m": "animals or plants that may soon disappear",
        "ex": "The koala is now listed as an [[{endangered} species]] in parts of Australia.",
        "lvl": "B2",
-       "watch": "species is singular and plural."
+       "watch": "species is singular and plural.",
+       "c": "adj-noun"
       },
       {
        "w": "become extinct",
@@ -1808,7 +1953,8 @@
        "m": "stop existing completely",
        "ex": "Without action, many frogs could [[become {extinct}]] this century.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "natural habitat",
@@ -1816,7 +1962,8 @@
        "m": "the place where an animal normally lives",
        "ex": "Animals behave differently in their [[natural {habitat}]] than in cages.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "protect biodiversity",
@@ -1824,7 +1971,8 @@
        "m": "keep the variety of plants and animals in an area",
        "ex": "National parks help to [[protect {biodiversity}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "local wildlife",
@@ -1832,7 +1980,8 @@
        "m": "wild animals that live in an area",
        "ex": "Roads and fences can harm [[local {wildlife}]].",
        "lvl": "B1",
-       "watch": "wildlife is uncountable: no s."
+       "watch": "wildlife is uncountable: no s.",
+       "c": "adj-noun"
       },
       {
        "w": "animal welfare",
@@ -1840,7 +1989,8 @@
        "m": "the health and happiness of animals",
        "ex": "Strict laws protect [[animal {welfare}]] on farms.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -1853,7 +2003,8 @@
        "m": "animals losing the places where they live",
        "ex": "[[Habitat {loss}]] is the main reason species disappear.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "illegal hunting",
@@ -1861,7 +2012,8 @@
        "m": "killing animals when the law does not allow it",
        "ex": "[[Illegal {hunting}]] has reduced rhino numbers dramatically.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "in captivity",
@@ -1869,7 +2021,8 @@
        "m": "kept in a zoo or cage, not free",
        "ex": "Some animals become stressed [[in {captivity}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "cause unnecessary suffering",
@@ -1877,7 +2030,8 @@
        "m": "make animals feel pain without a good reason",
        "ex": "Some experiments [[cause {unnecessary} suffering]] to animals.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "invasive species",
@@ -1885,7 +2039,8 @@
        "m": "an animal or plant from elsewhere that harms local wildlife",
        "ex": "Cane toads are [[an {invasive} species]] in Australia.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "on the brink of",
@@ -1893,7 +2048,8 @@
        "m": "very close to something bad happening",
        "ex": "Some species are [[on the {brink} of]] extinction.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     },
@@ -1906,7 +2062,8 @@
        "m": "plans to help rare animals have young",
        "ex": "Zoos run [[breeding {programmes}]] for rare species.",
        "lvl": "C1",
-       "watch": "Both programmes and programs are used in Australia."
+       "watch": "Both programmes and programs are used in Australia.",
+       "c": "noun-noun"
       },
       {
        "w": "conservation efforts",
@@ -1914,7 +2071,8 @@
        "m": "work to protect nature",
        "ex": "[[{Conservation} efforts]] have saved the humpback whale.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "nature reserves",
@@ -1922,7 +2080,8 @@
        "m": "protected areas where wildlife can live safely",
        "ex": "Governments should create more [[nature {reserves}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "impose heavy fines",
@@ -1930,7 +2089,8 @@
        "m": "make people pay a lot of money for breaking a law",
        "ex": "Courts should [[impose heavy {fines}]] on people who sell protected animals.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "alternatives to animal testing",
@@ -1938,7 +2098,8 @@
        "m": "other ways to test medicines and products",
        "ex": "Scientists are developing [[{alternatives} to animal testing]], such as computer models.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "educate the public",
@@ -1946,7 +2107,8 @@
        "m": "teach people about an issue",
        "ex": "Zoos can [[{educate} the public]] about conservation.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     },
@@ -1959,7 +2121,8 @@
        "m": "a duty to do what is right",
        "ex": "Humans have [[a moral {obligation}]] to protect other species.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "morally wrong",
@@ -1967,7 +2130,8 @@
        "m": "not right according to good principles",
        "ex": "Many people believe it is [[{morally} wrong]] to test cosmetics on animals.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adverb"
       },
       {
        "w": "a necessary evil",
@@ -1975,7 +2139,8 @@
        "m": "something bad that we have to accept",
        "ex": "Some scientists see animal testing as [[a necessary {evil}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "strike a fair balance",
@@ -1983,7 +2148,8 @@
        "m": "find a fair position between two needs",
        "ex": "Laws must [[strike a fair {balance}]] between farming and wildlife.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "play a vital role",
@@ -1991,7 +2157,8 @@
        "m": "be very important",
        "ex": "Bees [[play a vital {role}]] in growing food.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "there is no justification for",
@@ -1999,7 +2166,8 @@
        "m": "there is no good reason for",
        "ex": "[[There is no {justification} for]] keeping large animals in small cages.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -2093,7 +2261,8 @@
        "m": "the hospitals, doctors and services that care for people's health",
        "ex": "Australia's [[{healthcare} system]] includes free treatment in public hospitals.",
        "lvl": "B2",
-       "watch": "healthcare is usually one word."
+       "watch": "healthcare is usually one word.",
+       "c": "noun-noun"
       },
       {
        "w": "public health",
@@ -2101,7 +2270,8 @@
        "m": "the health of the whole population",
        "ex": "Clean water has done more for [[{public} health]] than any medicine.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "life expectancy",
@@ -2109,7 +2279,8 @@
        "m": "how long people are expected to live",
        "ex": "[[Life {expectancy}]] has risen to over 80 in many countries.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "chronic diseases",
@@ -2117,7 +2288,8 @@
        "m": "illnesses that last for a long time",
        "ex": "Diabetes and heart disease are [[{chronic} diseases]] linked to lifestyle.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "preventive healthcare",
@@ -2125,7 +2297,8 @@
        "m": "care that stops people from becoming ill",
        "ex": "[[{Preventive} healthcare]] includes vaccinations and regular check-ups.",
        "lvl": "C1",
-       "watch": "Also preventative."
+       "watch": "Also preventative.",
+       "c": "adj-noun"
       },
       {
        "w": "mental health",
@@ -2133,7 +2306,8 @@
        "m": "the health of a person's mind and feelings",
        "ex": "Many young people struggle with [[{mental} health]] problems.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -2146,7 +2320,8 @@
        "m": "a population with a growing share of older people",
        "ex": "[[An {ageing} population]] puts pressure on hospitals.",
        "lvl": "B2",
-       "watch": "Australian spelling: ageing."
+       "watch": "Australian spelling: ageing.",
+       "c": "adj-noun"
       },
       {
        "w": "long waiting lists",
@@ -2154,7 +2329,8 @@
        "m": "many people waiting a long time for treatment",
        "ex": "Patients face [[long waiting {lists}]] for surgery in public hospitals.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "put pressure on",
@@ -2162,7 +2338,8 @@
        "m": "make it hard for something to cope",
        "ex": "Obesity can [[{put} pressure on]] the healthcare system.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "rising medical costs",
@@ -2170,7 +2347,8 @@
        "m": "the cost of treatment going up",
        "ex": "[[Rising medical {costs}]] make private insurance unaffordable for many.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "an unhealthy lifestyle",
@@ -2178,7 +2356,8 @@
        "m": "a way of living with poor food, little exercise or smoking",
        "ex": "[[An {unhealthy} lifestyle]] increases the risk of heart disease.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "be at risk of",
@@ -2186,7 +2365,8 @@
        "m": "be likely to suffer something",
        "ex": "Smokers are [[at {risk} of]] lung cancer.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     },
@@ -2199,7 +2379,8 @@
        "m": "encourage good behaviour for health",
        "ex": "Schools can [[{promote} healthy habits]] from an early age.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "early diagnosis",
@@ -2207,7 +2388,8 @@
        "m": "finding an illness early",
        "ex": "[[Early {diagnosis}]] of cancer greatly improves survival rates.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "universal healthcare",
@@ -2215,7 +2397,8 @@
        "m": "a system where everyone gets treatment",
        "ex": "[[{Universal} healthcare]] means no one is refused treatment because they are poor.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "health insurance",
@@ -2223,7 +2406,8 @@
        "m": "paying a company that covers your medical costs",
        "ex": "Many Australians buy [[private health {insurance}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a vaccination campaign",
@@ -2231,7 +2415,8 @@
        "m": "a plan to give many people injections against a disease",
        "ex": "[[A {vaccination} campaign]] can stop a disease from spreading.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "access to medical care",
@@ -2239,7 +2424,8 @@
        "m": "being able to get treatment",
        "ex": "People in remote areas have limited [[{access} to medical care]].",
        "lvl": "B2",
-       "watch": "access to, not access for."
+       "watch": "access to, not access for.",
+       "c": "prep"
       }
      ]
     },
@@ -2252,7 +2438,8 @@
        "m": "it is better to stop a problem than to fix it later",
        "ex": "The saying [[prevention is better than {cure}]] is especially true for heart disease.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "a basic human right",
@@ -2260,7 +2447,8 @@
        "m": "something every person should have",
        "ex": "Many argue that healthcare is [[a basic human {right}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a cost-effective solution",
@@ -2268,7 +2456,8 @@
        "m": "a way that gives good results for the money spent",
        "ex": "Vaccinations are a highly [[{cost-effective} solution]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the burden of",
@@ -2276,7 +2465,8 @@
        "m": "the heavy cost or difficulty of something",
        "ex": "Prevention reduces [[the {burden} of]] disease on families.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "take responsibility for",
@@ -2284,7 +2474,8 @@
        "m": "accept that something is your duty",
        "ex": "People should [[take {responsibility} for]] their own health.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "in the interests of",
@@ -2292,7 +2483,8 @@
        "m": "to help or protect",
        "ex": "Taxes on sugary drinks are [[in the {interests} of]] public health.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -2387,7 +2579,8 @@
        "m": "food that contains the right amounts of different things",
        "ex": "Children need [[a {balanced} diet]] to grow and learn well.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "processed food",
@@ -2395,7 +2588,8 @@
        "m": "food changed by factories, often with added sugar or salt",
        "ex": "[[{Processed} food]] is often cheap but low in nutrients.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "fast food outlets",
@@ -2403,7 +2597,8 @@
        "m": "shops that sell quick, cheap meals",
        "ex": "There are more [[fast food {outlets}]] than ever near schools.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "regular physical activity",
@@ -2411,7 +2606,8 @@
        "m": "exercise done often",
        "ex": "[[Regular physical {activity}]] reduces the risk of heart disease.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "competitive sport",
@@ -2419,7 +2615,8 @@
        "m": "sport in which people try to win",
        "ex": "[[{Competitive} sport]] teaches children to cope with losing.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "nutritional value",
@@ -2427,7 +2624,8 @@
        "m": "how good a food is for your body",
        "ex": "Many snacks have little [[{nutritional} value]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -2440,7 +2638,8 @@
        "m": "children being very overweight",
        "ex": "[[Childhood {obesity}]] has tripled in some countries since the 1970s.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a sugary diet",
@@ -2448,7 +2647,8 @@
        "m": "eating too much sweet food and drink",
        "ex": "[[A {sugary} diet]] damages teeth and increases weight.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "lead to weight gain",
@@ -2456,7 +2656,8 @@
        "m": "make someone become heavier",
        "ex": "Large portion sizes can [[lead to weight {gain}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adverb"
       },
       {
        "w": "physically inactive",
@@ -2464,7 +2665,8 @@
        "m": "not moving or exercising much",
        "ex": "Many office workers are [[physically {inactive}]] for most of the day.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "excessive salaries",
@@ -2472,7 +2674,8 @@
        "m": "pay that is far too high",
        "ex": "Some top footballers earn [[{excessive} salaries]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "performance-enhancing drugs",
@@ -2480,7 +2683,8 @@
        "m": "illegal substances that make athletes stronger or faster",
        "ex": "Athletes caught using [[{performance-enhancing} drugs]] are banned.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -2493,7 +2697,8 @@
        "m": "an extra charge on sweet drinks",
        "ex": "[[A tax on {sugary} drinks]] has reduced sales in several countries.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "food labelling",
@@ -2501,7 +2706,8 @@
        "m": "information on packets about what food contains",
        "ex": "Clear [[food {labelling}]] helps shoppers choose healthier products.",
        "lvl": "C1",
-       "watch": "Australian spelling: labelling (two ls)."
+       "watch": "Australian spelling: labelling (two ls).",
+       "c": "noun-noun"
       },
       {
        "w": "ban junk food advertising",
@@ -2509,7 +2715,8 @@
        "m": "stop advertisements for unhealthy food",
        "ex": "Governments should [[ban junk food {advertising}]] during children's programs.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "encourage participation in",
@@ -2517,7 +2724,8 @@
        "m": "help more people take part",
        "ex": "Free local clubs can [[encourage {participation} in]] sport.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "sports facilities",
@@ -2525,7 +2733,8 @@
        "m": "places such as pools, courts and fields",
        "ex": "Councils should invest in local [[sports {facilities}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "healthy eating habits",
@@ -2533,7 +2742,8 @@
        "m": "good patterns of eating",
        "ex": "Cooking classes help children [[develop healthy eating {habits}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -2546,7 +2756,8 @@
        "m": "a person others want to copy",
        "ex": "Professional athletes [[act as {role} models]] for young people.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "personal choice",
@@ -2554,7 +2765,8 @@
        "m": "something each person should decide",
        "ex": "Some argue that what people eat is [[a matter of {personal} choice]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a nanny state",
@@ -2562,7 +2774,8 @@
        "m": "a government that tries to control people's lives too much",
        "ex": "Critics say food taxes are a sign of [[a {nanny} state]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "deserve to earn",
@@ -2570,7 +2783,8 @@
        "m": "have earned something because of what you do",
        "ex": "Do top athletes [[{deserve} to earn]] millions of dollars?",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "market forces",
@@ -2578,7 +2792,8 @@
        "m": "supply and demand",
        "ex": "Players' salaries are [[determined by market {forces}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a sense of national pride",
@@ -2586,7 +2801,8 @@
        "m": "feeling proud of your country",
        "ex": "Major sporting events can create [[a sense of national {pride}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     }
@@ -2681,7 +2897,8 @@
        "m": "knowing that you will not lose your job",
        "ex": "Permanent contracts give workers greater [[job {security}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "job satisfaction",
@@ -2689,7 +2906,8 @@
        "m": "the feeling of enjoying your work",
        "ex": "Many people value [[job {satisfaction}]] more than a high salary.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "work-life balance",
@@ -2697,7 +2915,8 @@
        "m": "the right amount of time for work and for the rest of life",
        "ex": "Flexible hours help parents [[achieve a healthy work-life {balance}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "work remotely",
@@ -2705,7 +2924,8 @@
        "m": "work from home or another place, not the office",
        "ex": "Since 2020, many office staff [[{work} remotely]] at least two days a week.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adverb"
       },
       {
        "w": "climb the career ladder",
@@ -2713,7 +2933,8 @@
        "m": "move to better jobs in your career",
        "ex": "Some employees [[{climb} the career ladder]] by changing companies.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "the job market",
@@ -2721,7 +2942,8 @@
        "m": "the jobs available and the people looking for them",
        "ex": "Young people face a highly competitive [[job {market}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -2734,7 +2956,8 @@
        "m": "spend many hours at work",
        "ex": "Junior doctors often [[{work} long hours]] without a break.",
        "lvl": "B1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "suffer from burnout",
@@ -2742,7 +2965,8 @@
        "m": "be so tired and stressed by work that you cannot cope",
        "ex": "Nurses who work double shifts often [[suffer from {burnout}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "a heavy workload",
@@ -2750,7 +2974,8 @@
        "m": "a large amount of work to do",
        "ex": "Teachers often complain of [[a heavy {workload}]].",
        "lvl": "B2",
-       "watch": "workload is one word."
+       "watch": "workload is one word.",
+       "c": "adj-noun"
       },
       {
        "w": "blur the line between",
@@ -2758,7 +2983,8 @@
        "m": "make the difference between two things less clear",
        "ex": "Working from home can [[{blur} the line between]] work and family life.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "feel undervalued",
@@ -2766,7 +2992,8 @@
        "m": "feel that your work is not respected",
        "ex": "Staff who [[feel {undervalued}]] are more likely to resign.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "job insecurity",
@@ -2774,7 +3001,8 @@
        "m": "not knowing if your job will continue",
        "ex": "Short-term contracts create [[job {insecurity}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -2787,7 +3015,8 @@
        "m": "choices about when and where people work",
        "ex": "Many firms now offer [[flexible working {arrangements}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "acquire new skills",
@@ -2795,7 +3024,8 @@
        "m": "learn new abilities",
        "ex": "Changing jobs allows people to [[{acquire} new skills]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "career prospects",
@@ -2803,7 +3033,8 @@
        "m": "chances of success in a career",
        "ex": "Training courses improve employees' [[career {prospects}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "staff retention",
@@ -2811,7 +3042,8 @@
        "m": "keeping employees in a company",
        "ex": "Good pay and respect help [[staff {retention}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "cut commuting time",
@@ -2819,7 +3051,8 @@
        "m": "spend less time travelling to work",
        "ex": "Working from home can [[cut {commuting} time]] by hours each week.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "provide support for",
@@ -2827,7 +3060,8 @@
        "m": "give help to",
        "ex": "Employers should [[provide {support} for]] staff with mental health problems.",
        "lvl": "B2",
-       "watch": "provide support for someone, or provide someone with support."
+       "watch": "provide support for someone, or provide someone with support.",
+       "c": "verb-noun"
       }
      ]
     },
@@ -2840,7 +3074,8 @@
        "m": "staying with and supporting a company",
        "ex": "Some companies reward [[{loyalty} to an employer]] with extra leave.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "broaden your experience",
@@ -2848,7 +3083,8 @@
        "m": "gain experience in many areas",
        "ex": "Moving between companies can [[{broaden} your experience]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a stepping stone",
@@ -2856,7 +3092,8 @@
        "m": "a stage that helps you reach something better",
        "ex": "A junior role can be [[a stepping {stone}]] to a management position.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "mutually beneficial",
@@ -2864,7 +3101,8 @@
        "m": "good for both sides",
        "ex": "Flexible hours can be [[{mutually} beneficial]] for staff and employers.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adverb"
       },
       {
        "w": "a sense of purpose",
@@ -2872,7 +3110,8 @@
        "m": "a feeling that your life or work is meaningful",
        "ex": "Meaningful work gives people [[a sense of {purpose}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "there is no one-size-fits-all",
@@ -2880,7 +3119,8 @@
        "m": "one answer does not suit everyone",
        "ex": "[[There is no {one-size-fits-all}]] answer to the question of remote work.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -2975,7 +3215,8 @@
        "m": "an increase in the amount of goods and services a country produces",
        "ex": "Tourism has driven [[{economic} growth]] in many coastal towns.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "multinational corporations",
@@ -2983,7 +3224,8 @@
        "m": "big companies that operate in many countries",
        "ex": "[[{Multinational} corporations]] often pay little tax where they sell.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "small and medium-sized businesses",
@@ -2991,7 +3233,8 @@
        "m": "companies with a small number of staff",
        "ex": "[[Small and {medium-sized} businesses]] employ most Australian workers.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "make a profit",
@@ -2999,7 +3242,8 @@
        "m": "earn more money than you spend",
        "ex": "A business must [[{make} a profit]] to survive.",
        "lvl": "B1",
-       "watch": "make a profit, not win a profit."
+       "watch": "make a profit, not win a profit.",
+       "c": "verb-noun"
       },
       {
        "w": "consumer spending",
@@ -3007,7 +3251,8 @@
        "m": "money that ordinary people spend on goods",
        "ex": "[[Consumer {spending}]] usually falls when interest rates rise.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the cost of living",
@@ -3015,7 +3260,8 @@
        "m": "how much people pay for basic things",
        "ex": "The rising [[cost of {living}]] has made rent unaffordable for many.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -3028,7 +3274,8 @@
        "m": "a large difference in what people earn",
        "ex": "[[Income {inequality}]] can damage trust in society.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the gap between rich and poor",
@@ -3036,7 +3283,8 @@
        "m": "the difference in wealth between groups",
        "ex": "Tax cuts for the wealthy may [[widen the {gap} between rich and poor]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "tax avoidance",
@@ -3044,7 +3292,8 @@
        "m": "using legal tricks to pay less tax",
        "ex": "[[Tax {avoidance}]] by large firms reduces money for schools and hospitals.",
        "lvl": "C1",
-       "watch": "Avoidance is legal; evasion is illegal."
+       "watch": "Avoidance is legal; evasion is illegal.",
+       "c": "noun-noun"
       },
       {
        "w": "go out of business",
@@ -3052,7 +3301,8 @@
        "m": "stop trading because of financial problems",
        "ex": "Many local shops [[go out of {business}]] when a shopping centre opens nearby.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "a materialistic society",
@@ -3060,7 +3310,8 @@
        "m": "a society that values money and possessions too much",
        "ex": "Advertising helps to create [[a {materialistic} society]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "fall into debt",
@@ -3068,7 +3319,8 @@
        "m": "start owing money",
        "ex": "Easy credit makes it simple for young people to [[{fall} into debt]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -3081,7 +3333,8 @@
        "m": "a company's duty to act well towards society and the environment",
        "ex": "[[Corporate social {responsibility}]] includes paying fair wages.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a progressive tax system",
@@ -3089,7 +3342,8 @@
        "m": "a system where people who earn more pay a higher rate",
        "ex": "[[A {progressive} tax system]] can reduce inequality.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a minimum wage",
@@ -3097,7 +3351,8 @@
        "m": "the lowest pay that the law allows",
        "ex": "Raising [[the minimum {wage}]] helps low-paid workers.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "create jobs",
@@ -3105,7 +3360,8 @@
        "m": "give work to more people",
        "ex": "New industries can [[{create} jobs]] in regional areas.",
        "lvl": "B1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "stimulate the economy",
@@ -3113,7 +3369,8 @@
        "m": "help the economy to grow",
        "ex": "Building new infrastructure can [[{stimulate} the economy]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "financial literacy",
@@ -3121,7 +3378,8 @@
        "m": "knowing how to manage money",
        "ex": "Schools should teach [[{financial} literacy]], such as budgeting and saving.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -3134,7 +3392,8 @@
        "m": "the right amount compared with others",
        "ex": "Large companies should pay [[their fair {share}]] of tax.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the driving force behind",
@@ -3142,7 +3401,8 @@
        "m": "the main cause of something",
        "ex": "Small businesses are [[the driving {force} behind]] innovation.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "an incentive to",
@@ -3150,7 +3410,8 @@
        "m": "something that encourages people to act",
        "ex": "Lower taxes give firms [[an {incentive} to]] invest.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "in the public interest",
@@ -3158,7 +3419,8 @@
        "m": "good for society as a whole",
        "ex": "Companies should act [[in the public {interest}]], not only for shareholders.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "short-term gains",
@@ -3166,7 +3428,8 @@
        "m": "quick profits that do not last",
        "ex": "Firms that chase [[{short-term} gains]] may damage their reputation.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "accumulate wealth",
@@ -3174,7 +3437,8 @@
        "m": "gather money and property over time",
        "ex": "Rising house prices have helped older Australians [[{accumulate} wealth]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     }
@@ -3269,7 +3533,8 @@
        "m": "television, newspapers, radio and news websites",
        "ex": "[[The mass {media}]] shapes how people see the world.",
        "lvl": "B2",
-       "watch": "media can take a singular or a plural verb."
+       "watch": "media can take a singular or a plural verb.",
+       "c": "adj-noun"
       },
       {
        "w": "news coverage",
@@ -3277,7 +3542,8 @@
        "m": "the way news reports an event",
        "ex": "The election received wide [[news {coverage}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a reliable source of information",
@@ -3285,7 +3551,8 @@
        "m": "a place where you can get correct facts",
        "ex": "Public broadcasters are often seen as [[a {reliable} source of information]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "target audience",
@@ -3293,7 +3560,8 @@
        "m": "the group of people a message is aimed at",
        "ex": "Children are the [[target {audience}]] for many snack advertisements.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "advertising campaigns",
@@ -3301,7 +3569,8 @@
        "m": "a planned set of advertisements",
        "ex": "Successful [[advertising {campaigns}]] create a strong brand image.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "press freedom",
@@ -3309,7 +3578,8 @@
        "m": "the right of journalists to report without control",
        "ex": "[[Press {freedom}]] is essential in a democracy.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -3322,7 +3592,8 @@
        "m": "news that unfairly supports one side",
        "ex": "[[{Biased} reporting]] can divide society.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "sensational headlines",
@@ -3330,7 +3601,8 @@
        "m": "titles that make news sound more shocking than it is",
        "ex": "Some newspapers rely on [[sensational {headlines}]] to sell copies.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "invade the privacy of",
@@ -3338,7 +3610,8 @@
        "m": "report on someone's private life without permission",
        "ex": "Photographers often [[invade the {privacy} of]] celebrities.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "manipulate consumers",
@@ -3346,7 +3619,8 @@
        "m": "influence people in an unfair way",
        "ex": "Some advertisements [[{manipulate} consumers]] into buying things they do not need.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "pester power",
@@ -3354,7 +3628,8 @@
        "m": "children asking parents again and again to buy things",
        "ex": "Advertisers rely on [[{pester} power]] to sell toys.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "misleading claims",
@@ -3362,7 +3637,8 @@
        "m": "statements that make people believe something false",
        "ex": "Some diet products [[make misleading {claims}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -3375,7 +3651,8 @@
        "m": "control when and where ads appear",
        "ex": "Several countries [[{restrict} advertising]] during children's TV programs.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "independent journalism",
@@ -3383,7 +3660,8 @@
        "m": "news that is not controlled by governments or owners",
        "ex": "Public funding can protect [[{independent} journalism]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a code of conduct",
@@ -3391,7 +3669,8 @@
        "m": "a set of rules about how to behave",
        "ex": "Journalists should follow [[a code of {conduct}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "verify information",
@@ -3399,7 +3678,8 @@
        "m": "check that something is true",
        "ex": "Good reporters [[{verify} information]] before publishing it.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "critical thinking skills",
@@ -3407,7 +3687,8 @@
        "m": "the ability to question and judge information",
        "ex": "Students need [[critical thinking {skills}]] to judge what they read online.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "hold the powerful to account",
@@ -3415,7 +3696,8 @@
        "m": "make powerful people explain their actions",
        "ex": "A free press helps [[hold the powerful to {account}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     },
@@ -3428,7 +3710,8 @@
        "m": "affect what people think",
        "ex": "Television news can [[{shape} public opinion]] on climate change.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "vulnerable to",
@@ -3436,7 +3719,8 @@
        "m": "easily harmed or influenced",
        "ex": "Young children are [[{vulnerable} to]] persuasive advertising.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "a watchdog role",
@@ -3444,7 +3728,8 @@
        "m": "checking that powerful people behave properly",
        "ex": "The press plays [[a {watchdog} role]] in a democracy.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "in the public eye",
@@ -3452,7 +3737,8 @@
        "m": "known and watched by many people",
        "ex": "People [[in the public {eye}]] still deserve some privacy.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "freedom of expression",
@@ -3460,7 +3746,8 @@
        "m": "the right to say what you think",
        "ex": "Bans on advertising may limit [[freedom of {expression}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "take something with a grain of salt",
@@ -3468,7 +3755,8 @@
        "m": "not believe something completely",
        "ex": "Readers should [[take online claims with a grain of {salt}]].",
        "lvl": "C1",
-       "watch": "Australian and US English: a grain of salt. British English also says a pinch of salt."
+       "watch": "Australian and US English: a grain of salt. British English also says a pinch of salt.",
+       "c": "phrase"
       }
      ]
     }
@@ -3563,7 +3851,8 @@
        "m": "the traditions, buildings and art a society values from its past",
        "ex": "Museums help [[preserve cultural {heritage}]] for future generations.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the creative arts",
@@ -3571,7 +3860,8 @@
        "m": "music, theatre, painting, dance and similar activities",
        "ex": "Funding for [[the creative {arts}]] is often the first to be cut.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "traditional customs",
@@ -3579,7 +3869,8 @@
        "m": "ways of behaving that have existed for a long time",
        "ex": "Festivals keep [[traditional {customs}]] alive.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the tourism industry",
@@ -3587,7 +3878,8 @@
        "m": "businesses that serve visitors",
        "ex": "[[The tourism {industry}]] employs thousands of people in Queensland.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "mass tourism",
@@ -3595,7 +3887,8 @@
        "m": "very large numbers of tourists visiting the same places",
        "ex": "[[Mass {tourism}]] has changed many quiet villages.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a tourist destination",
@@ -3603,7 +3896,8 @@
        "m": "a place many visitors go to",
        "ex": "Bali has become [[a popular tourist {destination}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -3616,7 +3910,8 @@
        "m": "stop feeling connected to their own culture",
        "ex": "Some communities fear they will [[lose their cultural {identity}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "put a strain on",
@@ -3624,7 +3919,8 @@
        "m": "make something difficult to manage",
        "ex": "Large numbers of visitors [[put a {strain} on]] water supplies.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "drive up prices",
@@ -3632,7 +3928,8 @@
        "m": "make prices rise",
        "ex": "Holiday rentals [[{drive} up prices]] for local residents.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "damage fragile ecosystems",
@@ -3640,7 +3937,8 @@
        "m": "hurt natural areas that are easily harmed",
        "ex": "Too many boats can [[damage fragile {ecosystems}]] such as coral reefs.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "highly commercialised",
@@ -3648,7 +3946,8 @@
        "m": "changed to make money, often losing real meaning",
        "ex": "Some traditional festivals have become [[highly {commercialised}]].",
        "lvl": "C1",
-       "watch": "Australian spelling: commercialised."
+       "watch": "Australian spelling: commercialised.",
+       "c": "adverb"
       },
       {
        "w": "a decline in",
@@ -3656,7 +3955,8 @@
        "m": "a fall in number or quality",
        "ex": "There has been [[a {decline} in]] the number of young people learning traditional crafts.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -3669,7 +3969,8 @@
        "m": "money from the government for arts",
        "ex": "[[Public {funding} for the arts]] keeps ticket prices low.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "sustainable tourism",
@@ -3677,7 +3978,8 @@
        "m": "tourism that does not harm the environment or local culture",
        "ex": "Eco-lodges are an example of [[{sustainable} tourism]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "limit visitor numbers",
@@ -3685,7 +3987,8 @@
        "m": "allow only a certain number of visitors",
        "ex": "Some national parks [[limit visitor {numbers}]] in peak season.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "boost the local economy",
@@ -3693,7 +3996,8 @@
        "m": "help businesses in an area earn more",
        "ex": "Tourists [[boost the local {economy}]] by spending in shops and restaurants.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "pass on skills",
@@ -3701,7 +4005,8 @@
        "m": "teach skills to younger people",
        "ex": "Elders [[{pass} on skills]] such as weaving to young people.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "cultural exchange",
@@ -3709,7 +4014,8 @@
        "m": "sharing ideas and customs between cultures",
        "ex": "Tourism encourages [[cultural {exchange}]] and understanding.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -3722,7 +4028,8 @@
        "m": "make life better and more interesting",
        "ex": "Music and art [[{enrich} people's lives]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a source of national pride",
@@ -3730,7 +4037,8 @@
        "m": "something that makes a country proud",
        "ex": "The Sydney Opera House is [[a source of national {pride}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "broaden the mind",
@@ -3738,7 +4046,8 @@
        "m": "help someone understand more of the world",
        "ex": "Many believe that travel [[{broadens} the mind]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a luxury rather than a necessity",
@@ -3746,7 +4055,8 @@
        "m": "something nice but not essential",
        "ex": "Some see the arts as [[a {luxury} rather than a necessity]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "outweigh the costs",
@@ -3754,7 +4064,8 @@
        "m": "be greater than the disadvantages",
        "ex": "I believe the benefits of tourism [[{outweigh} the costs]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "accessible to everyone",
@@ -3762,7 +4073,8 @@
        "m": "available and easy to use for all people",
        "ex": "Free museums make culture [[{accessible} to everyone]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     }
@@ -3856,7 +4168,8 @@
        "m": "money the government spends",
        "ex": "[[Public {spending}]] on health has risen every year.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "public services",
@@ -3864,7 +4177,8 @@
        "m": "services such as hospitals, schools and police",
        "ex": "Higher taxes can pay for better [[public {services}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "taxpayers' money",
@@ -3872,7 +4186,8 @@
        "m": "money collected from people who pay tax",
        "ex": "Voters expect [[{taxpayers'} money]] to be spent wisely.",
        "lvl": "B2",
-       "watch": "The apostrophe goes after the s: taxpayers'."
+       "watch": "The apostrophe goes after the s: taxpayers'.",
+       "c": "noun-noun"
       },
       {
        "w": "invest in infrastructure",
@@ -3880,7 +4195,8 @@
        "m": "spend money on roads, railways, water and power systems",
        "ex": "The government plans to [[invest in {infrastructure}]] in growing suburbs.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "the national budget",
@@ -3888,15 +4204,17 @@
        "m": "the government's plan for income and spending",
        "ex": "Defence takes a large share of [[the national {budget}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
-       "w": "priorities",
+       "w": "set clear priorities",
        "p": "set spending priorities",
        "m": "decisions about what is most important",
        "ex": "Governments must [[set clear {priorities}]] when money is limited.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     },
@@ -3909,15 +4227,17 @@
        "m": "spending more than the government earns",
        "ex": "Years of tax cuts left the country with [[a large budget {deficit}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
-       "w": "underfunded",
+       "w": "chronically underfunded",
        "p": "chronically underfunded",
        "m": "not given enough money",
        "ex": "Many rural hospitals are [[chronically {underfunded}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adverb"
       },
       {
        "w": "a heavy tax burden",
@@ -3925,7 +4245,8 @@
        "m": "high taxes that are hard to pay",
        "ex": "Higher income tax would place [[a heavy tax {burden}]] on middle-income families.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "cut red tape",
@@ -3933,7 +4254,8 @@
        "m": "reduce slow official rules and paperwork",
        "ex": "Small businesses want governments to [[cut red {tape}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "mismanagement of funds",
@@ -3941,7 +4263,8 @@
        "m": "spending money badly",
        "ex": "Audits sometimes reveal the [[{mismanagement} of funds]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "cope with demand",
@@ -3949,7 +4272,8 @@
        "m": "manage the number of people who need a service",
        "ex": "Public hospitals struggle to [[cope with {demand}]] in winter.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -3962,7 +4286,8 @@
        "m": "make people pay more tax",
        "ex": "The government may need to [[{raise} taxes]] to fund aged care.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "allocate resources",
@@ -3970,7 +4295,8 @@
        "m": "decide where money and staff should go",
        "ex": "Governments must [[{allocate} resources]] fairly between cities and rural areas.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a user-pays system",
@@ -3978,7 +4304,8 @@
        "m": "a system where people pay for the services they use",
        "ex": "Toll roads are an example of [[a {user-pays} system]].",
        "lvl": "C1",
-       "watch": "User-pays is a common term in Australia."
+       "watch": "User-pays is a common term in Australia.",
+       "c": "adj-noun"
       },
       {
        "w": "improve efficiency",
@@ -3986,7 +4313,8 @@
        "m": "do more with the same money",
        "ex": "New technology can [[improve the {efficiency}]] of public services.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "long-term planning",
@@ -3994,7 +4322,8 @@
        "m": "planning for many years ahead",
        "ex": "Cities need [[{long-term} planning]] for transport.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "public-private partnerships",
@@ -4002,7 +4331,8 @@
        "m": "projects shared by government and companies",
        "ex": "[[{Public-private} partnerships]] have built several new motorways.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -4015,7 +4345,8 @@
        "m": "the health and happiness of the people",
        "ex": "A government's first duty is [[the {welfare} of citizens]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a good use of public money",
@@ -4023,7 +4354,8 @@
        "m": "a sensible way to spend government funds",
        "ex": "Free public libraries are [[a good {use} of public money]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "benefit society as a whole",
@@ -4031,7 +4363,8 @@
        "m": "be good for everyone, not only some people",
        "ex": "Education and research [[benefit society as a {whole}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "value for money",
@@ -4039,7 +4372,8 @@
        "m": "good quality compared with the cost",
        "ex": "Taxpayers want projects that offer [[value for {money}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "it is the government's responsibility to",
@@ -4047,15 +4381,17 @@
        "m": "the government has a duty to",
        "ex": "[[It is the government's {responsibility} to]] provide clean water.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
-       "w": "essential",
+       "w": "essential services",
        "p": "essential services / it is essential that",
        "m": "absolutely necessary",
        "ex": "Police and fire services are [[{essential} services]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     }
@@ -4150,7 +4486,8 @@
        "m": "do something illegal",
        "ex": "People who [[{commit} a crime]] for the first time may deserve a second chance.",
        "lvl": "B2",
-       "watch": "commit a crime, not do a crime."
+       "watch": "commit a crime, not do a crime.",
+       "c": "verb-noun"
       },
       {
        "w": "the crime rate",
@@ -4158,7 +4495,8 @@
        "m": "how much crime happens in a place",
        "ex": "[[The crime {rate}]] has fallen in most Australian cities.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "young offenders",
@@ -4166,7 +4504,8 @@
        "m": "people under 18 who have broken the law",
        "ex": "[[Young {offenders}]] are usually sent to youth detention, not adult prison.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a prison sentence",
@@ -4174,7 +4513,8 @@
        "m": "the time a court orders someone to spend in prison",
        "ex": "The judge gave him [[a five-year prison {sentence}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "law enforcement",
@@ -4182,7 +4522,8 @@
        "m": "the police and others who make people obey the law",
        "ex": "Better technology helps [[law {enforcement}]] solve crimes.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the justice system",
@@ -4190,7 +4531,8 @@
        "m": "courts, police and prisons together",
        "ex": "[[The justice {system}]] must treat everyone equally.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -4198,20 +4540,22 @@
      "name": "Problems and effects",
      "items": [
       {
-       "w": "reoffend",
+       "w": "be likely to reoffend",
        "p": "be likely to reoffend",
        "m": "commit another crime after being punished",
-       "ex": "Many prisoners [[{reoffend} within]] two years of release.",
+       "ex": "Many prisoners are [[likely to {reoffend}]] within two years of release.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
-       "w": "a deterrent",
+       "w": "act as a deterrent",
        "p": "act as a deterrent to + noun",
        "m": "something that stops people from doing something",
        "ex": "Long sentences do not always [[act as a {deterrent}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "social deprivation",
@@ -4219,7 +4563,8 @@
        "m": "lacking money, education and opportunities",
        "ex": "Crime is often linked to [[social {deprivation}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "peer pressure",
@@ -4227,7 +4572,8 @@
        "m": "influence from friends of the same age",
        "ex": "Many teenagers commit crimes because of [[{peer} pressure]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "overcrowded prisons",
@@ -4235,7 +4581,8 @@
        "m": "prisons with too many inmates",
        "ex": "[[{Overcrowded} prisons]] make rehabilitation almost impossible.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a criminal record",
@@ -4243,7 +4590,8 @@
        "m": "an official list of a person's crimes",
        "ex": "[[A criminal {record}]] makes it hard to find a job.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -4256,7 +4604,8 @@
        "m": "help criminals change and return to normal life",
        "ex": "Education programs in prison can [[{rehabilitate} offenders]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "community service",
@@ -4264,7 +4613,8 @@
        "m": "unpaid work that helps the public, as a punishment",
        "ex": "Minor offenders could do [[community {service}]] instead of going to prison.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "crime prevention",
@@ -4272,7 +4622,8 @@
        "m": "stopping crime before it happens",
        "ex": "Youth clubs are a cheap form of [[crime {prevention}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "tackle the root causes",
@@ -4280,7 +4631,8 @@
        "m": "deal with the deep reasons for a problem",
        "ex": "Governments should [[tackle the root {causes}]] of crime, such as poverty.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a police presence",
@@ -4288,7 +4640,8 @@
        "m": "police officers being visible in an area",
        "ex": "A stronger [[police {presence}]] can make streets feel safer.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "reintegrate into society",
@@ -4296,7 +4649,8 @@
        "m": "return to normal life in the community",
        "ex": "Job training helps former prisoners [[{reintegrate} into society]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -4309,7 +4663,8 @@
        "m": "another opportunity after a mistake",
        "ex": "Young people who make mistakes deserve [[a second {chance}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "fit the crime",
@@ -4317,7 +4672,8 @@
        "m": "be fair for how serious the crime is",
        "ex": "A fair system ensures that the punishment [[fits the {crime}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a harsh punishment",
@@ -4325,7 +4681,8 @@
        "m": "a very strong penalty",
        "ex": "[[A harsh {punishment}]] may not change a teenager's behaviour.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "in the long term",
@@ -4333,7 +4690,8 @@
        "m": "over a long period of time",
        "ex": "Rehabilitation is cheaper [[in the long {term}]] than repeated prison terms.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "there is little evidence that",
@@ -4341,7 +4699,8 @@
        "m": "research does not clearly show",
        "ex": "[[There is little {evidence} that]] longer sentences reduce crime.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "be held responsible for",
@@ -4349,7 +4708,8 @@
        "m": "be blamed for something",
        "ex": "Parents should not [[be held {responsible} for]] every crime their children commit.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     }
@@ -4444,7 +4804,8 @@
        "m": "two parents and their children",
        "ex": "[[The nuclear {family}]] is less common than it was fifty years ago.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the extended family",
@@ -4452,7 +4813,8 @@
        "m": "grandparents, aunts, uncles and cousins",
        "ex": "In many cultures, [[the extended {family}]] helps to raise children.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "bring up children",
@@ -4460,7 +4822,8 @@
        "m": "look after children until they are adults",
        "ex": "It is expensive to [[{bring} up children]] in a big city.",
        "lvl": "B2",
-       "watch": "bring up is a phrasal verb; you can also say raise."
+       "watch": "bring up is a phrasal verb; you can also say raise.",
+       "c": "prep"
       },
       {
        "w": "parenting style",
@@ -4468,7 +4831,8 @@
        "m": "the way parents look after and guide children",
        "ex": "A warm but firm [[parenting {style}]] usually works best.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "early childhood",
@@ -4476,7 +4840,8 @@
        "m": "the first years of a child's life",
        "ex": "[[Early {childhood}]] is a key time for language development.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "dual-income families",
@@ -4484,7 +4849,8 @@
        "m": "families where both parents work",
        "ex": "[[{Dual-income} families]] often rely on childcare.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -4497,7 +4863,8 @@
        "m": "spend time giving full attention to someone",
        "ex": "Busy parents may not [[spend quality {time} with]] their children.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "long working hours",
@@ -4505,7 +4872,8 @@
        "m": "many hours at work each day",
        "ex": "[[Long working {hours}]] leave parents tired at the end of the day.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "childcare costs",
@@ -4513,7 +4881,8 @@
        "m": "money paid for someone to look after children",
        "ex": "High [[childcare {costs}]] stop some parents from returning to work.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a generation gap",
@@ -4521,7 +4890,8 @@
        "m": "differences in ideas between older and younger people",
        "ex": "Technology has widened [[the generation {gap}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "behavioural problems",
@@ -4529,7 +4899,8 @@
        "m": "difficulties with how a child acts",
        "ex": "Lack of attention can lead to [[{behavioural} problems]].",
        "lvl": "C1",
-       "watch": "Australian spelling: behavioural."
+       "watch": "Australian spelling: behavioural.",
+       "c": "adj-noun"
       },
       {
        "w": "lack parental guidance",
@@ -4537,7 +4908,8 @@
        "m": "not have enough direction from parents",
        "ex": "Teenagers who [[lack parental {guidance}]] may make risky choices.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     },
@@ -4550,7 +4922,8 @@
        "m": "paid time off work after a baby is born",
        "ex": "Longer [[paid parental {leave}]] helps parents bond with a new baby.",
        "lvl": "C1",
-       "watch": "parental leave, not parent leave."
+       "watch": "parental leave, not parent leave.",
+       "c": "adj-noun"
       },
       {
        "w": "affordable childcare",
@@ -4558,7 +4931,8 @@
        "m": "childcare that families can pay for",
        "ex": "[[Affordable {childcare}]] lets both parents work.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "set boundaries",
@@ -4566,7 +4940,8 @@
        "m": "make rules about what is allowed",
        "ex": "Parents need to [[set clear {boundaries}]] for screen time.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "instil values",
@@ -4574,7 +4949,8 @@
        "m": "slowly teach important ideas",
        "ex": "Parents [[{instil} values]] such as honesty and respect.",
        "lvl": "C1",
-       "watch": "Australian spelling: instil (one l)."
+       "watch": "Australian spelling: instil (one l).",
+       "c": "verb-noun"
       },
       {
        "w": "lead by example",
@@ -4582,7 +4958,8 @@
        "m": "show good behaviour through your own actions",
        "ex": "Parents who read for pleasure [[lead by {example}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "a supportive environment",
@@ -4590,7 +4967,8 @@
        "m": "a place where people feel safe and encouraged",
        "ex": "Children do best in [[a {supportive} environment]] at home and at school.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -4603,7 +4981,8 @@
        "m": "be very important for",
        "ex": "Parents [[play a crucial {role} in]] children's language development.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "shape a child's character",
@@ -4611,7 +4990,8 @@
        "m": "influence the kind of person a child becomes",
        "ex": "Early experiences [[shape a child's {character}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "emotional wellbeing",
@@ -4619,7 +4999,8 @@
        "m": "feeling happy and secure",
        "ex": "Time with parents is vital for children's [[emotional {wellbeing}]].",
        "lvl": "C1",
-       "watch": "wellbeing is usually one word in Australia."
+       "watch": "wellbeing is usually one word in Australia.",
+       "c": "adj-noun"
       },
       {
        "w": "a sense of security",
@@ -4627,7 +5008,8 @@
        "m": "a feeling of being safe",
        "ex": "A stable routine gives young children [[a sense of {security}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "strike a balance between",
@@ -4635,7 +5017,8 @@
        "m": "find the right amount of two different things",
        "ex": "Many parents find it hard to [[strike a {balance} between]] work and family.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "it is widely believed that",
@@ -4643,7 +5026,8 @@
        "m": "many people think that",
        "ex": "[[It is widely {believed} that]] the first five years shape a child's future.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -4738,7 +5122,8 @@
        "m": "a population with a growing share of older people",
        "ex": "Japan and Italy have [[an ageing {population}]].",
        "lvl": "B2",
-       "watch": "Australian spelling: ageing."
+       "watch": "Australian spelling: ageing.",
+       "c": "adj-noun"
       },
       {
        "w": "life expectancy",
@@ -4746,7 +5131,8 @@
        "m": "how long people are expected to live",
        "ex": "[[Life {expectancy}]] in Australia is now over 80 years.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the retirement age",
@@ -4754,15 +5140,17 @@
        "m": "the age when people usually stop working",
        "ex": "Some governments plan to [[raise the retirement {age}]] to 70.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
-       "w": "the elderly",
+       "w": "care for the elderly",
        "p": "care for the elderly",
        "m": "old people as a group",
        "ex": "Many families want to [[care for the {elderly}]] at home.",
        "lvl": "B2",
-       "watch": "Some writers prefer older people, which sounds more respectful."
+       "watch": "Some writers prefer older people, which sounds more respectful.",
+       "c": "prep"
       },
       {
        "w": "the birth rate",
@@ -4770,7 +5158,8 @@
        "m": "the number of babies born each year",
        "ex": "A low [[birth {rate}]] means fewer young workers in future.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the working-age population",
@@ -4778,7 +5167,8 @@
        "m": "people old enough to work, usually 15 to 64",
        "ex": "The [[{working-age} population]] is shrinking in many rich countries.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -4791,7 +5181,8 @@
        "m": "make something harder to manage",
        "ex": "An ageing population will [[put {pressure} on]] hospitals and pensions.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a shortage of workers",
@@ -4799,7 +5190,8 @@
        "m": "not enough people to do the jobs",
        "ex": "Aged care faces [[a shortage of {workers}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "social isolation",
@@ -4807,7 +5199,8 @@
        "m": "being alone and cut off from others",
        "ex": "Many older people [[suffer from social {isolation}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "age discrimination",
@@ -4815,7 +5208,8 @@
        "m": "unfair treatment because of age",
        "ex": "Older job seekers often [[face age {discrimination}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the cost of aged care",
@@ -4823,7 +5217,8 @@
        "m": "money needed to look after older people",
        "ex": "[[The cost of aged {care}]] is rising every year.",
        "lvl": "B2",
-       "watch": "aged care is the usual Australian term."
+       "watch": "aged care is the usual Australian term.",
+       "c": "noun-noun"
       },
       {
        "w": "a burden on",
@@ -4831,7 +5226,8 @@
        "m": "something that is hard to carry or pay for",
        "ex": "Older people should not be seen as [[a {burden} on]] society.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -4844,7 +5240,8 @@
        "m": "keep working instead of retiring",
        "ex": "Flexible hours help older people [[remain in the {workforce}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "flexible working arrangements",
@@ -4852,7 +5249,8 @@
        "m": "hours and places of work that can change",
        "ex": "Employers could offer [[flexible working {arrangements}]] to older staff.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "encourage immigration",
@@ -4860,7 +5258,8 @@
        "m": "invite workers from other countries",
        "ex": "Some countries [[encourage {immigration}]] to fill labour shortages.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "save for retirement",
@@ -4868,7 +5267,8 @@
        "m": "keep money for later life",
        "ex": "Superannuation helps Australians [[save for {retirement}]].",
        "lvl": "B2",
-       "watch": "Superannuation is Australia's retirement savings system."
+       "watch": "Superannuation is Australia's retirement savings system.",
+       "c": "verb-noun"
       },
       {
        "w": "pass on skills and knowledge",
@@ -4876,7 +5276,8 @@
        "m": "teach what you know to younger people",
        "ex": "Older employees can [[pass on skills and {knowledge}]] to new staff.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "healthy ageing",
@@ -4884,7 +5285,8 @@
        "m": "staying fit and well as you get older",
        "ex": "Exercise programs [[promote healthy {ageing}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -4897,7 +5299,8 @@
        "m": "a large amount of experience",
        "ex": "Older workers bring [[a wealth of {experience}]] to a company.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "make a valuable contribution to",
@@ -4905,7 +5308,8 @@
        "m": "add something useful",
        "ex": "Retired people [[make a valuable {contribution} to]] their communities.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "respect for older people",
@@ -4913,7 +5317,8 @@
        "m": "treat older people with care and value",
        "ex": "Many cultures teach [[respect for older {people}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a sense of purpose",
@@ -4921,7 +5326,8 @@
        "m": "a feeling that your life has meaning",
        "ex": "Work can give older people [[a sense of {purpose}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "quality of life",
@@ -4929,7 +5335,8 @@
        "m": "how good and comfortable life is",
        "ex": "Good aged care should [[improve quality of {life}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "financial security",
@@ -4937,7 +5344,8 @@
        "m": "enough money to feel safe",
        "ex": "Everyone deserves [[financial {security}]] in old age.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     }
@@ -5026,12 +5434,13 @@
      "name": "Describing the issue",
      "items": [
       {
-       "w": "urbanisation",
+       "w": "rapid urbanisation",
        "p": "rapid urbanisation",
        "m": "people moving from the country to cities",
        "ex": "[[Rapid {urbanisation}]] has changed most Asian countries.",
        "lvl": "C1",
-       "watch": "Australian spelling: urbanisation."
+       "watch": "Australian spelling: urbanisation.",
+       "c": "adj-noun"
       },
       {
        "w": "urban sprawl",
@@ -5039,7 +5448,8 @@
        "m": "cities spreading out into the countryside",
        "ex": "[[Urban {sprawl}]] means long trips to work.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "the cost of living",
@@ -5047,7 +5457,8 @@
        "m": "how much money people need for everyday life",
        "ex": "Sydney has a very high [[cost of {living}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "housing affordability",
@@ -5055,7 +5466,8 @@
        "m": "whether people can pay for a home",
        "ex": "[[Housing {affordability}]] is a major issue in Australian cities.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "public transport",
@@ -5063,7 +5475,8 @@
        "m": "buses, trains and trams for everyone",
        "ex": "Good [[public {transport}]] reduces the need for cars.",
        "lvl": "B2",
-       "watch": "public transport is the usual Australian term."
+       "watch": "public transport is the usual Australian term.",
+       "c": "adj-noun"
       },
       {
        "w": "inner-city areas",
@@ -5071,7 +5484,8 @@
        "m": "the parts of a city near the centre",
        "ex": "Rents are highest in [[{inner-city} areas]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -5084,7 +5498,8 @@
        "m": "too many vehicles on the roads",
        "ex": "[[Traffic {congestion}]] wastes hours every week.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "air pollution",
@@ -5092,7 +5507,8 @@
        "m": "dirty air from cars and factories",
        "ex": "[[Air {pollution}]] causes breathing problems.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "a housing shortage",
@@ -5100,7 +5516,8 @@
        "m": "not enough homes for everyone",
        "ex": "Growing cities face [[a severe housing {shortage}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "be priced out of",
@@ -5108,7 +5525,8 @@
        "m": "not be able to afford something",
        "ex": "Young people are being [[priced {out} of]] the housing market.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "commute long distances",
@@ -5116,15 +5534,17 @@
        "m": "travel far between home and work",
        "ex": "Many workers [[commute long {distances}]] every day.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
-       "w": "overcrowding",
+       "w": "overcrowding on trains",
        "p": "overcrowding on trains / in cities",
        "m": "too many people in one place",
        "ex": "[[{Overcrowding} on trains]] is common at peak hour.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -5137,7 +5557,8 @@
        "m": "homes that ordinary people can buy or rent",
        "ex": "The government should build more [[affordable {housing}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "urban planning",
@@ -5145,7 +5566,8 @@
        "m": "designing how a city grows",
        "ex": "Careful [[urban {planning}]] can make cities greener.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a congestion charge",
@@ -5153,15 +5575,17 @@
        "m": "a fee for driving into a busy area",
        "ex": "London introduced [[a congestion {charge}]] in 2003.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
-       "w": "pedestrian-friendly",
+       "w": "pedestrian-friendly streets",
        "p": "make streets pedestrian-friendly",
        "m": "safe and pleasant for people walking",
        "ex": "Wider footpaths make streets [[more {pedestrian-friendly}]].",
        "lvl": "C1",
-       "watch": "footpath is the usual Australian word for sidewalk."
+       "watch": "footpath is the usual Australian word for sidewalk.",
+       "c": "adj-noun"
       },
       {
        "w": "green spaces",
@@ -5169,15 +5593,17 @@
        "m": "parks and gardens in a city",
        "ex": "[[Green {spaces}]] improve mental health.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
-       "w": "decentralisation",
+       "w": "decentralisation of jobs",
        "p": "encourage decentralisation",
        "m": "moving jobs and people away from big cities",
        "ex": "[[{Decentralisation} of jobs]] could help regional towns grow.",
        "lvl": "C1",
-       "watch": "Australian spelling: decentralisation."
+       "watch": "Australian spelling: decentralisation.",
+       "c": "noun-noun"
       }
      ]
     },
@@ -5190,7 +5616,8 @@
        "m": "a happier, healthier way of living",
        "ex": "Many families move to the country for [[a better quality of {life}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "access to services",
@@ -5198,7 +5625,8 @@
        "m": "being able to use hospitals, schools and shops",
        "ex": "Cities offer better [[access to {services}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "a vibrant city",
@@ -5206,7 +5634,8 @@
        "m": "a city full of energy and activity",
        "ex": "Melbourne is [[a vibrant {city}]] with a rich cultural life.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a more sustainable city",
@@ -5214,7 +5643,8 @@
        "m": "a city that uses fewer resources",
        "ex": "Electric buses would make it [[a more {sustainable} city]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "in the long run",
@@ -5222,7 +5652,8 @@
        "m": "after a long period of time",
        "ex": "Investing in trains saves money [[in the long {run}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "outweigh the drawbacks",
@@ -5230,7 +5661,8 @@
        "m": "be more important than the disadvantages",
        "ex": "For young people, the benefits of city life [[outweigh the {drawbacks}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       }
      ]
     }
@@ -5251,7 +5683,7 @@
    ],
    "model": {
     "q": "Housing in many big cities has become too expensive for ordinary people. What are the causes, and what can be done about it?",
-    "text": "The main cause of high prices is [[a severe housing shortage|8]] caused by [[rapid urbanisation|0]], as more people move to cities for work. As a result, many young people are being [[priced out of|9]] the market and have to [[commute long distances|10]] from cheaper outer suburbs. To solve this, governments should build more [[affordable housing|12]] and use better [[urban planning|13]] to allow more homes near transport. Encouraging [[decentralisation|17]] of jobs to regional towns would also reduce demand in big cities."
+    "text": "The main cause of high prices is [[a severe housing shortage|8]] caused by [[rapid urbanisation|0]], as more people move to cities for work. As a result, many young people are being [[priced out of|9]] the market and have to [[commute long distances|10]] from cheaper outer suburbs. To solve this, governments should build more [[affordable housing|12]] and use better [[urban planning|13]] to allow more homes near transport. Encouraging the [[decentralisation of jobs|17]] to regional towns would also reduce demand in big cities."
    },
    "ideas": {
     "for": [
@@ -5320,12 +5752,13 @@
      "name": "Describing the issue",
      "items": [
       {
-       "w": "globalisation",
+       "w": "the effects of globalisation",
        "p": "the effects of globalisation",
        "m": "the world becoming more connected through trade and culture",
        "ex": "[[The effects of {globalisation}]] can be seen in every city.",
        "lvl": "B2",
-       "watch": "Australian spelling: globalisation."
+       "watch": "Australian spelling: globalisation.",
+       "c": "noun-noun"
       },
       {
        "w": "international trade",
@@ -5333,7 +5766,8 @@
        "m": "buying and selling between countries",
        "ex": "[[International {trade}]] has lowered the price of many goods.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "multinational companies",
@@ -5341,7 +5775,8 @@
        "m": "businesses that work in many countries",
        "ex": "[[{Multinational} companies]] now operate in almost every country.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a global language",
@@ -5349,7 +5784,8 @@
        "m": "a language used around the world",
        "ex": "English has become [[a global {language}]] for business and science.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "migrate to",
@@ -5357,7 +5793,8 @@
        "m": "move to live in another place",
        "ex": "Many young people [[{migrate} to]] cities or other countries for work.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "cultural diversity",
@@ -5365,7 +5802,8 @@
        "m": "many different cultures living together",
        "ex": "Australia is known for its [[cultural {diversity}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -5378,7 +5816,8 @@
        "m": "the traditions and beliefs that make a group unique",
        "ex": "Some people fear that young people will lose their [[cultural {identity}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "endangered languages",
@@ -5386,7 +5825,8 @@
        "m": "languages that may soon disappear",
        "ex": "Many Aboriginal languages are [[{endangered} languages]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a brain drain",
@@ -5394,7 +5834,8 @@
        "m": "skilled people leaving their country",
        "ex": "Poorer countries often [[suffer from a brain {drain}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "cultural homogenisation",
@@ -5402,7 +5843,8 @@
        "m": "cultures becoming the same everywhere",
        "ex": "Global brands may lead to [[cultural {homogenisation}]].",
        "lvl": "C1",
-       "watch": "Australian spelling: homogenisation."
+       "watch": "Australian spelling: homogenisation.",
+       "c": "adj-noun"
       },
       {
        "w": "exploit cheap labour",
@@ -5410,7 +5852,8 @@
        "m": "use workers unfairly for low pay",
        "ex": "Some companies [[exploit cheap {labour}]] in developing countries.",
        "lvl": "C1",
-       "watch": "Australian spelling: labour."
+       "watch": "Australian spelling: labour.",
+       "c": "verb-noun"
       },
       {
        "w": "integrate into",
@@ -5418,7 +5861,8 @@
        "m": "become part of a new community",
        "ex": "Learning the language helps migrants [[{integrate} into]] a new society.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       }
      ]
     },
@@ -5431,7 +5875,8 @@
        "m": "keep old customs alive",
        "ex": "Festivals help communities [[preserve {traditions}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "promote bilingualism",
@@ -5439,7 +5884,8 @@
        "m": "encourage people to speak two languages",
        "ex": "Schools can [[promote {bilingualism}]] by teaching local languages.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "fair trade",
@@ -5447,7 +5893,8 @@
        "m": "trade that pays producers a fair price",
        "ex": "[[Fair {trade}]] products protect farmers in poorer countries.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "language support",
@@ -5455,7 +5902,8 @@
        "m": "help with learning a new language",
        "ex": "Free [[language {support}]] helps newcomers find work.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "skilled migration",
@@ -5463,7 +5911,8 @@
        "m": "people with useful skills moving to a country",
        "ex": "[[Skilled {migration}]] helps fill gaps in the workforce.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "cultural exchange",
@@ -5471,7 +5920,8 @@
        "m": "sharing ideas and customs between countries",
        "ex": "Student programs [[promote cultural {exchange}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -5484,7 +5934,8 @@
        "m": "learn about new things and ideas",
        "ex": "Living abroad can [[broaden your {horizons}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a double-edged sword",
@@ -5492,7 +5943,8 @@
        "m": "something with both good and bad effects",
        "ex": "Globalisation is [[a {double-edged} sword]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "enrich society",
@@ -5500,7 +5952,8 @@
        "m": "make something richer and better",
        "ex": "Migrants [[{enrich} society]] with new food, music and ideas.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "open up opportunities",
@@ -5508,7 +5961,8 @@
        "m": "create new chances",
        "ex": "Speaking English can [[open up new {opportunities}]] for students.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "at the expense of",
@@ -5516,7 +5970,8 @@
        "m": "causing harm to something else",
        "ex": "Growth should not come [[at the {expense} of]] local cultures.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "on balance",
@@ -5524,7 +5979,8 @@
        "m": "after thinking about both sides",
        "ex": "[[On {balance}]], I believe globalisation has been positive.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }
@@ -5618,7 +6074,8 @@
        "m": "money and possessions",
        "ex": "Material [[{wealth} alone]] does not bring happiness.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a sense of fulfilment",
@@ -5626,7 +6083,8 @@
        "m": "feeling satisfied with your life",
        "ex": "Volunteering gives many people [[a sense of {fulfilment}]].",
        "lvl": "C1",
-       "watch": "Australian spelling: fulfilment."
+       "watch": "Australian spelling: fulfilment.",
+       "c": "noun-noun"
       },
       {
        "w": "social status",
@@ -5634,7 +6092,8 @@
        "m": "your position in society",
        "ex": "Some people buy luxury goods to show their [[social {status}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "gender equality",
@@ -5642,7 +6101,8 @@
        "m": "women and men having the same rights",
        "ex": "[[Gender {equality}]] at work has improved, but gaps remain.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the gap between rich and poor",
@@ -5650,7 +6110,8 @@
        "m": "the difference between rich and poor people",
        "ex": "[[The gap between rich and {poor}]] is growing in many countries.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "equal opportunities",
@@ -5658,7 +6119,8 @@
        "m": "the same chances for everyone",
        "ex": "Everyone should have [[equal {opportunities}]] in education.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       }
      ]
     },
@@ -5671,7 +6133,8 @@
        "m": "big differences in what people earn",
        "ex": "[[Income {inequality}]] can cause social tension.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "the gender pay gap",
@@ -5679,7 +6142,8 @@
        "m": "women earning less than men on average",
        "ex": "[[The gender pay {gap}]] in Australia is still around 20 per cent.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       },
       {
        "w": "live in poverty",
@@ -5687,7 +6151,8 @@
        "m": "not have enough money for basic needs",
        "ex": "Millions of children still [[live in {poverty}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "social exclusion",
@@ -5695,7 +6160,8 @@
        "m": "being shut out of normal society",
        "ex": "Unemployment can lead to [[social {exclusion}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a disadvantaged background",
@@ -5703,15 +6169,17 @@
        "m": "a family with little money or support",
        "ex": "Students from [[a disadvantaged {background}]] often need extra help.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
-       "w": "consumerism",
+       "w": "the rise of consumerism",
        "p": "the rise of consumerism",
        "m": "buying too many things you do not need",
-       "ex": "[[{Consumerism} encourages]] people to buy more than they need.",
+       "ex": "[[The rise of {consumerism}]] encourages people to buy more than they need.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -5724,7 +6192,8 @@
        "m": "make the difference smaller",
        "ex": "Better schools can help [[close the {gap}]] between rich and poor.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "a progressive tax system",
@@ -5732,7 +6201,8 @@
        "m": "higher tax rates for people who earn more",
        "ex": "[[A progressive tax {system}]] can reduce inequality.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "a minimum wage",
@@ -5740,7 +6210,8 @@
        "m": "the lowest pay allowed by law",
        "ex": "Raising [[the minimum {wage}]] helps low-paid workers.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "social mobility",
@@ -5748,7 +6219,8 @@
        "m": "the chance to move to a better position in society",
        "ex": "Free university education can improve [[social {mobility}]].",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "give back to the community",
@@ -5756,7 +6228,8 @@
        "m": "help other people after you have succeeded",
        "ex": "Successful people should [[give back to the {community}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "prep"
       },
       {
        "w": "work-life balance",
@@ -5764,7 +6237,8 @@
        "m": "time for work and for personal life",
        "ex": "A good [[{work-life} balance]] is essential for happiness.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "noun-noun"
       }
      ]
     },
@@ -5777,7 +6251,8 @@
        "m": "judge how successful someone is",
        "ex": "We should not [[measure {success}]] only by income.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "verb-noun"
       },
       {
        "w": "determination and hard work",
@@ -5785,7 +6260,8 @@
        "m": "effort and not giving up",
        "ex": "She succeeded [[through determination and hard {work}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "a fairer society",
@@ -5793,7 +6269,8 @@
        "m": "a society where people are treated more equally",
        "ex": "Good education is the key to [[a {fairer} society]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "basic needs",
@@ -5801,7 +6278,8 @@
        "m": "food, shelter and health care",
        "ex": "Money matters most when it pays for [[basic {needs}]].",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "adj-noun"
       },
       {
        "w": "to a large extent",
@@ -5809,7 +6287,8 @@
        "m": "mostly / partly",
        "ex": "[[To a large {extent}]], success depends on opportunity.",
        "lvl": "B2",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       },
       {
        "w": "it could be argued that",
@@ -5817,7 +6296,8 @@
        "m": "some people might say that",
        "ex": "[[It could be {argued} that]] luck matters more than effort.",
        "lvl": "C1",
-       "watch": ""
+       "watch": "",
+       "c": "phrase"
       }
      ]
     }

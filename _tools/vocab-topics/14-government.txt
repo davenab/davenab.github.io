@@ -15,11 +15,11 @@ public services | essential public services | services such as hospitals, school
 taxpayers' money | spend / waste taxpayers' money | money collected from people who pay tax | Voters expect [[{taxpayers'} money]] to be spent wisely. | B2 | The apostrophe goes after the s: taxpayers'.
 invest in infrastructure | invest in infrastructure such as + noun | spend money on roads, railways, water and power systems | The government plans to [[invest in {infrastructure}]] in growing suburbs. | C1 |
 the national budget | balance / cut the national budget | the government's plan for income and spending | Defence takes a large share of [[the national {budget}]]. | B2 |
-priorities | set spending priorities | decisions about what is most important | Governments must [[set clear {priorities}]] when money is limited. | B2 |
+set clear priorities | set spending priorities | decisions about what is most important | Governments must [[set clear {priorities}]] when money is limited. | B2 |
 
 # Problems and effects
 a budget deficit | run a budget deficit | spending more than the government earns | Years of tax cuts left the country with [[a large budget {deficit}]]. | C1 |
-underfunded | chronically underfunded | not given enough money | Many rural hospitals are [[chronically {underfunded}]]. | C1 |
+chronically underfunded | chronically underfunded | not given enough money | Many rural hospitals are [[chronically {underfunded}]]. | C1 |
 a heavy tax burden | place a heavy tax burden on + noun | high taxes that are hard to pay | Higher income tax would place [[a heavy tax {burden}]] on middle-income families. | C1 |
 cut red tape | cut red tape for + noun | reduce slow official rules and paperwork | Small businesses want governments to [[cut red {tape}]]. | C1 |
 mismanagement of funds | the mismanagement of public funds | spending money badly | Audits sometimes reveal the [[{mismanagement} of funds]]. | C1 |
@@ -39,7 +39,7 @@ a good use of public money | a good / poor use of public money | a sensible way 
 benefit society as a whole | benefit society as a whole | be good for everyone, not only some people | Education and research [[benefit society as a {whole}]]. | B2 |
 value for money | provide value for money | good quality compared with the cost | Taxpayers want projects that offer [[value for {money}]]. | B2 |
 it is the government's responsibility to | it is the government's responsibility to + verb | the government has a duty to | [[It is the government's {responsibility} to]] provide clean water. | B2 |
-essential | essential services / it is essential that | absolutely necessary | Police and fire services are [[{essential} services]]. | B2 |
+essential services | essential services / it is essential that | absolutely necessary | Police and fire services are [[{essential} services]]. | B2 |
 
 UP: The government doesn't give hospitals enough money. => Many public hospitals are chronically underfunded and struggle to cope with demand.
 UP: People should pay for the things they use. => A user-pays system ensures that people who use a service contribute to its cost.

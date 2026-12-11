@@ -18,8 +18,8 @@ law enforcement | law enforcement agencies | the police and others who make peop
 the justice system | the criminal justice system | courts, police and prisons together | [[The justice {system}]] must treat everyone equally. | B2 |
 
 # Problems and effects
-reoffend | be likely to reoffend | commit another crime after being punished | Many prisoners [[{reoffend} within]] two years of release. | C1 |
-a deterrent | act as a deterrent to + noun | something that stops people from doing something | Long sentences do not always [[act as a {deterrent}]]. | C1 |
+be likely to reoffend | be likely to reoffend | commit another crime after being punished | Many prisoners are [[likely to {reoffend}]] within two years of release. | C1 |
+act as a deterrent | act as a deterrent to + noun | something that stops people from doing something | Long sentences do not always [[act as a {deterrent}]]. | C1 |
 social deprivation | poverty and social deprivation | lacking money, education and opportunities | Crime is often linked to [[social {deprivation}]]. | C1 |
 peer pressure | give in to peer pressure | influence from friends of the same age | Many teenagers commit crimes because of [[{peer} pressure]]. | B2 |
 overcrowded prisons | overcrowded prisons / jails | prisons with too many inmates | [[{Overcrowded} prisons]] make rehabilitation almost impossible. | B2 |
@@ -46,7 +46,7 @@ UP: Prisoners often do crimes again when they get out. => Many prisoners reoffen
 UP: Young criminals should help the community instead of going to prison. => Young offenders could do community service rather than serve a prison sentence.
 
 MQ: Some people think the best way to reduce crime is to give longer prison sentences. Others think there are better ways. Discuss both views and give your own opinion.
-MODEL: Supporters of longer sentences argue that they [[act as a deterrent]] and keep dangerous people off the streets. However, [[there is little evidence that]] harsh sentences reduce crime, and many prisoners [[reoffend]] soon after release because a [[criminal record]] makes it hard to find work. In my view, governments should [[tackle the root causes]] of crime, such as [[social deprivation]] and drug use, and invest in programs that [[rehabilitate offenders]]. This approach is not only more humane but also cheaper [[in the long term]].
+MODEL: Supporters of longer sentences argue that they [[act as a deterrent]] and keep dangerous people off the streets. However, [[there is little evidence that]] harsh sentences reduce crime, and many prisoners [[reoffend=be likely to reoffend]] soon after release because a [[criminal record]] makes it hard to find work. In my view, governments should [[tackle the root causes]] of crime, such as [[social deprivation]] and drug use, and invest in programs that [[rehabilitate offenders]]. This approach is not only more humane but also cheaper [[in the long term]].
 
 IDEA+: Long sentences protect the public from violent criminals.
 IDEA+: Strict punishments show that society takes crime seriously.
