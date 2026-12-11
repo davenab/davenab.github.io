@@ -108,6 +108,7 @@ h1[tabindex]:focus,h2[tabindex]:focus{outline:none}
 .btn.quiet{border-color:var(--border-strong);color:var(--text)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.full{width:100%}
+.btn.full+.btn.full{margin-top:8px}
 .linkbtn{background:none;border:0;padding:0 2px;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:var(--tap)}
 
 /* stage chooser */

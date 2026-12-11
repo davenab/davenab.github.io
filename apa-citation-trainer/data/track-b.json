@@ -211,8 +211,8 @@
           "tiles": null,
           "options": [
             "I cite Castillo (2017) directly. I do not need to mention Okafor.",
-            "I must cite (Okafor, as cited in Castillo, 2017).",
-            "I must cite both Okafor and Castillo."
+            "I must cite Okafor too: (Okafor, as cited in Castillo, 2017).",
+            "I must cite both Okafor and Castillo, because Castillo mentions Okafor."
           ],
           "acceptedAnswers": [
             "I cite Castillo (2017) directly. I do not need to mention Okafor."
@@ -1068,8 +1068,8 @@
           "tiles": null,
           "options": [
             "Both Kowalski (2012) and Moretti (2020)",
-            "Only Moretti (2020)",
-            "Only Kowalski (2012)"
+            "Only Moretti (2020), because it is the newer source",
+            "Only Kowalski (2012), because it was published first"
           ],
           "acceptedAnswers": [
             "Both Kowalski (2012) and Moretti (2020)"
@@ -1137,8 +1137,8 @@
           "tiles": null,
           "options": [
             "It tells readers exactly which sources you used, so they can find them.",
-            "Older sources are less important, so they are left out.",
-            "APA does not allow two references for one idea."
+            "Older sources are less important, so APA leaves them out of the list.",
+            "APA does not allow two references in the list for one idea."
           ],
           "acceptedAnswers": [
             "It tells readers exactly which sources you used, so they can find them."
@@ -1191,8 +1191,8 @@
           "tiles": null,
           "options": [
             "Use a secondary citation: (Brennan, 1985, as cited in Osei, 2021).",
-            "Cite Brennan (1985) directly, as if you had read it.",
-            "Cite only Osei (2021) and do not mention Brennan."
+            "Cite Brennan (1985) directly, as if you had read the report yourself.",
+            "Cite only Osei (2021) and do not mention Brennan in your essay."
           ],
           "acceptedAnswers": [
             "Use a secondary citation: (Brennan, 1985, as cited in Osei, 2021)."
@@ -1239,8 +1239,8 @@
           "tiles": null,
           "options": [
             "Find and read Delgado's study. If you cannot get it, use “as cited in Kaur et al., 2023”.",
-            "Cite (Delgado, 2016) directly. The summary is enough.",
-            "Cite (Delgado, 2016; Kaur et al., 2023)."
+            "Cite (Delgado, 2016) directly, because the summary gives you enough detail.",
+            "Cite both sources together as (Delgado, 2016; Kaur et al., 2023) in your essay."
           ],
           "acceptedAnswers": [
             "Find and read Delgado's study. If you cannot get it, use “as cited in Kaur et al., 2023”."

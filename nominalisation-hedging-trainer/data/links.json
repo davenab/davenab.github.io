@@ -1,9 +1,20 @@
 {
   "_help": "Study links shown on the Progress page. Add one or two free, reputable pages per track, like this: {\"title\": \"Being cautious (Academic Phrasebank, University of Manchester)\", \"url\": \"https://...\"}. Open each link in your browser to check it works before you add it. A track with an empty list shows no links.",
-  "nominalisation": [],
-  "hedging": [],
-  "_notCheckedYet": [
-    "UniLearning, University of Wollongong: nominalisation page. Could not be checked: the site was blocked from the build environment.",
-    "https://www.phrasebank.manchester.ac.uk/being-cautious/ (Academic Phrasebank, Being cautious). Could not be checked: the site was blocked from the build environment."
-  ]
+  "nominalisation": [
+    {
+      "title": "How to use nominalisation to improve your academic writing (University of Melbourne)",
+      "url": "https://students.unimelb.edu.au/academic-skills/resources/language-development/vocabulary-and-grammar/nominalisation"
+    }
+  ],
+  "hedging": [
+    {
+      "title": "Being cautious (Academic Phrasebank, University of Manchester)",
+      "url": "https://www.phrasebank.manchester.ac.uk/using-cautious-language/"
+    },
+    {
+      "title": "How to avoid over-generalisations (Monash University)",
+      "url": "https://www.monash.edu/student-academic-success/improve-your-academic-english/strategies-for-writing-academic-english/express-uncertainty-in-writing/how-to-avoid-over-generalisations"
+    }
+  ],
+  "_checked": "All links opened and checked on 11 Dec 2026."
 }
