@@ -16,7 +16,7 @@ import ai_prompts as AP   # sample AI prompts (page /ai-prompts/ and the home st
 import blog as BL         # blog engine: Markdown posts in _tools/blog/posts/ -> /blog/ (see _tools/blog.py)
 PROMPTS_V = hashlib.md5(open("assets/prompts.js","rb").read()).hexdigest()[:8]
 PROMPTS_JS = f'\n<script src="{{P}}assets/prompts.js?v={PROMPTS_V}"></script>'
-PROMPT_INTERVAL_MS = 3000   # the home prompt strip moves to the next pair every 3 s (0 = never auto-rotate)
+PROMPT_INTERVAL_MS = 0   # 0 = the home prompt strip never auto-rotates (Dave asked to remove its play/pause button, Dec 2026; set e.g. 3000 to rotate again and add the button back)
 PROMPT_STRIP = True   # False = hide the two-prompt strip under the home hero (the /ai-prompts/ page stays)
 ASSET_V = hashlib.md5((open("assets/style.css","rb").read()+open("assets/app.js","rb").read())).hexdigest()[:8]  # cache-busting
 # Cloudflare Web Analytics (cookieless page views; the token is public by design). Set "" to turn off.
@@ -481,7 +481,7 @@ def prompt_strip(L):
   <div class="ps-head"><div><span class="eyebrow reveal">Free AI prompts</span><h2 id="ps-h" class="reveal">Copy a prompt. Paste it into any AI tool.</h2></div><a class="link reveal" href="{L('ai-prompts/')}">All {len(AP.PROMPTS)} prompts {ARR}</a></div>
   <div class="pstrip" data-pstrip data-interval="{PROMPT_INTERVAL_MS}">
     <div class="pstrip-track" tabindex="0" role="region" aria-label="Sample AI prompts. Scroll sideways for more.">{cards}</div>
-    <div class="pctl"><button type="button" class="pbtn" data-pprev aria-label="Previous prompts">{I['left']}</button><div class="pdots" role="group" aria-label="Choose a page of prompts"></div><button type="button" class="pbtn" data-pnext aria-label="Next prompts">{I['right']}</button><button type="button" class="pbtn ppause" data-ppause aria-label="Pause automatic rotation" title="Pause automatic rotation"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button></div>
+    <div class="pctl"><button type="button" class="pbtn" data-pprev aria-label="Previous prompts">{I['left']}</button><div class="pdots" role="group" aria-label="Choose a page of prompts"></div><button type="button" class="pbtn" data-pnext aria-label="Next prompts">{I['right']}</button></div>
   </div>
   <p class="ps-note">Replace the highlighted [brackets] with your own text. These prompts ask AI for feedback, not finished work.</p>
 </div></section>
@@ -499,6 +499,7 @@ def home(L):
   <div>
     <span class="eyebrow fade-up" style="--d:.05s">AI learning tools · Resources · IELTS</span>
     <h1 class="rise" style="margin-top:22px">{words("Learn smarter. Teach better. |Think deeper.|")}</h1>
+    <p class="motto fade-up" style="--d:.6s">Don’t train AI. <em>Use AI to train you.</em></p>
     <p class="lead fade-up" style="--d:.7s">Free AI practice apps, ready-made EAP resources and IELTS coaching, built by a CELTA and DELTA qualified teacher and experienced speaking examiner with 15+ years in Australian higher education.</p>
     <div class="cta fade-up" style="--d:.85s">{f'<a class="btn primary" href="#coach">Try the Feedback Coach {ARR}</a><a class="btn" href="#ai">Free apps</a>' if COACH_BAND else f'<a class="btn primary" href="#ai">Try the free apps {ARR}</a>'}<a class="btn" href="{L('book/?service=ielts-live')}">Book IELTS coaching</a></div>
   </div>
