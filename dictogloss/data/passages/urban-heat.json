@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "Cities are often warmer than the countryside around them: an urban heat island.",
-      "type": "main"
+      "type": "main",
+      "label": "the urban heat island"
     },
     {
       "text": "Roads and buildings with dark surfaces absorb heat during the day.",
-      "type": "main"
+      "type": "main",
+      "label": "dark surfaces in the day"
     },
     {
       "text": "They release the heat at night, so the city stays warm.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what happens at night"
     },
     {
       "text": "Cities have fewer plants, which normally cool the air.",
-      "type": "detail"
+      "type": "detail",
+      "label": "plants in cities"
     },
     {
       "text": "Some cities paint roofs a light colour to reflect sunlight.",
-      "type": "detail"
+      "type": "detail",
+      "label": "roofs"
     },
     {
       "text": "Cities are adding parks to give shade.",
-      "type": "detail"
+      "type": "detail",
+      "label": "parks"
     }
   ],
   "audioFile": ""

@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "Many cities are planting more street trees.",
-      "type": "main"
+      "type": "main",
+      "label": "what cities are doing"
     },
     {
       "text": "Trees give shade, so nearby buildings and streets stay cooler.",
-      "type": "main"
+      "type": "main",
+      "label": "the effect of shade"
     },
     {
       "text": "As a result, people may use less air conditioning in summer.",
-      "type": "detail"
+      "type": "detail",
+      "label": "a result in summer"
     },
     {
       "text": "Trees absorb rainwater, which reduces flooding.",
-      "type": "main"
+      "type": "main",
+      "label": "rainwater"
     },
     {
       "text": "Street trees need care and planning.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what trees need"
     },
     {
       "text": "Some types are avoided because they grow too big or damage footpaths.",
-      "type": "detail"
+      "type": "detail",
+      "label": "types that are avoided"
     }
   ],
   "audioFile": ""

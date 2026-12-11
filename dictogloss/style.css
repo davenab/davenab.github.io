@@ -135,8 +135,9 @@ details.notes-peek summary{cursor:pointer;font-weight:600;min-height:var(--tap);
 .st.kept{color:var(--ok)} .st.partly{color:var(--part)} .st.missing,.st.changed{color:var(--bad)}
 .fb-item.kept{background:var(--ok-bg)} .fb-item.partly{background:var(--part-bg)} .fb-item.missing,.fb-item.changed{background:var(--bad-bg)}
 .fb-item p{margin:.3em 0 0}
-.disagree{margin-top:8px}
-.disagree[aria-pressed="true"]{border-style:dashed}
+.disagree{margin-top:6px;padding:4px 0;background:none;border:0;color:var(--muted,#667);font:inherit;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.disagree:hover{color:inherit}
+.disagree[aria-pressed="true"]{text-decoration:none;font-style:italic}
 .mytext{white-space:pre-wrap;background:var(--surface-2);padding:12px 14px;border-radius:var(--radius-sm);line-height:1.9}
 .mytext mark{background:var(--mark);color:inherit;text-decoration:underline 2px;text-underline-offset:4px;padding:0 2px;border-radius:3px}
 .gp{display:flex;flex-direction:column;gap:6px}
@@ -178,3 +179,5 @@ table.hist th,table.hist td{text-align:left;padding:8px 6px;border-bottom:1px so
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.top,.foot,.actions,.dn-appbar,.dn-next,.noprint{display:none!important}.card{box-shadow:none;border-color:#999}body{background:#fff;color:#000}}
+
+.lvhead{font-size:1rem;margin:22px 0 10px;color:var(--muted)}

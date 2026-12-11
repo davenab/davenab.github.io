@@ -25,7 +25,7 @@
     VT: ["Present perfect or past simple? (Grammar Hub)", "../grammar-hub/#/u/present-perfect-past-simple"],
     VF: ["The passive voice (Grammar Hub)", "../grammar-hub/#/u/passive-voice"],
     SVA: GSC, Art: GSC, Prep: GSC, WO: GSC, P: GSC, "^": GSC, X: GSC,
-    Pl: ["Much, many, a few, a little (Grammar Hub)", "../grammar-hub/#/u/much-many"],
+    Pl: ["Research, evidence, information: uncountable nouns (Grammar Hub)", "../grammar-hub/#/u/nouns-countable"],
     WF: ["Nominalisation and Hedging Trainer", "../nominalisation-hedging-trainer/"],
     WC: ["Vocabulary Hub", "../vocabulary-hub/"],
     SS: ["Relative clauses (Grammar Hub)", "../grammar-hub/#/u/relative-clauses"]
@@ -185,12 +185,14 @@
       var p0 = INDEX.filter(function (x) { return x.id === D.id; })[0];
       h += '<div class="card"><p style="margin:0 0 8px"><b>You have a session in progress:</b> ' + esc(p0 ? p0.title : D.id) + " · " + STAGE_NAMES[D.stage] + '</p><div class="row"><a class="btn primary" href="#/s">Continue</a><button class="btn" type="button" id="discard">Start again</button></div></div>';
     }
-    h += '<h2>Choose a passage</h2><div class="plist">' + INDEX.map(function (p) {
+    var LV = { B1: "B1 · shorter passages, about 60 words", B2: "B2 · about 90 words", C1: "C1 · longer passages, about 130 words" };
+    var levels = []; INDEX.forEach(function (p) { if (levels.indexOf(p.level) < 0) levels.push(p.level); });
+    h += '<h2>Choose a passage</h2>' + levels.map(function (lv) { return '<h3 class="lvhead">' + esc(LV[lv] || lv) + '</h3><div class="plist">' + INDEX.filter(function (p) { return p.level === lv; }).map(function (p) {
       return '<article class="card pcard"><h3>' + esc(p.title) + "</h3>" +
         '<p class="meta">' + esc(p.topic) + " · about " + p.words + " words · " + esc(p.level) + (p.verified ? "" : ' · <span class="draft">Draft content</span>') + "</p>" +
         "<p class=\"small\" style=\"margin:0\"><b>Listen for:</b> " + p.targetGrammar.map(esc).join(", ") + "</p>" +
         '<button class="btn primary" type="button" data-start="' + esc(p.id) + '">Start<span class="sr">: ' + esc(p.title) + "</span></button></article>";
-    }).join("") + "</div></div>";
+    }).join("") + "</div>"; }).join("") + "</div>";
     app.innerHTML = h;
     $$("[data-start]").forEach(function (b) { b.addEventListener("click", function () { startSession(b.dataset.start); }); });
     on("#discard", "click", function () { D = null; saveDraft(); viewHome(); });
@@ -256,8 +258,8 @@
     function paint(err) {
       var playing = Player.isPlaying(), paused = Player.isPaused();
       if (D.heard >= n && !playing && !paused) { playBtn.textContent = "Listen " + n + " finished"; playBtn.disabled = true; $("#ls").textContent = "✓ Listen " + n + " finished."; $("#next").disabled = false; }
-      else if (playing) { playBtn.textContent = "⏸ Pause"; playBtn.disabled = false; $("#ls").textContent = "▶ Playing listen " + n + "…"; }
-      else if (paused) { playBtn.textContent = "▶ Continue"; playBtn.disabled = false; $("#ls").textContent = "⏸ Paused."; }
+      else if (playing) { playBtn.textContent = "❚❚ Pause"; playBtn.disabled = false; $("#ls").textContent = "▶ Playing listen " + n + "…"; }
+      else if (paused) { playBtn.textContent = "▶ Continue"; playBtn.disabled = false; $("#ls").textContent = "❚❚ Paused."; }
       else { playBtn.textContent = "▶ Play listen " + n; playBtn.disabled = false; $("#ls").textContent = "Press play when you are ready."; }
       if (err === "error") $("#audioMsg").textContent = "The audio couldn’t play on this device. Try another browser, or ask your teacher for the recording.";
       if (err === "blocked") $("#audioMsg").textContent = "Your browser blocked the sound. Tap Play again.";
@@ -337,7 +339,7 @@
     var h = '<p class="ai-label">AI feedback. It can be wrong or miss things.</p>';
     h += "<h2>Key ideas</h2><ul class=\"fb-list\">" + fb.ideas.map(function (x, i) {
       var k = p.keyIdeas[i], dkey = round + "-i" + i;
-      return '<li class="fb-item ' + x.status + '"><span class="st ' + x.status + '">' + SYM[x.status][0] + " " + SYM[x.status][1] + "</span> · Idea " + (i + 1) + " (" + (k.type === "main" ? "main idea" : "detail") + ")" +
+      return '<li class="fb-item ' + x.status + '"><span class="st ' + x.status + '">' + SYM[x.status][0] + " " + SYM[x.status][1] + "</span> · <b>Idea " + (i + 1) + (k.label ? ": " + esc(k.label) : "") + "</b> <span class=\"small muted\">(" + (k.type === "main" ? "main idea" : "detail") + ")</span>" +
         (x.hint ? "<p>" + esc(x.hint) + "</p>" : "") + disagreeBtn(dkey) + "</li>";
     }).join("") + "</ul>";
     if (fb.grammar.length) {
@@ -356,7 +358,7 @@
   }
   function disagreeBtn(dkey) {
     var done = S.disagree.some(function (d) { return d.key === D.id + ":" + D.started + ":" + dkey; });
-    return '<div><button class="btn sm disagree" type="button" data-dis="' + dkey + '" aria-pressed="' + done + '">' + (done ? "✓ Noted: I don’t agree" : "I don’t agree") + "</button></div>";
+    return '<div><button class="disagree" type="button" data-dis="' + dkey + '" aria-pressed="' + done + '">' + (done ? "✓ Noted: you don’t agree" : "I don’t agree") + "</button></div>";
   }
   function bindFb(p, fb, text, round, rerender) {
     $$("[data-gp]").forEach(function (b) {
@@ -525,13 +527,13 @@
     var tb = $("#third");
     tb.addEventListener("click", function () {
       if (Player.isPlaying()) { Player.pause(); tb.textContent = "▶ Continue"; return; }
-      if (Player.isPaused()) { Player.resume(); tb.textContent = "⏸ Pause"; return; }
+      if (Player.isPaused()) { Player.resume(); tb.textContent = "❚❚ Pause"; return; }
       Player.unlock(p);
       Player.check(p, function (ok) {
         if (!ok) { $("#tl").textContent = "No English voice on this device."; return; }
         D.third = true; saveDraft();
         Player.start(p, { rate: D.rate, onChange: function () {}, onEnd: function () { tb.textContent = "▶ Play the third listen again"; $("#tl").textContent = "✓ Finished."; } });
-        tb.textContent = "⏸ Pause"; $("#tl").textContent = "Playing…";
+        tb.textContent = "❚❚ Pause"; $("#tl").textContent = "Playing…";
       });
     });
     on("#next", "click", function () { go("reflect"); });

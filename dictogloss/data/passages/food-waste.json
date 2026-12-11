@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "A lot of food is wasted before it is eaten.",
-      "type": "main"
+      "type": "main",
+      "label": "how much food is wasted"
     },
     {
       "text": "Some food is lost on farms, for example because of bad weather.",
-      "type": "detail"
+      "type": "detail",
+      "label": "losses on farms"
     },
     {
       "text": "Food can go bad during transport or storage in the supply chain.",
-      "type": "detail"
+      "type": "detail",
+      "label": "problems in transport and storage"
     },
     {
       "text": "Shops throw away food that doesn't look perfect.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what shops throw away"
     },
     {
       "text": "A lot of waste happens at home: people buy too much or forget food.",
-      "type": "main"
+      "type": "main",
+      "label": "waste at home"
     },
     {
       "text": "Inedible food can be composted instead of going to landfill.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what to do with inedible food"
     }
   ],
   "audioFile": ""

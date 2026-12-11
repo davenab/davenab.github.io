@@ -1,0 +1,59 @@
+{
+  "id": "online-shopping",
+  "title": "How shopping has changed",
+  "topic": "Business",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "in person",
+      "definition": "by going there yourself"
+    },
+    {
+      "term": "compare",
+      "definition": "to look at how things are the same or different"
+    },
+    {
+      "term": "packaging",
+      "definition": "the boxes and plastic around a product"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Present perfect and past simple"
+    ],
+    "codes": [
+      "ppps"
+    ],
+    "listenFor": "Listen for have/has + past participle (has changed) and for finished past times (in the past, ten years ago)."
+  },
+  "text": "Shopping has changed a lot in the last twenty years. In the past, most people went to shops in person. Now, many people buy clothes, books and even food online. Online shopping has made life easier, because you can compare prices quickly. But some small shops have closed, and all the parcels have created more packaging waste.",
+  "keyIdeas": [
+    {
+      "text": "Shopping has changed a lot in the last twenty years.",
+      "type": "main",
+      "label": "how much shopping has changed"
+    },
+    {
+      "text": "In the past, most people went to shops in person.",
+      "type": "detail",
+      "label": "shopping in the past"
+    },
+    {
+      "text": "Now many people buy clothes, books and food online.",
+      "type": "detail",
+      "label": "what people buy online"
+    },
+    {
+      "text": "Online shopping is easier because you can compare prices quickly.",
+      "type": "main",
+      "label": "why it is easier"
+    },
+    {
+      "text": "Some small shops have closed, and there is more packaging waste.",
+      "type": "main",
+      "label": "the problems"
+    }
+  ],
+  "audioFile": ""
+}

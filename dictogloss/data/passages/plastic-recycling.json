@@ -31,27 +31,33 @@
   "keyIdeas": [
     {
       "text": "Recycling plastic is a process with several steps.",
-      "type": "main"
+      "type": "main",
+      "label": "recycling as a process"
     },
     {
       "text": "Plastic is collected and taken to a sorting centre.",
-      "type": "detail"
+      "type": "detail",
+      "label": "the first step"
     },
     {
       "text": "It is separated from other materials, and plastic types are sorted.",
-      "type": "detail"
+      "type": "detail",
+      "label": "sorting"
     },
     {
       "text": "It is washed to remove labels and food.",
-      "type": "detail"
+      "type": "detail",
+      "label": "cleaning"
     },
     {
       "text": "It is cut, melted into pellets and used to make new products.",
-      "type": "main"
+      "type": "main",
+      "label": "what happens next"
     },
     {
       "text": "Not all plastic can be recycled; dirty plastic often goes to landfill.",
-      "type": "main"
+      "type": "main",
+      "label": "plastic that can't be recycled"
     }
   ],
   "audioFile": ""

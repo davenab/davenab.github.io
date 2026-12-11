@@ -1,0 +1,59 @@
+{
+  "id": "libraries-today",
+  "title": "What libraries offer today",
+  "topic": "Study skills",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "borrow",
+      "definition": "to take something and give it back later"
+    },
+    {
+      "term": "workshop",
+      "definition": "a short class where people practise a skill"
+    },
+    {
+      "term": "online",
+      "definition": "on the internet"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Passive voice"
+    ],
+    "codes": [
+      "passive"
+    ],
+    "listenFor": "Listen for passive verbs: is/are/was/were + past participle (for example, is collected)."
+  },
+  "text": "Libraries are not only places for books. Today, many libraries are used as quiet places to study. Students can borrow laptops, print documents and use free internet. Workshops are often run on topics like writing and research skills. Many books and articles can also be read online, so students can use the library from home.",
+  "keyIdeas": [
+    {
+      "text": "Libraries are not only places for books.",
+      "type": "main",
+      "label": "what libraries are"
+    },
+    {
+      "text": "Many libraries are used as quiet places to study.",
+      "type": "detail",
+      "label": "studying"
+    },
+    {
+      "text": "Students can borrow laptops, print and use free internet.",
+      "type": "detail",
+      "label": "services for students"
+    },
+    {
+      "text": "Workshops are run on writing and research skills.",
+      "type": "detail",
+      "label": "workshops"
+    },
+    {
+      "text": "Many books and articles can be read online, from home.",
+      "type": "main",
+      "label": "using the library from home"
+    }
+  ],
+  "audioFile": ""
+}

@@ -1,0 +1,71 @@
+{
+  "id": "four-day-week",
+  "title": "The four-day working week",
+  "topic": "Business",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "productivity",
+      "definition": "how much work is done in a period of time"
+    },
+    {
+      "term": "trial",
+      "definition": "a test of a new idea for a limited time"
+    },
+    {
+      "term": "workload",
+      "definition": "the amount of work a person has to do"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Comparatives"
+    ],
+    "codes": [
+      "contrast",
+      "comparatives"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for -er than, more … than, less … than and the most."
+  },
+  "text": "A growing number of companies are experimenting with a four-day working week, in which staff work fewer hours for the same pay. Supporters argue that employees who have more time to rest return to work more focused, so productivity need not fall. Some trials have also reported lower stress and fewer sick days. Critics, however, point out that the model suits some industries far better than others. While an office team may be able to complete its work in four days, hospitals, schools and shops need staff to be present throughout the week. There are also concerns that cramming the same workload into fewer days could make each day longer and more exhausting. The idea is promising, but it is unlikely to work in the same way everywhere.",
+  "keyIdeas": [
+    {
+      "text": "More companies are trying a four-day week with the same pay.",
+      "type": "main",
+      "label": "what companies are trying"
+    },
+    {
+      "text": "Rested staff may be more focused, so productivity may not fall.",
+      "type": "detail",
+      "label": "the supporters' argument"
+    },
+    {
+      "text": "Some trials found less stress and fewer sick days.",
+      "type": "detail",
+      "label": "trial results"
+    },
+    {
+      "text": "The model suits some industries much better than others.",
+      "type": "main",
+      "label": "the critics' main point"
+    },
+    {
+      "text": "Hospitals, schools and shops need staff all week.",
+      "type": "detail",
+      "label": "services that need staff every day"
+    },
+    {
+      "text": "Fitting the same work into fewer days may make days longer and more tiring.",
+      "type": "detail",
+      "label": "workload"
+    },
+    {
+      "text": "The idea is promising but will not work the same way everywhere.",
+      "type": "main",
+      "label": "overall view"
+    }
+  ],
+  "audioFile": ""
+}
