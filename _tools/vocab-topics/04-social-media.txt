@@ -1,0 +1,59 @@
+id: social-media
+title: Social media and communication
+short: Social media
+sub: Online friendships, fake news, privacy and wellbeing
+
+Q agree: Social media has had a mostly negative effect on young people. To what extent do you agree or disagree?
+Q discuss: Some people think social media brings people closer together, while others think it makes people more isolated. Discuss both views and give your own opinion.
+Q problem: False information spreads quickly on social media. What are the causes of this, and how can the problem be solved?
+
+# Describing the issue
+social media platforms | popular social media platforms | websites and apps where people share content | [[Social media {platforms}]] such as Instagram and TikTok have billions of users. | B2 |
+stay in touch with | stay / keep in touch with + someone | continue to communicate with someone | Social media helps migrants [[stay in {touch} with]] relatives overseas. | B1 |
+online interaction | online / face-to-face interaction | communicating with other people | [[Online {interaction}]] cannot fully replace meeting friends in person. | B2 |
+user-generated content | user-generated content | posts, photos and videos made by ordinary users | Most of what appears on social media is [[{user-generated} content]]. | C1 | Use a hyphen: user-generated.
+go viral | a video / post goes viral | spread very quickly to many people online | A single post can [[{go} viral]] within hours. | B2 |
+an online presence | have / build an online presence | being visible and active on the internet | Small businesses need [[an online {presence}]] to attract customers. | C1 |
+
+# Problems and effects
+fake news | spread / share fake news | false stories that look like real news | [[{Fake} news]] can influence how people vote. | B2 |
+be a victim of cyberbullying | be a victim of cyberbullying | be hurt or frightened by someone online | One in five teenagers says they have [[been a {victim} of cyberbullying]]. | B2 | Cyberbullying is one word.
+low self-esteem | suffer from low self-esteem | a poor opinion of yourself | Comparing yourself with edited photos can lead to [[low {self-esteem}]]. | B2 |
+be addicted to | be addicted to + noun / -ing | be unable to stop doing something | Some teenagers are [[{addicted} to]] checking their phones. | B2 | addicted to + -ing: addicted to checking.
+invade people's privacy | invade + someone's privacy | go into a person's private life without permission | Sharing photos without consent can [[{invade} people's privacy]]. | B2 |
+an echo chamber | live in an echo chamber | a space where people only hear opinions like their own | Algorithms can trap users in [[an echo {chamber}]]. | C1 |
+
+# Solutions and arguments
+raise awareness of | raise awareness of + noun | help people know and care about something | Campaigns can [[{raise} awareness of]] online safety. | B2 | raise awareness, not rise awareness.
+fact-check a story | fact-check a story / a claim | check whether information is true | Readers should [[{fact-check} a story]] before sharing it. | C1 |
+tighten regulations | tighten / introduce regulations on + noun | make rules stricter | Governments should [[{tighten} regulations]] on harmful content. | C1 |
+hold companies accountable | hold someone accountable for + noun | make someone take responsibility | Laws should [[hold companies {accountable}]] for the content they promote. | C1 |
+age restrictions | strict age restrictions | rules about how old a user must be | Stricter [[age {restrictions}]] could protect young children. | B2 |
+media literacy | teach media literacy | the ability to judge information in the media | Teaching [[{media} literacy]] helps students recognise false stories. | C1 |
+
+# Judging and giving an opinion
+a sense of community | a strong sense of community | a feeling of belonging to a group | Online groups can give isolated people [[a sense of {community}]]. | B2 |
+a powerful tool | a powerful tool for + noun / -ing | something that is very useful for a purpose | Social media is [[a powerful {tool}]] for organising protests and charity events. | B2 |
+harmful content | harmful content / effects | material that can hurt people, especially children | Platforms must remove [[{harmful} content]] quickly. | B2 |
+superficial relationships | superficial relationships / friendships | relationships that are not deep or close | Hundreds of online friends may only mean [[{superficial} relationships]]. | C1 |
+on balance | on balance | after thinking about all the points | [[On {balance}]], I think the benefits of social media are greater than the risks. | B2 |
+it is hard to deny that | it is hard / difficult to deny that + clause | it is clearly true that | [[It is hard to {deny} that]] social media has changed how we communicate. | C1 |
+
+UP: People share news that is not true on social media. => False stories go viral on social media before anyone has time to fact-check them.
+UP: Teenagers look at perfect photos and feel bad about themselves. => Comparing themselves with edited images can leave teenagers with low self-esteem.
+UP: The government should make better rules for social media companies. => Governments should tighten regulations and hold platforms accountable for harmful content.
+
+MQ: Some people think social media has a mostly negative effect on young people. To what extent do you agree or disagree?
+MODEL: It is true that social media can harm young people. Constant comparison with edited photos can lead to [[low self-esteem]], and some teenagers become [[addicted to]] scrolling late at night. [[Cyberbullying=be a victim of cyberbullying]] is another serious concern, as it follows children home from school. However, these platforms also give isolated teenagers [[a sense of community]] and help them [[stay in touch with]] friends who have moved away. [[On balance]], I believe the problem lies not in social media itself but in the lack of [[age restrictions]] and parental guidance.
+
+IDEA+: Social media lets people share ideas, find support groups and promote small businesses cheaply.
+IDEA+: It can be a powerful tool for raising money and awareness during disasters.
+IDEA-: Fake news spreads faster than corrections, which can damage public health and democracy.
+IDEA-: Algorithms keep users in echo chambers, so opinions become more extreme.
+
+X: Many teenagers are addicted to {check} their phones. => checking | to is a preposition here, so use the -ing form.
+X: Schools should {rise} awareness of online safety. => raise | raise awareness (transitive); rise has no object.
+X: Laws should hold companies {accountability} for harmful posts. => accountable | Use the adjective: hold someone accountable.
+X: Social media helps people stay in touch {to} relatives overseas. => with | We say stay in touch with someone.
+
+EDIT: Many young people {use social media too much|are addicted to social media}, and some suffer from {feeling bad about themselves|low self-esteem}. Another problem is {lies on the internet|fake news}, which can {spread very fast|go viral} in a few hours. In my opinion, schools should teach students to {check if stories are true|fact-check stories} before sharing them.

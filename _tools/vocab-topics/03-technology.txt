@@ -1,0 +1,61 @@
+id: technology
+title: Technology and modern life
+short: Technology
+sub: Automation, screens, artificial intelligence and life online
+star: yes
+unit: cause-effect
+
+Q agree: Technology has made people's lives more complicated rather than easier. To what extent do you agree or disagree?
+Q discuss: Some people think artificial intelligence will create more jobs than it destroys, while others believe it will lead to widespread unemployment. Discuss both views and give your own opinion.
+Q problem: Many people now spend several hours a day looking at screens. What problems does this cause, and what can be done to reduce them?
+
+# Describing the issue
+technological advances | rapid technological advances | new developments in technology | [[{Technological} advances]] have changed the way we work and communicate. | B2 |
+artificial intelligence | artificial intelligence (AI) | computer systems that can do tasks that usually need human thinking | [[Artificial {intelligence}]] can now write text and recognise faces. | B2 | Australian spelling: recognise.
+the automation of | the automation of + noun | using machines to do work that people used to do | [[The {automation} of]] factories has reduced the need for manual workers. | B2 |
+digital devices | digital devices / mobile devices | phones, tablets and computers | Children now use [[{digital} devices]] from a very young age. | B2 |
+screen time | limit / reduce screen time | the time a person spends looking at screens | Doctors recommend that parents limit their children's [[{screen} time]]. | B2 |
+be heavily dependent on | be heavily dependent on + noun | need something very much and find it hard to live without it | Modern economies are [[heavily {dependent} on]] the internet. | B2 | dependent on, not dependent of.
+
+# Problems and effects
+replace human workers | replace + workers / jobs | do work that people used to do | Self-service machines are beginning to [[{replace} human workers]] in supermarkets. | B2 |
+job losses | widespread / large-scale job losses | people losing their jobs | Automation may cause [[{job} losses]] in transport and manufacturing. | B2 |
+a sedentary lifestyle | lead a sedentary lifestyle | a way of living with very little physical activity | Too much screen time encourages [[a {sedentary} lifestyle]]. | C1 |
+erode privacy | erode / threaten privacy | slowly reduce how private people's lives are | Apps that track users' locations can [[{erode} privacy]]. | C1 |
+the digital divide | bridge / widen the digital divide | the gap between people who have technology and people who do not | Elderly and low-income people are on the wrong side of [[the digital {divide}]]. | C1 |
+a short attention span | have a short attention span | be unable to concentrate for long | Constant notifications may give young people [[a short attention {span}]]. | B2 |
+
+# Solutions and arguments
+streamline tasks | streamline + tasks / processes | make work simpler and faster | Software can [[{streamline} tasks]] such as paying bills and booking appointments. | C1 |
+boost productivity | boost / increase productivity | help people or businesses produce more | Video meetings can [[{boost} productivity]] by reducing travel time. | B2 |
+retrain workers | retrain + workers / staff | teach people new skills for a different job | Governments should help companies [[{retrain} workers]] whose jobs are automated. | B2 |
+digital literacy | improve / teach digital literacy | the ability to use technology safely and well | Schools should teach [[{digital} literacy]], including how to spot fake news. | C1 |
+set clear limits | set clear limits on + noun | decide how much is allowed | Parents can [[{set} clear limits]] on how long children spend online. | B2 |
+regulate technology companies | regulate + companies / an industry | control an industry with laws and rules | Governments need to [[{regulate} technology companies]] more strictly. | B2 |
+
+# Judging and giving an opinion
+a double-edged sword | technology is a double-edged sword | something with both good and bad effects | The smartphone is [[a double-edged {sword}]]: it connects us but also distracts us. | C1 |
+make life more convenient | make life more convenient / easier | make daily tasks easier | Online shopping and banking [[make life more {convenient}]]. | B2 |
+at the expense of | at the expense of + noun | causing harm to something else | Some children play online games [[at the {expense} of]] sleep and exercise. | C1 |
+pose a threat to | pose a threat / risk to + noun | be a danger to | Cyber attacks [[{pose} a threat to]] banks and hospitals. | C1 | pose a threat, not make a threat.
+an inevitable consequence | an inevitable consequence of + noun | a result that cannot be avoided | Some job losses are [[an {inevitable} consequence]] of technological progress. | C1 |
+the benefits far outweigh | the benefits far outweigh the costs / risks | the good effects are much bigger than the bad ones | In my opinion, [[the benefits far {outweigh}]] the risks. | B2 |
+
+UP: Machines are taking people's jobs now. => Automation is beginning to replace human workers in sectors such as transport and retail.
+UP: People use their phones too much and they don't move a lot. => Excessive screen time encourages a sedentary lifestyle.
+UP: Technology is good and bad. => Technology is a double-edged sword: it makes life more convenient but can erode privacy.
+
+MQ: Some people believe that technology has made our lives easier, while others think it has made them more complicated. Discuss both views and give your own opinion.
+MODEL: There is no doubt that online banking, shopping and video calls [[make life more convenient]], and software can [[streamline tasks]] that once took hours. However, many people are now [[heavily dependent on]] their phones, and long hours of [[screen time]] can lead to [[a sedentary lifestyle]] and poor sleep. Overall, I believe technology is [[a double-edged sword]], but if people learn to [[set clear limits]] on their use of devices, its benefits are far greater than its costs.
+
+IDEA+: Technology saves time, connects families across distances and gives instant access to information.
+IDEA+: Automation removes many dangerous and repetitive jobs.
+IDEA-: Constant connection can increase stress and make it hard to switch off from work.
+IDEA-: The digital divide leaves older and poorer people behind as services move online.
+
+X: Many young people are dependent {of} their phones. => on | We say dependent on.
+X: Cyber attacks {make} a serious threat to hospitals. => pose | The collocation is pose a threat.
+X: Too much screen time can have a negative {affect} on children's sleep. => effect | effect is the noun; affect is usually the verb.
+X: Schools should teach digital literacy to {avoid} children from believing fake news. => stop | Use stop or prevent someone from doing; avoid has a different pattern.
+
+EDIT: Machines are {taking|replacing} many workers in factories, and this will cause a lot of {people losing jobs|job losses}. In addition, people now {use phones too much|spend too much screen time on their phones} and sit down most of the day, which leads to {a lazy life|a sedentary lifestyle}. Governments should {teach workers new skills|retrain workers} and {control|regulate} technology companies more strictly.

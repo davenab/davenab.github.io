@@ -1,0 +1,59 @@
+id: animals
+title: Animals and conservation
+short: Animals
+sub: Endangered species, zoos, animal testing and wildlife protection
+
+Q agree: Zoos are cruel and should be closed. To what extent do you agree or disagree?
+Q discuss: Some people think it is acceptable to use animals for medical research, while others believe it is wrong. Discuss both views and give your own opinion.
+Q problem: Many species of animals are becoming extinct. What are the causes, and what can be done to protect them?
+
+# Describing the issue
+endangered species | protect endangered species | animals or plants that may soon disappear | The koala is now listed as an [[{endangered} species]] in parts of Australia. | B2 | species is singular and plural.
+become extinct | become / be in danger of becoming extinct | stop existing completely | Without action, many frogs could [[become {extinct}]] this century. | B2 |
+natural habitat | in its natural habitat | the place where an animal normally lives | Animals behave differently in their [[natural {habitat}]] than in cages. | B2 |
+protect biodiversity | protect / preserve biodiversity | keep the variety of plants and animals in an area | National parks help to [[protect {biodiversity}]]. | C1 |
+local wildlife | protect local wildlife | wild animals that live in an area | Roads and fences can harm [[local {wildlife}]]. | B1 | wildlife is uncountable: no s.
+animal welfare | concern for animal welfare | the health and happiness of animals | Strict laws protect [[animal {welfare}]] on farms. | B2 |
+
+# Problems and effects
+habitat loss | habitat loss / destruction | animals losing the places where they live | [[Habitat {loss}]] is the main reason species disappear. | B2 |
+illegal hunting | illegal hunting / poaching | killing animals when the law does not allow it | [[Illegal {hunting}]] has reduced rhino numbers dramatically. | B2 |
+in captivity | keep / breed animals in captivity | kept in a zoo or cage, not free | Some animals become stressed [[in {captivity}]]. | C1 |
+cause unnecessary suffering | cause unnecessary suffering to + noun | make animals feel pain without a good reason | Some experiments [[cause {unnecessary} suffering]] to animals. | C1 |
+invasive species | an invasive species | an animal or plant from elsewhere that harms local wildlife | Cane toads are [[an {invasive} species]] in Australia. | C1 |
+on the brink of | on the brink of extinction | very close to something bad happening | Some species are [[on the {brink} of]] extinction. | C1 |
+
+# Solutions and arguments
+breeding programmes | captive breeding programmes | plans to help rare animals have young | Zoos run [[breeding {programmes}]] for rare species. | C1 | Both programmes and programs are used in Australia.
+conservation efforts | support / step up conservation efforts | work to protect nature | [[{Conservation} efforts]] have saved the humpback whale. | B2 |
+nature reserves | create / expand nature reserves | protected areas where wildlife can live safely | Governments should create more [[nature {reserves}]]. | B2 |
+impose heavy fines | impose heavy fines on + noun | make people pay a lot of money for breaking a law | Courts should [[impose heavy {fines}]] on people who sell protected animals. | C1 |
+alternatives to animal testing | develop alternatives to animal testing | other ways to test medicines and products | Scientists are developing [[{alternatives} to animal testing]], such as computer models. | C1 |
+educate the public | educate the public about + noun | teach people about an issue | Zoos can [[{educate} the public]] about conservation. | B2 |
+
+# Judging and giving an opinion
+a moral obligation | have a moral obligation to + verb | a duty to do what is right | Humans have [[a moral {obligation}]] to protect other species. | C1 |
+morally wrong | it is morally wrong to + verb | not right according to good principles | Many people believe it is [[{morally} wrong]] to test cosmetics on animals. | B2 |
+a necessary evil | a necessary evil | something bad that we have to accept | Some scientists see animal testing as [[a necessary {evil}]]. | C1 |
+strike a fair balance | strike a fair balance between X and Y | find a fair position between two needs | Laws must [[strike a fair {balance}]] between farming and wildlife. | C1 |
+play a vital role | play a vital / key role in + noun / -ing | be very important | Bees [[play a vital {role}]] in growing food. | B2 |
+there is no justification for | there is no justification for + noun / -ing | there is no good reason for | [[There is no {justification} for]] keeping large animals in small cages. | C1 |
+
+UP: Animals are disappearing because people cut down forests. => Habitat loss, mainly caused by deforestation, is pushing many species towards extinction.
+UP: Zoos can help animals that are almost gone. => Zoos run breeding programmes for species on the brink of extinction.
+UP: Testing make-up on animals is bad. => Many people believe it is morally wrong to cause unnecessary suffering to animals for cosmetics.
+
+MQ: Some people think zoos are cruel and should be closed, while others believe they are useful. Discuss both views and give your own opinion.
+MODEL: Critics argue that keeping animals [[in captivity]] is cruel, because even large enclosures cannot replace an animal's [[natural habitat]]. However, modern zoos run [[breeding programmes]] for species [[on the brink of]] extinction and [[educate the public]] about the threats facing wildlife. In my view, zoos still [[play a vital role]] in [[conservation efforts]], but [[there is no justification for]] keeping large, intelligent animals such as elephants in small spaces.
+
+IDEA+: Zoos and breeding programmes have saved some species that were almost extinct.
+IDEA+: Seeing real animals can make children care about conservation.
+IDEA-: Animals in captivity can show signs of stress and boredom.
+IDEA-: Money spent on zoos could protect far more animals in nature reserves.
+
+X: The koala is an endangered {specie}. => species | species is the same in the singular and the plural.
+X: Roads can harm local {wildlifes}. => wildlife | wildlife is uncountable.
+X: Bees play a vital role {for} growing food. => in | We say play a role in something.
+X: Some species are on the brink {to} extinction. => of | We say on the brink of something.
+
+EDIT: Many animals are {nearly gone|on the brink of extinction} because people {destroy the places where they live|cause habitat loss}. Some animals also suffer {in zoos|in captivity}. I believe humans have {to do the right thing|a moral obligation} to protect them, and governments should create more {safe areas|nature reserves}.

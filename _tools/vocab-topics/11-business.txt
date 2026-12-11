@@ -1,0 +1,60 @@
+id: business
+title: Business, money and the economy
+short: Business
+sub: Big companies, small businesses, consumerism, wealth and the gap between rich and poor
+unit: describing-trends
+
+Q agree: Large companies should pay higher taxes than small businesses. To what extent do you agree or disagree?
+Q discuss: Some people think the main aim of a business is to make a profit, while others believe businesses have a responsibility to society. Discuss both views and give your own opinion.
+Q problem: The gap between rich and poor is growing in many countries. What problems does this cause, and what can be done about it?
+
+# Describing the issue
+economic growth | strong / sustainable economic growth | an increase in the amount of goods and services a country produces | Tourism has driven [[{economic} growth]] in many coastal towns. | B2 |
+multinational corporations | large multinational corporations | big companies that operate in many countries | [[{Multinational} corporations]] often pay little tax where they sell. | C1 |
+small and medium-sized businesses | support small and medium-sized businesses | companies with a small number of staff | [[Small and {medium-sized} businesses]] employ most Australian workers. | C1 |
+make a profit | make a profit / a loss | earn more money than you spend | A business must [[{make} a profit]] to survive. | B1 | make a profit, not win a profit.
+consumer spending | a rise / fall in consumer spending | money that ordinary people spend on goods | [[Consumer {spending}]] usually falls when interest rates rise. | B2 |
+the cost of living | the rising cost of living | how much people pay for basic things | The rising [[cost of {living}]] has made rent unaffordable for many. | B2 |
+
+# Problems and effects
+income inequality | growing income inequality | a large difference in what people earn | [[Income {inequality}]] can damage trust in society. | C1 |
+the gap between rich and poor | widen / narrow the gap between rich and poor | the difference in wealth between groups | Tax cuts for the wealthy may [[widen the {gap} between rich and poor]]. | B2 |
+tax avoidance | corporate tax avoidance | using legal tricks to pay less tax | [[Tax {avoidance}]] by large firms reduces money for schools and hospitals. | C1 | Avoidance is legal; evasion is illegal.
+go out of business | go out of business / close down | stop trading because of financial problems | Many local shops [[go out of {business}]] when a shopping centre opens nearby. | B2 |
+a materialistic society | a materialistic / consumer society | a society that values money and possessions too much | Advertising helps to create [[a {materialistic} society]]. | C1 |
+fall into debt | fall / get into debt | start owing money | Easy credit makes it simple for young people to [[{fall} into debt]]. | B2 |
+
+# Solutions and arguments
+corporate social responsibility | take corporate social responsibility seriously | a company's duty to act well towards society and the environment | [[Corporate social {responsibility}]] includes paying fair wages. | C1 |
+a progressive tax system | introduce a progressive tax system | a system where people who earn more pay a higher rate | [[A {progressive} tax system]] can reduce inequality. | C1 |
+a minimum wage | raise the minimum wage | the lowest pay that the law allows | Raising [[the minimum {wage}]] helps low-paid workers. | B2 |
+create jobs | create / generate jobs | give work to more people | New industries can [[{create} jobs]] in regional areas. | B1 |
+stimulate the economy | stimulate / boost the economy | help the economy to grow | Building new infrastructure can [[{stimulate} the economy]]. | C1 |
+financial literacy | improve financial literacy | knowing how to manage money | Schools should teach [[{financial} literacy]], such as budgeting and saving. | C1 |
+
+# Judging and giving an opinion
+a fair share | pay their fair share of tax | the right amount compared with others | Large companies should pay [[their fair {share}]] of tax. | B2 |
+the driving force behind | the driving force behind + noun | the main cause of something | Small businesses are [[the driving {force} behind]] innovation. | C1 |
+an incentive to | an incentive to + verb / for + noun | something that encourages people to act | Lower taxes give firms [[an {incentive} to]] invest. | C1 |
+in the public interest | act in the public interest | good for society as a whole | Companies should act [[in the public {interest}]], not only for shareholders. | C1 |
+short-term gains | focus on short-term gains | quick profits that do not last | Firms that chase [[{short-term} gains]] may damage their reputation. | C1 |
+accumulate wealth | accumulate wealth / savings | gather money and property over time | Rising house prices have helped older Australians [[{accumulate} wealth]]. | C1 |
+
+UP: Big companies don't pay enough tax. => Multinational corporations often avoid paying their fair share of tax.
+UP: Rich people are getting richer and poor people are getting poorer. => The gap between rich and poor is widening, and income inequality is rising.
+UP: Things are more expensive now so people can't buy a house. => The rising cost of living has made housing unaffordable for many young people.
+
+MQ: Some people think the main purpose of a business is to make money, while others believe businesses should also help society. Discuss both views and give your own opinion.
+MODEL: It is true that a company must [[make a profit]] to survive, pay its workers and reward the people who invest in it. However, businesses also depend on public roads, schools and hospitals, so they should pay [[their fair share]] of tax and take [[corporate social responsibility]] seriously. In my view, firms that focus only on [[short-term gains]] may damage their reputation, while those that act [[in the public interest]] by paying fair wages and protecting the environment often become [[the driving force behind]] long-term growth.
+
+IDEA+: Profit encourages companies to innovate, create jobs and offer better products.
+IDEA+: A progressive tax system and a fair minimum wage can reduce income inequality.
+IDEA-: Tax avoidance by multinational corporations means less money for public services.
+IDEA-: A materialistic society can leave people in debt and focused on possessions.
+
+X: A business has to {win} a profit to survive. => make | The collocation is make a profit.
+X: Large companies should pay their fair {part} of tax. => share | The fixed phrase is a fair share.
+X: Many young people fall {in} debt because of credit cards. => into | We say fall into debt.
+X: Small businesses are the driving {power} behind innovation. => force | The fixed phrase is the driving force.
+
+EDIT: {Big international companies|Multinational corporations} often {don't pay much tax|avoid paying their fair share of tax}. As a result, {rich and poor people are very different|the gap between rich and poor is widening}. Governments should {make more jobs|create jobs} and teach young people {how to use money|financial literacy}.
