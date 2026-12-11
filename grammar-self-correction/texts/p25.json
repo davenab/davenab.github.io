@@ -1,0 +1,76 @@
+{
+ "id": "p25",
+ "title": "Healthy eating on a budget",
+ "topic": "Food and health",
+ "level": "B1",
+ "verified": false,
+ "text": "Eating healthy food is not always expensive. For example, beans, rice and frozen vegetables are cheap and they keep for a long time. Cooking at home is usually cheaper than buy takeaway food. Last week I cook a big pot of vegetable soup, and it lasted for four days. Many students say they don't have much times to cook. However a simple meal can take only twenty minute to prepare. It is also a good idea to make a shopping list, because it help you avoid buying things you don't need. In my opinion, a healthy diet is possible for everyone.",
+ "errors": [
+  {
+   "start": 173,
+   "end": 176,
+   "wrong": "buy",
+   "code": "vf",
+   "acceptedAnswers": [
+    "buying"
+   ],
+   "ruleReminder": "When a verb is used like a noun after than or a preposition, use the -ing form: than buying.",
+   "explanation": "Compare two activities in the same form: cooking ... than buying."
+  },
+  {
+   "start": 204,
+   "end": 208,
+   "wrong": "cook",
+   "code": "T",
+   "acceptedAnswers": [
+    "cooked"
+   ],
+   "ruleReminder": "Last week is finished time, so use the past simple.",
+   "explanation": "The time is last week, so use the past simple: cooked."
+  },
+  {
+   "start": 306,
+   "end": 311,
+   "wrong": "times",
+   "code": "uncn/cn",
+   "acceptedAnswers": [
+    "time"
+   ],
+   "ruleReminder": "Time meaning minutes and hours is uncountable: much time, enough time.",
+   "explanation": "Here time means hours and minutes, so it has no -s: much time."
+  },
+  {
+   "start": 321,
+   "end": 330,
+   "wrong": "However a",
+   "code": "P",
+   "acceptedAnswers": [
+    "However,"
+   ],
+   "ruleReminder": "Put a comma after linking words at the start of a sentence: However, For example, In addition,",
+   "explanation": "Add a comma after However: However, a simple meal."
+  },
+  {
+   "start": 364,
+   "end": 370,
+   "wrong": "minute",
+   "code": "N",
+   "acceptedAnswers": [
+    "minutes"
+   ],
+   "ruleReminder": "After numbers above one, use a plural noun.",
+   "explanation": "Twenty is more than one, so use minutes."
+  },
+  {
+   "start": 442,
+   "end": 446,
+   "wrong": "help",
+   "code": "sv",
+   "acceptedAnswers": [
+    "helps"
+   ],
+   "ruleReminder": "With he, she, it or a singular noun, the present simple verb takes -s.",
+   "explanation": "The subject is it, so the verb is helps."
+  }
+ ]
+}

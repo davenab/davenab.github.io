@@ -1,5 +1,5 @@
 /* Notetaking Trainer (TED edition)
-   Plain JavaScript. No build step, no server, no AI calls, no analytics.
+   Plain JavaScript. No build step, no analytics. AI is used only when a student asks for a second opinion on typed notes (/assets/ai.js, route /notes).
    TED talks play in TED's own embedded player. Breaking News English opens on its own website.
    Notes and progress: localStorage. Photos: IndexedDB. Nothing is uploaded. */
 (function () {
@@ -316,7 +316,9 @@
       (a.source === 'bne' ? '<p class="small" style="margin:0">' + ext(a.bneLessonUrl || a.bneUrl, 'View on breakingnewsenglish.com') + '</p>' : '') +
       '<button type="button" class="btn block" data-start="' + esc(a.id) + '" style="margin-top:10px">Start<span class="sr">: ' + esc(a.title) + '</span> <span aria-hidden="true">→</span></button></article>';
   }
+  function setNav(r) { document.querySelectorAll('.appnav a').forEach(function (a) { if (a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
   function homeScreen() {
+    setNav('home');
     S = null; setGuard(false);
     var d = Store.load();
     if (!pickedSkill) pickedSkill = suggestedSkill();
@@ -559,7 +561,7 @@
       '<div class="wrap" style="padding:0">' + why('Checking your notes against the key ideas shows you what you catch and what you miss. That tells you what to practise.') + '</div></div>');
     bindZoom();
     var main = $('#checkMain');
-    function dots() { var h = ''; for (var i = 0; i < n; i++) h += '<i class="' + (S.checks[i] ? 'done' : '') + (i === S.ci ? ' now' : '') + '"></i>'; $('#dots').innerHTML = h; }
+    function dots() { var h = ''; for (var i = 0; i < n; i++) h += '<i class="' + (S.checks[i] ? 'done' : '') + '"></i>'; $('#dots').innerHTML = h; }
     function focusH() { var h = $('#ideaH') || $('#rateH'); if (h) h.focus(); }
     var AIL = { got: '✓ Got it', partly: '~ Partly', missed: '✗ Missed' };
     function aiBox() {
@@ -582,37 +584,38 @@
           .catch(function (e) { b.disabled = false; b.textContent = 'Ask AI to check my notes'; $('#aiMsg').textContent = e.message + ' You can check your notes yourself below.'; });
       });
     }
+    // All key ideas on one screen (was one screen per idea), then the two questions about the notes.
     function showIdea() {
       dots();
-      if (S.ci >= n) return showRatings();
-      var k = S.act.keyIdeas[S.ci];
-      main.innerHTML = aiBox() + '<div class="card"><h3 tabindex="-1" id="ideaH" class="label" style="font-size:.88rem">Key idea ' + (S.ci + 1) + ' of ' + n + '</h3>' +
-        '<div class="badges"><span class="badge ' + k.type + '">' + (k.type === 'main' ? 'Main idea' : 'Supporting detail') + '</span></div>' +
-        '<p class="idea">' + esc(k.text) + '</p>' +
-        aiLine(S.ci) + '<fieldset><legend class="q">Is this in your notes?</legend>' + choiceGroup('check', S.checks[S.ci], 'check') + '</fieldset>' +
-        '<p class="small muted" style="margin:12px 0 0">“Got it” means the idea is in your notes in any form: a word, a symbol, a drawing or another language.</p></div>' +
-        (S.ci > 0 ? '<div><button type="button" class="btn light" id="prevIdea">← Previous idea</button></div>' : '');
-      $$('.choices button', main).forEach(function (b) { b.addEventListener('click', function () { S.checks[S.ci] = b.dataset.v; S.ci++; showIdea(); focusH(); }); });
-      var p = $('#prevIdea'); if (p) p.addEventListener('click', function () { S.ci--; showIdea(); focusH(); });
-      bindAi();
-    }
-    function showRatings() {
-      main.innerHTML = '<div class="card stack"><h3 tabindex="-1" id="rateH">Two quick questions about your notes</h3>' +
+      main.innerHTML = aiBox() + '<div class="card"><h3 tabindex="-1" id="ideaH" style="margin-top:0">Is each key idea in your notes?</h3>' +
+        '<p class="small muted" style="margin:0">“Got it” means the idea is in your notes in any form: a word, a symbol, a drawing or another language.</p></div>' +
+        S.act.keyIdeas.map(function (k, i) {
+          return '<div class="card idea-row" data-i="' + i + '"><div class="badges"><span class="label" style="font-size:.82rem">' + (i + 1) + ' of ' + n + '</span> <span class="badge ' + k.type + '">' + (k.type === 'main' ? 'Main idea' : 'Supporting detail') + '</span></div>' +
+            '<p class="idea">' + esc(k.text) + '</p>' + aiLine(i) +
+            '<fieldset><legend class="sr">Key idea ' + (i + 1) + ': is it in your notes?</legend>' + choiceGroup('check' + i, S.checks[i], 'check') + '</fieldset></div>';
+        }).join('') +
+        '<div class="card stack"><h3 id="rateH">Two quick questions about your notes</h3>' +
         '<fieldset><legend class="q">My notes are organised.</legend><p class="hint">For example: headings, main ideas easy to find, details under them.</p>' + choiceGroup('organised', S.organised) + '</fieldset>' +
         '<fieldset><legend class="q">I used abbreviations or symbols.</legend><p class="hint">For example: → ↑ = e.g. b/c</p>' + choiceGroup('abbrev', S.abbrev) + '</fieldset></div>' +
-        '<div class="nav-actions" style="margin-top:0"><button type="button" class="btn light" id="prevIdea">← Previous idea</button>' +
-        '<button type="button" class="btn big" id="toQuiz"' + (S.organised && S.abbrev ? '' : ' disabled') + '>Next: use your notes →</button></div>';
+        '<div class="nav-actions" style="margin-top:0"><span class="small muted" id="left" role="status"></span><button type="button" class="btn big" id="toQuiz">Next: use your notes →</button></div>';
+      function ready() {
+        var left = 0; for (var i = 0; i < n; i++) if (!S.checks[i]) left++;
+        var miss = left + (S.organised ? 0 : 1) + (S.abbrev ? 0 : 1);
+        $('#toQuiz').disabled = miss > 0;
+        $('#left').textContent = miss ? (left ? left + ' key idea' + (left > 1 ? 's' : '') + ' still to check' : 'Answer the two questions about your notes') : '';
+      }
       $$('.choices', main).forEach(function (g) {
         $$('button', g).forEach(function (b) {
           b.addEventListener('click', function () {
-            S[g.dataset.name] = b.dataset.v;
+            var name = g.dataset.name;
+            if (name.indexOf('check') === 0) { S.checks[+name.slice(5)] = b.dataset.v; dots(); } else S[name] = b.dataset.v;
             $$('button', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-            $('#toQuiz').disabled = !(S.organised && S.abbrev);
+            ready();
           });
         });
       });
-      $('#prevIdea').addEventListener('click', function () { S.ci = n - 1; showIdea(); focusH(); });
-      $('#toQuiz').addEventListener('click', function () { S.qi = 0; nextStep(); });
+      $('#toQuiz').addEventListener('click', function () { S.ci = n; S.qi = 0; nextStep(); });
+      ready(); bindAi();
     }
     showIdea();
   };
@@ -933,6 +936,7 @@
 
   /* ---------------- PROGRESS ---------------- */
   function progressScreen(msg) {
+    setNav('progress');
     S = null; setGuard(false);
     var d = Store.load(), list = d.sessions.slice().reverse();
     render(hero('My progress', 'Your practice history on this device.') +

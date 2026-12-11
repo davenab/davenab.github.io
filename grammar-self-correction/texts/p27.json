@@ -1,0 +1,79 @@
+{
+ "id": "p27",
+ "title": "Learning English with films",
+ "topic": "Learning languages",
+ "level": "B1",
+ "verified": false,
+ "text": "Watching films in English is a fun way to improve your listening. When I first come to Australia, I could not understand native speakers very well. My teacher suggested to watch films with English subtitles. She also gave me some good advices about choosing films. At first it was difficult, because the actors speak very fast. Now I can understand most of the dialogue, and I have learned many useful expression. I also write new words in a notebook and review them on weekend. I recommend this method to everyone who want to improve their English.",
+ "errors": [
+  {
+   "start": 79,
+   "end": 83,
+   "wrong": "come",
+   "code": "T",
+   "acceptedAnswers": [
+    "came"
+   ],
+   "ruleReminder": "Use the past simple for a finished event in the past: I came, I arrived.",
+   "explanation": "This happened in the past, so use came."
+  },
+  {
+   "start": 169,
+   "end": 177,
+   "wrong": "to watch",
+   "code": "vf",
+   "acceptedAnswers": [
+    "watching"
+   ],
+   "ruleReminder": "Some verbs are followed by -ing: suggest watching, enjoy reading, avoid eating.",
+   "explanation": "Suggest is followed by -ing: suggested watching."
+  },
+  {
+   "start": 235,
+   "end": 242,
+   "wrong": "advices",
+   "code": "uncn/cn",
+   "acceptedAnswers": [
+    "advice"
+   ],
+   "ruleReminder": "Advice is uncountable. It has no plural: some advice, a piece of advice.",
+   "explanation": "Advice never takes -s. Say some good advice."
+  },
+  {
+   "start": 402,
+   "end": 412,
+   "wrong": "expression",
+   "code": "N",
+   "acceptedAnswers": [
+    "expressions"
+   ],
+   "ruleReminder": "After many, use a plural noun.",
+   "explanation": "Many means more than one, so use expressions."
+  },
+  {
+   "start": 467,
+   "end": 477,
+   "wrong": "on weekend",
+   "code": "art",
+   "acceptedAnswers": [
+    "on the weekend",
+    "at the weekend",
+    "on weekends",
+    "at weekends"
+   ],
+   "ruleReminder": "Say on the weekend or at the weekend, or on weekends for every weekend.",
+   "explanation": "Weekend needs the here, or make it plural: on weekends."
+  },
+  {
+   "start": 519,
+   "end": 523,
+   "wrong": "want",
+   "code": "sv",
+   "acceptedAnswers": [
+    "wants"
+   ],
+   "ruleReminder": "Everyone is singular, so the verb takes -s: everyone wants.",
+   "explanation": "Everyone takes a singular verb: who wants."
+  }
+ ]
+}

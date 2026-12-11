@@ -3,7 +3,7 @@
   "title": "Laptop or pen and paper?",
   "topic": "Study skills",
   "level": "B2",
-  "verified": false,
+  "verified": true,
   "keyTerms": [
     {
       "term": "summarise",
@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "Students wonder whether to take notes on a laptop or by hand.",
-      "type": "main"
+      "type": "main",
+      "label": "the choice students face"
     },
     {
       "text": "Typing is faster, so students can record more.",
-      "type": "detail"
+      "type": "detail",
+      "label": "speed of typing"
     },
     {
       "text": "Some teachers think typing makes students copy word for word.",
-      "type": "main"
+      "type": "main",
+      "label": "one worry about typing"
     },
     {
       "text": "Writing by hand forces students to choose and summarise, which helps thinking.",
-      "type": "main"
+      "type": "main",
+      "label": "what writing by hand does"
     },
     {
       "text": "Laptop notes are easier to organise and search.",
-      "type": "detail"
+      "type": "detail",
+      "label": "organising and searching notes"
     },
     {
       "text": "Laptops can be more distracting, for example with messages.",
-      "type": "detail"
+      "type": "detail",
+      "label": "distraction"
     }
   ],
   "audioFile": ""

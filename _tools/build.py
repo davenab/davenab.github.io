@@ -325,6 +325,19 @@ APPS = [
  ("vocab","Vocabulary","Register Swapper","Students turn informal language into academic language (“a lot of” → “a considerable number of”) and learn why each choice fits the academic register.",["Academic register","Word choice"]),
 ]
 
+# Level and session time shown on each live app card (/apps/). Times are estimates for one sitting.
+META = {
+ "Feedback-to-Mastery Coach": ("B1–C1", "15–20 min a lesson"), "Level Check": ("B1–C1", "30 min"),
+ "Grammar Hub": ("B1–C1", "10–20 min a lesson"), "Vocabulary Hub": ("A2–C1", "10–15 min a unit"),
+ "Dictogloss": ("B1–C1", "about 15 min"), "Notetaking Trainer": ("B1–C1", "15–25 min"),
+ "Grammar Self-Correction Trainer": ("B1–C1", "10–15 min a text"), "Nominalisation and Hedging Trainer": ("B2–C1", "5–10 min a stage"),
+ "APA Trainer": ("B2–C1", "5–10 min a set"), "APA Reference Guide": ("All levels", "use any time"),
+}
+def meta(t):
+    if t not in META or t not in LIVE: return ""
+    lv, tm = META[t]
+    return f'<p class="meta"><span>{lv}</span><span>{tm}</span></p>'
+
 # Order of app cards (home page and /apps/): PINNED first, always, in this order;
 # then every other live app, newest first by LAUNCHED date (add the date when an app goes live);
 # then apps still in development, in APPS order.
@@ -1054,7 +1067,7 @@ page("ai-prompts/index.html", "AI Prompts for Academic English Students · Dave 
 
 # ------------------------------------------------------------------ APPS
 def apps(L):
-    cards = "".join(f'''<article class="card {c} reveal" style="--d:{(i%3)*.06:.2f}s" data-cat="{c}"><div class="top"><span class="tag">{s}</span>{'<span class="status live">Live</span>' if t in LIVE else '<span class="status">In development</span>'}</div><h3>{t}</h3><p>{d}</p><div class="focus">{''.join(f'<span>{x}</span>' for x in fo)}</div><div class="go">{f'<a class="btn-card stretch" href="{L(LIVE[t])}">Try it {ARR}</a>' if t in LIVE else '<span class="soon">Coming soon</span>'}</div></article>''' for i,(c,s,t,d,fo) in enumerate(ordered_apps()))
+    cards = "".join(f'''<article class="card {c} reveal" style="--d:{(i%3)*.06:.2f}s" data-cat="{c}"><div class="top"><span class="tag">{s}</span>{'<span class="status live">Live</span>' if t in LIVE else '<span class="status">In development</span>'}</div><h3>{t}</h3>{meta(t)}<p>{d}</p><div class="focus">{''.join(f'<span>{x}</span>' for x in fo)}</div><div class="go">{f'<a class="btn-card stretch" href="{L(LIVE[t])}">Try it {ARR}</a>' if t in LIVE else '<span class="soon">Coming soon</span>'}</div></article>''' for i,(c,s,t,d,fo) in enumerate(ordered_apps()))
     return f'''
 <header class="page-hero"><div class="wrap">
   {crumb(L, "Apps")}
@@ -1066,6 +1079,7 @@ def apps(L):
   <div class="sec-head" style="margin-bottom:28px"><div><h2 class="subhead" style="margin:0">The apps</h2><p style="margin-top:8px">New apps are added as they’re built and tested with students.</p></div>
     <div class="filters" role="group" aria-label="Filter apps by skill"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="listen">Listening</button><button aria-pressed="false" data-f="read">Reading</button><button aria-pressed="false" data-f="write">Writing</button><button aria-pressed="false" data-f="gram">Grammar</button><button aria-pressed="false" data-f="vocab">Vocabulary</button></div></div>
   <!-- HOW TO UPDATE AN APP: put it in /<slug>/index.html, set status to <span class="status live">Live</span>, replace "Coming soon" with <a href="../<slug>/">Try it →</a>. -->
+  <p class="start-here">Not sure where to start? <a href="{L(LIVE["Level Check"])}">Take Level Check {ARR}</a> It takes 30 minutes and tells you which units to study next.</p>
   <div class="grid">{cards}</div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -1125,7 +1139,7 @@ def assemble_coach():
     head, body = src[:k], src[k:]
     head = re.sub(r"<title>.*?</title>\n?", "", head, count=1)
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
-    body = body.replace('<a class="brand" href="https://davenab.com/" target="_blank" rel="noopener">', '<a class="brand" href="/">')
+    body = body.replace('<a class="brand" href="https://davenab.com/" target="_blank" rel="noopener"><span class="dn">DN</span>', '<a class="brand" href="/feedback-coach/">')  # the site bar above already shows the DN logo
     body = body.replace('href="https://davenab.com/apps/" target="_blank" rel="noopener">More free apps ↗', 'href="/apps/">More free apps')
     body = body.replace('href="https://davenab.com/resources/students/" target="_blank" rel="noopener">Student resources ↗', 'href="/resources/students/">Student resources')
     body = body.replace("<script>\n" + cur, f'<script>window.COACH_API = "{COACH_API}";</script>\n<script>\n' + cur, 1)

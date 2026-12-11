@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap">
 <style>
 /* Layout: one calm reading column (760px) under a slim brand bar; lessons move through a
-   7-step stepper. Tokens match davenab.com (navy ink, amber accent, skill colours, sun yellow
+   6-step stepper. Tokens match davenab.com (navy ink, amber accent, skill colours, sun yellow
    only for the logo, progress fills and selected markers). */
 :root{
   --bg:#faf8f4; --surface:#ffffff; --surface-2:#f2efe8; --text:#1b2330; --muted:#5f6672; --border:#e5e0d6;
@@ -269,7 +269,7 @@ const S = { screen: "home", feedback: "", items: [], item: null, menu: null, dia
 function go(screen) { S.screen = screen; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
   const g = b.dataset.go;
-  if (g === "skills") { S.item = null; S.menu = { kind: "all" }; go("menu"); } else go(g);
+  if (g === "skills") { S.item = null; S.flow = 0; S.menu = { kind: "all" }; go("menu"); } else go(g);
 }));
 
 function banner() {
@@ -340,6 +340,12 @@ function render() {
 }
 
 /* ------------------------------------------------------------------ screens */
+/* Step numbers count only the screens this student saw: pasting feedback (1), sorting several comments (2), then finding the skill.
+   A saved comment or a skill chosen from the menu starts at Step 1. */
+function stepNo(n) {
+  const seen = S.flow || 0;
+  return "Step " + (n === 1 ? 1 : n === 2 ? 2 : seen + 1);
+}
 function home() {
   const goals = DB.goals.length ? `<div class="quiet"><b>Saved feedback to work on next</b>${DB.goals.slice(0, 3).map((g, i) => `<div class="row" style="justify-content:space-between"><span class="small">“${esc(g.quote)}”</span><button class="btn sm" data-goal="${i}">Work on this</button></div>`).join("")}</div>` : "";
   return `
@@ -363,7 +369,7 @@ function home() {
 
 function intake() {
   return `
-  <div style="display:grid;gap:10px"><span class="eyebrow">Step 1 · Your feedback</span><h2>What feedback did your teacher give you?</h2>
+  <div style="display:grid;gap:10px"><span class="eyebrow">${stepNo(1)} · Your feedback</span><h2>What feedback did your teacher give you?</h2>
   <p class="muted">Paste the comment here. You can paste several comments, one per line. Remove your name, student number and other personal details first.</p></div>
   <div class="card">
     <label class="lab" for="fb">Teacher feedback</label>
@@ -377,7 +383,7 @@ const ROUTE_TAG = { explicit: ["Specific", "ok"], broad: ["Broad", "warn"], vagu
 function areas() {
   const rec = S.items.recommended ?? 0;
   return `
-  <div style="display:grid;gap:10px"><span class="eyebrow">Step 2 · Your feedback, sorted</span><h2>Your feedback covers ${S.items.length} areas</h2>
+  <div style="display:grid;gap:10px"><span class="eyebrow">${stepNo(2)} · Your feedback, sorted</span><h2>Your feedback covers ${S.items.length} areas</h2>
   <p class="muted">Work on one at a time. The others are saved under “My progress” so you can come back to them.</p></div>
   ${S.items.reason ? `<div class="quiet"><b>Suggested starting point</b><span>${fmt(S.items.reason)}</span></div>` : ""}
   <div style="display:grid;gap:12px">${S.items.map((it, i) => {
@@ -409,11 +415,11 @@ function menu() {
   if (M.kind === "module") {
     const m = MODULES[M.module];
     opts = m.lessons.map(id => ({ id, label: LESSONS[id].name, tech: LESSONS[id].tech, explain: LESSONS[id].short, example: LESSONS[id].ex }));
-    head = `<span class="eyebrow">Step 3 · Find the skill</span><h2>${esc(S.item && S.item.module === M.module && S.item.term ? "Your teacher mentioned " + S.item.term : m.name)}</h2>
+    head = `<span class="eyebrow">${stepNo(3)} · Find the skill</span><h2>${esc(S.item && S.item.module === M.module && S.item.term ? "Your teacher mentioned " + S.item.term : m.name)}</h2>
       <p>${esc(m.intro)}</p><p class="muted">There are several parts to this. Read the examples and tick any that look like the problem in your writing.</p>`;
   } else {
     opts = M.options;
-    head = `<span class="eyebrow">Step 3 · Find the skill</span><h2>${M.kind === "vague" ? "This comment is quite general" : "This comment could mean several things"}</h2>
+    head = `<span class="eyebrow">${stepNo(3)} · Find the skill</span><h2>${M.kind === "vague" ? "This comment is quite general" : "This comment could mean several things"}</h2>
       <p class="muted">${M.kind === "vague" ? "It may refer to several different skills." : "Teachers use this comment for different problems."} Choose the example that looks most like your teacher’s concern.</p>`;
   }
   M.opts = opts;
@@ -447,7 +453,7 @@ function diag() {
 
 function confirmScr() {
   const id = S.confirmId, l = LESSONS[id];
-  return `<span class="eyebrow">Step 3 · Your learning goal</span>
+  return `<span class="eyebrow">${stepNo(3)} · Your learning goal</span>
     <div class="anchor"><span class="small muted">Your teacher wrote</span><q>${esc(S.item ? S.item.quote : "")}</q></div>
     <h2>Your teacher is asking you to work on <em>${esc(l.name.toLowerCase())}</em>.</h2>
     <div class="card"><p>${fmt(S.item && S.item.summary ? S.item.summary : l.short)}</p><p class="muted small">Skill: ${esc(l.tech)} (${esc(MODULES[modOf(id)].name)})</p>
@@ -455,7 +461,7 @@ function confirmScr() {
 }
 
 /* ------------------------------------------------------------------ lesson */
-const STAGES = ["Goal", "Learn", "Check", "Worked example", "Practise", "On your own", "Result"];
+const STAGES = ["Learn", "Check", "Worked example", "Practise", "On your own", "Result"];
 function startLesson(id, lessonObj) {
   const l = lessonObj || LESSONS[id];
   S.L = { id, l, aiBuilt: !!lessonObj, stage: 0, check: { tries: 0, done: false, picked: [] },
@@ -471,12 +477,12 @@ function stepper() {
     <div class="prog" aria-hidden="true"><i style="width:${(L.stage / (STAGES.length - 1)) * 100}%"></i></div>`;
 }
 function askBox(ctxLabel) {
-  const A = S.L.ask, last = S.L.g.attempts[S.L.g.attempts.length - 1] || (S.L.ind.result && S.L.stage >= 5 ? { fb: S.L.ind.result } : null);
+  const A = S.L.ask, last = S.L.g.attempts[S.L.g.attempts.length - 1] || (S.L.ind.result && S.L.stage >= 4 ? { fb: S.L.ind.result } : null);
   if (!aiReady()) return "";
   return `<div class="ask"><div class="row"><b class="small">Need help?</b>
       <button class="btn sm" data-ask="simpler">I don’t understand</button>
       <button class="btn sm" data-ask="example">Show me another example</button>
-      ${last ? `<button class="btn sm" data-ask="why">Why is my answer wrong?</button>` : ""}
+      ${last && last.fb && last.fb.assessment !== "correct" ? `<button class="btn sm" data-ask="why">Why is my answer wrong?</button>` : ""}
       <button class="btn ghost sm" data-act="askOpen">Ask a question</button></div>
     ${A.open ? `<div class="row" style="align-items:stretch"><label class="sr" for="askq">Your question</label><input type="text" id="askq" placeholder="Ask about ${esc(ctxLabel)}…" value="${esc(A.q || "")}" style="flex:1 1 240px"><button class="btn sm primary" data-act="askSend">Ask</button></div>` : ""}
     <div class="answer" id="askout" ${A.text || A.busy ? "" : "hidden"}>${A.busy && !A.text ? '<span class="thinking">Thinking</span>' : fmt(A.text)}</div></div>`;
@@ -487,20 +493,15 @@ function navRow(nextLabel, nextAct, extra) {
 function lesson() {
   const L = S.L, l = L.l;
   const head = `<div style="display:grid;gap:10px"><div class="row"><span class="eyebrow">${esc(l.tech)}</span>${L.aiBuilt ? '<span class="tag ai">AI-built lesson · not yet reviewed</span>' : ""}</div><h2>${esc(l.name)}</h2>${stepper()}</div>`;
-  return head + [stGoal, stLearn, stCheck, stWorked, stGuided, stIndep, stResult][L.stage]();
-}
-function stGoal() {
-  const L = S.L, l = L.l;
-  const outcome = l.short.charAt(0).toLowerCase() + l.short.slice(1).replace(/\.$/, "");
-  return `<div class="card">
-    ${S.item && S.item.quote ? `<div class="anchor"><span class="small muted">Why you’re studying this. Your teacher wrote:</span><q>${esc(S.item.quote)}</q></div>` : ""}
-    <h3>Today’s goal</h3><p>By the end of this lesson, you will be able to ${esc(outcome)}.</p>
-    <div class="quiet small"><b>How it works</b><span>A short explanation, one quick check, a worked example, guided practice with hints, then a new task you do on your own. About 15–20 minutes.</span></div>
-    ${navRow("Start learning →", "next")}</div>`;
+  return head + [stLearn, stCheck, stWorked, stGuided, stIndep, stResult][L.stage]();
 }
 function stLearn() {
   const l = S.L.l;
-  return `<div class="card"><h3>What it means</h3><p>${fmt(l.def)}</p><h3>Why it matters</h3><p>${fmt(l.why)}</p>
+  const outcome = l.short.charAt(0).toLowerCase() + l.short.slice(1).replace(/\.$/, "");
+  return `<div class="card">
+    ${S.item && S.item.quote ? `<div class="anchor"><span class="small muted">Why you’re studying this. Your teacher wrote:</span><q>${esc(S.item.quote)}</q></div>` : ""}
+    <div class="quiet small"><b>Today’s goal</b><span>By the end of this lesson, you will be able to ${esc(outcome)}. A short explanation, one quick check, a worked example, practice with hints, then a new task on your own: about 15–20 minutes.</span></div>
+    <h3>What it means</h3><p>${fmt(l.def)}</p><h3>Why it matters</h3><p>${fmt(l.why)}</p>
     <div class="ex"><div class="s good"><b>Works well</b><span class="text">${esc(l.good)}</span></div><div class="s bad"><b>Doesn’t work</b><span class="text">${esc(l.bad)}</span><span class="small"><b style="text-transform:none;letter-spacing:0">Why not?</b> ${esc(l.badWhy)}</span></div></div>
     <h3>How to do it</h3><ol class="strat">${l.strategy.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     ${navRow("Quick check →", "next")}${askBox("this skill")}</div>`;
@@ -531,7 +532,6 @@ function fbBlock(f, answer) {
   const cls = f.assessment === "correct" ? "ok" : f.assessment === "partially_correct" ? "part" : "no";
   const lab = f.assessment === "correct" ? "Correct" : f.assessment === "partially_correct" ? "Partly correct" : "Not yet correct";
   return `<div class="fb ${cls}"><dl>
-    <dt>Your answer</dt><dd class="text">${esc(answer.length > 400 ? answer.slice(0, 400) + "…" : answer)}</dd>
     <dt>Assessment</dt><dd><b>${lab}</b></dd>
     ${f.strength ? `<dt>What worked</dt><dd>${fmt(f.strength)}</dd>` : ""}
     <dt>Why</dt><dd>${fmt(f.why)}</dd>
@@ -542,7 +542,7 @@ function fbBlock(f, answer) {
 function stGuided() {
   const L = S.L, G = L.g, l = L.l;
   const last = G.attempts[G.attempts.length - 1];
-  const canGo = G.passed || G.attempts.length >= 3 || (!aiReady() && G.self);
+  const canGo = G.passed || G.attempts.length + (G.prev || 0) >= 3 || (!aiReady() && G.self);
   const ownToggle = G.own
     ? `<label class="lab" for="ownx">Your own extract (one short paragraph, personal details removed)</label><textarea id="ownx" rows="4">${esc(G.text === l.task.text ? "" : G.text)}</textarea><button class="btn sm" data-act="ownUse">Use this extract</button>`
     : `<button class="btn ghost sm" data-act="ownOn">Practise on a short extract from my own writing instead</button>`;
@@ -555,6 +555,7 @@ function stGuided() {
     <p class="small muted" id="gstat" aria-live="polite">${esc(G.err || "")}</p>
     <div aria-live="polite">${last ? fbBlock(last.fb, last.answer) : ""}</div>
     ${selfCheck}
+    ${last && !G.passed && aiReady() ? `<div class="row"><button class="btn" data-act="gAnother" ${G.busy ? "disabled" : ""}>Practise with another text (with hints)</button></div>` : ""}
     ${navRow(G.passed ? "Try a new task on your own →" : "Move on to the independent task →", canGo ? "next" : "")}
     ${!canGo && aiReady() && G.attempts.length ? `<p class="small muted">Revise your answer and check it again. You can move on after a correct answer or three attempts.</p>` : ""}
     ${askBox("this task")}</div>`;
@@ -820,10 +821,10 @@ function bind() {
     S.items.forEach((x, k) => { if (k !== i && !DB.goals.some(g => g.quote === x.quote)) DB.goals.push(x); });
     save(); routeItem(it);
   }));
-  app.querySelectorAll("[data-goal]").forEach(b => b.addEventListener("click", () => gate(() => { const g = DB.goals.splice(+b.dataset.goal, 1)[0]; save(); routeItem(g); })));
+  app.querySelectorAll("[data-goal]").forEach(b => b.addEventListener("click", () => gate(() => { const g = DB.goals.splice(+b.dataset.goal, 1)[0]; save(); S.flow = 0; routeItem(g); })));
   app.querySelectorAll("[data-dropgoal]").forEach(b => b.addEventListener("click", () => { DB.goals.splice(+b.dataset.dropgoal, 1); save(); render(); }));
   app.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => gate(() => startLesson(b.dataset.start))));
-  app.querySelectorAll("[data-go2]").forEach(b => b.addEventListener("click", () => { S.item = null; S.menu = { kind: "all" }; go("menu"); }));
+  app.querySelectorAll("[data-go2]").forEach(b => b.addEventListener("click", () => { S.item = null; S.flow = 0; S.menu = { kind: "all" }; go("menu"); }));
   app.querySelectorAll("[data-other]").forEach(b => b.addEventListener("click", () => {
     const o = OTHER.find(x => x.id === b.dataset.other);
     S.item = S.item || null;
@@ -892,7 +893,7 @@ async function askCoach(kind) {
   const L = S.L, A = L.ask, l = L.l;
   const stage = STAGES[L.stage];
   const lastG = L.g.attempts[L.g.attempts.length - 1];
-  const lastAns = L.stage === 6 || L.stage === 5 ? (L.ind.result ? { answer: L.ind.answer, fb: L.ind.result } : null) : lastG;
+  const lastAns = L.stage === 5 || L.stage === 4 ? (L.ind.result ? { answer: L.ind.answer, fb: L.ind.result } : null) : lastG;
   let q;
   if (kind === "simpler") q = "I don't understand. Explain this skill again more simply, with a different, very simple example comparing a weaker and a stronger version. Then ask me one short question to check I understand.";
   else if (kind === "example") q = "Show me another example of this skill: a short weaker version, the improved version, and one sentence explaining what changed. Use a new topic.";
@@ -906,7 +907,7 @@ You are helping a student during the "${stage}" step of a lesson.
 ${lessonCtx()}
 Good example: ${l.good}
 Weak example: ${l.bad} (${l.badWhy})
-${L.stage >= 4 ? `Current task: ${L.stage === 4 ? L.g.instr + " / " + L.g.text : (L.ind.task ? L.ind.task.instr + " / " + L.ind.task.text : "")}` : ""}
+${L.stage >= 3 ? `Current task: ${L.stage === 3 ? L.g.instr + " / " + L.g.text : (L.ind.task ? L.ind.task.instr + " / " + L.ind.task.text : "")}` : ""}
 ${lastAns ? `Student's latest answer: """${lastAns.answer}"""\nFeedback given: ${lastAns.fb.why} ${lastAns.fb.next || ""}` : ""}
 Answer the student's message in under 160 words, in plain English, without headings. Use **bold** sparingly. Do not give the answer to the current task or rewrite the student's text. If the student disagrees with feedback, explain the reasoning respectfully and admit it if the feedback was wrong. If the question is outside academic English, say so briefly and bring them back to the lesson.
 
@@ -927,7 +928,7 @@ const ACT = {
     if (m) m.textContent = "Reloading…";
     try { location.reload(); } catch (e) { if (m) m.textContent = "Reload the page, or open the coach link again."; }
   },
-  routeB() { S.item = null; S.menu = { kind: "all" }; go("menu"); },
+  routeB() { S.item = null; S.flow = 0; S.menu = { kind: "all" }; go("menu"); },
   async classify() {
     const fb = (S.feedback || "").trim(), st = $("#cls-status"), btn = document.querySelector('[data-act="classify"]');
     if (fb.length < 3) { if (st) st.textContent = "Paste your teacher’s comment first."; return; }
@@ -942,6 +943,7 @@ const ACT = {
     }
     if (!items || !items.length) items = localClassify(fb);
     S.items = items;
+    S.flow = items.length > 1 ? 2 : 1;
     if (items.length > 1) go("areas"); else routeItem(items[0]);
   },
   menuStart() { if (!aiReady() && !NOAI) return gate(() => ACT.menuStart());
@@ -966,14 +968,14 @@ const ACT = {
   seeModule() { const m = modOf(S.confirmId); S.menu = { kind: "module", module: m, recommend: [S.confirmId] }; go("menu"); },
   next() {
     const L = S.L;
-    if (L.stage === 4 && !L.ind.task) { L.stage = 5; newTask(); return; }
-    if (L.stage === 5 && L.ind.result && !L.level) {
+    if (L.stage === 3 && !L.ind.task) { L.stage = 4; newTask(); return; }
+    if (L.stage === 4 && L.ind.result && !L.level) {
       const r = L.ind.result; let lv = r.level && LEVELS.some(x => x[0] === r.level) ? r.level : (r.assessment === "correct" ? "demonstrated" : r.assessment === "partially_correct" ? "developing" : "not_yet");
       if (r.assessment !== "correct" && lv === "demonstrated") lv = "approaching";
       if (r.assessment === "not_yet" && (lv === "approaching")) lv = "developing";
       finishLesson(lv);
     }
-    L.stage = Math.min(L.stage + 1, 6); L.ask.text = ""; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    L.stage = Math.min(L.stage + 1, 5); L.ask.text = ""; render(); window.scrollTo({ top: 0, behavior: "smooth" });
   },
   prev() { const L = S.L; L.stage = Math.max(0, L.stage - 1); L.ask.text = ""; render(); },
   ownOn() { S.L.g.own = true; render(); },
@@ -988,6 +990,27 @@ const ACT = {
     G.busy = true; G.err = ""; render();
     try { const f = await gradeAnswer(G.instr, G.text, ans, "guided", G.attempts.length + 1); G.attempts.push({ answer: ans, fb: f }); if (f.assessment === "correct") G.passed = true; }
     catch (e) { G.err = aiError(e) || "The answer could not be checked. Try again."; }
+    G.busy = false; render();
+  },
+  async gAnother() {
+    const L = S.L, G = L.g, l = L.l;
+    G.busy = true; G.err = ""; render();
+    try {
+      const j = await aiJSON(`${RULES}
+
+TASK: Create ONE new guided practice task for this skill, so the student can try again with a fresh text.
+${lessonCtx()}
+It must be the same type as this task, on a different academic topic, original, and of the same or slightly lower difficulty:
+Instruction: ${l.task.instr}
+Text: """${l.task.text}"""
+Do not reuse any of these texts or their topics: """${L.ind.used.concat([G.text]).join(" || ")}"""
+The text must contain the problem the student has to fix (or be a source to work with). Do not include the answer. Keep it under 90 words.
+Return JSON only: {"instr":"...","text":"..."}`, "default");
+      if (!j || !j.instr || !j.text || j.text.length < 20) throw { code: "bad_shape" };
+      L.ind.used.push(j.text);
+      G.prev = (G.prev || 0) + G.attempts.length;
+      Object.assign(G, { text: j.text, instr: j.instr, own: false, answer: "", attempts: [], hints: 0, hintText: [], passed: false });
+    } catch (e) { G.err = aiError(e) || "A new text could not be created. Try again in a moment."; }
     G.busy = false; render();
   },
   async gHint() {
@@ -1018,9 +1041,9 @@ Return JSON only: {"hint":"one or two sentences"}`, "default");
     catch (e) { I.err = aiError(e) || "The answer could not be checked. Try again."; }
     I.busy = false; render();
   },
-  iSelf() { const L = S.L; finishLesson("self"); L.stage = 6; render(); },
-  again() { const L = S.L; L.level = null; L.stage = 5; newTask(); },
-  review() { S.L.stage = 1; S.L.level = null; render(); },
+  iSelf() { const L = S.L; finishLesson("self"); L.stage = 5; render(); },
+  again() { const L = S.L; L.level = null; L.stage = 4; newTask(); },
+  review() { S.L.stage = 0; S.L.level = null; render(); },
   askOpen() { S.L.ask.open = !S.L.ask.open; render(); const q = $("#askq"); if (q) q.focus(); },
   askSend() { askCoach("free"); },
   async copySum() {

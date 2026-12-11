@@ -1,0 +1,59 @@
+{
+  "id": "group-work",
+  "title": "Working in groups",
+  "topic": "Study skills",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "project",
+      "definition": "a piece of work that takes some time"
+    },
+    {
+      "term": "member",
+      "definition": "a person in a group"
+    },
+    {
+      "term": "employer",
+      "definition": "a person or company that gives people jobs"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "contrast"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand."
+  },
+  "text": "Many university courses include group projects. Working in a group can help students share ideas and learn from each other. However, it is not always easy. Some members do more work than others, and it can be hard to find a time to meet. Although group work can be difficult, it teaches skills that employers want, such as communication.",
+  "keyIdeas": [
+    {
+      "text": "Many university courses include group projects.",
+      "type": "main",
+      "label": "group projects in courses"
+    },
+    {
+      "text": "Groups help students share ideas and learn from each other.",
+      "type": "main",
+      "label": "benefits"
+    },
+    {
+      "text": "Some members do more work than others.",
+      "type": "detail",
+      "label": "sharing the work"
+    },
+    {
+      "text": "It can be hard to find a time to meet.",
+      "type": "detail",
+      "label": "meeting times"
+    },
+    {
+      "text": "Group work teaches skills employers want, like communication.",
+      "type": "main",
+      "label": "skills for work"
+    }
+  ],
+  "audioFile": ""
+}

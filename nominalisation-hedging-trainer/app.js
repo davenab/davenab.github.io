@@ -171,28 +171,32 @@
     return DATA.items.filter(i => tracks.indexOf(i.track) >= 0 && rec(i.id) && rec(i.id).due <= S.session)
       .sort((a, b) => (rec(a.id).box - rec(b.id).box) || (rec(a.id).due - rec(b.id).due));
   }
-  function buildSession(mode) {
+  // A practice session uses only the stage the student chose (in Mixed: the chosen stage in each track).
+  // Items due for review from other stages are offered separately on the start page, so stages never mix.
+  const atStage = i => i.stage === S.tracks[i.track].stage;
+  function buildSession(mode, review) {
     const tracks = mode === "mixed" ? ["nominalisation", "hedging"] : [mode];
+    if (review) return shuffle(dueItems(tracks).filter(i => !atStage(i)).slice(0, SESSION_SIZE));
     const picked = [], has = {};
     const take = it => { if (it && !has[it.id] && picked.length < SESSION_SIZE) { has[it.id] = 1; picked.push(it); } };
-    const due = dueItems(tracks);
-    // 1. items due for review
+    const due = dueItems(tracks).filter(atStage);
+    // 1. items at this stage due for review
     due.slice(0, MAX_REVIEW).forEach(take);
     // 2. new items at the student's stage (taken in turn from each track in Mixed)
     const fresh = tracks.map(t => shuffle(itemsOf(t, S.tracks[t].stage).filter(i => !rec(i.id))));
     let more = true;
     while (picked.length < SESSION_SIZE && more) { more = false; fresh.forEach(list => { if (list.length) { more = true; take(list.shift()); } }); }
-    // 3. not enough? more reviews, then the weakest items at this stage, then earlier stages
+    // 3. not enough? more reviews, then the weakest items at this stage (never another stage)
     due.forEach(take);
     const weakest = list => list.filter(i => !has[i.id]).sort((a, b) => ((rec(a.id) || {}).box || 0) - ((rec(b.id) || {}).box || 0) || Math.random() - .5);
-    weakest(DATA.items.filter(i => tracks.indexOf(i.track) >= 0 && i.stage === S.tracks[i.track].stage)).forEach(take);
-    weakest(DATA.items.filter(i => tracks.indexOf(i.track) >= 0 && i.stage < S.tracks[i.track].stage)).forEach(take);
-    weakest(DATA.items.filter(i => tracks.indexOf(i.track) >= 0)).forEach(take);
+    weakest(DATA.items.filter(i => tracks.indexOf(i.track) >= 0 && atStage(i))).forEach(take);
     return shuffle(picked);
   }
-  function startSession(mode) {
+  function startSession(mode, review) {
+    const items = buildSession(mode, review);
+    if (!items.length) { renderHome(); return; }
     S.session += 1; save();
-    SESSION = { mode, items: buildSession(mode), i: 0, results: [], hint: false, answered: false };
+    SESSION = { mode, review: !!review, items, i: 0, results: [], hint: false, answered: false };
     LAST_END = null;
     go("#/practice");
   }
@@ -238,7 +242,7 @@
     S.log.push({ date: today(), mode: SESSION.mode, right, total: res.length, hints });
     if (S.log.length > 100) S.log.shift();
     save();
-    LAST_END = { mode: SESSION.mode, right, total: res.length, hints, unlocked, good: Object.keys(good).filter(p => !bad[p]), bad: Object.keys(bad) };
+    LAST_END = { mode: SESSION.mode, review: SESSION.review, right, total: res.length, hints, unlocked, good: Object.keys(good).filter(p => !bad[p]), bad: Object.keys(bad) };
     SESSION = null;
     go("#/end");
   }
@@ -270,7 +274,7 @@
     const goal = m => S.goals[m] ? `<p class="goal">Your last goal (${esc(S.goals[m].date)}): “${esc(S.goals[m].text)}”</p>` : "";
     const cont = SESSION ? `<div class="card"><h2>You have a session in progress</h2><p>Question ${SESSION.i + 1} of ${SESSION.items.length}.</p><a class="btn primary" href="#/practice">Continue</a></div>` : "";
     const card = t => {
-      const tr = S.tracks[t], due = dueItems([t]).length;
+      const tr = S.tracks[t], dueAll = dueItems([t]), due = dueAll.filter(atStage).length, dueOther = dueAll.length - due;
       const stages = [1, 2, 3, 4, 5].map(n => {
         return `<li><button type="button" class="btn stage-btn" data-stage="${n}" data-track="${t}" ${n === tr.stage ? 'aria-current="true"' : ""}>
           <span>Stage ${n}: ${esc(stageTitle(t, n))}</span><span class="small">${n === tr.stage ? "● Now" : "Choose"}</span></button></li>`;
@@ -278,25 +282,27 @@
       return `<section class="card" aria-labelledby="h-${t}">
         <h2 id="h-${t}">Track ${TRACKS[t].letter}: ${TRACKS[t].name}</h2>
         <p class="muted">${TRACKS[t].blurb}</p>
-        <p><strong>You are on Stage ${tr.stage}: ${esc(stageTitle(t, tr.stage))}.</strong>${due ? ` ${due} item${due > 1 ? "s" : ""} to review.` : ""}</p>
+        <p><strong>You are on Stage ${tr.stage}: ${esc(stageTitle(t, tr.stage))}.</strong>${due ? ` ${due} item${due > 1 ? "s" : ""} from this stage to review.` : ""}</p>
         ${goal(t)}
-        <button class="btn primary full" type="button" data-start="${t}">Start ${TRACKS[t].name.toLowerCase()} practice</button>
+        <button class="btn primary full" type="button" data-start="${t}">Start Stage ${tr.stage} practice</button>
+        ${dueOther ? `<button class="btn full" type="button" data-review="${t}">Review ${Math.min(dueOther, SESSION_SIZE)} item${dueOther > 1 ? "s" : ""} from other stages</button>` : ""}
         <details><summary>Choose any stage (1 to 5)</summary>
           <p class="small muted">You can choose any stage, at any time. Tip: move on when you get about 8 out of 10 right in two sessions.</p>
           <ul class="stages">${stages}</ul></details>
       </section>`;
     };
     page(`<h1>Short practice for academic writing</h1>
-      <p>Ten questions, about five to eight minutes. Pick a track and start.</p>
+      <p>Up to ten questions from the stage you choose, about five to eight minutes. Pick a track and start.</p>
       ${storeNote()}${cont}
       <div class="grid two">${card("nominalisation")}${card("hedging")}</div>
       <section class="card" aria-labelledby="h-mixed">
         <h2 id="h-mixed">Mixed: both tracks</h2>
-        <p class="muted">Questions from both tracks at your current stages. Best when you are at Stage 3 or higher in both tracks.</p>
+        <p class="muted">Questions from your chosen stage in each track. Best when you are at Stage 3 or higher in both tracks.</p>
         ${goal("mixed")}
         <button class="btn primary full" type="button" data-start="mixed">Start mixed practice</button>
       </section>`);
     $$("[data-start]", app).forEach(b => b.addEventListener("click", () => startSession(b.dataset.start)));
+    $$("[data-review]", app).forEach(b => b.addEventListener("click", () => startSession(b.dataset.review, true)));
     $$(".stage-btn", app).forEach(b => b.addEventListener("click", () => {
       const t = b.dataset.track, n = +b.dataset.stage, tr = S.tracks[t];
       tr.unlocked = Math.max(tr.unlocked, n);
@@ -529,13 +535,13 @@
   /* ---------------- end of session ---------------- */
   function renderEnd() {
     const e = LAST_END, m = e.mode;
-    const name = m === "mixed" ? "Mixed" : TRACKS[m].name;
+    const name = (m === "mixed" ? "Mixed" : TRACKS[m].name) + (e.review ? " review" : "");
     page(`<h1>Session finished</h1>
       <div class="card"><p><strong>${e.right} out of ${e.total}</strong> right (${name}).${e.hints ? ` You used a hint ${e.hints} time${e.hints > 1 ? "s" : ""}.` : ""}</p>
         ${e.unlocked.length ? `<p class="notice">Ready for the next stage: ${e.unlocked.map(esc).join("; ")}. You can choose any stage on the start page.</p>` : ""}</div>
       <div class="grid two">
         <div class="card"><h2>What went well</h2>${e.good.length ? `<ul>${e.good.map(p => `<li>✓ ${esc(p)}</li>`).join("")}</ul>` : `<p>Keep going. Every session helps you remember.</p>`}</div>
-        <div class="card"><h2>Patterns to review</h2>${e.bad.length ? `<ul>${e.bad.map(p => `<li>↻ ${esc(p)}</li>`).join("")}</ul><p class="small muted">These items will come back next session.</p>` : `<p>Nothing this time. Well done!</p>`}</div>
+        <div class="card"><h2>Patterns to review</h2>${e.bad.length ? `<ul>${e.bad.map(p => `<li>↻ ${esc(p)}</li>`).join("")}</ul><p class="small muted">These items will come back in a later session.</p>` : `<p>Nothing this time. Well done!</p>`}</div>
       </div>
       <form class="card stack" id="goalForm"><label for="goal">What will you try in your next piece of writing?</label>
         <textarea id="goal" rows="3" placeholder="For example: I will turn one ‘because’ clause into a noun phrase." ${NOINPUT}>${esc(S.goals[m] ? S.goals[m].text : "")}</textarea>
@@ -548,7 +554,7 @@
       if (t) S.goals[m] = { text: t, date: today() }; else delete S.goals[m];
       save(); $("#goalMsg").textContent = t ? (STORE_OK ? "✓ Saved." : "Saved for now (this browser cannot store it).") : "Goal cleared.";
     });
-    $("#again").addEventListener("click", () => startSession(m));
+    $("#again").addEventListener("click", () => startSession(m, e.review && dueItems(m === "mixed" ? ["nominalisation", "hedging"] : [m]).some(i => !atStage(i))));
   }
 
   /* ---------------- progress ---------------- */

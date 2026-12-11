@@ -1,7 +1,7 @@
 {
- "_help": "Level check items. 'a' is the index of the correct option in 'o' (options are shuffled on screen). verified=false until Dave has checked and piloted the test.",
+ "_help": "Level check items. 'a' is the index of the correct option in 'o' (options are shuffled on screen). verified=false until Dave has checked and piloted the test. Optional \"unit\": the Grammar Hub (g:) or Vocabulary Hub (v:) unit that teaches the point; a wrong answer moves that unit up the student's study list.",
  "version": "LC1",
- "verified": false,
+ "verified": true,
  "mastery": 0.65,
  "approaching": 0.5,
  "parts": {
@@ -31,7 +31,8 @@
     "am living",
     "lived"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:present-perfect-past-simple"
   },
   {
    "id": "g02",
@@ -44,7 +45,8 @@
     "cancelled",
     "had cancelled"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:conditionals-argument"
   },
   {
    "id": "g03",
@@ -57,7 +59,8 @@
     "has written",
     "is writing"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:passive-voice"
   },
   {
    "id": "g04",
@@ -96,7 +99,8 @@
     "who",
     "whose"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:relative-clauses"
   },
   {
    "id": "g07",
@@ -122,7 +126,8 @@
     "would have",
     "will have"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:conditionals-argument"
   },
   {
    "id": "g09",
@@ -133,7 +138,7 @@
     "had already started",
     "already started",
     "has already started",
-    "was already start"
+    "is already starting"
    ],
    "a": 0
   },
@@ -161,7 +166,8 @@
     "will have passed",
     "had passed"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:conditionals-argument"
   },
   {
    "id": "g12",
@@ -174,7 +180,8 @@
     "what",
     "who"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:relative-clauses"
   },
   {
    "id": "g13",
@@ -200,7 +207,8 @@
     "be",
     "of being"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:contrast-linkers"
   },
   {
    "id": "g15",
@@ -213,7 +221,8 @@
     "repeating",
     "repeated"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:passive-voice"
   },
   {
    "id": "g16",
@@ -239,7 +248,8 @@
     "people did realise",
     "had realised people"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:inversion"
   },
   {
    "id": "g18",
@@ -252,7 +262,8 @@
     "Were",
     "Should"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:inversion"
   },
   {
    "id": "g19",
@@ -265,7 +276,8 @@
     "that it has",
     "to having"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:distancing"
   },
   {
    "id": "g20",
@@ -278,7 +290,8 @@
     "it was",
     "being"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:cleft-sentences"
   },
   {
    "id": "g21",
@@ -291,7 +304,8 @@
     "are",
     "were"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:subject-verb-agreement"
   },
   {
    "id": "g22",
@@ -304,7 +318,8 @@
     "Having developed",
     "To develop"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:participle-clauses"
   },
   {
    "id": "g23",
@@ -330,7 +345,8 @@
     "that",
     "of that"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:relative-clauses"
   },
   {
    "id": "v25",
@@ -343,7 +359,8 @@
     "give",
     "take"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:make-do-take-have"
   },
   {
    "id": "v26",
@@ -353,10 +370,11 @@
    "o": [
     "rose",
     "raised",
-    "grew up",
+    "arose",
     "lifted"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:describing-trends"
   },
   {
    "id": "v27",
@@ -382,7 +400,8 @@
     "so",
     "despite"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:cause-effect"
   },
   {
    "id": "v29",
@@ -395,7 +414,8 @@
     "do",
     "effect"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:affect-effect"
   },
   {
    "id": "v30",
@@ -408,7 +428,8 @@
     "made",
     "took"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:research-data"
   },
   {
    "id": "v31",
@@ -417,11 +438,12 @@
    "q": "Governments must ___ the problem of plastic waste.",
    "o": [
     "tackle",
-    "solve up",
-    "fight with",
-    "handle out"
+    "deal",
+    "face up",
+    "cope"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:problems-solutions"
   },
   {
    "id": "v32",
@@ -434,7 +456,8 @@
     "give",
     "put"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:problems-solutions"
   },
   {
    "id": "v33",
@@ -447,7 +470,8 @@
     "heavy",
     "strong"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:describing-trends"
   },
   {
    "id": "v34",
@@ -457,10 +481,11 @@
    "o": [
     "conducted",
     "made",
-    "did up",
+    "carried",
     "took"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:research-data"
   },
   {
    "id": "v35",
@@ -470,10 +495,11 @@
    "o": [
     "compelling",
     "heavy",
-    "tall",
-    "deep"
+    "high",
+    "large"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:evaluating-evidence"
   },
   {
    "id": "v36",
@@ -486,7 +512,8 @@
     "deeply",
     "strongly"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:evaluating-evidence"
   },
   {
    "id": "v37",
@@ -499,7 +526,8 @@
     "raise",
     "make"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:evaluating-evidence"
   },
   {
    "id": "v38",
@@ -508,11 +536,12 @@
    "q": "The difference between the two groups was ___ significant.",
    "o": [
     "statistically",
-    "deeply",
-    "bitterly",
+    "scientifically",
+    "numerically",
     "heavily"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:research-data"
   },
   {
    "id": "v39",
@@ -525,7 +554,8 @@
     "implementing",
     "implemented"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:word-formation"
   },
   {
    "id": "rA1",
@@ -553,7 +583,8 @@
     "despite",
     "in contrast"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:contrast-linkers"
   },
   {
    "id": "rA3",
@@ -567,7 +598,8 @@
     "possibly",
     "possible"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:hedging"
   },
   {
    "id": "rA4",
@@ -581,7 +613,8 @@
     "by",
     "from"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:cause-effect"
   },
   {
    "id": "rA5",
@@ -595,7 +628,8 @@
     "with those",
     "as those"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:comparing-contrasting"
   },
   {
    "id": "rA6",
@@ -609,7 +643,8 @@
     "divide",
     "common"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:comparing-contrasting"
   },
   {
    "id": "rB1",
@@ -623,7 +658,8 @@
     "seen like",
     "believed as"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:distancing"
   },
   {
    "id": "rB2",
@@ -637,7 +673,8 @@
     "do",
     "take"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "v:make-do-take-have"
   },
   {
    "id": "rB3",
@@ -665,7 +702,8 @@
     "spoken",
     "talked"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:distancing"
   },
   {
    "id": "rB5",
@@ -679,7 +717,8 @@
     "However",
     "Even"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:contrast-linkers"
   },
   {
    "id": "rB6",
@@ -693,7 +732,8 @@
     "Had",
     "Should"
    ],
-   "a": 0
+   "a": 0,
+   "unit": "g:inversion"
   }
  ]
 }
