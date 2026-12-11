@@ -316,7 +316,7 @@ APPS = [
  ("listen","Listening","Dictogloss","Students hear a short academic passage twice, note key words and rebuild it in full sentences. AI feedback checks which key ideas they kept and points to grammar slips with correction codes, without giving the answer. They revise once, then compare with the original and set a goal.",["Listening for meaning","Grammar in context","AI hints"]),
  ("listen","Listening","Notetaking Trainer","Students watch a short TED talk or listen to a news story and take notes their way. Then they check their own notes against the key ideas, answer questions from their notes and set a goal.",["Key ideas","Signposting","Self-checking"]),
  ("gram","Grammar","Grammar Self-Correction Trainer","The app shows where each error is and what type it is, using correction codes teachers already use, like <b>vf</b> (verb form) or <b>art</b> (article). Students do the fixing, and hints step up only when they ask for one.",["Self-correction","Error codes","Step-by-step hints"]),
- ("gram","Grammar","Nominalisation and Hedging Trainer","Short drills that move from single words to full sentences: turn verbs into nouns (“analyse” → “analysis”) and match how sure a claim sounds to the evidence (“may suggest”). Students also fix sentences that use too much of either.",["Nominalisation","Hedging","Academic style"]),
+ ("gram","Grammar","Nominalisation and Hedging Trainer","A short lesson for each skill (what it is, why we use it and how to make it, with examples), then practice in 5 steps from single words to full sentences: turn verbs into nouns (“analyse” → “analysis”) and make claims fit the evidence (“may suggest”).",["Nominalisation","Hedging","Academic style"]),
  ("write","Writing","APA Trainer","Short drills for APA 7th in-text citations. Students build and fix citations themselves, learn when to use “as cited in”, choose reporting verbs that represent a source fairly, and vary how they cite. Every answer comes with the rule in one line.",["In-text citation","Secondary sources","Reporting verbs"]),
  ("write","Writing","APA Reference Guide","A searchable APA 7th referencing guide. Students search for their source (journal article, book, web page, online newspaper, report, YouTube, AI and more), choose who wrote it, and see the pattern, an example and the in-text citation.",["Reference list","Source types","Free guide"]),
  ("read","Reading","Skim &amp; Scan Timer","Timed skimming and scanning tasks with a main-idea check, so speed never comes at the cost of understanding. Reading speed is tracked over time.",["Skimming","Scanning","Progress tracking"]),
@@ -330,7 +330,7 @@ META = {
  "Feedback-to-Mastery Coach": ("B1–C1", "15–20 min a lesson"), "Level Check": ("B1–C1", "30 min"),
  "Grammar Hub": ("B1–C1", "10–20 min a lesson"), "Vocabulary Hub": ("A2–C1", "10–15 min a unit"),
  "Dictogloss": ("B1–C1", "about 15 min"), "Notetaking Trainer": ("B1–C1", "15–25 min"),
- "Grammar Self-Correction Trainer": ("B1–C1", "10–15 min a text"), "Nominalisation and Hedging Trainer": ("B2–C1", "5–10 min a stage"),
+ "Grammar Self-Correction Trainer": ("B1–C1", "10–15 min a text"), "Nominalisation and Hedging Trainer": ("B1–C1", "4 min lesson, 5 min a step"),
  "APA Trainer": ("B2–C1", "5–10 min a set"), "APA Reference Guide": ("All levels", "use any time"),
 }
 def meta(t):
