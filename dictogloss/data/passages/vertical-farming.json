@@ -1,0 +1,66 @@
+{
+  "id": "vertical-farming",
+  "title": "Can vertical farms feed cities?",
+  "topic": "Food science",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "crop",
+      "definition": "a plant grown for food, such as lettuce or wheat"
+    },
+    {
+      "term": "cultivate",
+      "definition": "to grow plants"
+    },
+    {
+      "term": "complement",
+      "definition": "to add to something and make it better or more complete"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Passive voice",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "passive",
+      "cause"
+    ],
+    "listenFor": "Listen for passive verbs: is/are/was/were + past participle (for example, is collected). Listen for because, so, as a result and therefore."
+  },
+  "text": "Vertical farming, in which crops are grown in stacked layers indoors, is often presented as a solution to the pressures facing urban food systems. Because plants are cultivated under artificial light in controlled conditions, they can be produced all year round, regardless of the weather, and far closer to the people who eat them. Water is typically recycled within the system, which means that considerably less is consumed than in conventional agriculture. Nevertheless, the approach has significant limitations. Artificial lighting requires large amounts of electricity, so the environmental benefits depend heavily on how that energy is generated. Moreover, only certain crops, mainly leafy greens and herbs, are currently profitable to grow this way. Vertical farms are therefore likely to complement, rather than replace, traditional farming.",
+  "keyIdeas": [
+    {
+      "text": "Vertical farming grows crops indoors in layers and is seen as a solution for city food systems.",
+      "type": "main",
+      "label": "what vertical farming is"
+    },
+    {
+      "text": "Controlled indoor conditions allow crops to grow all year, close to the people who eat them.",
+      "type": "detail",
+      "label": "growing conditions"
+    },
+    {
+      "text": "Water is recycled, so much less is used than in normal farming.",
+      "type": "detail",
+      "label": "water use"
+    },
+    {
+      "text": "Artificial light uses a lot of electricity, so the benefits depend on how that energy is produced.",
+      "type": "main",
+      "label": "energy"
+    },
+    {
+      "text": "Only some crops, mainly leafy greens and herbs, are profitable to grow this way.",
+      "type": "detail",
+      "label": "which crops work"
+    },
+    {
+      "text": "Vertical farms will probably add to, not replace, traditional farming.",
+      "type": "main",
+      "label": "its likely role"
+    }
+  ],
+  "audioFile": ""
+}

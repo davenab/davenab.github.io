@@ -1,0 +1,66 @@
+{
+  "id": "bilingual-children",
+  "title": "Growing up with two languages",
+  "topic": "Linguistics",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "bilingual",
+      "definition": "able to use two languages"
+    },
+    {
+      "term": "exposure",
+      "definition": "hearing or using something regularly"
+    },
+    {
+      "term": "comparable",
+      "definition": "similar enough to compare"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Relative clauses",
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "relative",
+      "contrast"
+    ],
+    "listenFor": "Listen for who, which and that adding information about a noun. Listen for however, although, while and on the other hand."
+  },
+  "text": "Parents who raise their children with two languages are sometimes told that this will confuse them or delay their speech. Research over the past few decades has largely challenged this view. Although bilingual children may know fewer words in each language at first, their total vocabulary across both languages is usually comparable to that of children who speak only one. Mixing languages within a sentence, which some parents find worrying, is generally regarded as a normal stage rather than a sign of confusion. What seems to matter most is regular, meaningful exposure to both languages, whether at home, at school or in the community. Without this, children often become more confident in the language of their schooling, and the home language gradually weakens.",
+  "keyIdeas": [
+    {
+      "text": "Parents are sometimes told that two languages will confuse children or delay their speech.",
+      "type": "main",
+      "label": "a common worry"
+    },
+    {
+      "text": "Research has mostly challenged this view.",
+      "type": "main",
+      "label": "what research shows"
+    },
+    {
+      "text": "Bilingual children may know fewer words in each language, but their total vocabulary is similar.",
+      "type": "detail",
+      "label": "vocabulary"
+    },
+    {
+      "text": "Mixing languages in a sentence is a normal stage, not confusion.",
+      "type": "detail",
+      "label": "mixing languages"
+    },
+    {
+      "text": "Regular, meaningful exposure to both languages matters most.",
+      "type": "main",
+      "label": "what matters most"
+    },
+    {
+      "text": "Without it, the home language often weakens.",
+      "type": "detail",
+      "label": "the home language"
+    }
+  ],
+  "audioFile": ""
+}

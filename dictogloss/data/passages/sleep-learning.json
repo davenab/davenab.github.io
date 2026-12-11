@@ -3,7 +3,7 @@
   "title": "Sleep and learning",
   "topic": "Psychology",
   "level": "B2",
-  "verified": false,
+  "verified": true,
   "keyTerms": [
     {
       "term": "memory",
@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "Many students stay up late before exams, thinking it helps.",
-      "type": "main"
+      "type": "main",
+      "label": "what students do before exams"
     },
     {
       "text": "Sleep is important for learning.",
-      "type": "main"
+      "type": "main",
+      "label": "why sleep matters"
     },
     {
       "text": "During sleep, the brain makes new memories more stable.",
-      "type": "detail"
+      "type": "detail",
+      "label": "memory during sleep"
     },
     {
       "text": "Information from the day is sorted and stored during sleep.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what happens to the day's information"
     },
     {
       "text": "A student who sleeps well may remember more than one who studies all night.",
-      "type": "main"
+      "type": "main",
+      "label": "sleeping well versus studying all night"
     },
     {
       "text": "Tiredness reduces concentration, so all-nighters can make thinking harder in the exam.",
-      "type": "detail"
+      "type": "detail",
+      "label": "tiredness in the exam"
     }
   ],
   "audioFile": ""

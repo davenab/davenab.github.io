@@ -1,0 +1,76 @@
+{
+ "id": "p28",
+ "title": "Living in a shared house",
+ "topic": "Student life",
+ "level": "B1",
+ "verified": false,
+ "text": "This year I am living in a shared house with three other students. Sharing a house is cheaper than living alone, and it is never boring. However, it also has some disadvantage. For example, one of my housemates never wash the dishes, and another plays loud music late at night. Last month we had a meeting and we decide to make cleaning roster. Now everyone clean the kitchen once a week. We also share the cost for food like rice, milk and bread. I think living with other people teaches you how to communicate and solve problems.",
+ "errors": [
+  {
+   "start": 163,
+   "end": 175,
+   "wrong": "disadvantage",
+   "code": "N",
+   "acceptedAnswers": [
+    "disadvantages"
+   ],
+   "ruleReminder": "After some with a countable noun, use the plural: some problems, some disadvantages.",
+   "explanation": "Some here means more than one, so use disadvantages."
+  },
+  {
+   "start": 217,
+   "end": 221,
+   "wrong": "wash",
+   "code": "sv",
+   "acceptedAnswers": [
+    "washes"
+   ],
+   "ruleReminder": "The subject one of my housemates is singular (one), so the verb takes -s.",
+   "explanation": "The real subject is one, so the verb is washes."
+  },
+  {
+   "start": 313,
+   "end": 319,
+   "wrong": "decide",
+   "code": "T",
+   "acceptedAnswers": [
+    "decided"
+   ],
+   "ruleReminder": "Last month is finished time, so use the past simple.",
+   "explanation": "The time is last month, so use decided."
+  },
+  {
+   "start": 323,
+   "end": 343,
+   "wrong": "make cleaning roster",
+   "code": "art",
+   "acceptedAnswers": [
+    "make a cleaning roster"
+   ],
+   "ruleReminder": "Singular countable nouns need a, an or the: a roster, a plan.",
+   "explanation": "Roster is countable and singular, so add a: make a cleaning roster."
+  },
+  {
+   "start": 358,
+   "end": 363,
+   "wrong": "clean",
+   "code": "sv",
+   "acceptedAnswers": [
+    "cleans"
+   ],
+   "ruleReminder": "Everyone is singular, so the verb takes -s: everyone cleans.",
+   "explanation": "Everyone takes a singular verb: cleans."
+  },
+  {
+   "start": 412,
+   "end": 415,
+   "wrong": "for",
+   "code": "prep",
+   "acceptedAnswers": [
+    "of"
+   ],
+   "ruleReminder": "Learn nouns with their preposition: the cost of, the price of, a reason for.",
+   "explanation": "Cost takes of: the cost of food."
+  }
+ ]
+}

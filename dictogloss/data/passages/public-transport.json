@@ -3,7 +3,7 @@
   "title": "Buses, trains and cars",
   "topic": "Transport planning",
   "level": "B2",
-  "verified": false,
+  "verified": true,
   "keyTerms": [
     {
       "term": "congestion",
@@ -31,27 +31,33 @@
   "keyIdeas": [
     {
       "text": "Planners compare public transport with private cars.",
-      "type": "main"
+      "type": "main",
+      "label": "what planners compare"
     },
     {
       "text": "A full bus carries more people than a car and uses less road space, reducing congestion.",
-      "type": "main"
+      "type": "main",
+      "label": "buses and road space"
     },
     {
       "text": "Trains are often faster than buses because they avoid road traffic.",
-      "type": "detail"
+      "type": "detail",
+      "label": "trains and speed"
     },
     {
       "text": "Public transport produces lower emissions per passenger.",
-      "type": "detail"
+      "type": "detail",
+      "label": "emissions"
     },
     {
       "text": "People only switch if services are frequent, reliable and cheaper than driving.",
-      "type": "main"
+      "type": "main",
+      "label": "when people switch"
     },
     {
       "text": "The best systems are usually the most convenient ones.",
-      "type": "detail"
+      "type": "detail",
+      "label": "the best systems"
     }
   ],
   "audioFile": ""

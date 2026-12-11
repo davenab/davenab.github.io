@@ -1,0 +1,76 @@
+{
+ "id": "p23",
+ "title": "My first week at university",
+ "topic": "Starting university",
+ "level": "B1",
+ "verified": false,
+ "text": "Last month I start my first semester at university. On the first day I was very nervous because I didn't know anyone. My classes are in a big building near library, and there is many students in every lecture. Our teacher gave us a lot of informations about the course and the assessments. After class, I went to a cafe with two classmate. We talked about our countries and our plans for the future. Now I feel more comfortable, but I still find the lectures difficult to understand. I am interested on joining a study group, so I can practise my English every week.",
+ "errors": [
+  {
+   "start": 13,
+   "end": 18,
+   "wrong": "start",
+   "code": "T",
+   "acceptedAnswers": [
+    "started"
+   ],
+   "ruleReminder": "Look for time words. Last month, yesterday and last year need the past simple.",
+   "explanation": "Last month is finished time, so use the past simple: started."
+  },
+  {
+   "start": 151,
+   "end": 163,
+   "wrong": "near library",
+   "code": "art",
+   "acceptedAnswers": [
+    "near the library"
+   ],
+   "ruleReminder": "Use the with a place when the reader knows which one: the library, the station.",
+   "explanation": "There is one library on campus and the reader knows which one, so say near the library."
+  },
+  {
+   "start": 175,
+   "end": 177,
+   "wrong": "is",
+   "code": "sv",
+   "acceptedAnswers": [
+    "are"
+   ],
+   "ruleReminder": "After there, the verb agrees with the noun after it: there is one student, there are many students.",
+   "explanation": "Students is plural, so use there are."
+  },
+  {
+   "start": 239,
+   "end": 251,
+   "wrong": "informations",
+   "code": "uncn/cn",
+   "acceptedAnswers": [
+    "information"
+   ],
+   "ruleReminder": "Information is uncountable. It has no plural: a lot of information.",
+   "explanation": "Information never takes -s. Say a lot of information."
+  },
+  {
+   "start": 329,
+   "end": 338,
+   "wrong": "classmate",
+   "code": "N",
+   "acceptedAnswers": [
+    "classmates"
+   ],
+   "ruleReminder": "After two, three or many, use a plural noun.",
+   "explanation": "Two means more than one, so use the plural: two classmates."
+  },
+  {
+   "start": 500,
+   "end": 502,
+   "wrong": "on",
+   "code": "prep",
+   "acceptedAnswers": [
+    "in"
+   ],
+   "ruleReminder": "Learn adjectives with their preposition: interested in, good at, afraid of.",
+   "explanation": "The adjective interested takes in: interested in joining."
+  }
+ ]
+}

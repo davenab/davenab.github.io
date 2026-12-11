@@ -29,7 +29,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "The original idea is the older study. You held only one book in your hands.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-02",
@@ -53,7 +53,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Who did the survey? Whose book did you read?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-03",
@@ -77,7 +77,7 @@
           "rule": "Use “as cited in” only when you cannot get the original. Reading the original is better.",
           "errorDiagnosis": [],
           "hint": "You read the original yourself in the end.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-04",
@@ -101,7 +101,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Who wrote the report? Whose book did you read?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-05",
@@ -125,7 +125,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Who found the results? Whose article was on your screen?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-06",
@@ -149,7 +149,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Whose words are they? Whose article did you read?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-07",
@@ -173,7 +173,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Who did the survey? Which report did you read?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-08",
@@ -197,7 +197,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Whose book is the idea from? Whose article did you read?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-09",
@@ -211,8 +211,8 @@
           "tiles": null,
           "options": [
             "I cite Castillo (2017) directly. I do not need to mention Okafor.",
-            "I must cite (Okafor, as cited in Castillo, 2017).",
-            "I must cite both Okafor and Castillo."
+            "I must cite Okafor too: (Okafor, as cited in Castillo, 2017).",
+            "I must cite both Okafor and Castillo, because Castillo mentions Okafor."
           ],
           "acceptedAnswers": [
             "I cite Castillo (2017) directly. I do not need to mention Okafor."
@@ -221,7 +221,7 @@
           "rule": "Cite the person whose idea you use. If you use only Castillo's ideas, cite Castillo directly.",
           "errorDiagnosis": [],
           "hint": "Whose ideas are you actually using?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B1-10",
@@ -245,7 +245,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Who did the experiment? Whose article was on your screen?",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -305,7 +305,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "Original author and year first, then “as cited in” and the source you read.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B2-02",
@@ -359,7 +359,7 @@
           "rule": "Secondary, narrative: Original (year, as cited in Source you read, year).",
           "errorDiagnosis": [],
           "hint": "The original author is in the sentence. Everything else goes in one bracket.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B2-03",
@@ -416,7 +416,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year). The two authors are inside the brackets, so use &.",
           "errorDiagnosis": [],
           "hint": "Original first. The source you read has two authors, and they are inside brackets.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B2-04",
@@ -473,7 +473,7 @@
           "rule": "Secondary, narrative: Original (year, as cited in Source you read, year). Tanaka & Brennan are inside the brackets, so use &.",
           "errorDiagnosis": [],
           "hint": "Only Alvarez is in the sentence. Tanaka and Brennan are inside the brackets.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B2-05",
@@ -525,7 +525,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year). If the original year is unknown, leave it out.",
           "errorDiagnosis": [],
           "hint": "There is no year for Mwangi, so leave it out.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B2-07",
@@ -583,7 +583,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year). The source you read has three authors: use et al.",
           "errorDiagnosis": [],
           "hint": "The source you read has three authors.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B2-08",
@@ -642,7 +642,7 @@
           "rule": "Secondary, in brackets: (Original, year, as cited in Source you read, year). The page is the page in the source you read, at the end.",
           "errorDiagnosis": [],
           "hint": "Original, as cited in, the source you read, then the page where you found the words.",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -696,7 +696,7 @@
             "Varga,",
             "2014)."
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "B3-02",
@@ -743,7 +743,7 @@
             "cited",
             "by"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "B3-03",
@@ -792,7 +792,7 @@
             "in",
             "2016,"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "B3-04",
@@ -840,7 +840,7 @@
             "Osei,",
             "2021)."
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "B3-05",
@@ -892,7 +892,7 @@
             "Nasser",
             "(2018)"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "B3-06",
@@ -938,7 +938,7 @@
             "(Varga",
             "2014,"
           ],
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -989,7 +989,7 @@
           "rule": "Only the source you actually read goes in the reference list.",
           "errorDiagnosis": [],
           "hint": "The reference list shows what you actually read.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B4-02",
@@ -1035,7 +1035,7 @@
           "rule": "Only the source you actually read goes in the reference list.",
           "errorDiagnosis": [],
           "hint": "Whose book did you read?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B4-03",
@@ -1068,8 +1068,8 @@
           "tiles": null,
           "options": [
             "Both Kowalski (2012) and Moretti (2020)",
-            "Only Moretti (2020)",
-            "Only Kowalski (2012)"
+            "Only Moretti (2020), because it is the newer source",
+            "Only Kowalski (2012), because it was published first"
           ],
           "acceptedAnswers": [
             "Both Kowalski (2012) and Moretti (2020)"
@@ -1078,7 +1078,7 @@
           "rule": "Every source you read and cite goes in the reference list.",
           "errorDiagnosis": [],
           "hint": "You read both of them.",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B4-04",
@@ -1123,7 +1123,7 @@
           "rule": "Only the source you actually read goes in the reference list.",
           "errorDiagnosis": [],
           "hint": "Which one did you hold in your hands?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B4-05",
@@ -1137,8 +1137,8 @@
           "tiles": null,
           "options": [
             "It tells readers exactly which sources you used, so they can find them.",
-            "Older sources are less important, so they are left out.",
-            "APA does not allow two references for one idea."
+            "Older sources are less important, so APA leaves them out of the list.",
+            "APA does not allow two references in the list for one idea."
           ],
           "acceptedAnswers": [
             "It tells readers exactly which sources you used, so they can find them."
@@ -1147,7 +1147,7 @@
           "rule": "Only the source you actually read goes in the reference list.",
           "errorDiagnosis": [],
           "hint": "Think about what a reader does with your reference list.",
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -1177,7 +1177,7 @@
           "rule": "Use “as cited in” only when you cannot get the original. Reading the original is better.",
           "errorDiagnosis": [],
           "hint": "Is the original available to you?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B5-02",
@@ -1191,8 +1191,8 @@
           "tiles": null,
           "options": [
             "Use a secondary citation: (Brennan, 1985, as cited in Osei, 2021).",
-            "Cite Brennan (1985) directly, as if you had read it.",
-            "Cite only Osei (2021) and do not mention Brennan."
+            "Cite Brennan (1985) directly, as if you had read the report yourself.",
+            "Cite only Osei (2021) and do not mention Brennan in your essay."
           ],
           "acceptedAnswers": [
             "Use a secondary citation: (Brennan, 1985, as cited in Osei, 2021)."
@@ -1201,7 +1201,7 @@
           "rule": "Use “as cited in” only when you cannot get the original. Reading the original is better.",
           "errorDiagnosis": [],
           "hint": "Can you get the original?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B5-03",
@@ -1225,7 +1225,7 @@
           "rule": "If you read the original, cite it directly. No “as cited in” is needed.",
           "errorDiagnosis": [],
           "hint": "Did you read the original?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B5-04",
@@ -1239,8 +1239,8 @@
           "tiles": null,
           "options": [
             "Find and read Delgado's study. If you cannot get it, use “as cited in Kaur et al., 2023”.",
-            "Cite (Delgado, 2016) directly. The summary is enough.",
-            "Cite (Delgado, 2016; Kaur et al., 2023)."
+            "Cite (Delgado, 2016) directly, because the summary gives you enough detail.",
+            "Cite both sources together as (Delgado, 2016; Kaur et al., 2023) in your essay."
           ],
           "acceptedAnswers": [
             "Find and read Delgado's study. If you cannot get it, use “as cited in Kaur et al., 2023”."
@@ -1249,7 +1249,7 @@
           "rule": "Use “as cited in” only when you cannot get the original. Reading the original is better. Citing a source you did not read as if you read it is an integrity problem.",
           "errorDiagnosis": [],
           "hint": "Did you read Delgado's study, or only a summary of it?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B5-05",
@@ -1273,7 +1273,7 @@
           "rule": "Cite the person whose idea you use. Osei's own opinion is cited to Osei.",
           "errorDiagnosis": [],
           "hint": "Whose idea are you using?",
-          "verified": false
+          "verified": true
         },
         {
           "id": "B5-06",
@@ -1297,7 +1297,7 @@
           "rule": "Use “as cited in” only when you cannot get the original. Reading the original is better.",
           "errorDiagnosis": [],
           "hint": "Can you read the original?",
-          "verified": false
+          "verified": true
         }
       ]
     }

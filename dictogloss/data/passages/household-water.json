@@ -3,7 +3,7 @@
   "title": "Saving water at home",
   "topic": "Water resources",
   "level": "B2",
-  "verified": false,
+  "verified": true,
   "keyTerms": [
     {
       "term": "drought",
@@ -31,23 +31,28 @@
   "keyIdeas": [
     {
       "text": "Saving water at home matters in a country with droughts.",
-      "type": "main"
+      "type": "main",
+      "label": "why saving water matters"
     },
     {
       "text": "Shorter showers and water-saving shower heads save a lot of water.",
-      "type": "main"
+      "type": "main",
+      "label": "showers"
     },
     {
       "text": "A full dishwasher can use less water than washing by hand.",
-      "type": "detail"
+      "type": "detail",
+      "label": "dishwashers"
     },
     {
       "text": "Watering the garden early in the morning loses less water to the sun.",
-      "type": "detail"
+      "type": "detail",
+      "label": "watering the garden"
     },
     {
       "text": "Dripping taps and hidden leaks waste water and should be fixed quickly.",
-      "type": "main"
+      "type": "main",
+      "label": "taps and leaks"
     }
   ],
   "audioFile": ""

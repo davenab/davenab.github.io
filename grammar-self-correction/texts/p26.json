@@ -1,0 +1,76 @@
+{
+ "id": "p26",
+ "title": "Using public transport",
+ "topic": "Transport and the city",
+ "level": "B1",
+ "verified": false,
+ "text": "In my city, most people travels to work by car, but I prefer public transport. The bus stop is only five minutes from my house, and the buses are cheap and comfort. I usually read a book or listen music on the way to class. Yesterday the bus is late because of a accident on the main road, so I arrived at university at 9.20. My teacher wasn't angry, because she knows the traffic is often bad. I think the city should build more bike paths and buy more bus, because this would reduce traffic and pollution.",
+ "errors": [
+  {
+   "start": 24,
+   "end": 31,
+   "wrong": "travels",
+   "code": "sv",
+   "acceptedAnswers": [
+    "travel"
+   ],
+   "ruleReminder": "A plural subject takes a verb with no -s: people travel.",
+   "explanation": "People is plural, so the verb is travel."
+  },
+  {
+   "start": 156,
+   "end": 163,
+   "wrong": "comfort",
+   "code": "wf",
+   "acceptedAnswers": [
+    "comfortable"
+   ],
+   "ruleReminder": "After be, use an adjective to describe something: is cheap, are comfortable.",
+   "explanation": "Comfort is a noun. After are, use the adjective: comfortable."
+  },
+  {
+   "start": 190,
+   "end": 196,
+   "wrong": "listen",
+   "code": "^",
+   "acceptedAnswers": [
+    "listen to"
+   ],
+   "ruleReminder": "Some verbs need a preposition before their object: listen to music, look at a picture.",
+   "explanation": "Add to: listen to music."
+  },
+  {
+   "start": 242,
+   "end": 244,
+   "wrong": "is",
+   "code": "T",
+   "acceptedAnswers": [
+    "was"
+   ],
+   "ruleReminder": "Yesterday is finished time, so use the past simple.",
+   "explanation": "The time is yesterday, so use was."
+  },
+  {
+   "start": 261,
+   "end": 271,
+   "wrong": "a accident",
+   "code": "art",
+   "acceptedAnswers": [
+    "an accident"
+   ],
+   "ruleReminder": "Use an before a vowel sound: an accident, an hour.",
+   "explanation": "Accident starts with a vowel sound, so use an."
+  },
+  {
+   "start": 454,
+   "end": 457,
+   "wrong": "bus",
+   "code": "N",
+   "acceptedAnswers": [
+    "buses"
+   ],
+   "ruleReminder": "After more, use a plural countable noun: more buses, more paths.",
+   "explanation": "More means a bigger number, so use the plural: buses."
+  }
+ ]
+}

@@ -29,7 +29,7 @@
           "errorDiagnosis": [],
           "hint": "Where is the author's name: in the sentence or in brackets?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-02",
@@ -53,7 +53,7 @@
           "errorDiagnosis": [],
           "hint": "Where is the author's name: in the sentence or in brackets?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-03",
@@ -77,7 +77,7 @@
           "errorDiagnosis": [],
           "hint": "Is the name part of the sentence?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-04",
@@ -101,7 +101,7 @@
           "errorDiagnosis": [],
           "hint": "What does the sentence start with: a person or an idea?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-05",
@@ -125,7 +125,7 @@
           "errorDiagnosis": [],
           "hint": "Is the name part of the sentence?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-06",
@@ -149,7 +149,7 @@
           "errorDiagnosis": [],
           "hint": "When people disagree, readers need to know who said what.",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-07",
@@ -173,7 +173,7 @@
           "errorDiagnosis": [],
           "hint": "Is the person important here, or the idea?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-08",
@@ -197,7 +197,7 @@
           "errorDiagnosis": [],
           "hint": "Which pattern lets you use a reporting verb?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-09",
@@ -221,7 +221,7 @@
           "errorDiagnosis": [],
           "hint": "Is the name part of the sentence?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D1-10",
@@ -245,7 +245,7 @@
           "errorDiagnosis": [],
           "hint": "Where is the author's name: in the sentence or in brackets?",
           "keepOrder": true,
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -278,7 +278,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-02",
@@ -305,7 +305,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-03",
@@ -331,7 +331,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-04",
@@ -357,7 +357,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-05",
@@ -384,7 +384,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-06",
@@ -411,7 +411,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-07",
@@ -437,7 +437,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D2-08",
@@ -463,7 +463,7 @@
             "Does my verb represent the author fairly?",
             "Is the meaning unchanged?"
           ],
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -515,7 +515,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D3-02",
@@ -562,7 +562,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D3-03",
@@ -609,7 +609,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D3-04",
@@ -655,7 +655,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D3-05",
@@ -703,7 +703,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D3-06",
@@ -749,7 +749,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         },
         {
           "id": "D3-07",
@@ -798,7 +798,7 @@
             "Does my sentence show that the sources agree?",
             "Is the meaning of each source kept?"
           ],
-          "verified": false
+          "verified": true
         }
       ]
     },
@@ -831,7 +831,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D4-02",
@@ -858,7 +858,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D4-03",
@@ -885,7 +885,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D4-04",
@@ -912,7 +912,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D4-05",
@@ -939,7 +939,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D4-06",
@@ -966,7 +966,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         },
         {
           "id": "D4-07",
@@ -993,7 +993,7 @@
             "Is the meaning of each sentence unchanged?"
           ],
           "longAnswer": true,
-          "verified": false
+          "verified": true
         }
       ]
     }

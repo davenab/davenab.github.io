@@ -3,7 +3,7 @@
   "title": "Coral reefs under pressure",
   "topic": "Marine science",
   "level": "B2",
-  "verified": false,
+  "verified": true,
   "keyTerms": [
     {
       "term": "coral",
@@ -31,27 +31,33 @@
   "keyIdeas": [
     {
       "text": "Coral reefs support a huge variety of sea life.",
-      "type": "main"
+      "type": "main",
+      "label": "what reefs support"
     },
     {
       "text": "In recent decades many reefs have experienced bleaching.",
-      "type": "main"
+      "type": "main",
+      "label": "what has happened to many reefs"
     },
     {
       "text": "Bleaching happens when water stays too warm and coral loses the living things that give it colour and food.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what bleaching is"
     },
     {
       "text": "In the past, reefs had years to recover between warm periods.",
-      "type": "detail"
+      "type": "detail",
+      "label": "recovery in the past"
     },
     {
       "text": "Warm periods are now more frequent, leaving less time to recover.",
-      "type": "main"
+      "type": "main",
+      "label": "how often warm periods come now"
     },
     {
       "text": "Scientists are testing ways to help, such as growing and replanting young coral.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what scientists are trying"
     }
   ],
   "audioFile": ""

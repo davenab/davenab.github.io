@@ -3,7 +3,7 @@
   "title": "The cost of cheap clothes",
   "topic": "Consumer studies",
   "level": "B2",
-  "verified": false,
+  "verified": true,
   "keyTerms": [
     {
       "term": "fast fashion",
@@ -33,27 +33,33 @@
   "keyIdeas": [
     {
       "text": "Clothes have become cheaper partly because of fast fashion.",
-      "type": "main"
+      "type": "main",
+      "label": "why clothes are cheaper"
     },
     {
       "text": "New styles are made very quickly, so trends are sold at low prices.",
-      "type": "detail"
+      "type": "detail",
+      "label": "how fast new styles are made"
     },
     {
       "text": "As a result, people buy more clothes and wear them less.",
-      "type": "main"
+      "type": "main",
+      "label": "how buying habits changed"
     },
     {
       "text": "Making clothes uses a lot of water and energy.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what making clothes uses"
     },
     {
       "text": "Many clothes are thrown away after a short time.",
-      "type": "detail"
+      "type": "detail",
+      "label": "what happens to clothes after a short time"
     },
     {
       "text": "Some shoppers now buy second-hand, repair clothes or buy less.",
-      "type": "main"
+      "type": "main",
+      "label": "how some shoppers are changing"
     }
   ],
   "audioFile": ""

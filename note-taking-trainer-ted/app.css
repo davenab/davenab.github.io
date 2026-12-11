@@ -292,3 +292,14 @@ footer.foot p{color:var(--muted)}
   .topnav button{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:44px}
   .top{position:relative}
 }
+.idea-row .idea{font-size:1.02rem;margin:4px 0 10px}
+.idea-row{padding-block:14px}
+
+/* App header: brand and theme button on the first row, app links on a second row (same layout as the other davenab.com apps) */
+.top .top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:nowrap;padding-top:0;padding-bottom:0}
+.icon-btn{width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:var(--pill);border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;position:static}
+.icon-btn:hover{background:var(--soft)}
+.top .appnav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 4px;min-height:0;padding-top:0;padding-bottom:6px}
+.appnav a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 12px;border-radius:var(--pill);color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+.appnav a:hover{color:var(--text);background:var(--soft)}
+.appnav a[aria-current="page"]{color:var(--text);background:var(--soft);box-shadow:inset 0 -3px 0 var(--sun,var(--accent))}
