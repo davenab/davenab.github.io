@@ -42,7 +42,7 @@
   };
 
   /* ---------------- data ---------------- */
-  const DATA = { items: [], byId: {}, stageTitles: { A: {}, B: {}, C: {}, D: {} }, nStages: { A: 0, B: 0, C: 0, D: 0 }, guide: null, topics: {}, verbs: null, links: null, problems: [], loaded: false, error: "" };
+  const DATA = { items: [], byId: {}, stageTitles: { A: {}, B: {}, C: {}, D: {} }, nStages: { A: 0, B: 0, C: 0, D: 0 }, guide: null, topics: {}, verbs: null, links: null, lessons: null, problems: [], loaded: false, error: "" };
   let S = blank();
   let STORE_OK = true;
   let SESSION = null;   // the session in progress (memory only)
@@ -56,6 +56,7 @@
       items: {},   // id -> { box, due, seen, right, wrong, hints }
       topics: {},  // topic -> { right, wrong }
       goals: {},   // mode -> { text, date }
+      learned: {}, // track -> true once the lesson was opened
       log: []      // finished sessions: { date, mode, right, total, hints }
     };
   }
@@ -69,6 +70,7 @@
           const b = blank();
           S = Object.assign(b, d);
           S.tracks = Object.assign(b.tracks, d.tracks || {});
+          S.learned = Object.assign({}, d.learned || {});
         }
       }
     } catch (e) { STORE_OK = false; }
@@ -78,10 +80,11 @@
   /* ---------------- helpers ---------------- */
   const $ = (sel, el) => (el || document).querySelector(sel);
   const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
+  function md(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function today() { try { return new Date().toLocaleDateString("en-AU"); } catch (e) { return new Date().toDateString(); } }
-  function stageTitle(t, n) { return DATA.stageTitles[t][n] || ("Stage " + n); }
+  function stageTitle(t, n) { return DATA.stageTitles[t][n] || ("Step " + n); }
   function modeName(m) { return m === "mixed" ? "Mixed" : "Track " + m + ": " + TRACKS[m].name; }
   function topicTitle(id) { return DATA.topics[id] ? DATA.topics[id].title : id; }
   const NOINPUT = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
@@ -315,14 +318,14 @@
   async function loadData() {
     try {
       const get = f => fetch(f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f + " (" + r.status + ")"); return r.json(); });
-      const files = TRACK_IDS.map(t => TRACKS[t].file).concat(["data/guide.json", "data/verbs.json", "data/links.json"]);
+      const files = TRACK_IDS.map(t => TRACKS[t].file).concat(["data/guide.json", "data/verbs.json", "data/links.json", "data/lessons.json"]);
       const res = await Promise.all(files.map(f => get(f).catch(e => { DATA.problems.push("Could not load " + f + ": " + e.message); return null; })));
       TRACK_IDS.forEach((t, i) => {
         const d = res[i];
         if (!d || !Array.isArray(d.stages)) return;
         DATA.nStages[t] = d.stages.length;
         d.stages.forEach((st, si) => {
-          DATA.stageTitles[t][st.stage || si + 1] = st.title || ("Stage " + (si + 1));
+          DATA.stageTitles[t][st.stage || si + 1] = st.title || ("Step " + (si + 1));
         });
         d.stages.forEach((st, si) => (st.items || []).forEach((raw, ii) => {
           if (validate(raw, t + " stage " + (si + 1) + " item " + (ii + 1))) {
@@ -335,6 +338,7 @@
       if (DATA.guide && DATA.guide.sections) DATA.guide.sections.forEach(sec => (sec.rules || []).forEach(r => { DATA.topics[r.id] = r; }));
       DATA.verbs = res[5];
       DATA.links = res[6] || {};
+      DATA.lessons = res[7];
       DATA.items.forEach(it => { if (it.topic && !DATA.topics[it.topic]) DATA.problems.push(it.id + ": topic \"" + it.topic + "\" is not in data/guide.json"); });
       if (!DATA.items.length) DATA.error = "The practice items could not be loaded.";
       TRACK_IDS.forEach(t => {
@@ -370,7 +374,7 @@
     const items = preview ? ids.map(id => DATA.byId[id]).filter(Boolean) : buildSession(mode);
     if (!items.length) return;
     if (!preview) { S.session += 1; save(); }
-    SESSION = { mode, preview, items: items.map(i => i.id), i: 0, results: [] };
+    SESSION = { mode, preview, items: items.map(i => i.id), i: 0, results: [], intro: !preview && mode !== "mixed" && !!lessonStep(mode) };
     startItem();
     if (location.hash === "#/practice") render(); else location.hash = "#/practice";
   }
@@ -407,7 +411,7 @@
           const sr = last.reduce((a, x) => a + x.r, 0), sn = last.reduce((a, x) => a + x.n, 0);
           if (last.length >= UNLOCK_SESSIONS && sr / sn >= UNLOCK_SCORE) {
             T.unlocked++; T.stage = T.unlocked;
-            unlocks.push("Track " + g.t + ": Stage " + T.unlocked + ", " + stageTitle(g.t, T.unlocked));
+            unlocks.push("Track " + g.t + ": Step " + T.unlocked + ", " + stageTitle(g.t, T.unlocked));
           }
         }
       });
@@ -424,7 +428,7 @@
     const last = (T.hist[T.unlocked] || []).slice(-UNLOCK_SESSIONS);
     if (!last.length) return "";
     const sr = last.reduce((a, x) => a + x.r, 0), sn = last.reduce((a, x) => a + x.n, 0);
-    return Math.round(100 * sr / sn) + "% right at this stage over your last " + (last.length === 1 ? "session" : last.length + " sessions");
+    return Math.round(100 * sr / sn) + "% right at this step over your last " + (last.length === 1 ? "session" : last.length + " sessions");
   }
 
   /* ---------------- rendering: shared parts ---------------- */
@@ -461,45 +465,105 @@
   }
 
   /* ---------------- home ---------------- */
+  function lessonOf(t) { return DATA.lessons && DATA.lessons.lessons && DATA.lessons.lessons[t]; }
+  function lessonStep(t, n) { const st = DATA.lessons && DATA.lessons.steps && DATA.lessons.steps[t]; return st ? st[n || (S.tracks[t] && S.tracks[t].stage)] : null; }
   function viewHome() {
     if (DATA.error) { page('<p class="notice">' + esc(DATA.error) + " If you opened the file straight from your computer, open the app from the website instead.</p>", "", "home"); return; }
     let h = '<section class="hero"><p class="eyebrow">APA 7th · In-text citations</p><h1>APA <span class="hl">Trainer</span></h1>' +
-      '<p class="lead">Practise APA 7th in-text citations by building and fixing them yourself. One session is 10 questions and takes about 5 to 8 minutes.</p></section>' + storeNote() +
+      '<p class="lead">Learn how to cite sources in APA. Read a short lesson. Then practise step by step.</p>' +
+      '<ol class="how3"><li><b>Learn</b> the rule (3 to 4 minutes)</li><li><b>Practise</b> one step (10 questions)</li><li><b>Check</b> your answers and try again</li></ol></section>' + storeNote() +
       (SESSION && !SESSION.preview ? '<div class="card"><h2>You have a session in progress</h2><p>' + esc(modeName(SESSION.mode)) + ", question " + (SESSION.i + 1) + " of " + SESSION.items.length + '.</p><a class="btn primary" href="#/practice">Continue your session</a></div>' : "");
     h += '<div class="tracks">';
     TRACK_IDS.forEach(t => {
       const T = S.tracks[t], n = DATA.nStages[t];
-      const goal = S.goals[t];
-      const dots = Array.from({ length: n }, (_, i) => '<span class="dot' + (i + 1 <= T.unlocked ? " on" : "") + (i + 1 === T.stage ? " cur" : "") + '"></span>').join("");
-      h += '<article class="card track"><p class="track-top">' + chip(t) + '<span class="dots" aria-hidden="true">' + dots + "</span></p>" +
+      const goal = S.goals[t], L = lessonOf(t), learned = !!S.learned[t];
+      h += '<article class="card track"><p class="track-top">' + chip(t) + "</p>" +
         "<h2>" + esc(TRACKS[t].name) + '</h2><p class="muted">' + esc(TRACKS[t].blurb) + "</p>" +
-        '<p class="stage-now">Your stage: <b>' + T.stage + " of " + n + " · " + esc(stageTitle(t, T.stage)) + "</b></p>" +
+        '<ol class="path">' +
+        (L ? '<li><a class="pathbtn lessonbtn' + (learned ? " done" : "") + '" href="#/learn/' + t + '"><span class="num">' + (learned ? "✓" : "★") + '</span><span>Lesson: ' + esc(L.title) + '</span><span class="small">' + (L.minutes || 3) + " min</span></a></li>" : "") +
+        Array.from({ length: n }, (_, i) => {
+          const s = i + 1, cur = s === T.stage, done = s < T.unlocked || (s <= T.unlocked && s < T.stage);
+          return '<li><button class="pathbtn stepbtn' + (cur ? " cur" : "") + (done ? " done" : "") + '" type="button" data-track="' + t + '" data-stage="' + s + '"' + (cur ? ' aria-current="step"' : "") + '><span class="num">' + s + "</span><span>" + esc(stageTitle(t, s)) + "</span>" + (cur ? '<span class="small">Your step</span>' : "") + "</button></li>";
+        }).join("") + "</ol>" +
         (stageProgress(t) ? '<p class="small muted">' + esc(stageProgress(t)) + "</p>" : "") +
         (goal ? '<p class="goal"><b>Your goal from last time:</b> ' + esc(goal.text) + "</p>" : "") +
-        '<button class="btn primary" type="button" data-start="' + t + '">Practise Track ' + t + "</button>" +
-        '<details class="stage-pick"><summary>Choose any stage (1 to ' + n + ')</summary><ul class="stages">' +
-        Array.from({ length: n }, (_, i) => {
-          const s = i + 1;
-          return '<li><button class="stage-btn" type="button" data-track="' + t + '" data-stage="' + s + '"' + (s === T.stage ? ' aria-current="true"' : "") + ">" +
-            "<span>" + s + ". " + esc(stageTitle(t, s)) + "</span><span class=\"small\">" + (s === T.stage ? "Selected" : "Choose") + "</span></button></li>";
-        }).join("") + '</ul><p class="small muted">You can choose any stage, at any time. Tip: move on when you get about 8 out of 10 right in two sessions.</p></details></article>';
+        (L && !learned ? '<a class="btn primary" href="#/learn/' + t + '">Start with the lesson</a> <button class="btn quiet" type="button" data-start="' + t + '">Skip to Step ' + T.stage + "</button>"
+          : '<button class="btn primary" type="button" data-start="' + t + '">Practise Step ' + T.stage + ": " + esc(stageTitle(t, T.stage)) + "</button>") +
+        '<p class="small muted">Tap a step to choose it. Move on when you get about 8 out of 10 right.</p></article>';
     });
     h += "</div>";
     const mg = S.goals.mixed;
-    h += '<article class="card mixed"><h2>Mixed</h2><p class="muted">Questions from all four tracks, each at your current stage.</p>' + (mg ? '<p class="goal"><b>Your goal from last time:</b> ' + esc(mg.text) + "</p>" : "") +
+    h += '<article class="card mixed"><h2>Mixed</h2><p class="muted">Questions from all four tracks, each at your current step.</p>' + (mg ? '<p class="goal"><b>Your goal from last time:</b> ' + esc(mg.text) + "</p>" : "") +
       '<button class="btn primary" type="button" data-start="mixed">Practise mixed</button></article>';
-    h += '<p class="small muted center">Need the rules first? Read the <a href="#/guide">Quick guide</a> or the <a href="#/verbs">Reporting verb bank</a>.</p>';
+    h += '<p class="small muted center">Want more detail? Read the <a href="#/guide">Quick guide</a> or the <a href="#/verbs">Reporting verb bank</a>.</p>';
     page(h, "", "home");
     $$("[data-start]").forEach(b => b.addEventListener("click", () => startSession(b.dataset.start)));
-    $$(".stage-btn").forEach(b => b.addEventListener("click", () => { const T = S.tracks[b.dataset.track]; T.stage = +b.dataset.stage; T.unlocked = Math.max(T.unlocked, T.stage); save(); viewHome(); const d = $$(".stage-pick")[TRACK_IDS.indexOf(b.dataset.track)]; if (d) { d.open = true; const x = $('.stage-btn[data-track="' + b.dataset.track + '"][data-stage="' + b.dataset.stage + '"]'); if (x) x.focus(); } }));
+    $$(".stepbtn").forEach(b => b.addEventListener("click", () => { const T = S.tracks[b.dataset.track]; T.stage = +b.dataset.stage; T.unlocked = Math.max(T.unlocked, T.stage); save(); viewHome(); const x = $('.stepbtn[data-track="' + b.dataset.track + '"][data-stage="' + b.dataset.stage + '"]'); if (x) x.focus(); }));
+  }
+
+  /* ---------------- lessons ---------------- */
+  function viewLearnList() {
+    let h = '<p class="eyebrow">Lessons</p><h1>Learn it. Then <span class="hl">practise</span> it.</h1><p class="lead">Each lesson is short. It shows the rule and examples. Then you practise.</p><div class="tracks">';
+    TRACK_IDS.forEach(t => {
+      const L = lessonOf(t); if (!L) return;
+      h += '<a class="card track lessoncard" href="#/learn/' + t + '"><p class="track-top">' + chip(t) + (S.learned[t] ? ' <span class="small">✓ Read</span>' : "") + "</p><h2>" + esc(L.title) + '</h2><p class="muted">' + md(L.what) + '</p><p class="small">' + (L.minutes || 3) + " min lesson →</p></a>";
+    });
+    page(h + "</div>", "Lessons", "learn");
+  }
+  function viewLesson(t) {
+    const L = lessonOf(t);
+    if (!L) { location.hash = "#/learn"; return; }
+    S.learned[t] = true; save();
+    const T = S.tracks[t];
+    const ex = x => '<p class="exline">' + md(x) + "</p>";
+    const pair = p => '<div class="ba"><p class="before"><span class="lbl">✗ Wrong</span>' + md(p[0]) + '</p><p class="after"><span class="lbl">✓ Right</span>' + md(p[1]) + "</p></div>";
+    const check = (L.check || []).map((c, i) => '<div class="qc" data-i="' + i + '"><p class="qc-q"><strong>' + (i + 1) + ".</strong> " + esc(c.q) + '</p><div class="qc-opts">' +
+      c.options.map(o => '<button type="button" class="opt" data-o="' + esc(o) + '">' + esc(o) + "</button>").join("") + '</div><p class="qc-fb" aria-live="polite"></p></div>').join("");
+    let h = '<p class="crumb"><a href="#/">← Back to practice</a></p>' + chip(t) +
+      "<h1>" + esc(L.title) + ' <span class="tag">' + (L.minutes || 3) + " min lesson</span></h1>" +
+      '<section class="card lesson"><h2><span class="sn">1</span> What is it?</h2><p>' + md(L.what) + "</p>" + (L.whatEx || []).map(ex).join("") + "</section>" +
+      '<section class="card lesson"><h2><span class="sn">2</span> Why do we use it?</h2><ul class="why">' + (L.why || []).map(w => "<li>" + md(w) + "</li>").join("") + "</ul></section>" +
+      '<section class="card lesson"><h2><span class="sn">3</span> ' + esc(L.formsTitle || "How to write it") + '</h2><div class="forms">' +
+      (L.forms || []).map(f => '<div class="form"><h3>' + esc(f[0]) + "</h3><p>" + md(f[1]) + "</p>" + ex(f[2]) + "</div>").join("") + "</div></section>" +
+      '<section class="card lesson"><h2><span class="sn">4</span> ' + esc(L.rulesTitle || "Rules") + '</h2><dl class="rules">' +
+      (L.rules || []).map(r => "<div><dt>" + esc(r[0]) + "</dt><dd>" + md(r[1]) + '<span class="exline">' + md(r[2]) + "</span></dd></div>").join("") + "</dl></section>" +
+      '<section class="card lesson careful"><h2><span class="sn">5</span> Be careful</h2><p>' + md(L.careful) + "</p>" + (L.carefulEx || []).map(pair).join("") + "</section>" +
+      '<section class="card lesson"><h2><span class="sn">6</span> Quick check</h2><p class="muted small">Tap an answer.</p>' + check + "</section>" +
+      '<div class="actions"><button class="btn primary" type="button" id="go">Start practice: Step ' + T.stage + ", " + esc(stageTitle(t, T.stage)) + "</button>" +
+      '<a class="btn quiet" href="#/guide">More detail in the Quick guide</a></div>';
+    page(h, L.title, "learn");
+    $$(".qc").forEach(box => {
+      const c = L.check[+box.dataset.i];
+      $$(".opt", box).forEach(b => b.addEventListener("click", () => {
+        const ok = b.dataset.o === c.a;
+        $$(".opt", box).forEach(x => { x.disabled = true; if (x.dataset.o === c.a) x.classList.add("ok"); });
+        if (!ok) b.classList.add("bad");
+        $(".qc-fb", box).innerHTML = "<strong>" + (ok ? "✓ Correct." : "✗ Not quite.") + "</strong> " + esc(c.why || "");
+      }));
+    });
+    $("#go").addEventListener("click", () => startSession(t));
+  }
+  function viewIntro() {
+    const t = SESSION.mode, n = S.tracks[t].stage, st = lessonStep(t, n);
+    if (!st) { SESSION.intro = false; viewPractice(); return; }
+    let h = '<div class="progressline"><span>' + chip(t) + " " + esc(TRACKS[t].name) + "</span><span>Step " + n + " of " + DATA.nStages[t] + "</span></div>" +
+      "<h1>Step " + n + ": " + esc(stageTitle(t, n)) + "</h1>" +
+      '<section class="card lesson"><h2>What to do</h2><p class="do">' + md(st.do) + "</p><h2>Example</h2>" + (st.ex || []).map(x => '<p class="exline">' + md(x) + "</p>").join("") +
+      (st.tip ? '<p class="tip"><strong>Tip:</strong> ' + md(st.tip) + "</p>" : "") + "</section>" +
+      "<p>" + SESSION.items.length + " questions · about 5 to 8 minutes</p>" +
+      '<div class="actions"><button class="btn primary" type="button" id="begin">Start the questions</button>' +
+      (lessonOf(t) ? '<a class="btn quiet" href="#/learn/' + t + '">Read the lesson again</a>' : "") + "</div>";
+    page(h, "Before you start", "home");
+    $("#begin").addEventListener("click", () => { SESSION.intro = false; viewPractice(); const q = $("#q"); if (q) q.focus({ preventScroll: true }); window.scrollTo(0, 0); });
   }
 
   /* ---------------- practice ---------------- */
   function viewPractice() {
     if (!SESSION || !CUR) { location.hash = "#/"; return; }
+    if (SESSION.intro && SESSION.i === 0) { viewIntro(); return; }
     const it = DATA.byId[CUR.id];
     const n = SESSION.items.length, i = SESSION.i;
-    let h = '<div class="progressline"><span>Question ' + (i + 1) + " of " + n + "</span><span>" + chip(it.track) + " <span class=\"small\">Stage " + it.stage + ": " + esc(stageTitle(it.track, it.stage)) + "</span>" + draftTag(it) + "</span></div>" +
+    let h = '<div class="progressline"><span>Question ' + (i + 1) + " of " + n + "</span><span>" + chip(it.track) + " <span class=\"small\">Step " + it.stage + ": " + esc(stageTitle(it.track, it.stage)) + "</span>" + draftTag(it) + "</span></div>" +
       '<div class="bar" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><span style="width:' + Math.round(100 * i / n) + '%"></span></div>' +
       (SESSION.preview ? '<p class="notice">Teacher preview: answers here are not saved.</p>' : "") +
       '<section class="card item" aria-labelledby="q" data-item="' + esc(it.id) + '"><h1 id="q" class="question" tabindex="-1">' + esc(it.prompt) + "</h1>" + cards(it) + body(it) +
@@ -743,7 +807,7 @@
     const review = Object.keys(byTopic).filter(t => byTopic[t].r < byTopic[t].n);
     let h = '<p class="eyebrow">Session finished</p><h1 tabindex="-1" id="rh">You got <span class="hl">' + E.right + " of " + res.length + "</span> right</h1>" +
       '<p class="muted">' + esc(modeName(E.mode)) + " · Hints used: " + hints + "</p>" + storeNote();
-    if (E.unlocks.length) h += '<div class="feedback ok" role="status"><h2>✓ Ready for the next stage</h2><ul>' + E.unlocks.map(u => "<li>" + esc(u) + "</li>").join("") + "</ul><p>Your next session starts at this stage. You can choose any stage on the start page.</p></div>";
+    if (E.unlocks.length) h += '<div class="feedback ok" role="status"><h2>✓ Ready for the next step</h2><ul>' + E.unlocks.map(u => "<li>" + esc(u) + "</li>").join("") + "</ul><p>Your next session starts at this step. You can choose any step on the start page.</p></div>";
     h += '<div class="grid two"><section class="card"><h2>What went well</h2>' + (good.length ? "<ul>" + good.map(t => "<li>" + esc(topicTitle(t)) + "</li>").join("") + "</ul>" : '<p class="muted">Keep going. Every rule you practise now will be easier next time.</p>') + "</section>" +
       '<section class="card"><h2>Rules to review</h2>' + (review.length ? "<ul>" + review.map(t => '<li><a href="#/guide/' + esc(t) + '">' + esc(topicTitle(t)) + "</a></li>").join("") + '</ul><p class="small muted">These questions will come back in your next sessions.</p>' : '<p class="muted">Nothing this time. Well done.</p>') + "</section></div>";
     if (!E.preview) {
@@ -770,7 +834,7 @@
     TRACK_IDS.forEach(t => {
       const T = S.tracks[t], ids = DATA.items.filter(i => i.track === t).map(i => i.id);
       const seen = ids.filter(id => rec(id)).length, mast = ids.filter(id => rec(id) && rec(id).box >= MASTER_BOX).length;
-      L.push("Track " + t + " (" + TRACKS[t].name + "): furthest stage " + T.unlocked + " of " + DATA.nStages[t] + " (" + stageTitle(t, T.unlocked) + "). Practised " + seen + " of " + ids.length + " questions, " + mast + " mastered.");
+      L.push("Track " + t + " (" + TRACKS[t].name + "): furthest step " + T.unlocked + " of " + DATA.nStages[t] + " (" + stageTitle(t, T.unlocked) + "). Practised " + seen + " of " + ids.length + " questions, " + mast + " mastered.");
     });
     const tr = troubleTopics();
     L.push("", "Rules to review: " + (tr.length ? tr.map(x => topicTitle(x.t)).join("; ") : "none yet"));
@@ -786,7 +850,7 @@
       const T = S.tracks[t], ids = DATA.items.filter(i => i.track === t).map(i => i.id);
       const seen = ids.filter(id => rec(id)).length, mast = ids.filter(id => rec(id) && rec(id).box >= MASTER_BOX).length;
       h += '<section class="card">' + chip(t) + "<h2>" + esc(TRACKS[t].name) + "</h2>" +
-        '<div class="kv"><span>Furthest stage</span><b>' + T.unlocked + " of " + DATA.nStages[t] + " · " + esc(stageTitle(t, T.unlocked)) + "</b></div>" +
+        '<div class="kv"><span>Furthest step</span><b>' + T.unlocked + " of " + DATA.nStages[t] + " · " + esc(stageTitle(t, T.unlocked)) + "</b></div>" +
         '<div class="kv"><span>Questions practised</span><b>' + seen + " of " + ids.length + "</b></div>" +
         '<div class="kv"><span>Mastered (right 3 times in a row)</span><b>' + mast + "</b></div>" +
         (stageProgress(t) ? '<p class="small muted">' + esc(stageProgress(t)) + "</p>" : "") +
@@ -873,7 +937,7 @@
       "<li>Always follow your own course’s referencing guide where it is different from this app.</li>" +
       "<li>On rewrite questions you can press <b>Get AI feedback on my answer</b>. Only then, your answer, the task and the model answers are sent to Cloudflare Workers AI. They are not stored or logged. AI feedback can be wrong: check the rule and decide yourself.</li></ul></section>" +
       '<section class="card"><h2>Your data</h2><p>No sign-in. No tracking. No analytics. Nothing leaves your device.</p>' +
-      "<p>The app saves these things in your browser’s storage (localStorage) on this device only: your stage in each track, the review schedule for each question, your recent scores, when you used hints, and your goals.</p>" +
+      "<p>The app saves these things in your browser’s storage (localStorage) on this device only: your step in each track, the review schedule for each question, your recent scores, when you used hints, and your goals.</p>" +
       '<p>To delete it all, use the button below (or “Clear my data” on the My progress page).</p><div class="actions"><button class="btn danger" type="button" id="clear">Clear my data</button></div><p id="amsg" class="small" aria-live="polite"></p></section>' +
       '<section class="card"><h2>Your course’s settings</h2><p>' + esc(TENSE_TEXT[CFG.reportingVerbTense]) + "</p><p>" + esc(PAGE_TEXT[CFG.pageNumbersForParaphrase]) + "</p></section>" +
       '<p class="small muted"><a href="#/teacher">For teachers: check every item</a></p>';
@@ -898,7 +962,7 @@
       for (let s = 1; s <= DATA.nStages[t]; s++) {
         const st = items.filter(i => i.stage === s);
         if (!st.length) continue;
-        h += "<h3>Stage " + s + ": " + esc(stageTitle(t, s)) + "</h3>";
+        h += "<h3>Step " + s + ": " + esc(stageTitle(t, s)) + "</h3>";
         st.forEach(it => {
           const acc = it.type === "sort" ? Object.keys(it.acceptedAnswers).map(k => k + " → " + it.acceptedAnswers[k]) : it.type === "choice" ? correctChoices(it) : it.type === "rewrite" ? [] : acceptedFor(it).acc;
           h += '<article class="card titem"><p class="row"><b>' + esc(it.id) + '</b><span class="tag">' + esc(it.type) + "</span>" + (it.verified ? '<span class="tag ok-tag">✓ Checked</span>' : '<span class="tag draft">Draft</span>') + '<span class="small muted">topic: ' + esc(it.topic || "-") + "</span></p>" +
@@ -928,6 +992,7 @@
     const r = parts[0] || "";
     switch (r) {
       case "practice": viewPractice(); break;
+      case "learn": if (parts[1]) viewLesson(parts[1].toUpperCase()); else viewLearnList(); break;
       case "results": viewResults(); break;
       case "progress": viewProgress(); break;
       case "guide": viewGuide(parts[1]); break;
