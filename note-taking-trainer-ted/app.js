@@ -316,7 +316,9 @@
       (a.source === 'bne' ? '<p class="small" style="margin:0">' + ext(a.bneLessonUrl || a.bneUrl, 'View on breakingnewsenglish.com') + '</p>' : '') +
       '<button type="button" class="btn block" data-start="' + esc(a.id) + '" style="margin-top:10px">Start<span class="sr">: ' + esc(a.title) + '</span> <span aria-hidden="true">→</span></button></article>';
   }
+  function setNav(r) { document.querySelectorAll('.appnav a').forEach(function (a) { if (a.dataset.r === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
   function homeScreen() {
+    setNav('home');
     S = null; setGuard(false);
     var d = Store.load();
     if (!pickedSkill) pickedSkill = suggestedSkill();
@@ -934,6 +936,7 @@
 
   /* ---------------- PROGRESS ---------------- */
   function progressScreen(msg) {
+    setNav('progress');
     S = null; setGuard(false);
     var d = Store.load(), list = d.sessions.slice().reverse();
     render(hero('My progress', 'Your practice history on this device.') +
