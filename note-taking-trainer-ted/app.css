@@ -292,3 +292,5 @@ footer.foot p{color:var(--muted)}
   .topnav button{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:44px}
   .top{position:relative}
 }
+.idea-row .idea{font-size:1.02rem;margin:4px 0 10px}
+.idea-row{padding-block:14px}
