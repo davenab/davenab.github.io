@@ -2,6 +2,7 @@
    Load in every app:  <script src="/assets/appbar.js"></script>  (before the app's own script).
    - Adds a slim bar at the top of the page: DN Dave Nab · All apps · Resources.
    - Apps call  DNNext.html("<app-id>")  on their finish screen to show 2–3 next steps.
+   - Loads Cloudflare Web Analytics and Google Analytics (one page view per load; see addGA). DN_NO_BEACON turns both off.
    To add an app: add it to APPS and give it a NEXT list. */
 (function () {
   var APPS = {
@@ -84,7 +85,18 @@
     document.head.appendChild(s);
   }
 
+  // Google Analytics 4 (owner approved 12 Dec 2026): the public apps and hubs load /assets/ga.js for one page view per
+  // page load. ga.js keeps only the page path (no #/ lesson routes, no query apart from utm_*) and sends no events about
+  // answers, scores or anything typed. Apps that set window.DN_NO_BEACON (or DN_NO_ANALYTICS) get nothing.
+  function addGA() {
+    if (window.DN_NO_BEACON || window.DN_NO_ANALYTICS || document.querySelector('script[src*="/assets/ga.js"]') || !/^(www\.)?davenab\.com$/.test(location.hostname)) return;
+    var s = document.createElement("script"); s.defer = true; s.src = "/assets/ga.js?v=" + GA_V;
+    document.head.appendChild(s);
+  }
+  var GA_V = "3bc10ba3"; // md5 of ga.js, first 8 characters (same as the site pages use)
+
   addStyle();
   try { addBeacon(); } catch (e) {}
+  try { addGA(); } catch (e) {}
   if (document.body) addBar(); else document.addEventListener("DOMContentLoaded", addBar);
 })();
