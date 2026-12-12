@@ -22,10 +22,11 @@ ASSET_V = hashlib.md5((open("assets/style.css","rb").read()+open("assets/app.js"
 # Cloudflare Web Analytics (cookieless page views; the token is public by design). Set "" to turn off.
 CF_BEACON = "618c9d602257483795361f11fc6b1a08"
 BEACON = (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_BEACON}"}}\'></script>\n' if CF_BEACON else "")
-# Google Analytics 4 (property "Davenab", stream "Davenab Web"; separate from ByDave). Off unless the build runs with
-# DAVENAB_GA4=on, so nothing is tracked until the owner approves it. Site pages only: the apps never load it (DN_NO_BEACON).
+# Google Analytics 4 (property "Davenab", stream "Davenab Web"; separate from ByDave). Live since the owner approved it on
+# 12 Dec 2026. Build with DAVENAB_GA4=off to remove the tag, footer links and privacy page. The public apps and hubs load
+# the same tag through /assets/appbar.js (page views only); apps that set DN_NO_BEACON get nothing.
 GA4_ID = "G-0YGGXE9JBB"
-GA4_ON = os.environ.get("DAVENAB_GA4", "").strip().lower() == "on"
+GA4_ON = os.environ.get("DAVENAB_GA4", "on").strip().lower() != "off"
 GA_TAG = (f'<script src="{{P}}assets/ga.js?v={hashlib.md5(open("assets/ga.js","rb").read()).hexdigest()[:8]}" defer></script>\n' if GA4_ON else "")
 COACH_ON = True   # Feedback-to-Mastery Coach: listed in the apps; the app itself is assembled into /feedback-coach/ (see assemble_coach)
 COACH_BAND = False  # True = big featured Coach band on the home page after the hero
@@ -1397,15 +1398,15 @@ def privacy(L):
 <header class="page-hero"><div class="wrap">
   <span class="eyebrow">Privacy</span>
   <h1 style="margin-top:20px">Privacy and analytics</h1>
-  <p class="lead">Last updated: 11 December 2026</p>
+  <p class="lead">Last updated: 12 December 2026</p>
 </div></header>
 <section><div class="wrap prose" style="max-width:70ch">
   <h2>Booking requests</h2>
   <p>When you book a class, the details you enter go to a Google Form that only Dave reads. They are used to reply to you and arrange lessons, and are never sold or shared for marketing.</p>
   <h2>Apps and practice tools</h2>
-  <p>The apps and trainers keep your work on your own device. They do not use Google Analytics.</p>
+  <p>The apps, hubs and trainers keep your work on your own device. Google Analytics records only that an app page was opened (one page view, the same as the main pages below). It never receives your answers, scores, results or anything you type.</p>
   <h2>Analytics</h2>
-  <p>The main pages of davenab.com use Google Analytics 4 to see which pages help learners and which lead to booking requests. It sets first-party cookies (_ga and _ga_0YGGXE9JBB) and records the pages you view, the site that sent you, your device and browser, your approximate location (worked out by Google from your IP address, which Google does not store) and when a booking request is sent (only the course you picked, never what you typed). Google signals and advertising features are switched off, and this data is not used for advertising. Google processes it for us, mostly outside Australia. It is kept for 14 months.</p>
+  <p>davenab.com uses Google Analytics 4 to see which pages help learners and which lead to booking requests. It sets first-party cookies (_ga and _ga_0YGGXE9JBB) and records the pages you view, the site that sent you, your device and browser, your approximate location (worked out by Google from your IP address, which Google does not store) and when a booking request is sent (only the course you picked, never what you typed). Google signals and advertising features are switched off, and this data is not used for advertising. Google processes it for us, mostly outside Australia. It is kept for 14 months.</p>
   <p>The site also uses Cloudflare Web Analytics, which counts page views without cookies.</p>
   <h2>Your choices</h2>
   <p>To switch Google Analytics off, choose <a href="#" id="dn-choices-2" onclick="document.getElementById('dn-choices').click();return false">Analytics choices</a> at the bottom of any page and select <strong>No thanks</strong>. The choice is remembered for 180 days in a cookie called dn_analytics. You can also use Google's opt-out browser add-on. If you are in the European Economic Area, the United Kingdom or Switzerland, analytics stays off unless you allow it.</p>

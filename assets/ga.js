@@ -1,6 +1,7 @@
 /* Davenab GA4 (property "Davenab", stream "Davenab Web", G-0YGGXE9JBB). davenab.com only; separate from ByDave.
- * Loaded only by the site pages that _tools/build.py makes, and only in a GA4 build (DAVENAB_GA4=on). Never in the apps:
- * any page that sets window.DN_NO_BEACON (or DN_NO_ANALYTICS) gets nothing, and student work never leaves the device.
+ * Loaded by the site pages that _tools/build.py makes (on unless built with DAVENAB_GA4=off) and, through /assets/appbar.js,
+ * by the public apps and hubs (owner approved 12 Dec 2026). Any page that sets window.DN_NO_BEACON (or DN_NO_ANALYTICS) gets
+ * nothing. Apps send one page view per load and nothing else: no answers, scores, results or typed text, and no #/ routes.
  *  - Advertising storage, ad user data and ad personalisation denied everywhere. Google signals off.
  *  - Analytics denied by default in the EEA, UK and Switzerland until the visitor allows it. A device set to a European time
  *    zone loads nothing from Google until "Allow analytics" is pressed. After "No thanks" nothing loads and GA's cookies go.
@@ -90,8 +91,8 @@
       "background:var(--card,#fff);color:inherit;border:1px solid var(--line,#ddd);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.14)";
     b.innerHTML = '<p style="margin:0 0 10px">This site uses Google Analytics to see which pages help learners. No advertising, and nothing ' +
       'that identifies you. <a href="/privacy/">Privacy</a></p>' +
-      '<button type="button" data-v="granted" class="btn primary sm">Allow analytics</button> ' +
-      '<button type="button" data-v="denied" class="btn sm">No thanks</button>';
+      '<button type="button" data-v="granted" class="btn primary sm" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid currentColor;cursor:pointer;margin:2px 6px 2px 0">Allow analytics</button> ' +
+      '<button type="button" data-v="denied" class="btn sm" style="font:inherit;padding:8px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;margin:2px 0">No thanks</button>';
     b.addEventListener("click", function (e) {
       var v = e.target && e.target.getAttribute("data-v");
       if (!v) return;

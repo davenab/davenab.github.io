@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy and analytics · Dave Nab</title>
+<meta name="description" content="How davenab.com handles booking requests and analytics.">
+<meta property="og:title" content="Privacy and analytics · Dave Nab">
+<meta property="og:description" content="How davenab.com handles booking requests and analytics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davenab.com/privacy/">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://davenab.com/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFF00'/%3E%3Ctext x='32' y='42' font-family='Inter,Arial,sans-serif' font-size='27' font-weight='800' letter-spacing='-1.5' text-anchor='middle' fill='%2314181f'%3EDN%3C/text%3E%3C/svg%3E">
+<script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t)d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=8aa14791">
+<meta property="og:image" content="https://davenab.com/assets/og/davenab-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dave Nab: AI learning apps, resources and IELTS courses">
+<meta property="og:site_name" content="Dave Nab">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../assets/ga.js?v=3bc10ba3" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "618c9d602257483795361f11fc6b1a08"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="Dave Nab, home"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a>
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li class="has-sub"><button class="drop" aria-expanded="false" aria-haspopup="true">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="sub"><li><a href="../level-check/">Level Check<small>Find your level in 30 minutes (B1–C1)</small></a></li><li><a href="../grammar-hub/">Grammar Hub<small>B1–C1 grammar lessons for essay writing</small></a></li><li><a href="../vocabulary-hub/">Vocabulary Hub<small>IELTS writing vocabulary by topic</small></a></li><li><a href="../ai-prompts/">AI prompts<small>Copy-and-paste prompts for students</small></a></li><li><a href="../apps/">All apps<small>Every free practice app</small></a></li></ul></li>
+        <li class="has-sub"><button class="drop" aria-expanded="false" aria-haspopup="true">Resources <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="sub"><li><a href="../resources/students/">For students<small>Self-study packs and free practice</small></a></li><li><a href="../resources/teachers/">For teachers<small>Lesson kits, courses and free slides</small></a></li><li><a href="../resources/">All resources<small>Not sure? Start here</small></a></li></ul></li>
+        <li class="has-sub"><button class="drop" aria-expanded="false" aria-haspopup="true">Courses <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="sub"><li><a href="../ielts-courses/">IELTS Courses<small>Live coaching and self-paced Writing</small></a></li><li><a href="../ielts-mock-test/">IELTS Mock Test<small>Speaking and Writing, real exam conditions</small></a></li><li><a href="../general-english/">General English<small>Fluency and level-up programs</small></a></li><li><a href="../general-english/speaking-fluency/">Speaking Fluency<small>Flexible 1–5 session blocks</small></a></li><li><a href="../general-english/level-up/">Level UP Course<small>CEFR A1 to C2</small></a></li></ul></li>
+        <li><a href="../blog/">Blog</a></li><li><a href="../testimonials/">Results</a></li><li><a href="../gallery/">Gallery</a></li><li><a href="../about/">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme" aria-label="Switch light or dark mode" title="Light / dark mode"><svg class="moon-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun-i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn primary sm nav-cta" href="../book/">Book a class</a>
+      <a class="btn primary sm nav-book" href="../book/">Book</a>
+      <button class="icon-btn burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-top"><a class="brand" href="../"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a><button class="icon-btn sheet-close" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ul>
+    <li><a href="../">Home</a></li>
+    <li class="label">Apps</li><li class="sub-l"><a href="../level-check/">Level Check</a></li><li class="sub-l"><a href="../grammar-hub/">Grammar Hub</a></li><li class="sub-l"><a href="../vocabulary-hub/">Vocabulary Hub</a></li><li class="sub-l"><a href="../ai-prompts/">AI prompts</a></li><li class="sub-l"><a href="../apps/">All apps</a></li>
+    <li class="label">Resources</li>
+    <li class="sub-l"><a href="../resources/students/">For students</a></li><li class="sub-l"><a href="../resources/teachers/">For teachers</a></li><li class="sub-l"><a href="../resources/">All resources</a></li>
+    <li class="label">Courses</li>
+    <li class="sub-l"><a href="../ielts-courses/">IELTS Courses</a></li><li class="sub-l"><a href="../ielts-mock-test/">IELTS Mock Test</a></li><li class="sub-l"><a href="../general-english/">General English</a></li><li class="sub-l"><a href="../general-english/speaking-fluency/">Speaking Fluency</a></li><li class="sub-l"><a href="../general-english/level-up/">Level UP Course</a></li>
+    <li><a href="../blog/">Blog</a></li><li><a href="../testimonials/">Results</a></li><li><a href="../gallery/">Gallery</a></li><li><a href="../about/">About</a></li>
+    <li><a href="../book/">Book a class</a></li>
+  </ul>
+</div>
+<main id="main">
+
+<header class="page-hero"><div class="wrap">
+  <span class="eyebrow">Privacy</span>
+  <h1 style="margin-top:20px">Privacy and analytics</h1>
+  <p class="lead">Last updated: 12 December 2026</p>
+</div></header>
+<section><div class="wrap prose" style="max-width:70ch">
+  <h2>Booking requests</h2>
+  <p>When you book a class, the details you enter go to a Google Form that only Dave reads. They are used to reply to you and arrange lessons, and are never sold or shared for marketing.</p>
+  <h2>Apps and practice tools</h2>
+  <p>The apps, hubs and trainers keep your work on your own device. Google Analytics records only that an app page was opened (one page view, the same as the main pages below). It never receives your answers, scores, results or anything you type.</p>
+  <h2>Analytics</h2>
+  <p>davenab.com uses Google Analytics 4 to see which pages help learners and which lead to booking requests. It sets first-party cookies (_ga and _ga_0YGGXE9JBB) and records the pages you view, the site that sent you, your device and browser, your approximate location (worked out by Google from your IP address, which Google does not store) and when a booking request is sent (only the course you picked, never what you typed). Google signals and advertising features are switched off, and this data is not used for advertising. Google processes it for us, mostly outside Australia. It is kept for 14 months.</p>
+  <p>The site also uses Cloudflare Web Analytics, which counts page views without cookies.</p>
+  <h2>Your choices</h2>
+  <p>To switch Google Analytics off, choose <a href="#" id="dn-choices-2" onclick="document.getElementById('dn-choices').click();return false">Analytics choices</a> at the bottom of any page and select <strong>No thanks</strong>. The choice is remembered for 180 days in a cookie called dn_analytics. You can also use Google's opt-out browser add-on. If you are in the European Economic Area, the United Kingdom or Switzerland, analytics stays off unless you allow it.</p>
+  <p>To see, correct or delete your booking details, email <a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a>.</p>
+</div></section>
+
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a>
+        <p style="margin-top:14px;max-width:34ch">CELTA and DELTA qualified English teacher. IELTS, Academic English and EAP.</p>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/dave-nab/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://www.instagram.com/ieltsdave/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:dave.naserbakht@gmail.com" aria-label="Email dave.naserbakht@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Courses</h4><ul><li><a href="../ielts-courses/">IELTS Courses</a></li><li><a href="../ielts-mock-test/">IELTS Mock Test</a></li><li><a href="../general-english/">General English</a></li><li><a href="../general-english/speaking-fluency/">Speaking Fluency</a></li><li><a href="../general-english/level-up/">Level UP Course</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="../apps/">AI Apps</a></li><li><a href="../resources/students/">Resources for students</a></li><li><a href="../resources/teachers/">Resources for teachers</a></li><li><a href="../blog/">Blog</a></li><li><a href="../testimonials/">Results</a></li><li><a href="../gallery/">Gallery</a></li><li><a href="../about/">About</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a></li><li><a href="../book/">Book a class</a></li><li><a href="https://www.linkedin.com/in/dave-nab/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li><li><a href="https://www.instagram.com/ieltsdave/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Dave Nab. All rights reserved.</span>
+      <span>This site is not affiliated with, endorsed by, or representing any institution mentioned.</span>
+      <span><a href="../privacy/">Privacy</a> · <a href="#" id="dn-choices">Analytics choices</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=8aa14791"></script>
+</body>
+</html>
