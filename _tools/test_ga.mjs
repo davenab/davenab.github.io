@@ -38,5 +38,21 @@ e = run({ href: "https://davenab.com/", cookie: "dn_analytics=denied" });
 check("earlier no: no Google script and nothing queued", e.added.length === 0 && e.dl.length === 0);
 check("apps (DN_NO_BEACON) get nothing", run({ href: "https://davenab.com/dictogloss/", flags: { DN_NO_BEACON: true } }).dl.length === 0);
 for (const href of ["https://bydave.au/", "https://davenab.github.io/", "http://localhost:8000/"]) check(`nothing on ${href}`, run({ href }).dl.length === 0);
+r = run({ href: "https://davenab.com/grammar-hub/#/u/articles/ex/3?score=9" });
+check("hub page: one page view, path only (no #/ route, no score)", r.dl.filter((a) => a[1] === "page_view").length === 1 && r.dl.find((a) => a[1] === "page_view")[2].page_location === "https://davenab.com/grammar-hub/");
+check("hub page: no events but the page view", r.dl.filter((a) => a[0] === "event" && a[1] !== "page_view").length === 0);
+// appbar.js loads ga.js for the apps, except where the app opts out
+const bar = readFileSync(new URL("../assets/appbar.js", import.meta.url), "utf8");
+function barRun(href, flags = {}) {
+  const u = new URL(href), heads = [];
+  const document = { head: { appendChild: (n) => heads.push(n) }, documentElement: { appendChild() {} }, body: null, querySelector: () => null,
+    getElementById: () => null, createElement: (tag) => ({ tag, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }), addEventListener() {} };
+  const ctx = { window: { ...flags }, document, location: { hostname: u.hostname, pathname: u.pathname, href } };
+  vm.createContext(ctx); vm.runInContext(bar, ctx);
+  return heads.map((n) => n.src || "").filter(Boolean);
+}
+check("apps load the GA tag on davenab.com", barRun("https://davenab.com/vocabulary-hub/").some((s) => s.startsWith("/assets/ga.js")));
+check("DN_NO_BEACON app (Dictogloss) loads neither GA nor the beacon", barRun("https://davenab.com/dictogloss/", { DN_NO_BEACON: true }).length === 0);
+check("apps load no GA off davenab.com", !barRun("https://davenab.github.io/grammar-hub/").some((s) => s.includes("ga.js")));
 console.log(`ga.js tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -1,7 +1,7 @@
 # Google Analytics 4 for davenab.com: release steps
 
-Status (11 Dec 2026): built and tested on branch `ga4/davenab`. **Not merged and not live.** GitHub Pages publishes main,
-so merging is the release. The owner is holding the release until the GA4 settings are done; every step needs a go-ahead.
+Status (12 Dec 2026): **live.** The owner finished the GA4 settings (Sydney time zone, 14-month retention) and approved the
+release, including the public apps and hubs (page views only; no answers, scores or typed text). Dictogloss opts out.
 
 GA4: account "Davenab", property 569177124, stream "Davenab Web" (16526504649), measurement ID G-0YGGXE9JBB. Separate from
 ByDave; nothing here touches the ByDave sites or the IELTSDAVE property. davenab.com takes no payments through its own code,
