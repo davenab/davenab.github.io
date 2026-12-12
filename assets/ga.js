@@ -5,7 +5,7 @@
  *  - Advertising storage, ad user data and ad personalisation denied everywhere. Google signals off.
  *  - Analytics denied by default in the EEA, UK and Switzerland until the visitor allows it. A device set to a European time
  *    zone loads nothing from Google until "Allow analytics" is pressed. After "No thanks" nothing loads and GA's cookies go.
- *  - Exactly one page_view per page load, sent by hand (gtag's automatic page view is off).
+ *  - Exactly one page_view per page load, sent by gtag from the config call with the cleaned address.
  *  - The choice is kept in the cookie dn_analytics (granted | denied) for 180 days. Footer link "Analytics choices".
  *  - Page addresses are cleaned: only utm_* parameters are kept.
  *  - The booking form reports only that a request was sent and which course was picked (window.dnLead), never what was typed.
@@ -47,7 +47,8 @@
   }
 
   // Google's script is loaded only by start(): never after a "no", and for a European time zone only after "Allow analytics".
-  // Page views are sent by hand, exactly one per page load (send_page_view is off, so gtag never adds its own).
+  // Exactly one page view per page load: Google's tag sends it from the config call, with the cleaned address set there.
+  // (No manual page_view: tests on 12 Dec 2026 showed Google's tag sends its own even with send_page_view off, which doubled every view.)
   var started = false;
   function gtag() { window.dataLayer.push(arguments); }
   function start() {
@@ -60,8 +61,9 @@
     var choice = readChoice();
     if (choice) gtag("consent", "update", { analytics_storage: choice });
     gtag("js", new Date());
-    gtag("config", ID, { send_page_view: false, page_location: clean(location.href), page_referrer: clean(document.referrer), allow_google_signals: false, allow_ad_personalization_signals: false });
-    gtag("event", "page_view", { page_location: clean(location.href), page_referrer: clean(document.referrer) });
+    // Cleaned address for every later event (scrolls, leads, items). Google's tag may still send its first page view with the full address.
+    gtag("set", { page_location: clean(location.href), page_referrer: clean(document.referrer) });
+    gtag("config", ID, { page_location: clean(location.href), page_referrer: clean(document.referrer), allow_google_signals: false, allow_ad_personalization_signals: false });
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;

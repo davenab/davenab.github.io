@@ -93,7 +93,7 @@
     var s = document.createElement("script"); s.defer = true; s.src = "/assets/ga.js?v=" + GA_V;
     document.head.appendChild(s);
   }
-  var GA_V = "3bc10ba3"; // md5 of ga.js, first 8 characters (same as the site pages use)
+  var GA_V = "1012d3a6"; // md5 of ga.js, first 8 characters (same as the site pages use)
 
   addStyle();
   try { addBeacon(); } catch (e) {}
