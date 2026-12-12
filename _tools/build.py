@@ -22,6 +22,12 @@ ASSET_V = hashlib.md5((open("assets/style.css","rb").read()+open("assets/app.js"
 # Cloudflare Web Analytics (cookieless page views; the token is public by design). Set "" to turn off.
 CF_BEACON = "618c9d602257483795361f11fc6b1a08"
 BEACON = (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_BEACON}"}}\'></script>\n' if CF_BEACON else "")
+# Google Analytics 4 (property "Davenab", stream "Davenab Web"; separate from ByDave). Live since the owner approved it on
+# 12 Dec 2026. Build with DAVENAB_GA4=off to remove the tag, footer links and privacy page. The public apps and hubs load
+# the same tag through /assets/appbar.js (page views only); apps that set DN_NO_BEACON get nothing.
+GA4_ID = "G-0YGGXE9JBB"
+GA4_ON = os.environ.get("DAVENAB_GA4", "on").strip().lower() != "off"
+GA_TAG = (f'<script src="{{P}}assets/ga.js?v={hashlib.md5(open("assets/ga.js","rb").read()).hexdigest()[:8]}" defer></script>\n' if GA4_ON else "")
 COACH_ON = True   # Feedback-to-Mastery Coach: listed in the apps; the app itself is assembled into /feedback-coach/ (see assemble_coach)
 COACH_BAND = False  # True = big featured Coach band on the home page after the hero
 COACH_URL = "https://claude.ai/artifact/U8aWTwYD84iMXthwhTXHYg"  # Feedback-to-Mastery Coach (Claude artifact; source in _tools/feedback-coach/)
@@ -178,7 +184,7 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{P}assets/style.css?v={ASSET_V}">
-{extra_head}{BEACON}</head>
+{extra_head}{GA_TAG.replace("{P}", P)}{BEACON}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -236,7 +242,7 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> Dave Nab. All rights reserved.</span>
-      <span>This site is not affiliated with, endorsed by, or representing any institution mentioned.</span>
+      <span>This site is not affiliated with, endorsed by, or representing any institution mentioned.</span>{chr(10) + '      <span><a href="' + L("privacy/") + '">Privacy</a> · <a href="#" id="dn-choices">Analytics choices</a></span>' if GA4_ON else ''}
     </div>
   </div>
 </footer>
@@ -1387,6 +1393,31 @@ def notfound(L):
 </div></section>
 <script>(function(){{var p=location.pathname.toLowerCase(),m=[["note","/note-taking-trainer-ted/","the Notetaking Trainer"],["referenc","/apa-reference-guide/","the APA Reference Guide"],["apa","/apa-citation-trainer/","APA Trainer"],["citation","/apa-citation-trainer/","APA Trainer"],["grammar","/grammar-self-correction/","the Grammar Self-Correction Trainer"],["hedg","/nominalisation-hedging-trainer/","the Nominalisation and Hedging Trainer"],["nominal","/nominalisation-hedging-trainer/","the Nominalisation and Hedging Trainer"],["mock","/ielts-mock-test/","IELTS Mock Test"],["ielts","/ielts-courses/","IELTS Courses"],["teacher","/resources/teachers/","Resources for teachers"],["student","/resources/students/","Resources for students"],["resource","/resources/","Resources"],["download","/resources/","Resources"],["app","/apps/","AI apps"],["book","/book/","Book a class"],["contact","/about/#contact","Contact"],["about","/about/","About"],["galler","/gallery/","Gallery"],["testimon","/testimonials/","Testimonials"],["general","/general-english/","General English"],["service","/ielts-courses/","Courses"]];for(var i=0;i<m.length;i++)if(p.indexOf(m[i][0])>-1){{var a=document.createElement("a");a.className="link";a.href=m[i][1];a.textContent="Were you looking for "+m[i][2]+"?";document.getElementById("nf-guess").appendChild(a);break;}}}})()</script>
 """
+def privacy(L):
+    return f"""
+<header class="page-hero"><div class="wrap">
+  <span class="eyebrow">Privacy</span>
+  <h1 style="margin-top:20px">Privacy and analytics</h1>
+  <p class="lead">Last updated: 12 December 2026</p>
+</div></header>
+<section><div class="wrap prose" style="max-width:70ch">
+  <h2>Booking requests</h2>
+  <p>When you book a class, the details you enter go to a Google Form that only Dave reads. They are used to reply to you and arrange lessons, and are never sold or shared for marketing.</p>
+  <h2>Apps and practice tools</h2>
+  <p>The apps, hubs and trainers keep your work on your own device. Google Analytics records only that an app page was opened (one page view, the same as the main pages below). It never receives your answers, scores, results or anything you type.</p>
+  <h2>Analytics</h2>
+  <p>davenab.com uses Google Analytics 4 to see which pages help learners and which lead to booking requests. It sets first-party cookies (_ga and _ga_0YGGXE9JBB) and records the pages you view, the site that sent you, your device and browser, your approximate location (worked out by Google from your IP address, which Google does not store) and when a booking request is sent (only the course you picked, never what you typed). Google signals and advertising features are switched off, and this data is not used for advertising. Google processes it for us, mostly outside Australia. It is kept for 14 months.</p>
+  <p>The site also uses Cloudflare Web Analytics, which counts page views without cookies.</p>
+  <h2>Your choices</h2>
+  <p>To switch Google Analytics off, choose <a href="#" id="dn-choices-2" onclick="document.getElementById('dn-choices').click();return false">Analytics choices</a> at the bottom of any page and select <strong>No thanks</strong>. The choice is remembered for 180 days in a cookie called dn_analytics. You can also use Google's opt-out browser add-on. If you are in the European Economic Area, the United Kingdom or Switzerland, analytics stays off unless you allow it.</p>
+  <p>To see, correct or delete your booking details, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+</div></section>
+"""
+if GA4_ON:
+    page("privacy/index.html", "Privacy and analytics · Dave Nab", "How davenab.com handles booking requests and analytics.", privacy, cur="privacy/")
+elif os.path.exists(os.path.join(OUT, "privacy", "index.html")):  # a build with GA4 off never leaves the page behind
+    os.remove(os.path.join(OUT, "privacy", "index.html"))
+
 page("404.html", "Page not found · Dave Nab", "This page could not be found on davenab.com.", notfound, canonical="https://davenab.com/", extra_head='<meta name="robots" content="noindex">\n')
 
 print("built")
