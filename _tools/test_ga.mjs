@@ -23,15 +23,16 @@ check("Davenab stream only", cfg[1] === "G-0YGGXE9JBB" && r.added[0].src.endsWit
 check("consent defaults before config", r.dl.findIndex((a) => a[0] === "consent") < r.dl.findIndex((a) => a[0] === "config"));
 check("ads denied, Europe/UK/CH analytics denied by default", r.dl.some((a) => a[0] === "consent" && a[2].ad_storage === "denied") && r.dl.some((a) => a[0] === "consent" && a[2].region && a[2].region.includes("GB")));
 check("only utm kept", cfg[2].page_location === "https://davenab.com/book/?utm_campaign=ig" && cfg[2].page_referrer === "https://www.instagram.com/p/x");
+check("later events get the cleaned address too", r.dl.some((a) => a[0] === "set" && a[1].page_location === "https://davenab.com/book/?utm_campaign=ig"));
 check("signals off", cfg[2].allow_google_signals === false);
 r.window.dnLead("speaking-mock"); r.window.dnLead("<b>Pat</b>");
 const leads = r.window.dataLayer.map((a) => Array.from(a)).filter((a) => a[1] === "generate_lead");
 check("booking lead: course only, unknown becomes other", leads.length === 2 && leads[0][2].service === "speaking-mock" && leads[1][2].service === "other" && leads[0][2].lead_source === "booking_form");
-check("gtag's automatic page view is off; exactly one page_view, cleaned", cfg[2].send_page_view === false && r.dl.filter((a) => a[1] === "page_view").length === 1 && r.dl.find((a) => a[1] === "page_view")[2].page_location === "https://davenab.com/book/?utm_campaign=ig");
+check("one page view: one config call, cleaned, no manual page_view on top of gtag's own", cfg[2].send_page_view !== false && r.dl.filter((a) => a[0] === "config").length === 1 && !r.dl.some((a) => a[1] === "page_view"));
 let e = run({ href: "https://davenab.com/", tz: "Europe/Paris" });
 check("Europe time zone: bar shown, nothing from Google before a choice", e.body.some((n) => n.id === "dn-consent") && e.added.length === 0 && e.dl.length === 0);
 e.window.dnLead("speaking-mock"); check("no lead event before a choice", e.dl.length === 0);
-e.press("granted"); check("Allow: script loads, one page view", e.added.length === 1 && e.dl.filter((a) => a[1] === "page_view").length === 1 && /dn_analytics=granted/.test(e.jar()));
+e.press("granted"); check("Allow: script loads, one page view", e.added.length === 1 && e.dl.filter((a) => a[0] === "config").length === 1 && !e.dl.some((a) => a[1] === "page_view") && /dn_analytics=granted/.test(e.jar()));
 e = run({ href: "https://davenab.com/", tz: "Europe/Paris", cookie: "_ga=GA1.1.1.1765400000; x=1" }); e.press("denied");
 check("No thanks: nothing loads, GA cookie removed, choice saved", e.added.length === 0 && !/_ga=/.test(e.jar()) && /x=1/.test(e.jar()) && /dn_analytics=denied/.test(e.jar()));
 e = run({ href: "https://davenab.com/", cookie: "dn_analytics=denied" });
@@ -39,8 +40,8 @@ check("earlier no: no Google script and nothing queued", e.added.length === 0 &&
 check("apps (DN_NO_BEACON) get nothing", run({ href: "https://davenab.com/dictogloss/", flags: { DN_NO_BEACON: true } }).dl.length === 0);
 for (const href of ["https://bydave.au/", "https://davenab.github.io/", "http://localhost:8000/"]) check(`nothing on ${href}`, run({ href }).dl.length === 0);
 r = run({ href: "https://davenab.com/grammar-hub/#/u/articles/ex/3?score=9" });
-check("hub page: one page view, path only (no #/ route, no score)", r.dl.filter((a) => a[1] === "page_view").length === 1 && r.dl.find((a) => a[1] === "page_view")[2].page_location === "https://davenab.com/grammar-hub/");
-check("hub page: no events but the page view", r.dl.filter((a) => a[0] === "event" && a[1] !== "page_view").length === 0);
+check("hub page: one page view, path only (no #/ route, no score)", r.dl.filter((a) => a[0] === "config").length === 1 && r.dl.find((a) => a[0] === "config")[2].page_location === "https://davenab.com/grammar-hub/");
+check("hub page: no events at all (gtag sends the page view)", r.dl.filter((a) => a[0] === "event").length === 0);
 // appbar.js loads ga.js for the apps, except where the app opts out
 const bar = readFileSync(new URL("../assets/appbar.js", import.meta.url), "utf8");
 function barRun(href, flags = {}) {
