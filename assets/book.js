@@ -86,6 +86,7 @@
       .then(function () {
         document.getElementById("done-name").textContent = val("name").split(" ")[0] || "your request is in";
         done.dataset.sent = "1"; form.hidden = true; done.hidden = false; done.focus(); scrollTo({ top: 0, behavior: "smooth" });
+        if (typeof window.dnLead === "function") window.dnLead(val("service")); // GA4 builds only: the course picked, nothing typed
       })
       .catch(function () {
         errBox.textContent = "Your request couldn’t be sent. Check your internet connection and try again, or email dave.naserbakht@gmail.com.";
