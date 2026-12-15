@@ -564,7 +564,8 @@
         "Comparatives"
       ],
       "verified": false,
-      "format": "seminar"
+      "format": "seminar",
+      "audio": true
     },
     {
       "id": "seminar-phones-lectures",
@@ -577,7 +578,8 @@
         "Linking words: cause and result"
       ],
       "verified": false,
-      "format": "seminar"
+      "format": "seminar",
+      "audio": true
     },
     {
       "id": "seminar-carbon-pricing",
@@ -590,7 +592,8 @@
         "Linking words: contrast"
       ],
       "verified": false,
-      "format": "seminar"
+      "format": "seminar",
+      "audio": true
     },
     {
       "id": "seminar-endangered-languages",
@@ -603,7 +606,8 @@
         "Linking words: contrast"
       ],
       "verified": false,
-      "format": "seminar"
+      "format": "seminar",
+      "audio": true
     }
   ]
 }
