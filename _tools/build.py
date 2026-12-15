@@ -58,7 +58,7 @@ COURSES = [
 ]
 TOP1 = [("apps/", "AI Apps")]
 APPS_MENU = [
- ("level-check/", "Level Check", "Find your level in 30 minutes (B1–C1)"),
+ ("level-check/", "Level Check", "Find your level in about 18 minutes (B1–C1)"),
  ("grammar-hub/", "Grammar Hub", "B1–C1 grammar lessons for essay writing"),
  ("vocabulary-hub/", "Vocabulary Hub", "IELTS writing vocabulary by topic"),
  ("ai-prompts/", "AI prompts", "Copy-and-paste prompts for students"),
@@ -304,7 +304,7 @@ LIVE = {**({"Feedback-to-Mastery Coach": "feedback-coach/"} if COACH_ON else {})
 # Featured on the home page: shown first, side by side, as wide horizontal cards. title -> (icon, short text, button)
 FEATURE = {
  "Feedback-to-Mastery Coach": ("F", "Paste your teacher’s feedback: the coach explains it, teaches the skill and checks your practice.", "Start coaching"),
- "Level Check": ("L", "A 30-minute grammar and vocabulary test, B1 to C1: your level, a skills profile and what to study next.", "Check my level"),
+ "Level Check": ("L", "An 18-minute test with three short academic texts, B1 to C1: your estimated level and what to study next.", "Check my level"),
  "Grammar Hub": ("G", "B1–C1 grammar for essay writing: clear explanations and examples, with optional exercises and a writing task.", "Open the lessons"),
  "Vocabulary Hub": ("V", "IELTS Writing Task 2 vocabulary for 20 essay topics, B1–C1, with essay language and a searchable word bank.", "Learn words"),
  "Dictogloss": ("Dg", "Listen to a short talk twice, write key words, then write it again in your own sentences.", "Start listening"),
@@ -316,7 +316,7 @@ FEATURE = {
 }
 APPS = [
  *([("write","Writing","Feedback-to-Mastery Coach","Paste your teacher’s feedback. The coach explains it, teaches you the skill in small steps, then gives you a new task to try alone.",["Cohesion","Paraphrasing","Paragraph development"])] if COACH_ON else []),
- ("gram","Grammar","Level Check","A 30-minute test of grammar, vocabulary and reading, B1 to C1. You get your level and the units to study next.",["Placement","B1–C1","Class summary"]),
+ ("gram","Grammar","Level Check","An 18-minute test: complete three short academic texts, then answer 12 quick questions, B1 to C1. You get your estimated level and the units to study next.",["Placement","B1–C1","Class results"]),
  ("gram","Grammar","Grammar Hub","Short grammar lessons for essay writing. Each lesson starts with the rule and examples. Exercises and a writing task are optional.",["Essay writing","Optional exercises","B1–C1"]),
  ("vocab","Vocabulary","Vocabulary Hub","Word partners for 20 IELTS Task 2 topics, with model paragraphs and exercises. Plus useful essay language and a word bank.",["Topic vocabulary","Collocations","B1–C1"]),
  ("listen","Listening","Dictogloss","Listen to a short talk twice and write key words. Then write it again in your own sentences and get hints.",["Listening for meaning","Grammar in context","AI hints"]),
@@ -333,7 +333,7 @@ APPS = [
 
 # Level and session time shown on each live app card (/apps/). Times are estimates for one sitting.
 META = {
- "Feedback-to-Mastery Coach": ("B1–C1", "15–20 min a lesson"), "Level Check": ("B1–C1", "30 min"),
+ "Feedback-to-Mastery Coach": ("B1–C1", "15–20 min a lesson"), "Level Check": ("B1–C1", "18 min"),
  "Grammar Hub": ("B1–C1", "10–20 min a lesson"), "Vocabulary Hub": ("A2–C1", "10–15 min a unit"),
  "Dictogloss": ("B1–C1", "about 15 min"), "Notetaking Trainer": ("B1–C1", "15–25 min"),
  "Grammar Self-Correction Trainer": ("B1–C1", "10–15 min a text"), "Nominalisation and Hedging Trainer": ("B1–C1", "4 min lesson, 5 min a step"),
@@ -528,6 +528,7 @@ def home(L):
     <div class="float f1"><b>CELTA</b>&nbsp;&amp;&nbsp;<b>DELTA</b></div>
     <div class="float f2"><b>15+</b>&nbsp;years teaching</div>
     <div class="float f3">Speaking examiner</div>
+    <div class="float f4"><b>FHEA</b>&nbsp;Fellow</div>
   </div>
 </div>
 <div class="wrap"><nav class="who fade-up" style="--d:1s" aria-label="Who are you?"><span class="who-q">Who are you?</span>
@@ -821,6 +822,30 @@ def gallery(L):
 '''
 page("gallery/index.html", "Gallery · Dave Nab", "Photos of Dave Nab with students and colleagues at IH Sydney, Macquarie University College and UTS College.", gallery, cur="gallery/")
 
+# ------------------------------------------------------------------ ABOUT: qualifications
+# Certificate images in assets/img/quals/ (private details blurred, legal first name covered).
+# (file, title, issuer and year, width, height)
+QUALS = [
+    ("celta.webp", "CELTA, Pass A", "Cambridge English · 2023", 1011, 1400),
+    ("fhea.webp", "Fellow of the Higher Education Academy (FHEA)", "Advance HE · 2026", 991, 1400),
+    ("ih-dos.webp", "IH Director of Studies Certificate", "International House · 2024", 1400, 990),
+]
+PD_AWARDS = [
+    ("action-research.webp", "Action Research Project award", "Macquarie University College", 988, 1400),
+    ("emi.webp", "Teaching English as a Medium of Instruction (EMI)", "Macquarie University microcredential · 2025", 1400, 1039),
+    ("open-mooc.webp", "OPEN Professional Development for Teacher Trainers", "OPEN, U.S. Department of State · 2025", 1400, 1076),
+    ("practicum.webp", "Practicum in TESOL mentoring and supervision", "Macquarie University · 2024", 1400, 990),
+]
+
+def qual_cards(L, items, alt_prefix):
+    # One row per certificate, like a CV entry: small image left, name and issuer beside it.
+    return "".join(
+        f'<figure class="q-row reveal" style="--d:{(i%4)*.05:.2f}s" aria-label="{html.escape(t)}. View certificate">'
+        f'<div class="q-img">{img(L, "quals/"+f, alt_prefix+": "+t, w, h)}</div>'
+        f'<figcaption><b>{html.escape(t)}</b><span>{html.escape(m)}</span></figcaption>'
+        f'<span class="q-view" aria-hidden="true">View</span></figure>'
+        for i, (f, t, m, w, h) in enumerate(items))
+
 # ------------------------------------------------------------------ ABOUT
 def about(L):
     marq = "".join(img(L, f, "Dave Nab with students and colleagues", w, h, lazy=False) for f, w, h in MOMENTS)
@@ -837,6 +862,13 @@ def about(L):
   <div><div class="n">Band 7</div><div class="l">Results students report</div></div>
   <div><div class="n">CEFR</div><div class="l">Calibrated speaking examiner</div></div>
 </div></div>
+<section id="qualifications" style="padding-top:clamp(32px,5vw,64px);padding-bottom:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow reveal">Qualifications</span><h2 class="reveal">Teaching qualifications and recognition.</h2></div></div>
+  <div class="quals">{qual_cards(L, QUALS, "Certificate")}</div>
+  <h3 class="reveal quals-sub">Professional development and awards</h3>
+  <div class="quals quals-sm">{qual_cards(L, PD_AWARDS, "Certificate")}</div>
+  <p class="quals-note reveal">Tap a certificate to see it larger. ID numbers, signatures and other private details are blurred.</p>
+</div></section>
 <section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap split" style="align-items:start">
   <div style="position:sticky;top:96px;display:grid;gap:18px">
     <div class="photo reveal-scale">{img(L,"dave-ih-sydney.webp","Dave Nab at International House Sydney City",734,1070,lazy=False)}</div>
@@ -863,6 +895,7 @@ def about(L):
 </section>
 <div id="contact"></div>
 {contact_band(L)}
+<dialog class="lightbox" id="lightbox" aria-label="Certificate"><button class="x" aria-label="Close">×</button><img src="" alt=""><p></p></dialog>
 '''
 page("about/index.html", "About Dave Nab · CELTA & DELTA English Teacher", "Dave Nab is a CELTA and DELTA qualified English educator with 15+ years in higher education, ELICOS and international assessment, teaching at Macquarie University College and UTS College.", about, cur="about/")
 
@@ -880,7 +913,7 @@ STUDENT_FREE = [
  ("write","Guide · Free","AI Prompts for Students","Copy-and-paste prompts for feedback on writing, reading, vocabulary, grammar, listening, speaking and IELTS. They ask AI for feedback and questions, not finished work.",["Prompts","Free"],"live","Free","@ai-prompts/"),
  ("wordlist","Word list · Quizlet","A1 – Academic Word List","Flashcards for Academic Word List vocabulary. Study online, or play Quizlet’s games and tests.",["Vocabulary","AWL"],"live","Free","https://quizlet.com/au/1143969156/a1-flash-cards/?i=oj7gk&amp;x=1qqt"),
  ("wordlist","Word list · Quizlet","A4 Week 1 Flash Cards","A Quizlet flashcard set for weekly vocabulary practice.",["Vocabulary","Week 1"],"live","Free","https://quizlet.com/au/1216144633/a4-week-1-flash-cards/"),
- ("gram","Test · Free","Level Check (B1–C1)","Find your level in 30 minutes: grammar, academic vocabulary and reading, with the units to study next.",["Placement","Free test"],"live","Free","@level-check/"),
+ ("gram","Test · Free","Level Check (B1–C1)","Find your level in about 18 minutes with three short academic texts, plus the units to study next.",["Placement","Free test"],"live","Free","@level-check/"),
  ("gram","App · Grammar","Grammar Hub","Grammar lessons for essay writing, B1–C1: explanations and examples, optional exercises and progress.",["Grammar","Free app"],"live","Free","@grammar-hub/"),
  ("vocab","App · Vocabulary","Vocabulary Hub","Academic words and collocations, A2–C1, with a searchable word bank.",["Vocabulary","Free app"],"live","Free","@vocabulary-hub/"),
  ("listen","App · Listening","Dictogloss Trainer","Hear a short academic talk, take notes, rebuild it in your own sentences and get hints on meaning and grammar.",["Listening","Free app"],"live","Free","@dictogloss/"),
@@ -900,7 +933,7 @@ TEACHER_COURSES = [
  ("course","Course · 8 weeks","From Paragraph to Essay","Topic sentences and paragraph structure through to cohesion, argument and the full academic essay, with coded feedback practice.",["B1–B2","Writing"],"soon",None,None),
 ]
 TEACHER_FREE = [
- ("gram","Test · Free","Level Check for your first lesson","A 30-minute B1–C1 placement test. Students send you a result code; paste the codes into the class summary to see every level and skills profile in one table.",["B1–C1","Placement","Class summary"],"live","Free","@level-check/#/teacher"),
+ ("gram","Test · Free","Level Check for your first lesson","An 18-minute B1–C1 placement test. Students send you a result code; paste the codes into the pilot sheet to see every level in one table and help set the cut-off scores.",["B1–C1","Placement","Class summary"],"live","Free","@level-check/#/teacher"),
  ("slides","Slides · PPTX","Hedging in Academic Writing","A 13-slide lesson: notice, categorise and use hedging language, then avoid over-hedging.",["B2–C1","Writing","13 slides"],"live","$2","@resources/hedging-in-academic-writing/"),
  ("wordlist","Word list · Quizlet","A1 – Academic Word List","Use in class with Quizlet Live, or set it as homework.",["Vocabulary","AWL"],"live","Free","https://quizlet.com/au/1143969156/a1-flash-cards/?i=oj7gk&amp;x=1qqt"),
  ("wordlist","Word list · Quizlet","A4 Week 1 Flash Cards","A ready-made weekly vocabulary set for class or homework.",["Vocabulary","Week 1"],"live","Free","https://quizlet.com/au/1216144633/a4-week-1-flash-cards/"),
@@ -1085,7 +1118,7 @@ def apps(L):
   <div class="sec-head" style="margin-bottom:28px"><div><h2 class="subhead" style="margin:0">The apps</h2><p style="margin-top:8px">Choose a skill. New apps are added when they are ready.</p></div>
     <div class="filters" role="group" aria-label="Filter apps by skill"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="listen">Listening</button><button aria-pressed="false" data-f="read">Reading</button><button aria-pressed="false" data-f="write">Writing</button><button aria-pressed="false" data-f="gram">Grammar</button><button aria-pressed="false" data-f="vocab">Vocabulary</button></div></div>
   <!-- HOW TO UPDATE AN APP: put it in /<slug>/index.html, set status to <span class="status live">Live</span>, replace "Coming soon" with <a href="../<slug>/">Try it →</a>. -->
-  <p class="start-here">Not sure where to start? <a href="{L(LIVE["Level Check"])}">Take Level Check {ARR}</a> It takes 30 minutes and tells you which units to study next.</p>
+  <p class="start-here">Not sure where to start? <a href="{L(LIVE["Level Check"])}">Take Level Check {ARR}</a> It takes about 18 minutes and tells you which units to study next.</p>
   <div class="grid">{cards}</div>
 </div></section>
 <section class="band"><div class="wrap">

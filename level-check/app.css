@@ -1,0 +1,17 @@
+/* Level Check pilot: additions on top of /assets/hub/hub.css and ../lc.css */
+.pilot-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--surface-2);border:1px solid var(--border);color:var(--muted);vertical-align:middle}
+.ctext{font-size:1.06rem;line-height:2.15;padding:14px 16px;border-radius:14px;background:var(--surface-2);margin:0 0 14px}
+.ctext .w{white-space:nowrap}
+.ctext .stem{font-weight:600;white-space:nowrap}
+.ctext input{font:600 1rem var(--font);color:var(--text);background:var(--surface);border:0;border-bottom:2px solid var(--border-strong);border-radius:6px 6px 0 0;padding:1px 4px;margin:0 2px 0 0;width:5.2em;min-height:34px;vertical-align:baseline}
+.ctext input:focus{outline:3px solid var(--accent);outline-offset:1px;border-bottom-color:var(--ink)}
+.ctext input.filled{border-bottom-color:var(--ink)}
+.example{padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--border-strong)}
+.example .stem{font-weight:700}
+.example .ans{font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.prov{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:.8rem;font-weight:700;color:var(--muted)}
+.lb.t3{grid-template-columns:110px 1fr 70px}
+.lb .track.nomark::after{display:none}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lc-table td.num,.lc-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+textarea.input{min-height:140px;font:500 .95rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5}
