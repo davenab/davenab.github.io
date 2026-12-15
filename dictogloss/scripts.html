@@ -6,7 +6,7 @@
 <title>Dictogloss scripts for recording | Dave Nab</title>
 <meta name="robots" content="noindex">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=peek1">
 </head>
 <body>
 <main class="wrap page" id="app">
@@ -23,8 +23,8 @@
     document.getElementById("list").innerHTML = ps.map(function (p, i) {
       var n = (p.text.match(/\S+/g) || []).length;
       return '<section class="script"><h2>' + (i + 1) + ". " + esc(p.title) + ' <span class="draft">' + (p.verified ? "verified" : "draft") + "</span></h2>" +
-        '<p class="small muted">File: data/passages/' + esc(p.id) + ".json · " + n + " words · Recording file name: audio/" + esc(p.id) + ".mp3 · Target: " + p.targetGrammar.points.map(esc).join(", ") + "</p>" +
-        '<p class="text">' + esc(p.text) + "</p>" +
+        '<p class="small muted">File: data/passages/' + esc(p.id) + ".json · " + n + " words · Recording file name: audio/" + esc(p.id) + ".mp3" + (p.audioFile ? " (recorded" + (p.voice ? ": " + esc(p.voice) : "") + ")" : "") + (p.turns ? " · Seminar, two speakers" : "") + " · Target: " + p.targetGrammar.points.map(esc).join(", ") + "</p>" +
+        (p.turns ? '<div class="text">' + p.turns.map(function (t) { return '<p class="turn"><b>' + esc((p.speakers || {})[t.s] || t.s) + ":</b> " + esc(t.t) + "</p>"; }).join("") + "</div>" : '<p class="text">' + esc(p.text) + "</p>") +
         '<details><summary>Key ideas (' + p.keyIdeas.length + ")</summary><ol>" + p.keyIdeas.map(function (k) { return "<li>" + esc(k.text) + " <i>(" + k.type + ")</i></li>"; }).join("") + "</ol></details></section>";
     }).join("");
   }).catch(function () { document.getElementById("list").innerHTML = "<p>Couldn’t load the passages.</p>"; });

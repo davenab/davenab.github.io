@@ -1,0 +1,60 @@
+{
+  "id": "first-week",
+  "title": "Your first week at university",
+  "topic": "Student life",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "orientation",
+      "definition": "events that help new students learn about the university"
+    },
+    {
+      "term": "campus",
+      "definition": "the land and buildings of a university"
+    },
+    {
+      "term": "student card",
+      "definition": "a card that shows you study at the university"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Articles (a, an, the)"
+    ],
+    "codes": [
+      "articles"
+    ],
+    "listenFor": "Listen for a, an and the before nouns. They are short and easy to miss."
+  },
+  "text": "The first week at university can feel busy and confusing. Most universities run an orientation week for new students. There are campus tours, talks about study and a lot of free events. It is a good time to get your student card and find the library. It is also the best time to meet people, because everyone is new.",
+  "keyIdeas": [
+    {
+      "text": "The first week can feel busy and confusing.",
+      "type": "main",
+      "label": "how it feels"
+    },
+    {
+      "text": "Universities run an orientation week for new students.",
+      "type": "main",
+      "label": "orientation"
+    },
+    {
+      "text": "There are tours, talks and free events.",
+      "type": "detail",
+      "label": "what happens"
+    },
+    {
+      "text": "It is a good time to get a student card and find the library.",
+      "type": "detail",
+      "label": "practical jobs"
+    },
+    {
+      "text": "It is the best time to meet people because everyone is new.",
+      "type": "main",
+      "label": "meeting people"
+    }
+  ],
+  "audioFile": "first-week.mp3",
+  "voice": "Bella (Australian)"
+}

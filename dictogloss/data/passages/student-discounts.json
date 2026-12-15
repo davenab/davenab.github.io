@@ -1,0 +1,60 @@
+{
+  "id": "student-discounts",
+  "title": "Saving money as a student",
+  "topic": "Money",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "discount",
+      "definition": "a lower price"
+    },
+    {
+      "term": "concession",
+      "definition": "a cheaper price for students or older people"
+    },
+    {
+      "term": "second-hand",
+      "definition": "used before by another person"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Passive voice"
+    ],
+    "codes": [
+      "passive"
+    ],
+    "listenFor": "Listen for passive verbs: is/are/was/were + past participle (for example, is collected)."
+  },
+  "text": "Life as a student can be expensive, but there are many ways to save money. Discounts are offered by many shops, cinemas and gyms if you show your student card. Cheaper public transport tickets are often given to full-time students too. Textbooks can be bought second-hand from older students. Small savings like these add up over a year.",
+  "keyIdeas": [
+    {
+      "text": "Student life is expensive, but you can save money.",
+      "type": "main",
+      "label": "the topic"
+    },
+    {
+      "text": "Shops, cinemas and gyms give discounts with a student card.",
+      "type": "main",
+      "label": "discounts"
+    },
+    {
+      "text": "Full-time students often get cheaper transport tickets.",
+      "type": "detail",
+      "label": "transport"
+    },
+    {
+      "text": "Textbooks can be bought second-hand.",
+      "type": "detail",
+      "label": "textbooks"
+    },
+    {
+      "text": "Small savings add up over a year.",
+      "type": "main",
+      "label": "the result"
+    }
+  ],
+  "audioFile": "student-discounts.mp3",
+  "voice": "Bella (Australian)"
+}

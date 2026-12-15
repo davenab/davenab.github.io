@@ -1,0 +1,67 @@
+{
+  "id": "citizen-science",
+  "title": "Citizen science",
+  "topic": "Research methods",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "citizen science",
+      "definition": "research in which members of the public help collect or analyse data"
+    },
+    {
+      "term": "data",
+      "definition": "facts and numbers collected for study"
+    },
+    {
+      "term": "volunteer",
+      "definition": "a person who helps without being paid"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Present perfect and past simple",
+      "Passive voice"
+    ],
+    "codes": [
+      "ppps",
+      "passive"
+    ],
+    "listenFor": "Listen for the present perfect (has/have + past participle) and the past simple. Listen for passive verbs: is/are/was/were + past participle (for example, is collected)."
+  },
+  "text": "Citizen science, in which members of the public contribute to research, has expanded rapidly with the spread of smartphones. Volunteers have counted birds in their gardens, photographed insects, and classified images of distant galaxies online. In the past, such projects were limited by how much data professional researchers could collect themselves. Today, observations can be gathered across entire continents, which has made it possible to track changes that would otherwise go unnoticed. Nevertheless, the approach has its critics. Data collected by non-experts can be inconsistent, so it usually needs to be checked carefully before it is used. Many researchers also point out that citizen science offers a further benefit: it gives the public a better understanding of how science actually works.",
+  "keyIdeas": [
+    {
+      "text": "Citizen science, where the public help with research, has grown with smartphones.",
+      "type": "main",
+      "label": "definition and growth"
+    },
+    {
+      "text": "Volunteers have counted birds, photographed insects and classified galaxies.",
+      "type": "detail",
+      "label": "examples"
+    },
+    {
+      "text": "In the past, projects were limited by what researchers could collect.",
+      "type": "detail",
+      "label": "the past"
+    },
+    {
+      "text": "Data can now be gathered across continents to track changes.",
+      "type": "main",
+      "label": "scale"
+    },
+    {
+      "text": "Non-expert data can be inconsistent and must be checked.",
+      "type": "main",
+      "label": "the weakness"
+    },
+    {
+      "text": "It also helps the public understand how science works.",
+      "type": "detail",
+      "label": "extra benefit"
+    }
+  ],
+  "audioFile": "citizen-science.mp3",
+  "voice": "Bella (Australian)"
+}

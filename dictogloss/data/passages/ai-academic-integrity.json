@@ -1,0 +1,72 @@
+{
+  "id": "ai-academic-integrity",
+  "title": "AI and academic integrity",
+  "topic": "Higher education",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "academic integrity",
+      "definition": "honest behaviour in study and research"
+    },
+    {
+      "term": "detection tool",
+      "definition": "software that tries to show whether text was written by AI"
+    },
+    {
+      "term": "assessment",
+      "definition": "the way students' work is tested and marked"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Passive voice"
+    ],
+    "codes": [
+      "contrast",
+      "passive"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for passive verbs: is/are/was/were + past participle (for example, is collected)."
+  },
+  "text": "The arrival of generative AI has forced universities to rethink what counts as honest work. When students can produce a fluent essay in seconds, traditional take-home assignments are no longer a reliable measure of what they have learnt. Some institutions initially responded by banning the tools, while others invested in detection software. However, detection tools have been criticised for producing false results, and an innocent student may be wrongly accused. As a consequence, many universities are now redesigning assessment rather than policing it. Students might be asked to explain their work orally, to submit drafts, or to show how they used AI. Although these approaches demand more time from teachers, they arguably measure learning more fairly than a single final product.",
+  "keyIdeas": [
+    {
+      "text": "Generative AI has made universities rethink honest work.",
+      "type": "main",
+      "label": "the challenge"
+    },
+    {
+      "text": "Take-home assignments no longer reliably show learning.",
+      "type": "detail",
+      "label": "take-home work"
+    },
+    {
+      "text": "Some universities banned AI, others bought detection software.",
+      "type": "detail",
+      "label": "first responses"
+    },
+    {
+      "text": "Detection tools can give false results and wrongly accuse students.",
+      "type": "main",
+      "label": "problems with detection"
+    },
+    {
+      "text": "Many universities are redesigning assessment instead.",
+      "type": "main",
+      "label": "redesign"
+    },
+    {
+      "text": "Students may explain orally, submit drafts or show their AI use.",
+      "type": "detail",
+      "label": "new methods"
+    },
+    {
+      "text": "These take more teacher time but may be fairer.",
+      "type": "detail",
+      "label": "the trade-off"
+    }
+  ],
+  "audioFile": "ai-academic-integrity.mp3",
+  "voice": "Daniel (British)"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "exam-stress",
+  "title": "Dealing with exam stress",
+  "topic": "Health and wellbeing",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "stress",
+      "definition": "a feeling of worry when you have too much to do"
+    },
+    {
+      "term": "revise",
+      "definition": "to study again before a test"
+    },
+    {
+      "term": "counsellor",
+      "definition": "a person whose job is to listen and help with problems"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "cause"
+    ],
+    "listenFor": "Listen for because, so, as a result and therefore."
+  },
+  "text": "Most students feel some stress before exams. A little stress can help you focus, but too much can stop you from sleeping. Start revising early, so you do not need to study all night. Exercise and sleep are important too, because they help your memory. If the stress feels too strong, talk to a friend or a counsellor.",
+  "keyIdeas": [
+    {
+      "text": "Most students feel stress before exams.",
+      "type": "main",
+      "label": "the situation"
+    },
+    {
+      "text": "A little stress helps, but too much can stop you sleeping.",
+      "type": "detail",
+      "label": "good and bad stress"
+    },
+    {
+      "text": "Start revising early so you don't study all night.",
+      "type": "main",
+      "label": "revise early"
+    },
+    {
+      "text": "Exercise and sleep help your memory.",
+      "type": "detail",
+      "label": "exercise and sleep"
+    },
+    {
+      "text": "If it is too much, talk to a friend or a counsellor.",
+      "type": "main",
+      "label": "getting help"
+    }
+  ],
+  "audioFile": "exam-stress.mp3",
+  "voice": "Alice (British)"
+}

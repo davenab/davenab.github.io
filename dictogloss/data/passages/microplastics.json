@@ -1,0 +1,67 @@
+{
+  "id": "microplastics",
+  "title": "Plastic we cannot see",
+  "topic": "Environmental science",
+  "level": "B2",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "microplastics",
+      "definition": "very small pieces of plastic, smaller than a grain of rice"
+    },
+    {
+      "term": "break down",
+      "definition": "to slowly separate into smaller parts"
+    },
+    {
+      "term": "filter",
+      "definition": "to remove small things from a liquid"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Passive voice",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "passive",
+      "cause"
+    ],
+    "listenFor": "Listen for passive verbs: is/are/was/were + past participle (for example, is collected). Listen for because, so, as a result and therefore."
+  },
+  "text": "Microplastics are tiny pieces of plastic that are often too small to see. Some are made small on purpose, but most come from larger items that break down over time, such as bags and bottles. They are carried by rivers and wind, so they are now found almost everywhere, from deep oceans to mountain snow. Small amounts have even been found in food and drinking water. Because they are so small, they are very difficult to remove. As a result, many scientists argue that the best solution is to use less plastic in the first place.",
+  "keyIdeas": [
+    {
+      "text": "Microplastics are tiny pieces of plastic.",
+      "type": "main",
+      "label": "what they are"
+    },
+    {
+      "text": "Most come from larger items breaking down, like bags and bottles.",
+      "type": "detail",
+      "label": "where they come from"
+    },
+    {
+      "text": "Rivers and wind carry them almost everywhere.",
+      "type": "main",
+      "label": "where they are found"
+    },
+    {
+      "text": "They have been found in food and drinking water.",
+      "type": "detail",
+      "label": "food and water"
+    },
+    {
+      "text": "They are very hard to remove because they are so small.",
+      "type": "detail",
+      "label": "removal"
+    },
+    {
+      "text": "Scientists say the best solution is to use less plastic.",
+      "type": "main",
+      "label": "the solution"
+    }
+  ],
+  "audioFile": "microplastics.mp3",
+  "voice": "Daniel (British)"
+}

@@ -5,8 +5,12 @@
 
    One session (about 12–18 min):
    ready → listen1 → listen2 (notes) → write → predict → feedback (AI #1 or self-check) → revise (+ optional AI #2)
-   → compare (label differences; optional 3rd listen) → reflect (goal) → done
-   Pages: #/  #/s (current session)  #/progress  #/about */
+   → compare (label differences; optional 3rd listen) → done (session summary saved)
+   From Listen 1 onwards a closed "Check the original text" panel lets students look at the passage for sentence structure and spelling; opening it is recorded (peek).
+   Pages: #/  #/s (current session)  #/progress  #/about
+   Recordings: audio/<id>.mp3 (set audioFile) + optional audio/<id>.words.json (word timings from ElevenLabs)
+   for “Hear this part” on the Compare step. Without timings, that button reads the words with the device voice.
+   Seminars: a passage with "turns" (two speakers) is read with two device voices when there is no recording. */
 (function () {
   "use strict";
   var KEY = "dictogloss-v1";        // history, disagreements, last goal
@@ -38,11 +42,10 @@
     predict: "Guessing first, then checking, trains you to notice what you really understood.",
     feedback: "Hints, not answers, make you do the thinking. That is how the skill grows.",
     revise: "Fixing your own text helps you remember the grammar and the ideas much better than reading a correction.",
-    compare: "Comparing your version with the original helps you notice grammar words you didn’t hear, like articles and endings.",
-    reflect: "One clear goal for next time turns practice into progress."
+    compare: "Comparing your version with the original helps you notice grammar words you didn’t hear, like articles and endings."
   };
-  var STAGES = ["ready", "listen1", "listen2", "write", "predict", "feedback", "revise", "compare", "reflect"];
-  var STAGE_NAMES = { ready: "Get ready", listen1: "Listen 1", listen2: "Listen 2", write: "Write", predict: "Predict", feedback: "Feedback", revise: "Revise", compare: "Compare", reflect: "Reflect" };
+  var STAGES = ["ready", "listen1", "listen2", "write", "predict", "feedback", "revise", "compare"];
+  var STAGE_NAMES = { ready: "Get ready", listen1: "Listen 1", listen2: "Listen 2", write: "Write", predict: "Predict", feedback: "Feedback", revise: "Revise", compare: "Compare" };
 
   /* ---------- storage ---------- */
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
@@ -115,11 +118,12 @@
      Play/pause only. No rewind. Speed: normal (1) or easier (0.85).
      ===================================================================== */
   var Player = (function () {
-    var audio = null, utterIdx = 0, sentences = [], playing = false, paused = false, stopped = true, onEnd = null, onChange = null, rate = 1, voice = null;
+    var audio = null, utterIdx = 0, sentences = [], playing = false, paused = false, stopped = true, onEnd = null, onChange = null, rate = 1, voice = null, voice2 = null;
     var synth = window.speechSynthesis || null;
-    function pickVoice() {
+    var clipA = null, clipSrc = "";
+    function pickVoice(skip) {
       if (!synth) return null;
-      var v = synth.getVoices().filter(function (x) { return /^en(-|_|$)/i.test(x.lang); });
+      var v = synth.getVoices().filter(function (x) { return /^en(-|_|$)/i.test(x.lang) && (!skip || x.name !== skip.name); });
       var pref = ["en-AU", "en-GB", "en-NZ", "en-IE", "en-US"];
       for (var i = 0; i < pref.length; i++) {
         var m = v.filter(function (x) { return x.lang.replace("_", "-").toLowerCase() === pref[i].toLowerCase(); });
@@ -139,15 +143,54 @@
       if (stopped || paused) return;
       if (i >= sentences.length) { playing = false; stopped = true; if (onChange) onChange(); if (onEnd) onEnd(); return; }
       utterIdx = i;
-      var u = new SpeechSynthesisUtterance(sentences[i]);
-      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-AU";
+      var sn = sentences[i], v = sn.sp === 1 ? voice2 : voice;
+      var u = new SpeechSynthesisUtterance(sn.t);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-AU";
+      if (sn.sp === 1 && !voice2) u.pitch = 0.7; // only one voice on this device: lower pitch for the second speaker
       u.rate = rate === 1 ? 0.95 : 0.8;
       u.onend = function () { if (!paused && !stopped) speakFrom(i + 1); };
       u.onerror = function (e) { if (e && (e.error === "interrupted" || e.error === "canceled")) return; playing = false; stopped = true; if (onChange) onChange("error"); };
       synth.speak(u);
     }
+    function splitS(t) { return t.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [t]; }
+    function splitTurns(p) {
+      if (!p.turns) return splitS(p.text).map(function (t) { return { t: t, sp: 0 }; });
+      var ids = Object.keys(p.speakers || {}), out = [];
+      p.turns.forEach(function (tn) { var sp = Math.max(0, ids.indexOf(tn.s)) % 2; splitS(tn.t).forEach(function (t) { out.push({ t: t, sp: sp }); }); });
+      return out;
+    }
     return {
       mode: function (p) { return p && p.audioFile ? "mp3" : "tts"; },
+      // Load the recording early so “Hear this part” can jump straight to a word.
+      prepareClips: function (p) {
+        if (!p.audioFile) return;
+        var src = "audio/" + p.audioFile;
+        if (clipA && clipSrc === src) return;
+        clipA = new Audio(src); clipA.preload = "auto"; clipSrc = src;
+      },
+      // Play from..to seconds of the recording (Compare step). onDone runs when the clip ends.
+      clip: function (p, from, to, r, onDone) {
+        this.stop(); this.prepareClips(p);
+        var a = clipA, ended = false;
+        a.playbackRate = r || 1; a.preservesPitch = true;
+        function finish() { if (ended) return; ended = true; try { a.pause(); } catch (e) {} if (onDone) onDone(); }
+        function tick() { if (ended) return; if (a.currentTime >= to || a.ended) return finish(); requestAnimationFrame(tick); }
+        function seek() { try { a.currentTime = Math.max(0, from); } catch (e) {} }
+        if (a.readyState >= 1) seek(); else a.addEventListener("loadedmetadata", seek, { once: true });
+        var pr = a.play(); if (pr && pr.catch) pr.catch(function () { finish(); });
+        Player._clipStop = finish;
+        requestAnimationFrame(tick);
+      },
+      // Read a few words aloud with the device voice (Compare step, no recording timings).
+      say: function (p, text, r, onDone) {
+        this.stop();
+        if (!synth) { if (onDone) onDone(); return; }
+        var v = pickVoice(), u = new SpeechSynthesisUtterance(text);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-AU";
+        u.rate = r < 0.85 ? 0.7 : r < 1 ? 0.8 : 0.95;
+        u.onend = u.onerror = function () { if (onDone) onDone(); };
+        synth.speak(u);
+      },
       // iOS Safari only allows speech that starts inside a tap: speak a silent sound straight away to unlock it.
       unlock: function (p) { if (p.audioFile || !synth) return; try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} },
       check: function (p, cb) { if (p.audioFile) return cb(true); voicesReady(cb); },
@@ -164,8 +207,8 @@
           audio.addEventListener("error", function () { playing = false; stopped = true; if (onChange) onChange("error"); });
           var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { playing = false; stopped = true; if (onChange) onChange("blocked"); });
         } else {
-          voice = pickVoice();
-          sentences = p.text.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [p.text];
+          voice = pickVoice(); voice2 = p.turns ? pickVoice(voice) : null;
+          sentences = splitTurns(p);
           synth.cancel();
           speakFrom(0);
         }
@@ -184,6 +227,7 @@
         if (onChange) onChange();
       },
       stop: function () {
+        if (Player._clipStop) { var cs = Player._clipStop; Player._clipStop = null; cs(); }
         stopped = true; playing = false; paused = false;
         if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
         if (synth) try { synth.cancel(); } catch (e) {}
@@ -196,23 +240,23 @@
      ===================================================================== */
   function viewHome() {
     var h = '<div class="wrap page"><h1>Dictogloss Trainer</h1><p class="muted">Listen to a short talk. Write key words. Then write the talk again in your own sentences. About 15 minutes.</p>' +
-      '<details class="card howit"' + (S.goal || D ? "" : " open") + '><summary><b>How it works</b></summary><ol class="how5">' +
+      '<details class="card howit"' + (S.history.length || D ? "" : " open") + '><summary><b>How it works</b></summary><ol class="how5">' +
       "<li><b>Get ready.</b> Learn the key words and the grammar.</li>" +
       "<li><b>Listen 1.</b> Just listen. Don’t write.</li>" +
       "<li><b>Listen 2.</b> Write key words only (names, numbers, nouns).</li>" +
       "<li><b>Write.</b> Use your notes to write the talk again. It does not need to be the same words.</li>" +
       "<li><b>Check.</b> Get hints, fix your text, then compare it with the original.</li></ol>" +
       '<p class="small muted" style="margin:0">Example: you hear “Cycling is cheaper than driving.” You write: <i>cycling · cheaper · driving</i>. Later you write: <i>Cycling costs less than driving.</i></p></details>';
-    if (S.goal) h += '<div class="goalbox"><b>Your goal from last time:</b> ' + esc(S.goal) + "</div>";
     if (D) {
       var p0 = INDEX.filter(function (x) { return x.id === D.id; })[0];
       h += '<div class="card"><p style="margin:0 0 8px"><b>You have a session in progress:</b> ' + esc(p0 ? p0.title : D.id) + " · " + STAGE_NAMES[D.stage] + '</p><div class="row"><a class="btn primary" href="#/s">Continue</a><button class="btn" type="button" id="discard">Start again</button></div></div>';
     }
-    var LV = { B1: "B1 · shorter passages, about 60 words", B2: "B2 · about 90 words", C1: "C1 · longer passages, about 130 words" };
+    var LV = { B1: "B1 · shorter passages, about 60 words", B2: "B2 · about 90 words", C1: "C1 · longer talks (about 120 words) and seminar discussions" };
     var levels = []; INDEX.forEach(function (p) { if (levels.indexOf(p.level) < 0) levels.push(p.level); });
     h += '<h2>Choose a passage</h2>' + levels.map(function (lv) { return '<h3 class="lvhead">' + esc(LV[lv] || lv) + '</h3><div class="plist">' + INDEX.filter(function (p) { return p.level === lv; }).map(function (p) {
       return '<article class="card pcard"><h3>' + esc(p.title) + "</h3>" +
         '<p class="meta">' + esc(p.topic) + " · about " + p.words + " words · " + esc(p.level) + "</p>" +
+        ((p.format === "seminar" || p.audio) ? '<p class="tags">' + (p.format === "seminar" ? '<span class="chip">Seminar · two speakers</span>' : "") + (p.audio ? '<span class="chip">Recorded voice</span>' : "") + "</p>" : "") +
         "<p class=\"small\" style=\"margin:0\"><b>Listen for:</b> " + p.targetGrammar.map(esc).join(", ") + "</p>" +
         '<button class="btn primary" type="button" data-start="' + esc(p.id) + '">Start<span class="sr">: ' + esc(p.title) + "</span></button></article>";
     }).join("") + "</div>"; }).join("") + "</div>";
@@ -242,13 +286,36 @@
       '<div class="steps" aria-hidden="true">' + STAGES.map(function (s, k) { return '<span class="' + (k < i ? "done" : k === i ? "now" : "") + '"></span>'; }).join("") + "</div>";
   }
   function renderStage(p) {
-    var fn = { ready: stReady, listen1: stListen, listen2: stListen, write: stWrite, predict: stPredict, feedback: stFeedback, revise: stRevise, compare: stCompare, reflect: stReflect }[D.stage];
+    if (D.stage === "reflect") { D.stage = "compare"; saveDraft(); }  // drafts saved before the Reflect step was removed
+    var fn = { ready: stReady, listen1: stListen, listen2: stListen, write: stWrite, predict: stPredict, feedback: stFeedback, revise: stRevise, compare: stCompare }[D.stage];
+    CUR_P = p;
     fn(p);
+    addPeek(p);
   }
+
+  /* Check the original text: a closed panel shown from Listen 1 onwards (after the first listen), up to Compare. */
+  var CUR_P = null, PEEK_STAGES = ["listen1", "listen2", "write", "predict", "feedback", "revise"];
+  function peekHtml(p) {
+    var body = p.turns
+      ? p.turns.map(function (t) { return '<p class="turn"><b>' + esc((p.speakers && p.speakers[t.s]) || t.s) + ":</b> " + esc(t.t) + "</p>"; }).join("")
+      : "<p>" + esc(p.text) + "</p>";
+    return '<details class="card peek" id="peek"><summary><b>Check the original text</b></summary>' +
+      '<p class="small muted">Open this when you want to check sentence structure or spelling. Try to write from memory first, then check.</p>' +
+      '<div class="peek-text">' + body + "</div></details>";
+  }
+  function addPeek(p) {
+    if (!D || !p || D.id !== p.id || D.heard < 1 || PEEK_STAGES.indexOf(D.stage) < 0 || document.getElementById("peek")) return;
+    var a = app.querySelector(".page > .actions");
+    if (!a) return;
+    a.insertAdjacentHTML("beforebegin", peekHtml(p));
+    document.getElementById("peek").addEventListener("toggle", function () { if (this.open && D && !D.peek) { D.peek = true; saveDraft(); } });
+  }
+  if (window.MutationObserver) new MutationObserver(function () { if (CUR_P) addPeek(CUR_P); }).observe(app, { childList: true });
 
   /* 1–2 Get ready */
   function stReady(p) {
     app.innerHTML = '<div class="wrap page">' + header(p) + '<h1>' + esc(p.title) + "</h1>" +
+      (p.turns ? '<p class="notice"><b>This is a seminar discussion with two speakers:</b> ' + Object.keys(p.speakers || {}).map(function (k) { return esc(p.speakers[k]); }).join(" and ") + ". Listen for who says what, and for each speaker’s opinion.</p>" : "") +
       '<div class="card"><h2>Key words</h2><ul class="terms">' + p.keyTerms.map(function (t) { return "<li><b>" + esc(t.term) + "</b>" + esc(t.definition) + "</li>"; }).join("") + "</ul>" +
       '<h2>Listen for this grammar</h2>' + grammarHelp(p) + '<p class="listenfor"><b>While you listen:</b> ' + esc(p.targetGrammar.listenFor) + "</p></div>" +
       '<div class="card"><h2>Listening speed</h2><div class="speed" role="radiogroup" aria-label="Listening speed">' +
@@ -294,7 +361,7 @@
       Player.check(p, function (ok) {
         if (!ok) { $("#audioMsg").innerHTML = "<b>Your device has no English voice for reading the passage aloud.</b> Try another browser (Chrome, Edge or Safari), or turn on an English voice in your device’s language settings."; return; }
         D.listens = Math.max(D.listens, n); saveDraft();
-        Player.start(p, { rate: D.rate, onChange: paint, onEnd: function () { D.heard = Math.max(D.heard, n); saveDraft(); paint(); $("#next").focus(); } });
+        Player.start(p, { rate: D.rate, onChange: paint, onEnd: function () { D.heard = Math.max(D.heard, n); saveDraft(); paint(); addPeek(p); $("#next").focus(); } });
       });
     });
     if (second) {
@@ -500,21 +567,21 @@
     for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = wa[i] === wb[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
     var ops = []; i = 0; j = 0;
     while (i < n && j < m) {
-      if (wa[i] === wb[j]) { ops.push(["=", A[i], B[j]]); i++; j++; }
-      else if (L[i + 1][j] >= L[i][j + 1]) { ops.push(["-", A[i]]); i++; }
+      if (wa[i] === wb[j]) { ops.push(["=", A[i], B[j], i]); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) { ops.push(["-", A[i], null, i]); i++; }
       else { ops.push(["+", null, B[j]]); j++; }
     }
-    while (i < n) ops.push(["-", A[i++]]); while (j < m) ops.push(["+", null, B[j++]]);
+    while (i < n) { ops.push(["-", A[i], null, i]); i++; } while (j < m) ops.push(["+", null, B[j++]]);
     // group into differences; punctuation-only changes are ignored; tiny equal gaps (1 word) are merged
     var groups = [], cur = null, gap = [];
     ops.forEach(function (o) {
       if (o[0] === "=" || (!isW(o[1] || o[2]))) {
         if (cur) gap.push(o); else groups.push({ eq: o });
       } else {
-        if (cur && gap.filter(function (g) { return g[0] === "=" && isW(g[1]); }).length === 0) { gap.forEach(function (g) { if (g[0] === "=") { cur.o.push(g[1]); cur.s.push(g[2]); } else if (g[0] === "-") cur.o.push(g[1]); else cur.s.push(g[2]); }); }
-        else { if (cur) { groups.push(cur); gap.forEach(function (g) { groups.push({ eq: g }); }); } cur = { o: [], s: [] }; }
+        if (cur && gap.filter(function (g) { return g[0] === "=" && isW(g[1]); }).length === 0) { gap.forEach(function (g) { if (g[0] === "=") { cur.o.push(g[1]); cur.oi.push(g[3]); cur.s.push(g[2]); } else if (g[0] === "-") { cur.o.push(g[1]); cur.oi.push(g[3]); } else cur.s.push(g[2]); }); }
+        else { if (cur) { groups.push(cur); gap.forEach(function (g) { groups.push({ eq: g }); }); } cur = { o: [], s: [], oi: [] }; }
         gap = [];
-        if (o[0] === "-") cur.o.push(o[1]); else cur.s.push(o[2]);
+        if (o[0] === "-") { cur.o.push(o[1]); cur.oi.push(o[3]); } else cur.s.push(o[2]);
       }
     });
     if (cur) { groups.push(cur); gap.forEach(function (g) { groups.push({ eq: g }); }); }
@@ -522,31 +589,81 @@
   }
   function join(arr) { return arr.join(" ").replace(/\s+([.,!?;:])/g, "$1"); }
   function short(t) { var w = String(t).split(" "); return w.length > 14 ? w.slice(0, 6).join(" ") + " … " + w.slice(-5).join(" ") : t; }
+  /* “Hear this part”: maps original word positions to the recording's word timings
+     (audio/<id>.words.json). Without timings, the device voice reads the words. */
+  var TIMES = {};
+  function loadTimes(p) {
+    if (!p.audioFile || TIMES[p.id] !== undefined) return;
+    TIMES[p.id] = null;
+    fetch("audio/" + p.audioFile.replace(/\.mp3$/i, "") + ".words.json").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { TIMES[p.id] = j && j.words ? j.words : null; }).catch(function () {});
+  }
+  function hearing(p) {
+    loadTimes(p);
+    var A = tok(p.text), isW = function (w) { return /[a-z0-9]/i.test(w); }, wno = [], c = 0;
+    A.forEach(function (t, i) { wno[i] = isW(t) ? c++ : -1; });
+    function span(oi) { // first and last original word in a difference, plus one word either side
+      var ws = (oi || []).map(function (i) { return wno[i]; }).filter(function (x) { return x >= 0; });
+      if (!ws.length) return null;
+      return [Math.max(0, Math.min.apply(null, ws) - 1), Math.min(c - 1, Math.max.apply(null, ws) + 1)];
+    }
+    function timeMap() { // timing entry for each original word, or null if the two don't line up
+      var W = TIMES[p.id]; if (!W) return null;
+      var map = [];
+      W.forEach(function (w, k) { var n = tok(w[0]).filter(isW).length; for (var q = 0; q < n; q++) map.push(k); });
+      return map.length === c ? map : null;
+    }
+    return {
+      range: span,
+      play: function (oi, r, done) {
+        var s = span(oi); if (!s) return done();
+        var map = timeMap(), W = TIMES[p.id];
+        if (p.audioFile && map) {
+          Player.clip(p, Math.max(0, W[map[s[0]]][1] - 0.08), W[map[s[1]]][2] + 0.2, r, done);
+        } else {
+          var words = A.filter(function (t, i) { return wno[i] >= s[0] && wno[i] <= s[1]; });
+          Player.say(p, join(words), r, done);
+        }
+      }
+    };
+  }
   function stCompare(p) {
     var finalText = D.text2 || D.text1, groups = diff(p.text, finalText), k = 0, diffs = [];
     var o = "", s = "";
     groups.forEach(function (g) {
       if (g.eq) { var e = g.eq; if (e[0] !== "+") o += esc(e[1]) + " "; if (e[0] !== "-") s += esc(e[2]) + " "; return; }
-      k++; diffs.push({ n: k, o: join(g.o), s: join(g.s) });
+      k++; diffs.push({ n: k, o: join(g.o), s: join(g.s), oi: g.oi });
       o += g.o.length ? '<span class="d-orig">' + esc(join(g.o)) + "</span><sup>" + k + "</sup> " : '<span class="d-gap">‸</span><sup>' + k + "</sup> ";
       s += g.s.length ? '<span class="d-stu">' + esc(join(g.s)) + "</span><sup>" + k + "</sup> " : '<span class="d-gap">‸</span><sup>' + k + "</sup> ";
     });
     o = o.replace(/\s+([.,!?;:])/g, "$1"); s = s.replace(/\s+([.,!?;:])/g, "$1");
-    var shown = diffs.slice(0, 12);
+    var shown = diffs.slice(0, 12), H = hearing(p);
+    Player.prepareClips(p);
     app.innerHTML = '<div class="wrap page">' + header(p) + "<h1>Compare with the original</h1><p>Read both versions. Numbers show where they are different. Then say what kind of difference each one is.</p>" +
       '<div class="compare"><div class="side"><h3>The original</h3><p style="margin:0">' + o + '</p></div><div class="side"><h3>Your final version</h3><p style="margin:0">' + s + "</p></div></div>" +
       '<p class="legend">Solid underline = in the original only. Wavy underline = in your version only. ‸ = nothing here.</p>' +
-      (shown.length ? "<h2>Label the differences</h2><ol class=\"difflist\">" + shown.map(function (d) {
-        var v = D.labels[d.n] || "";
+      (shown.length ? "<h2>Label the differences</h2><p class=\"small\">Tap <b>▶ Hear this part</b> to listen to just that bit of the passage again. It helps you notice small words that are easy to miss, like <i>a</i>, <i>the</i> and word endings.</p><ol class=\"difflist\">" + shown.map(function (d) {
+        var v = D.labels[d.n] || "", rg = H.range(d.oi);
         return "<li><p class=\"pair\"><b>" + d.n + ".</b> Original: “" + esc(short(d.o) || "‸ nothing") + "” · Yours: “" + esc(short(d.s) || "‸ nothing") + "”</p>" +
+          (rg ? '<div class="row hear"><button class="btn sm" type="button" data-hear="' + d.n + '">▶ Hear this part</button><button class="btn sm ghost" type="button" data-hear="' + d.n + '" data-slow="1">Slower</button></div>' : "") +
           '<div class="seg" role="radiogroup" aria-label="Difference ' + d.n + '">' + [["same", "Same meaning"], ["changed", "Changed meaning"], ["slip", "Grammar slip"]].map(function (x) {
             var id = "l" + d.n + x[0];
             return '<input type="radio" id="' + id + '" name="l' + d.n + '" value="' + x[0] + '"' + (v === x[0] ? " checked" : "") + '><label for="' + id + '">' + x[1] + "</label>";
           }).join("") + "</div></li>";
       }).join("") + "</ol>" + (diffs.length > shown.length ? '<p class="small muted">Showing the first ' + shown.length + " of " + diffs.length + " differences.</p>" : "") : "<p>✓ Your version matches the original very closely.</p>") +
       '<div class="card"><p style="margin:0 0 8px">Want to hear it once more, now that you have compared? This third listen is recorded in your summary.</p><div class="row"><button class="btn" type="button" id="third">' + (D.third ? "▶ Play the third listen again" : "▶ Third listen") + '</button><span class="small" id="tl" role="status"></span></div></div>' +
-      '<div class="actions"><button class="btn primary" type="button" id="next">Next: reflect</button></div>' + why("compare") + "</div>";
+      '<div class="actions"><button class="btn primary" type="button" id="next">Save and finish</button></div>' + why("compare") + "</div>";
     $$(".seg input").forEach(function (r) { r.addEventListener("change", function () { D.labels[r.name.slice(1)] = r.value; saveDraft(); }); });
+    $$("[data-hear]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = diffs[Number(b.dataset.hear) - 1], label = b.textContent;
+        var r = (b.dataset.slow ? 0.75 : 1) * (D.rate < 1 ? 0.9 : 1);
+        $$("[data-hear]").forEach(function (x) { x.disabled = true; });
+        b.textContent = "♪ Playing…";
+        H.play(d.oi, r, function () { b.textContent = label; $$("[data-hear]").forEach(function (x) { x.disabled = false; }); });
+        var tbn = $("#third"); if (tbn && !D.third) tbn.textContent = "▶ Third listen"; else if (tbn) tbn.textContent = "▶ Play the third listen again";
+      });
+    });
     var tb = $("#third");
     tb.addEventListener("click", function () {
       if (Player.isPlaying()) { Player.pause(); tb.textContent = "▶ Continue"; return; }
@@ -559,7 +676,7 @@
         tb.textContent = "❚❚ Pause"; $("#tl").textContent = "Playing…";
       });
     });
-    on("#next", "click", function () { go("reflect"); });
+    on("#next", "click", function () { finish(p); });
     focusTop();
   }
 
@@ -572,30 +689,24 @@
     var lab = { same: 0, changed: 0, slip: 0 }; Object.keys(D.labels).forEach(function (k) { lab[D.labels[k]]++; });
     return { kept: kept, total: p.keyIdeas.length, source: fb ? "ai" : "self", codes: codes, labels: lab, target: fb ? fb.target.used : null };
   }
-  function stReflect(p) {
-    var r = result(p), codeList = Object.keys(r.codes);
-    app.innerHTML = '<div class="wrap page">' + header(p) + "<h1>Look back on this session</h1>" +
-      '<div class="card"><p><b>Key ideas:</b> you guessed ' + D.predicted + " of " + r.total + ". " + (r.source === "ai" ? "The feedback says" : "Your self-check says") + " about <b>" + fmtKept(r.kept) + "</b>." +
-      (D.predicted > r.kept + 0.5 ? " You were a little too hopeful: listen for the links between ideas (why, how, so)." : D.predicted < r.kept - 0.5 ? " You kept more than you thought. Well done!" : " Your guess was close. Good self-monitoring!") + "</p>" +
+  function finish(p) {
+    Player.stop();
+    var r = result(p);
+    S.history.push({ date: today(), id: p.id, title: p.title, predicted: D.predicted, kept: r.kept, total: r.total, source: r.source, codes: r.codes, labels: r.labels,
+      listens: D.third ? 3 : 2, rate: D.rate, target: r.target, words: words(D.text2 || D.text1), peek: !!D.peek });
+    save();
+    var peek = !!D.peek;
+    D = null; saveDraft();
+    viewDone(p, r, peek);
+  }
+  function viewDone(p, r, peek) {
+    var codeList = Object.keys(r.codes), last = S.history[S.history.length - 1] || {};
+    app.innerHTML = '<div class="wrap page"><h1>Session saved. Well done!</h1>' +
+      '<div class="card"><p><b>Key ideas:</b> you guessed ' + last.predicted + " of " + r.total + ". " + (r.source === "ai" ? "The feedback says" : "Your self-check says") + " you kept about <b>" + fmtKept(r.kept) + "</b>." +
+      (last.predicted > r.kept + 0.5 ? " You were a little too hopeful: listen for the links between ideas (why, how, so)." : last.predicted < r.kept - 0.5 ? " You kept more than you thought. Well done!" : " Your guess was close. Good self-monitoring!") + "</p>" +
       "<p><b>Grammar codes that came up:</b> " + (codeList.length ? codeList.map(function (c) { return esc(c) + " (" + esc(CODES[c]) + ")" + (r.codes[c] > 1 ? " ×" + r.codes[c] : ""); }).join(", ") : "none") + "</p>" +
       "<p><b>Your labels:</b> " + r.labels.same + " same meaning, " + r.labels.changed + " changed meaning, " + r.labels.slip + " grammar slips.</p>" +
-      "<p style=\"margin:0\"><b>Listens:</b> " + (D.third ? "3 (with a third listen after writing)" : "2") + ", at " + (D.rate === 1 ? "normal speed" : "the easier speed") + ".</p></div>" +
-      '<div class="card"><label class="q" for="goal">What will you listen for next time?</label><textarea id="goal" style="min-height:5em" placeholder="For example: I will listen for -ed endings and the small words a and the.">' + esc(D.goal || "") + "</textarea></div>" +
-      '<div class="actions"><button class="btn primary" type="button" id="finish">Save and finish</button></div>' + why("reflect") + "</div>";
-    on("#goal", "input", function (e) { D.goal = e.target.value; saveDraft(); });
-    on("#finish", "click", function () {
-      var g = ($("#goal").value || "").trim();
-      if (g.length < 5) { $("#goal").focus(); $("#goal").insertAdjacentHTML("afterend", '<p class="small" role="alert">Write one short goal first.</p>'); return; }
-      S.history.push({ date: today(), id: p.id, title: p.title, predicted: D.predicted, kept: r.kept, total: r.total, source: r.source, codes: r.codes, labels: r.labels,
-        listens: D.third ? 3 : 2, rate: D.rate, target: r.target, words: words(D.text2 || D.text1), goal: g });
-      S.goal = g; save();
-      D = null; saveDraft();
-      viewDone(p, r);
-    });
-    focusTop();
-  }
-  function viewDone(p, r) {
-    app.innerHTML = '<div class="wrap page"><h1>Session saved. Well done!</h1><div class="card"><p>You kept about <b>' + fmtKept(r.kept) + " of " + r.total + "</b> key ideas in “" + esc(p.title) + "”.</p><p style=\"margin:0\"><b>Your goal for next time:</b> " + esc(S.goal) + "</p></div>" +
+      "<p style=\"margin:0\"><b>Listens:</b> " + last.listens + ", at " + (last.rate === 1 ? "normal speed" : "the easier speed") + ". " + (peek ? "You checked the original text before comparing." : "You didn’t open the original text before comparing.") + "</p></div>" +
       '<div class="actions"><a class="btn primary" href="#/">Try another passage</a><a class="btn" href="#/progress">See my progress</a></div>' +
       (window.DNNext ? DNNext.html("dictogloss") : "") + "</div>";
     focusTop();
@@ -606,7 +717,7 @@
      ===================================================================== */
   function summaryText() {
     var L = ["Dictogloss Trainer – my summary (" + today() + ")", ""];
-    S.history.forEach(function (h) { L.push(h.date + " · " + h.title + ": guessed " + h.predicted + ", kept " + fmtKept(h.kept) + "/" + h.total + (h.source === "self" ? " (self-check)" : "") + ", listens " + h.listens + ", codes: " + (Object.keys(h.codes || {}).join(", ") || "none") + ". Goal: " + h.goal); });
+    S.history.forEach(function (h) { L.push(h.date + " · " + h.title + ": guessed " + h.predicted + ", kept " + fmtKept(h.kept) + "/" + h.total + (h.source === "self" ? " (self-check)" : "") + ", listens " + h.listens + ", codes: " + (Object.keys(h.codes || {}).join(", ") || "none") + (h.peek === undefined ? "" : h.peek ? ", checked the original text" : ", didn't check the original text") + (h.goal ? ". Goal: " + h.goal : "")); });
     if (S.disagree.length) { L.push("", "Times I didn’t agree with the AI feedback:"); S.disagree.forEach(function (d) { L.push("- " + d.date + " · " + d.passage + " (" + (d.round === 1 ? "first" : "second") + " feedback): " + d.what); }); }
     return L.join("\n");
   }
@@ -614,7 +725,7 @@
     var codeCount = {}; S.history.forEach(function (h) { Object.keys(h.codes || {}).forEach(function (c) { codeCount[c] = (codeCount[c] || 0) + 1; }); });
     var repeat = Object.keys(codeCount).filter(function (c) { return codeCount[c] >= 2; }).sort(function (a, b) { return codeCount[b] - codeCount[a]; });
     var h = '<div class="wrap page"><h1>My progress</h1><p class="muted">Saved only on this device.</p>' +
-      (S.goal ? '<div class="goalbox"><b>My last goal:</b> ' + esc(S.goal) + "</div>" : "");
+      "";
     if (!S.history.length) h += '<div class="card"><p style="margin:0">No sessions yet. <a href="#/">Choose a passage</a> to start.</p></div>';
     else {
       h += '<div class="card"><h2>Key ideas kept over time</h2><ul class="bars">' + S.history.slice(-12).map(function (x) {
@@ -624,8 +735,8 @@
       h += '<div class="card"><h2>Grammar codes that keep coming up</h2>' + (repeat.length ? "<ul>" + repeat.slice(0, 4).map(function (c) {
         var s = STUDY[c]; return "<li><b>" + esc(c) + "</b> (" + esc(CODES[c]) + "), " + codeCount[c] + " sessions" + (s ? ' · Study: <a href="' + s[1] + '">' + esc(s[0]) + "</a>" : "") + "</li>";
       }).join("") + "</ul>" : "<p style=\"margin:0\">No code has come up in more than one session yet.</p>") + "</div>";
-      h += '<div class="card tblwrap"><h2>My sessions</h2><table class="hist"><thead><tr><th>Date</th><th>Passage</th><th>Guess</th><th>Kept</th><th>Listens</th><th>Goal</th></tr></thead><tbody>' +
-        S.history.slice().reverse().map(function (x) { return "<tr><td>" + esc(x.date) + "</td><td>" + esc(x.title) + "</td><td>" + x.predicted + "</td><td>" + fmtKept(x.kept) + "/" + x.total + (x.source === "self" ? " (self)" : "") + "</td><td>" + x.listens + "</td><td>" + esc(x.goal) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      h += '<div class="card tblwrap"><h2>My sessions</h2><table class="hist"><thead><tr><th>Date</th><th>Passage</th><th>Guess</th><th>Kept</th><th>Listens</th><th>Checked text</th></tr></thead><tbody>' +
+        S.history.slice().reverse().map(function (x) { return "<tr><td>" + esc(x.date) + "</td><td>" + esc(x.title) + "</td><td>" + x.predicted + "</td><td>" + fmtKept(x.kept) + "/" + x.total + (x.source === "self" ? " (self)" : "") + "</td><td>" + x.listens + "</td><td>" + (x.peek === undefined ? "–" : x.peek ? "Yes" : "No") + "</td></tr>"; }).join("") + "</tbody></table></div>";
     }
     if (S.disagree.length) h += '<div class="card"><h2>Times I didn’t agree with the AI</h2><p class="small muted">Show this list to your teacher.</p><ul>' + S.disagree.map(function (d) { return "<li>" + esc(d.date) + " · " + esc(d.passage) + ": " + esc(d.what) + "</li>"; }).join("") + "</ul></div>";
     h += '<div class="actions noprint"><button class="btn" type="button" id="copy">Copy summary</button><button class="btn" type="button" id="print">Print</button><button class="btn" type="button" id="clear">Clear my data</button></div><div id="confirm" class="confirm" aria-live="polite"></div><p class="small" id="msg" role="status"></p></div>';
@@ -638,7 +749,7 @@
     });
     on("#print", "click", function () { window.print(); });
     on("#clear", "click", function () {
-      $("#confirm").innerHTML = '<div class="notice"><p style="margin:0 0 8px">Delete all your sessions, goals and notes on this device? This can’t be undone.</p><div class="row"><button class="btn primary" type="button" id="yes">Yes, delete</button><button class="btn" type="button" id="no">Keep my data</button></div></div>';
+      $("#confirm").innerHTML = '<div class="notice"><p style="margin:0 0 8px">Delete all your sessions and notes on this device? This can’t be undone.</p><div class="row"><button class="btn primary" type="button" id="yes">Yes, delete</button><button class="btn" type="button" id="no">Keep my data</button></div></div>';
       on("#yes", "click", function () { S = { v: 1, history: [], disagree: [], goal: "" }; save(); D = null; saveDraft(); viewProgress(); $("#msg").textContent = "Your data has been deleted."; });
       on("#no", "click", function () { $("#confirm").innerHTML = ""; });
       $("#yes").focus();

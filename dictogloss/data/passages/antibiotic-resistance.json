@@ -1,0 +1,72 @@
+{
+  "id": "antibiotic-resistance",
+  "title": "When antibiotics stop working",
+  "topic": "Public health",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "antibiotic",
+      "definition": "a medicine that kills bacteria"
+    },
+    {
+      "term": "resistance",
+      "definition": "the ability of bacteria to survive a medicine"
+    },
+    {
+      "term": "infection",
+      "definition": "an illness caused by bacteria or a virus"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Passive voice",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "passive",
+      "cause"
+    ],
+    "listenFor": "Listen for passive verbs: is/are/was/were + past participle (for example, is collected). Listen for because, so, as a result and therefore."
+  },
+  "text": "Antibiotics are among the most important medicines ever developed, yet their power is gradually being weakened. Whenever an antibiotic is used, the bacteria that happen to survive can multiply and pass on their resistance. This natural process is accelerated when antibiotics are overused or taken incorrectly, for example when they are prescribed for viral infections, which they cannot treat. Large quantities are also given to farm animals in some countries. Consequently, infections that were once easy to cure are becoming harder to treat. Health authorities therefore recommend that antibiotics should be prescribed only when necessary and that patients should finish the full course. At the same time, researchers are searching for new drugs, although very few have reached the market in recent decades.",
+  "keyIdeas": [
+    {
+      "text": "Antibiotics are very important but are becoming less effective.",
+      "type": "main",
+      "label": "the problem"
+    },
+    {
+      "text": "Surviving bacteria multiply and pass on resistance.",
+      "type": "main",
+      "label": "how resistance grows"
+    },
+    {
+      "text": "Overuse and incorrect use speed this up, for example for viral infections.",
+      "type": "detail",
+      "label": "misuse"
+    },
+    {
+      "text": "Farm animals are also given large amounts in some countries.",
+      "type": "detail",
+      "label": "farming"
+    },
+    {
+      "text": "Once-easy infections are getting harder to treat.",
+      "type": "main",
+      "label": "the result"
+    },
+    {
+      "text": "Use antibiotics only when necessary and finish the course.",
+      "type": "detail",
+      "label": "advice"
+    },
+    {
+      "text": "Few new antibiotics have reached the market recently.",
+      "type": "detail",
+      "label": "new drugs"
+    }
+  ],
+  "audioFile": "antibiotic-resistance.mp3",
+  "voice": "Bella (Australian)"
+}

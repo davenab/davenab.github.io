@@ -1,0 +1,60 @@
+{
+  "id": "campus-sport",
+  "title": "Sport at university",
+  "topic": "Student life",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "club",
+      "definition": "a group of people who meet to do an activity"
+    },
+    {
+      "term": "membership",
+      "definition": "being part of a club, often for a fee"
+    },
+    {
+      "term": "fitness",
+      "definition": "being healthy and strong"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Present perfect and past simple"
+    ],
+    "codes": [
+      "ppps"
+    ],
+    "listenFor": "Listen for the present perfect (has/have + past participle) and the past simple."
+  },
+  "text": "Sport has become a big part of student life at many universities. In the past, most clubs were for serious players. Now clubs offer everything from football to rock climbing, and many welcome beginners. You do not need to be good at sport to join. Many students have said that a club helped them make friends and feel less stressed.",
+  "keyIdeas": [
+    {
+      "text": "Sport has become a big part of student life.",
+      "type": "main",
+      "label": "sport today"
+    },
+    {
+      "text": "In the past, most clubs were for serious players.",
+      "type": "detail",
+      "label": "the past"
+    },
+    {
+      "text": "Clubs now offer many sports, and many welcome beginners.",
+      "type": "detail",
+      "label": "choice"
+    },
+    {
+      "text": "You do not need to be good at sport.",
+      "type": "main",
+      "label": "anyone can join"
+    },
+    {
+      "text": "Clubs help students make friends and feel less stressed.",
+      "type": "main",
+      "label": "benefits"
+    }
+  ],
+  "audioFile": "campus-sport.mp3",
+  "voice": "Alice (British)"
+}

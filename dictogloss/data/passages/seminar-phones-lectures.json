@@ -1,0 +1,98 @@
+{
+  "id": "seminar-phones-lectures",
+  "title": "Seminar: Phones in lectures",
+  "topic": "Education",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "multitask",
+      "definition": "to do two or more things at the same time"
+    },
+    {
+      "term": "distraction",
+      "definition": "something that takes your attention away"
+    },
+    {
+      "term": "self-regulation",
+      "definition": "controlling your own behaviour without being told"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "contrast",
+      "cause"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for because, so, as a result and therefore."
+  },
+  "text": "Some lecturers have started asking students to put their phones away. Is that reasonable? I can see why they do it. Most people think they can multitask, but switching between tasks actually makes it harder to remember what you hear. And it's not only the person using the phone, is it? No. Screens distract the people sitting nearby as well, so one student's habit affects others. On the other hand, many students use phones to take notes or check terms. True. That's why I'd prefer clear guidelines to a ban. University students are adults, and learning self-regulation is part of their education.",
+  "format": "seminar",
+  "speakers": {
+    "A": "Tutor",
+    "B": "Student"
+  },
+  "turns": [
+    {
+      "s": "A",
+      "t": "Some lecturers have started asking students to put their phones away. Is that reasonable?"
+    },
+    {
+      "s": "B",
+      "t": "I can see why they do it. Most people think they can multitask, but switching between tasks actually makes it harder to remember what you hear."
+    },
+    {
+      "s": "A",
+      "t": "And it's not only the person using the phone, is it?"
+    },
+    {
+      "s": "B",
+      "t": "No. Screens distract the people sitting nearby as well, so one student's habit affects others."
+    },
+    {
+      "s": "A",
+      "t": "On the other hand, many students use phones to take notes or check terms."
+    },
+    {
+      "s": "B",
+      "t": "True. That's why I'd prefer clear guidelines to a ban. University students are adults, and learning self-regulation is part of their education."
+    }
+  ],
+  "keyIdeas": [
+    {
+      "text": "Some lecturers ask students to put phones away.",
+      "type": "main",
+      "label": "the situation"
+    },
+    {
+      "text": "Switching between tasks makes it harder to remember.",
+      "type": "main",
+      "label": "multitasking"
+    },
+    {
+      "text": "Screens also distract people sitting nearby.",
+      "type": "detail",
+      "label": "effect on others"
+    },
+    {
+      "text": "Many students use phones for notes or checking terms.",
+      "type": "detail",
+      "label": "useful phones"
+    },
+    {
+      "text": "The student prefers guidelines to a ban.",
+      "type": "main",
+      "label": "student's view"
+    },
+    {
+      "text": "Students are adults and should learn self-regulation.",
+      "type": "detail",
+      "label": "the reason"
+    }
+  ],
+  "audioFile": "seminar-phones-lectures.mp3",
+  "voice": "Alice (British) and Kareem (Australian)"
+}

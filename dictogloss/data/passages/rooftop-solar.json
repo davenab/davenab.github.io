@@ -1,0 +1,67 @@
+{
+  "id": "rooftop-solar",
+  "title": "Solar panels on homes",
+  "topic": "Energy",
+  "level": "B2",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "solar panel",
+      "definition": "a flat panel that turns sunlight into electricity"
+    },
+    {
+      "term": "grid",
+      "definition": "the network that carries electricity to homes"
+    },
+    {
+      "term": "battery",
+      "definition": "a device that stores electricity"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Comparatives",
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "comparatives",
+      "contrast"
+    ],
+    "listenFor": "Listen for -er than, more … than and less … than. Listen for however, although, while and on the other hand."
+  },
+  "text": "In sunny countries like Australia, more and more homes have solar panels on the roof. Panels are much cheaper than they were twenty years ago, and they can lower electricity bills. However, they produce most power in the middle of the day, while families use more electricity in the evening. Home batteries can solve this problem, because they store energy for later. On the other hand, batteries are still more expensive than panels, so many households wait for prices to fall before buying one.",
+  "keyIdeas": [
+    {
+      "text": "More homes in sunny countries have rooftop solar panels.",
+      "type": "main",
+      "label": "the trend"
+    },
+    {
+      "text": "Panels are much cheaper than before and lower bills.",
+      "type": "main",
+      "label": "benefits"
+    },
+    {
+      "text": "Panels make most power at midday, but families use more in the evening.",
+      "type": "main",
+      "label": "the timing problem"
+    },
+    {
+      "text": "Home batteries store energy for later.",
+      "type": "detail",
+      "label": "batteries"
+    },
+    {
+      "text": "Batteries are still more expensive than panels.",
+      "type": "detail",
+      "label": "battery cost"
+    },
+    {
+      "text": "Many households wait for battery prices to fall.",
+      "type": "detail",
+      "label": "waiting"
+    }
+  ],
+  "audioFile": "rooftop-solar.mp3",
+  "voice": "Kareem (Australian)"
+}
