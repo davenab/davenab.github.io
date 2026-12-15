@@ -307,3 +307,5 @@ details.rulebox>summary h2{margin:0;font-size:1.1rem}
 details.rulebox>summary::after{content:"Show";font-size:.88rem;font-weight:600;color:var(--ink)}
 details.rulebox[open]>summary::after{content:"Hide"}
 details.rulebox[open]>summary{margin-bottom:8px}
+/* focused practice: one sentence per line */
+.isset .para{white-space:pre-line}
