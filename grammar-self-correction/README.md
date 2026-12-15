@@ -26,6 +26,9 @@ Pages inside the app: start page `#/`, practice `#/setup`, two-minute warm-up `#
 
 ## Features
 
+- **Focused practice (Dec 2026):** each text has only about one error of each type, so choosing one or two codes no longer picks a text. It builds a set of 8 sentences (`SET_SIZE`, `buildSet()` in app.js): sentences cut from the practice texts that contain that code (other errors in those sentences are shown corrected; level-matched texts first), then warm-up sentences, then other levels. Two codes take turns. All three help levels work on the set; it shows one sentence per line. Mixed practice still uses a whole paragraph.
+- **Practice session (Dec 2026):** no "I have read it" step; the student goes straight to the errors (Guide me) or the hunt. Each marked error shows its code from the start, as on a teacher's script. Hints: 1 the rule, 2 an example, 3 the answer. A first wrong try gets a specific line (not changed yet, very close, something extra, something missing, or a tip for the code, in `CODE_TIP` in app.js). Answers the student marks as right themselves are counted separately, not as "no hint". At the end, codes that needed an example, a self-mark or the answer come back once in new sentences from `data/warmup.json` ("One more try", up to 3), before the summary. Results since this change are saved with `v: 2` (hints used: 0 = code only ... 3 = answer shown); older results keep the old scale. My own writing (AI) keeps the older ladder (code as hint 1).
+
 - **Practice texts:** 22 paragraphs (18 B2, 4 C1). Students choose a focus (one or two codes, or mixed), a level (B2, C1 or any) and how much help they want:
   - **Guide me:** the errors are marked from the start.
   - **Show me the sentence:** the sentences with errors are marked, with the number of errors. The student taps the wrong words, then sees what they found and missed.
