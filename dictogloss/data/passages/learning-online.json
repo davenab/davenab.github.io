@@ -1,0 +1,67 @@
+{
+  "id": "learning-online",
+  "title": "Learning online",
+  "topic": "Education",
+  "level": "B2",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "flexible",
+      "definition": "easy to change to fit your needs"
+    },
+    {
+      "term": "motivation",
+      "definition": "the wish to do something"
+    },
+    {
+      "term": "interaction",
+      "definition": "talking and working with other people"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Present perfect and past simple",
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "ppps",
+      "contrast"
+    ],
+    "listenFor": "Listen for the present perfect (has/have + past participle) and the past simple. Listen for however, although, while and on the other hand."
+  },
+  "text": "Online learning has grown quickly over the past few years. Many universities moved their classes online during the pandemic, and some courses have stayed that way. For many students, online study is more flexible, because they can watch lectures at any time. However, it can be harder to stay motivated without classmates around you. Students also miss the informal conversations that happen before and after class. For this reason, many universities have chosen a mix of online and face-to-face teaching.",
+  "keyIdeas": [
+    {
+      "text": "Online learning has grown quickly in recent years.",
+      "type": "main",
+      "label": "the trend"
+    },
+    {
+      "text": "Many classes moved online during the pandemic, and some stayed online.",
+      "type": "detail",
+      "label": "the pandemic"
+    },
+    {
+      "text": "Online study is flexible because lectures can be watched any time.",
+      "type": "main",
+      "label": "flexibility"
+    },
+    {
+      "text": "It can be harder to stay motivated alone.",
+      "type": "main",
+      "label": "motivation"
+    },
+    {
+      "text": "Students miss informal conversations around class.",
+      "type": "detail",
+      "label": "social contact"
+    },
+    {
+      "text": "Many universities now mix online and face-to-face teaching.",
+      "type": "main",
+      "label": "the solution"
+    }
+  ],
+  "audioFile": "learning-online.mp3",
+  "voice": "Alice (British)"
+}

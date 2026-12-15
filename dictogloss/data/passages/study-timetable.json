@@ -1,0 +1,60 @@
+{
+  "id": "study-timetable",
+  "title": "Planning your study time",
+  "topic": "Study skills",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "timetable",
+      "definition": "a plan that shows what you do and when"
+    },
+    {
+      "term": "deadline",
+      "definition": "the last day to finish something"
+    },
+    {
+      "term": "break",
+      "definition": "a short rest"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "cause"
+    ],
+    "listenFor": "Listen for because, so, as a result and therefore."
+  },
+  "text": "Many new students find it hard to manage their time. A weekly timetable can help. First, write down your classes and your work hours. Then choose times for study and add short breaks. Because the plan is on paper, you can see your free time clearly. As a result, you are less likely to miss a deadline.",
+  "keyIdeas": [
+    {
+      "text": "Many new students find time management hard.",
+      "type": "main",
+      "label": "the problem"
+    },
+    {
+      "text": "A weekly timetable can help.",
+      "type": "main",
+      "label": "the solution"
+    },
+    {
+      "text": "Write down classes and work hours first.",
+      "type": "detail",
+      "label": "step one"
+    },
+    {
+      "text": "Then choose study times and add short breaks.",
+      "type": "detail",
+      "label": "step two"
+    },
+    {
+      "text": "You can see your free time clearly, so you miss fewer deadlines.",
+      "type": "main",
+      "label": "the result"
+    }
+  ],
+  "audioFile": "study-timetable.mp3",
+  "voice": "Kareem (Australian)"
+}

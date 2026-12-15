@@ -1,0 +1,60 @@
+{
+  "id": "giving-a-presentation",
+  "title": "Giving a presentation",
+  "topic": "Study skills",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "presentation",
+      "definition": "a short talk to a group, often with slides"
+    },
+    {
+      "term": "nervous",
+      "definition": "a little afraid or worried"
+    },
+    {
+      "term": "practise",
+      "definition": "to do something many times to get better"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "cause"
+    ],
+    "listenFor": "Listen for because, so, as a result and therefore."
+  },
+  "text": "Many students feel nervous before a presentation. This is normal, so do not worry too much. The best way to feel calmer is to practise. Say your talk out loud a few times, because this helps you remember it. Use short notes, not a full script. Speak slowly and look at your audience, so they can follow your ideas.",
+  "keyIdeas": [
+    {
+      "text": "Many students feel nervous before a presentation.",
+      "type": "main",
+      "label": "the feeling"
+    },
+    {
+      "text": "This is normal.",
+      "type": "detail",
+      "label": "it is normal"
+    },
+    {
+      "text": "Practise out loud to feel calmer and remember the talk.",
+      "type": "main",
+      "label": "practise"
+    },
+    {
+      "text": "Use short notes, not a full script.",
+      "type": "detail",
+      "label": "notes"
+    },
+    {
+      "text": "Speak slowly and look at the audience.",
+      "type": "main",
+      "label": "speaking"
+    }
+  ],
+  "audioFile": "giving-a-presentation.mp3",
+  "voice": "Kareem (Australian)"
+}

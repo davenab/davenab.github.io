@@ -55,5 +55,6 @@
       "label": "taps and leaks"
     }
   ],
-  "audioFile": ""
+  "audioFile": "household-water.mp3",
+  "voice": "Daniel (British)"
 }

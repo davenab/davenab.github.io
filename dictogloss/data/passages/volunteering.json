@@ -1,0 +1,60 @@
+{
+  "id": "volunteering",
+  "title": "Volunteering at university",
+  "topic": "Student life",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "volunteer",
+      "definition": "a person who works without pay to help others"
+    },
+    {
+      "term": "charity",
+      "definition": "an organisation that helps people in need"
+    },
+    {
+      "term": "confidence",
+      "definition": "the feeling that you can do something well"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Relative clauses"
+    ],
+    "codes": [
+      "relative"
+    ],
+    "listenFor": "Listen for who, which and that adding information about a noun."
+  },
+  "text": "Students who volunteer often say it is one of the best parts of university. Many universities have a volunteering office which lists local projects. You can help at a charity, teach children or clean up a park. Volunteering helps the community, and it also builds skills that are useful in a job, such as teamwork and confidence.",
+  "keyIdeas": [
+    {
+      "text": "Students who volunteer often enjoy it a lot.",
+      "type": "main",
+      "label": "students' views"
+    },
+    {
+      "text": "Universities have an office that lists local projects.",
+      "type": "detail",
+      "label": "finding projects"
+    },
+    {
+      "text": "You can help a charity, teach children or clean a park.",
+      "type": "detail",
+      "label": "examples"
+    },
+    {
+      "text": "Volunteering helps the community.",
+      "type": "main",
+      "label": "community"
+    },
+    {
+      "text": "It builds job skills like teamwork and confidence.",
+      "type": "main",
+      "label": "skills"
+    }
+  ],
+  "audioFile": "volunteering.mp3",
+  "voice": "Daniel (British)"
+}

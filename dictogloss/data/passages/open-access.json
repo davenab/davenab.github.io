@@ -1,0 +1,67 @@
+{
+  "id": "open-access",
+  "title": "Who pays for research?",
+  "topic": "Academic publishing",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "journal",
+      "definition": "a magazine that publishes academic research"
+    },
+    {
+      "term": "subscription",
+      "definition": "money paid regularly to get access to something"
+    },
+    {
+      "term": "open access",
+      "definition": "research that anyone can read online for free"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "contrast",
+      "cause"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for because, so, as a result and therefore."
+  },
+  "text": "For much of the last century, academic research was published in journals that only subscribers could read. Because subscriptions are expensive, many universities, especially in poorer countries, could not afford access to important findings. The open access movement argues that research, much of which is publicly funded, should be free for everyone to read. As a result, a growing share of articles is now freely available online. However, someone still has to pay for editing and publishing. In many cases, the cost has simply moved from readers to authors, who may be charged a substantial fee to publish. While open access has widened readership, critics warn that it may disadvantage researchers who lack the funding to pay these fees.",
+  "keyIdeas": [
+    {
+      "text": "Research was once in journals only subscribers could read.",
+      "type": "main",
+      "label": "the old model"
+    },
+    {
+      "text": "Subscriptions are expensive, so many universities lacked access.",
+      "type": "detail",
+      "label": "the cost problem"
+    },
+    {
+      "text": "Open access says publicly funded research should be free to read.",
+      "type": "main",
+      "label": "the argument"
+    },
+    {
+      "text": "More articles are now free online.",
+      "type": "detail",
+      "label": "the result"
+    },
+    {
+      "text": "Costs have often moved from readers to authors.",
+      "type": "main",
+      "label": "who pays now"
+    },
+    {
+      "text": "This may disadvantage researchers without funding.",
+      "type": "main",
+      "label": "the concern"
+    }
+  ],
+  "audioFile": "open-access.mp3",
+  "voice": "Alice (British)"
+}

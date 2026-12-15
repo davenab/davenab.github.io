@@ -1,0 +1,98 @@
+{
+  "id": "seminar-urban-density",
+  "title": "Seminar: Should cities build up?",
+  "topic": "Urban planning",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "density",
+      "definition": "how many people live in an area"
+    },
+    {
+      "term": "urban sprawl",
+      "definition": "cities spreading out over more and more land"
+    },
+    {
+      "term": "infrastructure",
+      "definition": "roads, pipes, transport and other basic services"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Comparatives"
+    ],
+    "codes": [
+      "contrast",
+      "comparatives"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for -er than, more … than and less … than."
+  },
+  "text": "Today's question is whether cities should grow upwards or outwards. Who wants to start? I'd argue for building up. Higher density means shorter journeys, and public transport becomes more efficient than in spread-out suburbs. That's a common view. But what about the people who prefer a house with a garden? That's fair. Although apartments are less spacious, urban sprawl has costs too. It uses farmland, and every new suburb needs roads and pipes. So you're saying infrastructure is cheaper to provide in dense areas? Generally, yes. However, density only works if there are enough parks and services. Otherwise people just feel crowded.",
+  "format": "seminar",
+  "speakers": {
+    "A": "Lecturer",
+    "B": "Student"
+  },
+  "turns": [
+    {
+      "s": "A",
+      "t": "Today's question is whether cities should grow upwards or outwards. Who wants to start?"
+    },
+    {
+      "s": "B",
+      "t": "I'd argue for building up. Higher density means shorter journeys, and public transport becomes more efficient than in spread-out suburbs."
+    },
+    {
+      "s": "A",
+      "t": "That's a common view. But what about the people who prefer a house with a garden?"
+    },
+    {
+      "s": "B",
+      "t": "That's fair. Although apartments are less spacious, urban sprawl has costs too. It uses farmland, and every new suburb needs roads and pipes."
+    },
+    {
+      "s": "A",
+      "t": "So you're saying infrastructure is cheaper to provide in dense areas?"
+    },
+    {
+      "s": "B",
+      "t": "Generally, yes. However, density only works if there are enough parks and services. Otherwise people just feel crowded."
+    }
+  ],
+  "keyIdeas": [
+    {
+      "text": "The question is whether cities should grow up or out.",
+      "type": "main",
+      "label": "the question"
+    },
+    {
+      "text": "The student supports building up: shorter journeys and more efficient transport.",
+      "type": "main",
+      "label": "student's position"
+    },
+    {
+      "text": "The lecturer raises people who prefer a house and garden.",
+      "type": "detail",
+      "label": "counterpoint"
+    },
+    {
+      "text": "Sprawl uses farmland and needs new roads and pipes.",
+      "type": "detail",
+      "label": "costs of sprawl"
+    },
+    {
+      "text": "Infrastructure is generally cheaper in dense areas.",
+      "type": "detail",
+      "label": "infrastructure"
+    },
+    {
+      "text": "Density needs enough parks and services, or people feel crowded.",
+      "type": "main",
+      "label": "the condition"
+    }
+  ],
+  "audioFile": "seminar-urban-density.mp3",
+  "voice": "Bella (Australian) and Daniel (British)"
+}

@@ -10,7 +10,8 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "libraries-today",
@@ -21,7 +22,8 @@
       "targetGrammar": [
         "Passive voice"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "group-work",
@@ -32,7 +34,8 @@
       "targetGrammar": [
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "online-shopping",
@@ -43,7 +46,152 @@
       "targetGrammar": [
         "Present perfect and past simple"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "study-timetable",
+      "title": "Planning your study time",
+      "topic": "Study skills",
+      "level": "B1",
+      "words": 57,
+      "targetGrammar": [
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "first-week",
+      "title": "Your first week at university",
+      "topic": "Student life",
+      "level": "B1",
+      "words": 59,
+      "targetGrammar": [
+        "Articles (a, an, the)"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "exam-stress",
+      "title": "Dealing with exam stress",
+      "topic": "Health and wellbeing",
+      "level": "B1",
+      "words": 58,
+      "targetGrammar": [
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "part-time-work",
+      "title": "Working while you study",
+      "topic": "Student life",
+      "level": "B1",
+      "words": 56,
+      "targetGrammar": [
+        "Linking words: contrast"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "ai-for-study",
+      "title": "Using AI tools to study",
+      "topic": "Technology and learning",
+      "level": "B1",
+      "words": 59,
+      "targetGrammar": [
+        "Linking words: contrast"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "sharing-a-flat",
+      "title": "Sharing a flat",
+      "topic": "Student life",
+      "level": "B1",
+      "words": 59,
+      "targetGrammar": [
+        "Comparatives"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "eating-on-a-budget",
+      "title": "Eating well on a budget",
+      "topic": "Health and wellbeing",
+      "level": "B1",
+      "words": 56,
+      "targetGrammar": [
+        "Comparatives"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "volunteering",
+      "title": "Volunteering at university",
+      "topic": "Student life",
+      "level": "B1",
+      "words": 57,
+      "targetGrammar": [
+        "Relative clauses"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "giving-a-presentation",
+      "title": "Giving a presentation",
+      "topic": "Study skills",
+      "level": "B1",
+      "words": 59,
+      "targetGrammar": [
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "student-discounts",
+      "title": "Saving money as a student",
+      "topic": "Money",
+      "level": "B1",
+      "words": 58,
+      "targetGrammar": [
+        "Passive voice"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "campus-sport",
+      "title": "Sport at university",
+      "topic": "Student life",
+      "level": "B1",
+      "words": 60,
+      "targetGrammar": [
+        "Present perfect and past simple"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "office-hours",
+      "title": "Asking your teachers for help",
+      "topic": "Study skills",
+      "level": "B1",
+      "words": 58,
+      "targetGrammar": [
+        "Relative clauses"
+      ],
+      "verified": false,
+      "audio": true
     },
     {
       "id": "street-trees",
@@ -55,7 +203,8 @@
         "Linking words: cause and result",
         "Passive voice"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "sleep-learning",
@@ -67,7 +216,8 @@
         "Relative clauses",
         "Linking words: cause and result"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "plastic-recycling",
@@ -78,7 +228,8 @@
       "targetGrammar": [
         "Passive voice"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "remote-work",
@@ -90,7 +241,8 @@
         "Comparatives",
         "Linking words: contrast"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "household-water",
@@ -101,7 +253,8 @@
       "targetGrammar": [
         "Articles"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "language-learning",
@@ -113,7 +266,8 @@
         "Present perfect and past simple",
         "Relative clauses"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "public-transport",
@@ -124,7 +278,8 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "food-waste",
@@ -136,7 +291,8 @@
         "Passive voice",
         "Articles"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "coral-reefs",
@@ -147,7 +303,8 @@
       "targetGrammar": [
         "Present perfect and past simple"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "note-taking-methods",
@@ -159,7 +316,8 @@
         "Linking words: contrast",
         "Comparatives"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "urban-heat",
@@ -171,7 +329,8 @@
         "Articles",
         "Relative clauses"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "fast-fashion",
@@ -183,7 +342,60 @@
         "Linking words: cause and result",
         "Passive voice"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
+    },
+    {
+      "id": "microplastics",
+      "title": "Plastic we cannot see",
+      "topic": "Environmental science",
+      "level": "B2",
+      "words": 96,
+      "targetGrammar": [
+        "Passive voice",
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "rooftop-solar",
+      "title": "Solar panels on homes",
+      "topic": "Energy",
+      "level": "B2",
+      "words": 84,
+      "targetGrammar": [
+        "Comparatives",
+        "Linking words: contrast"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "tourism-communities",
+      "title": "Tourism and local communities",
+      "topic": "Tourism studies",
+      "level": "B2",
+      "words": 86,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Relative clauses"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "learning-online",
+      "title": "Learning online",
+      "topic": "Education",
+      "level": "B2",
+      "words": 80,
+      "targetGrammar": [
+        "Present perfect and past simple",
+        "Linking words: contrast"
+      ],
+      "verified": false,
+      "audio": true
     },
     {
       "id": "vertical-farming",
@@ -195,7 +407,8 @@
         "Passive voice",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "misinformation",
@@ -207,7 +420,8 @@
         "Relative clauses",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "four-day-week",
@@ -219,7 +433,8 @@
         "Linking words: contrast",
         "Comparatives"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "bilingual-children",
@@ -231,7 +446,168 @@
         "Relative clauses",
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "ai-academic-integrity",
+      "title": "AI and academic integrity",
+      "topic": "Higher education",
+      "level": "C1",
+      "words": 121,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Passive voice"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "ageing-populations",
+      "title": "Living with an ageing population",
+      "topic": "Demography",
+      "level": "C1",
+      "words": 117,
+      "targetGrammar": [
+        "Linking words: cause and result",
+        "Relative clauses"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "antibiotic-resistance",
+      "title": "When antibiotics stop working",
+      "topic": "Public health",
+      "level": "C1",
+      "words": 123,
+      "targetGrammar": [
+        "Passive voice",
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "gig-economy",
+      "title": "Work in the gig economy",
+      "topic": "Business and society",
+      "level": "C1",
+      "words": 122,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Relative clauses"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "rewilding",
+      "title": "Bringing nature back",
+      "topic": "Ecology",
+      "level": "C1",
+      "words": 118,
+      "targetGrammar": [
+        "Passive voice",
+        "Relative clauses"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "nudge-theory",
+      "title": "Nudging people to choose well",
+      "topic": "Behavioural economics",
+      "level": "C1",
+      "words": 123,
+      "targetGrammar": [
+        "Relative clauses",
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "citizen-science",
+      "title": "Citizen science",
+      "topic": "Research methods",
+      "level": "C1",
+      "words": 121,
+      "targetGrammar": [
+        "Present perfect and past simple",
+        "Passive voice"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "open-access",
+      "title": "Who pays for research?",
+      "topic": "Academic publishing",
+      "level": "C1",
+      "words": 119,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "audio": true
+    },
+    {
+      "id": "seminar-urban-density",
+      "title": "Seminar: Should cities build up?",
+      "topic": "Urban planning",
+      "level": "C1",
+      "words": 102,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Comparatives"
+      ],
+      "verified": false,
+      "format": "seminar",
+      "audio": true
+    },
+    {
+      "id": "seminar-phones-lectures",
+      "title": "Seminar: Phones in lectures",
+      "topic": "Education",
+      "level": "C1",
+      "words": 102,
+      "targetGrammar": [
+        "Linking words: contrast",
+        "Linking words: cause and result"
+      ],
+      "verified": false,
+      "format": "seminar",
+      "audio": true
+    },
+    {
+      "id": "seminar-carbon-pricing",
+      "title": "Seminar: Paying for pollution",
+      "topic": "Environmental economics",
+      "level": "C1",
+      "words": 90,
+      "targetGrammar": [
+        "Linking words: cause and result",
+        "Linking words: contrast"
+      ],
+      "verified": false,
+      "format": "seminar",
+      "audio": true
+    },
+    {
+      "id": "seminar-endangered-languages",
+      "title": "Seminar: Saving endangered languages",
+      "topic": "Linguistics",
+      "level": "C1",
+      "words": 100,
+      "targetGrammar": [
+        "Relative clauses",
+        "Linking words: contrast"
+      ],
+      "verified": false,
+      "format": "seminar",
+      "audio": true
     }
   ]
 }
