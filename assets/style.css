@@ -170,8 +170,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 .portrait img{position:relative;border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%;box-shadow:var(--shadow-lg)}
 .float{position:absolute;display:flex;align-items:center;gap:8px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid var(--border);padding:10px 16px;border-radius:999px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow);white-space:nowrap;animation:bob 6s ease-in-out infinite}
 .float b{font-weight:800}
-.float.f1{top:8%;left:-6%}.float.f2{bottom:14%;right:-8%;animation-delay:-2s}.float.f3{bottom:-2%;left:6%;animation-delay:-4s}
-@media (max-width:520px){.float.f1{left:0}.float.f2{right:0}}
+.float.f1{top:8%;left:-6%}.float.f2{bottom:14%;right:-8%;animation-delay:-2s}.float.f3{bottom:-2%;left:6%;animation-delay:-4s}.float.f4{top:-2%;right:2%;animation-delay:-3s}
+@media (max-width:520px){.float.f1{left:0}.float.f2{right:0}.float.f4{right:0}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 
 /* stats */
