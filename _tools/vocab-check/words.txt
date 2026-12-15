@@ -1,0 +1,83 @@
+# Vocabulary Level Check: real words.
+# group | word | part of speech (n, v, adj) | frequency rank | live (yes = in the 60-item live test; no = pilot form only) | meaning
+# Groups: 2k = words ranked 1,001-2,000, 3k = 2,001-3,000, 4k = 3,001-4,000, 5k = 4,001-5,000, aw = New Academic Word List.
+# Ranks 1-2,809 come from the New General Service List 1.2 (Browne, Culligan and Phillips, CC BY-SA 4.0).
+# Ranks after 2,809 are approximate: wordfreq 3.1.1 (Speer, data CC BY-SA 4.0), counting only base forms that are not in the NGSL or NAWL.
+# Academic words come from the New Academic Word List 1.2 (Browne, Culligan and Phillips, CC BY-SA 4.0); they have no rank (0).
+# Meanings use only common words (mostly the first 2,000) so that the meaning is never harder than the word.
+# Meanings were written by Claude for Dave to check. verified: no
+
+2k | weather | n | 1068 | yes | how hot, cold, wet or windy it is outside
+2k | mistake | n | 1152 | yes | something you do wrong without meaning to
+2k | prison | n | 1462 | yes | a building where criminals are kept
+2k | witness | n | 1642 | yes | a person who sees a crime or an accident happen
+2k | borrow | v | 1880 | yes | to take something that you will give back later
+2k | refuse | v | 1209 | yes | to say that you will not do something
+2k | narrow | adj | 1585 | yes | not wide
+2k | lucky | adj | 1866 | yes | having good things happen by chance
+2k | journey | n | 1621 | no | a trip from one place to another
+2k | crowd | n | 1187 | no | a large group of people in one place
+2k | ticket | n | 1249 | no | a piece of paper that lets you travel or go into an event
+2k | warn | v | 1132 | no | to tell someone that something bad may happen
+2k | steal | v | 1707 | no | to take something that is not yours
+2k | empty | adj | 1592 | no | with nothing inside
+
+3k | poverty | n | 2275 | yes | the state of being very poor
+3k | furniture | n | 2166 | yes | tables, chairs, beds and similar things in a home
+3k | wound | n | 2175 | yes | an injury where the skin is cut or broken
+3k | valley | n | 2415 | yes | low land between hills or mountains
+3k | persuade | v | 2091 | yes | to make someone agree to do something
+3k | bury | v | 2406 | yes | to put something in the ground and cover it
+3k | guilty | adj | 2129 | yes | responsible for doing something wrong, such as a crime
+3k | curious | adj | 2543 | yes | wanting to know or learn about something
+3k | ceremony | n | 2517 | no | a formal event, for example a wedding
+3k | shelf | n | 2538 | no | a flat board on a wall for keeping things on
+3k | thirst | n | 2809 | no | the feeling that you need to drink
+3k | whisper | v | 2595 | no | to speak very quietly
+3k | hesitate | v | 2631 | no | to stop for a moment before you act because you are not sure
+3k | ashamed | adj | 2806 | no | feeling bad about yourself because of something you did
+
+4k | funeral | n | 3116 | yes | an event where people say goodbye to someone who has died
+4k | ladder | n | 3939 | yes | a set of steps that you can carry and climb to reach high places
+4k | brick | n | 3297 | yes | a small hard block used to build walls and houses
+4k | mercy | n | 3306 | yes | kindness to someone you could punish or hurt
+4k | flee | v | 3862 | yes | to run away from danger
+4k | annoy | v | 3081 | yes | to make someone a little angry
+4k | generous | adj | 3414 | yes | happy to give money, time or help to others
+4k | jealous | adj | 3324 | yes | unhappy because someone has something that you want
+4k | merchant | n | 3767 | no | a person who buys and sells things, often in other countries
+4k | apology | n | 3850 | no | words that say you are sorry
+4k | jungle | n | 3633 | no | a forest in a hot, wet place with many trees and plants
+4k | frustrate | v | 3760 | no | to upset someone because they cannot do what they want
+4k | hug | v | 3720 | no | to put your arms around someone to show love
+4k | modest | adj | 3942 | no | not talking much about your own skills or success
+
+5k | gratitude | n | 4416 | yes | the feeling you have when you want to thank someone
+5k | shortage | n | 4486 | yes | a situation where there is not enough of something
+5k | receipt | n | 4427 | yes | a piece of paper that shows you have paid for something
+5k | moisture | n | 4528 | yes | a small amount of water in the air or on a surface
+5k | verify | v | 4347 | yes | to check that something is true or correct
+5k | disclose | v | 4805 | yes | to tell people something that was secret
+5k | fierce | adj | 4414 | yes | strong, angry and ready to attack
+5k | hollow | adj | 4278 | yes | with an empty space inside
+5k | needle | n | 4136 | no | a very thin, sharp piece of metal, used to make clothes or give medicine
+5k | elbow | n | 4807 | no | the middle part of your arm, where it bends
+5k | breeze | n | 4705 | no | a light wind
+5k | convey | v | 4849 | no | to communicate an idea or a feeling
+5k | notify | v | 4866 | no | to tell someone officially about something
+5k | stiff | adj | 4545 | no | hard and difficult to bend or move
+
+aw | consensus | n | 0 | yes | agreement among most people in a group
+aw | dilemma | n | 0 | yes | a situation where you must make a difficult choice between two options
+aw | threshold | n | 0 | yes | the point or level at which something begins or changes
+aw | hierarchy | n | 0 | yes | a system where people or things are ranked from high to low
+aw | allocate | v | 0 | yes | to give an amount of something to a person or for a purpose
+aw | facilitate | v | 0 | yes | to make an action or process easier
+aw | plausible | adj | 0 | yes | likely to be true; reasonable
+aw | arbitrary | adj | 0 | yes | based on chance, not on a reason or a plan
+aw | trait | n | 0 | no | a quality that is part of someone's character
+aw | likelihood | n | 0 | no | the chance that something will happen
+aw | paradox | n | 0 | no | a situation that seems impossible because two opposite things are both true
+aw | undermine | v | 0 | no | to make something weaker, often slowly
+aw | inhibit | v | 0 | no | to slow down or stop a process
+aw | explicit | adj | 0 | no | stated clearly and directly

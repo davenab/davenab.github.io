@@ -1,0 +1,35 @@
+# Vocabulary Level Check: made-up words (not English words).
+# word | live (yes = in the 60-item live test; no = pilot form only)
+# Written by Claude for Dave to check. Each one must not be a real word in any English variety, a brand or a name,
+# and must not be one letter away from a real word. build.py checks the last two against a word list if one is installed.
+# Half look like everyday words and half look academic, so that long words are not always real. verified: no
+drostle | yes
+tarsome | yes
+sculpen | yes
+trossel | yes
+trelmish | yes
+varbid | yes
+plosken | yes
+gronce | yes
+mollack | yes
+porbish | yes
+contrapse | yes
+fleminate | yes
+pradocate | yes
+extravise | yes
+clastrify | yes
+wendify | yes
+ebritude | yes
+delvation | yes
+obrastic | yes
+fosterous | yes
+scorpent | no
+nathery | no
+resonth | no
+thribble | no
+sintrel | no
+quorbic | no
+imprody | no
+mestrify | no
+vintomy | no
+marvidge | no

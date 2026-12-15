@@ -1,0 +1,16 @@
+/* Vocabulary Level Check: small additions on top of /assets/hub/hub.css, ../lc.css and ../app.css */
+.draft-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--surface-2);border:1px dashed var(--border-strong);color:var(--muted);vertical-align:middle}
+.yn-card{text-align:center;padding:26px 16px 18px}
+.yn-word{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:10px 0 22px;word-break:break-word}
+.yn-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:0 auto}
+.yn-btns .btn{min-height:56px;font-size:1.02rem;justify-content:center}
+.yn-btns .btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.yn-hint{margin-top:14px}
+.ex-row{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--border-strong);margin:8px 0}
+.ex-row b{font-size:1.15rem}
+.studylist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.studylist li{padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.studylist b{display:inline-block;min-width:7em}
+.check-table td:first-child{font-weight:700}
+.kbd{display:inline-block;padding:0 6px;border:1px solid var(--border-strong);border-radius:6px;font:600 .82rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (max-width:420px){.yn-btns .btn{font-size:.95rem;padding-left:10px;padding-right:10px}}
