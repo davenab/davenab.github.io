@@ -6,7 +6,10 @@
    One session (about 12–18 min):
    ready → listen1 → listen2 (notes) → write → predict → feedback (AI #1 or self-check) → revise (+ optional AI #2)
    → compare (label differences; optional 3rd listen) → reflect (goal) → done
-   Pages: #/  #/s (current session)  #/progress  #/about */
+   Pages: #/  #/s (current session)  #/progress  #/about
+   Recordings: audio/<id>.mp3 (set audioFile) + optional audio/<id>.words.json (word timings from ElevenLabs)
+   for “Hear this part” on the Compare step. Without timings, that button reads the words with the device voice.
+   Seminars: a passage with "turns" (two speakers) is read with two device voices when there is no recording. */
 (function () {
   "use strict";
   var KEY = "dictogloss-v1";        // history, disagreements, last goal
@@ -115,11 +118,12 @@
      Play/pause only. No rewind. Speed: normal (1) or easier (0.85).
      ===================================================================== */
   var Player = (function () {
-    var audio = null, utterIdx = 0, sentences = [], playing = false, paused = false, stopped = true, onEnd = null, onChange = null, rate = 1, voice = null;
+    var audio = null, utterIdx = 0, sentences = [], playing = false, paused = false, stopped = true, onEnd = null, onChange = null, rate = 1, voice = null, voice2 = null;
     var synth = window.speechSynthesis || null;
-    function pickVoice() {
+    var clipA = null, clipSrc = "";
+    function pickVoice(skip) {
       if (!synth) return null;
-      var v = synth.getVoices().filter(function (x) { return /^en(-|_|$)/i.test(x.lang); });
+      var v = synth.getVoices().filter(function (x) { return /^en(-|_|$)/i.test(x.lang) && (!skip || x.name !== skip.name); });
       var pref = ["en-AU", "en-GB", "en-NZ", "en-IE", "en-US"];
       for (var i = 0; i < pref.length; i++) {
         var m = v.filter(function (x) { return x.lang.replace("_", "-").toLowerCase() === pref[i].toLowerCase(); });
@@ -139,15 +143,54 @@
       if (stopped || paused) return;
       if (i >= sentences.length) { playing = false; stopped = true; if (onChange) onChange(); if (onEnd) onEnd(); return; }
       utterIdx = i;
-      var u = new SpeechSynthesisUtterance(sentences[i]);
-      if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-AU";
+      var sn = sentences[i], v = sn.sp === 1 ? voice2 : voice;
+      var u = new SpeechSynthesisUtterance(sn.t);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-AU";
+      if (sn.sp === 1 && !voice2) u.pitch = 0.7; // only one voice on this device: lower pitch for the second speaker
       u.rate = rate === 1 ? 0.95 : 0.8;
       u.onend = function () { if (!paused && !stopped) speakFrom(i + 1); };
       u.onerror = function (e) { if (e && (e.error === "interrupted" || e.error === "canceled")) return; playing = false; stopped = true; if (onChange) onChange("error"); };
       synth.speak(u);
     }
+    function splitS(t) { return t.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [t]; }
+    function splitTurns(p) {
+      if (!p.turns) return splitS(p.text).map(function (t) { return { t: t, sp: 0 }; });
+      var ids = Object.keys(p.speakers || {}), out = [];
+      p.turns.forEach(function (tn) { var sp = Math.max(0, ids.indexOf(tn.s)) % 2; splitS(tn.t).forEach(function (t) { out.push({ t: t, sp: sp }); }); });
+      return out;
+    }
     return {
       mode: function (p) { return p && p.audioFile ? "mp3" : "tts"; },
+      // Load the recording early so “Hear this part” can jump straight to a word.
+      prepareClips: function (p) {
+        if (!p.audioFile) return;
+        var src = "audio/" + p.audioFile;
+        if (clipA && clipSrc === src) return;
+        clipA = new Audio(src); clipA.preload = "auto"; clipSrc = src;
+      },
+      // Play from..to seconds of the recording (Compare step). onDone runs when the clip ends.
+      clip: function (p, from, to, r, onDone) {
+        this.stop(); this.prepareClips(p);
+        var a = clipA, ended = false;
+        a.playbackRate = r || 1; a.preservesPitch = true;
+        function finish() { if (ended) return; ended = true; try { a.pause(); } catch (e) {} if (onDone) onDone(); }
+        function tick() { if (ended) return; if (a.currentTime >= to || a.ended) return finish(); requestAnimationFrame(tick); }
+        function seek() { try { a.currentTime = Math.max(0, from); } catch (e) {} }
+        if (a.readyState >= 1) seek(); else a.addEventListener("loadedmetadata", seek, { once: true });
+        var pr = a.play(); if (pr && pr.catch) pr.catch(function () { finish(); });
+        Player._clipStop = finish;
+        requestAnimationFrame(tick);
+      },
+      // Read a few words aloud with the device voice (Compare step, no recording timings).
+      say: function (p, text, r, onDone) {
+        this.stop();
+        if (!synth) { if (onDone) onDone(); return; }
+        var v = pickVoice(), u = new SpeechSynthesisUtterance(text);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-AU";
+        u.rate = r < 0.85 ? 0.7 : r < 1 ? 0.8 : 0.95;
+        u.onend = u.onerror = function () { if (onDone) onDone(); };
+        synth.speak(u);
+      },
       // iOS Safari only allows speech that starts inside a tap: speak a silent sound straight away to unlock it.
       unlock: function (p) { if (p.audioFile || !synth) return; try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} },
       check: function (p, cb) { if (p.audioFile) return cb(true); voicesReady(cb); },
@@ -164,8 +207,8 @@
           audio.addEventListener("error", function () { playing = false; stopped = true; if (onChange) onChange("error"); });
           var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { playing = false; stopped = true; if (onChange) onChange("blocked"); });
         } else {
-          voice = pickVoice();
-          sentences = p.text.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [p.text];
+          voice = pickVoice(); voice2 = p.turns ? pickVoice(voice) : null;
+          sentences = splitTurns(p);
           synth.cancel();
           speakFrom(0);
         }
@@ -184,6 +227,7 @@
         if (onChange) onChange();
       },
       stop: function () {
+        if (Player._clipStop) { var cs = Player._clipStop; Player._clipStop = null; cs(); }
         stopped = true; playing = false; paused = false;
         if (audio) { try { audio.pause(); } catch (e) {} audio = null; }
         if (synth) try { synth.cancel(); } catch (e) {}
@@ -208,11 +252,12 @@
       var p0 = INDEX.filter(function (x) { return x.id === D.id; })[0];
       h += '<div class="card"><p style="margin:0 0 8px"><b>You have a session in progress:</b> ' + esc(p0 ? p0.title : D.id) + " · " + STAGE_NAMES[D.stage] + '</p><div class="row"><a class="btn primary" href="#/s">Continue</a><button class="btn" type="button" id="discard">Start again</button></div></div>';
     }
-    var LV = { B1: "B1 · shorter passages, about 60 words", B2: "B2 · about 90 words", C1: "C1 · longer passages, about 130 words" };
+    var LV = { B1: "B1 · shorter passages, about 60 words", B2: "B2 · about 90 words", C1: "C1 · longer talks (about 120 words) and seminar discussions" };
     var levels = []; INDEX.forEach(function (p) { if (levels.indexOf(p.level) < 0) levels.push(p.level); });
     h += '<h2>Choose a passage</h2>' + levels.map(function (lv) { return '<h3 class="lvhead">' + esc(LV[lv] || lv) + '</h3><div class="plist">' + INDEX.filter(function (p) { return p.level === lv; }).map(function (p) {
       return '<article class="card pcard"><h3>' + esc(p.title) + "</h3>" +
         '<p class="meta">' + esc(p.topic) + " · about " + p.words + " words · " + esc(p.level) + "</p>" +
+        ((p.format === "seminar" || p.audio) ? '<p class="tags">' + (p.format === "seminar" ? '<span class="chip">Seminar · two speakers</span>' : "") + (p.audio ? '<span class="chip">Recorded voice</span>' : "") + "</p>" : "") +
         "<p class=\"small\" style=\"margin:0\"><b>Listen for:</b> " + p.targetGrammar.map(esc).join(", ") + "</p>" +
         '<button class="btn primary" type="button" data-start="' + esc(p.id) + '">Start<span class="sr">: ' + esc(p.title) + "</span></button></article>";
     }).join("") + "</div>"; }).join("") + "</div>";
@@ -249,6 +294,7 @@
   /* 1–2 Get ready */
   function stReady(p) {
     app.innerHTML = '<div class="wrap page">' + header(p) + '<h1>' + esc(p.title) + "</h1>" +
+      (p.turns ? '<p class="notice"><b>This is a seminar discussion with two speakers:</b> ' + Object.keys(p.speakers || {}).map(function (k) { return esc(p.speakers[k]); }).join(" and ") + ". Listen for who says what, and for each speaker’s opinion.</p>" : "") +
       '<div class="card"><h2>Key words</h2><ul class="terms">' + p.keyTerms.map(function (t) { return "<li><b>" + esc(t.term) + "</b>" + esc(t.definition) + "</li>"; }).join("") + "</ul>" +
       '<h2>Listen for this grammar</h2>' + grammarHelp(p) + '<p class="listenfor"><b>While you listen:</b> ' + esc(p.targetGrammar.listenFor) + "</p></div>" +
       '<div class="card"><h2>Listening speed</h2><div class="speed" role="radiogroup" aria-label="Listening speed">' +
@@ -500,21 +546,21 @@
     for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = wa[i] === wb[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
     var ops = []; i = 0; j = 0;
     while (i < n && j < m) {
-      if (wa[i] === wb[j]) { ops.push(["=", A[i], B[j]]); i++; j++; }
-      else if (L[i + 1][j] >= L[i][j + 1]) { ops.push(["-", A[i]]); i++; }
+      if (wa[i] === wb[j]) { ops.push(["=", A[i], B[j], i]); i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) { ops.push(["-", A[i], null, i]); i++; }
       else { ops.push(["+", null, B[j]]); j++; }
     }
-    while (i < n) ops.push(["-", A[i++]]); while (j < m) ops.push(["+", null, B[j++]]);
+    while (i < n) { ops.push(["-", A[i], null, i]); i++; } while (j < m) ops.push(["+", null, B[j++]]);
     // group into differences; punctuation-only changes are ignored; tiny equal gaps (1 word) are merged
     var groups = [], cur = null, gap = [];
     ops.forEach(function (o) {
       if (o[0] === "=" || (!isW(o[1] || o[2]))) {
         if (cur) gap.push(o); else groups.push({ eq: o });
       } else {
-        if (cur && gap.filter(function (g) { return g[0] === "=" && isW(g[1]); }).length === 0) { gap.forEach(function (g) { if (g[0] === "=") { cur.o.push(g[1]); cur.s.push(g[2]); } else if (g[0] === "-") cur.o.push(g[1]); else cur.s.push(g[2]); }); }
-        else { if (cur) { groups.push(cur); gap.forEach(function (g) { groups.push({ eq: g }); }); } cur = { o: [], s: [] }; }
+        if (cur && gap.filter(function (g) { return g[0] === "=" && isW(g[1]); }).length === 0) { gap.forEach(function (g) { if (g[0] === "=") { cur.o.push(g[1]); cur.oi.push(g[3]); cur.s.push(g[2]); } else if (g[0] === "-") { cur.o.push(g[1]); cur.oi.push(g[3]); } else cur.s.push(g[2]); }); }
+        else { if (cur) { groups.push(cur); gap.forEach(function (g) { groups.push({ eq: g }); }); } cur = { o: [], s: [], oi: [] }; }
         gap = [];
-        if (o[0] === "-") cur.o.push(o[1]); else cur.s.push(o[2]);
+        if (o[0] === "-") { cur.o.push(o[1]); cur.oi.push(o[3]); } else cur.s.push(o[2]);
       }
     });
     if (cur) { groups.push(cur); gap.forEach(function (g) { groups.push({ eq: g }); }); }
@@ -522,23 +568,63 @@
   }
   function join(arr) { return arr.join(" ").replace(/\s+([.,!?;:])/g, "$1"); }
   function short(t) { var w = String(t).split(" "); return w.length > 14 ? w.slice(0, 6).join(" ") + " … " + w.slice(-5).join(" ") : t; }
+  /* “Hear this part”: maps original word positions to the recording's word timings
+     (audio/<id>.words.json). Without timings, the device voice reads the words. */
+  var TIMES = {};
+  function loadTimes(p) {
+    if (!p.audioFile || TIMES[p.id] !== undefined) return;
+    TIMES[p.id] = null;
+    fetch("audio/" + p.audioFile.replace(/\.mp3$/i, "") + ".words.json").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { TIMES[p.id] = j && j.words ? j.words : null; }).catch(function () {});
+  }
+  function hearing(p) {
+    loadTimes(p);
+    var A = tok(p.text), isW = function (w) { return /[a-z0-9]/i.test(w); }, wno = [], c = 0;
+    A.forEach(function (t, i) { wno[i] = isW(t) ? c++ : -1; });
+    function span(oi) { // first and last original word in a difference, plus one word either side
+      var ws = (oi || []).map(function (i) { return wno[i]; }).filter(function (x) { return x >= 0; });
+      if (!ws.length) return null;
+      return [Math.max(0, Math.min.apply(null, ws) - 1), Math.min(c - 1, Math.max.apply(null, ws) + 1)];
+    }
+    function timeMap() { // timing entry for each original word, or null if the two don't line up
+      var W = TIMES[p.id]; if (!W) return null;
+      var map = [];
+      W.forEach(function (w, k) { var n = tok(w[0]).filter(isW).length; for (var q = 0; q < n; q++) map.push(k); });
+      return map.length === c ? map : null;
+    }
+    return {
+      range: span,
+      play: function (oi, r, done) {
+        var s = span(oi); if (!s) return done();
+        var map = timeMap(), W = TIMES[p.id];
+        if (p.audioFile && map) {
+          Player.clip(p, Math.max(0, W[map[s[0]]][1] - 0.08), W[map[s[1]]][2] + 0.2, r, done);
+        } else {
+          var words = A.filter(function (t, i) { return wno[i] >= s[0] && wno[i] <= s[1]; });
+          Player.say(p, join(words), r, done);
+        }
+      }
+    };
+  }
   function stCompare(p) {
     var finalText = D.text2 || D.text1, groups = diff(p.text, finalText), k = 0, diffs = [];
     var o = "", s = "";
     groups.forEach(function (g) {
       if (g.eq) { var e = g.eq; if (e[0] !== "+") o += esc(e[1]) + " "; if (e[0] !== "-") s += esc(e[2]) + " "; return; }
-      k++; diffs.push({ n: k, o: join(g.o), s: join(g.s) });
+      k++; diffs.push({ n: k, o: join(g.o), s: join(g.s), oi: g.oi });
       o += g.o.length ? '<span class="d-orig">' + esc(join(g.o)) + "</span><sup>" + k + "</sup> " : '<span class="d-gap">‸</span><sup>' + k + "</sup> ";
       s += g.s.length ? '<span class="d-stu">' + esc(join(g.s)) + "</span><sup>" + k + "</sup> " : '<span class="d-gap">‸</span><sup>' + k + "</sup> ";
     });
     o = o.replace(/\s+([.,!?;:])/g, "$1"); s = s.replace(/\s+([.,!?;:])/g, "$1");
-    var shown = diffs.slice(0, 12);
+    var shown = diffs.slice(0, 12), H = hearing(p);
+    Player.prepareClips(p);
     app.innerHTML = '<div class="wrap page">' + header(p) + "<h1>Compare with the original</h1><p>Read both versions. Numbers show where they are different. Then say what kind of difference each one is.</p>" +
       '<div class="compare"><div class="side"><h3>The original</h3><p style="margin:0">' + o + '</p></div><div class="side"><h3>Your final version</h3><p style="margin:0">' + s + "</p></div></div>" +
       '<p class="legend">Solid underline = in the original only. Wavy underline = in your version only. ‸ = nothing here.</p>' +
-      (shown.length ? "<h2>Label the differences</h2><ol class=\"difflist\">" + shown.map(function (d) {
-        var v = D.labels[d.n] || "";
+      (shown.length ? "<h2>Label the differences</h2><p class=\"small\">Tap <b>▶ Hear this part</b> to listen to just that bit of the passage again. It helps you notice small words that are easy to miss, like <i>a</i>, <i>the</i> and word endings.</p><ol class=\"difflist\">" + shown.map(function (d) {
+        var v = D.labels[d.n] || "", rg = H.range(d.oi);
         return "<li><p class=\"pair\"><b>" + d.n + ".</b> Original: “" + esc(short(d.o) || "‸ nothing") + "” · Yours: “" + esc(short(d.s) || "‸ nothing") + "”</p>" +
+          (rg ? '<div class="row hear"><button class="btn sm" type="button" data-hear="' + d.n + '">▶ Hear this part</button><button class="btn sm ghost" type="button" data-hear="' + d.n + '" data-slow="1">Slower</button></div>' : "") +
           '<div class="seg" role="radiogroup" aria-label="Difference ' + d.n + '">' + [["same", "Same meaning"], ["changed", "Changed meaning"], ["slip", "Grammar slip"]].map(function (x) {
             var id = "l" + d.n + x[0];
             return '<input type="radio" id="' + id + '" name="l' + d.n + '" value="' + x[0] + '"' + (v === x[0] ? " checked" : "") + '><label for="' + id + '">' + x[1] + "</label>";
@@ -547,6 +633,16 @@
       '<div class="card"><p style="margin:0 0 8px">Want to hear it once more, now that you have compared? This third listen is recorded in your summary.</p><div class="row"><button class="btn" type="button" id="third">' + (D.third ? "▶ Play the third listen again" : "▶ Third listen") + '</button><span class="small" id="tl" role="status"></span></div></div>' +
       '<div class="actions"><button class="btn primary" type="button" id="next">Next: reflect</button></div>' + why("compare") + "</div>";
     $$(".seg input").forEach(function (r) { r.addEventListener("change", function () { D.labels[r.name.slice(1)] = r.value; saveDraft(); }); });
+    $$("[data-hear]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = diffs[Number(b.dataset.hear) - 1], label = b.textContent;
+        var r = (b.dataset.slow ? 0.75 : 1) * (D.rate < 1 ? 0.9 : 1);
+        $$("[data-hear]").forEach(function (x) { x.disabled = true; });
+        b.textContent = "♪ Playing…";
+        H.play(d.oi, r, function () { b.textContent = label; $$("[data-hear]").forEach(function (x) { x.disabled = false; }); });
+        var tbn = $("#third"); if (tbn && !D.third) tbn.textContent = "▶ Third listen"; else if (tbn) tbn.textContent = "▶ Play the third listen again";
+      });
+    });
     var tb = $("#third");
     tb.addEventListener("click", function () {
       if (Player.isPlaying()) { Player.pause(); tb.textContent = "▶ Continue"; return; }

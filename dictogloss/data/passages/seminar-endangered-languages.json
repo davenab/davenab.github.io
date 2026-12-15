@@ -1,0 +1,97 @@
+{
+  "id": "seminar-endangered-languages",
+  "title": "Seminar: Saving endangered languages",
+  "topic": "Linguistics",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "endangered language",
+      "definition": "a language that may soon have no speakers"
+    },
+    {
+      "term": "revitalisation",
+      "definition": "bringing something back into active use"
+    },
+    {
+      "term": "Indigenous",
+      "definition": "belonging to the first people of a place"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Relative clauses",
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "relative",
+      "contrast"
+    ],
+    "listenFor": "Listen for who, which and that adding information about a noun. Listen for however, although, while and on the other hand."
+  },
+  "text": "Many of the world's languages are spoken mainly by older people. Why does that matter? Because when the last fluent speakers pass away, a whole way of seeing the world can disappear with them. Languages carry knowledge that isn't written down anywhere else. What can communities actually do? In Australia, some Indigenous communities run programs in which children learn from elders, and schools teach the local language alongside English. Do those programs work? Some have had real success. However, revitalisation takes decades, and it depends on people who are willing to use the language every day, not only in class.",
+  "format": "seminar",
+  "speakers": {
+    "A": "Tutor",
+    "B": "Student"
+  },
+  "turns": [
+    {
+      "s": "A",
+      "t": "Many of the world's languages are spoken mainly by older people. Why does that matter?"
+    },
+    {
+      "s": "B",
+      "t": "Because when the last fluent speakers pass away, a whole way of seeing the world can disappear with them. Languages carry knowledge that isn't written down anywhere else."
+    },
+    {
+      "s": "A",
+      "t": "What can communities actually do?"
+    },
+    {
+      "s": "B",
+      "t": "In Australia, some Indigenous communities run programs in which children learn from elders, and schools teach the local language alongside English."
+    },
+    {
+      "s": "A",
+      "t": "Do those programs work?"
+    },
+    {
+      "s": "B",
+      "t": "Some have had real success. However, revitalisation takes decades, and it depends on people who are willing to use the language every day, not only in class."
+    }
+  ],
+  "keyIdeas": [
+    {
+      "text": "Many languages are spoken mainly by older people.",
+      "type": "main",
+      "label": "the situation"
+    },
+    {
+      "text": "When the last speakers die, a way of seeing the world can disappear.",
+      "type": "main",
+      "label": "why it matters"
+    },
+    {
+      "text": "Languages carry unwritten knowledge.",
+      "type": "detail",
+      "label": "knowledge"
+    },
+    {
+      "text": "Some Indigenous communities in Australia have children learn from elders.",
+      "type": "detail",
+      "label": "community programs"
+    },
+    {
+      "text": "Schools teach the local language alongside English.",
+      "type": "detail",
+      "label": "schools"
+    },
+    {
+      "text": "Revitalisation takes decades and needs everyday use.",
+      "type": "main",
+      "label": "what success needs"
+    }
+  ],
+  "audioFile": ""
+}

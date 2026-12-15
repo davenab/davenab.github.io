@@ -1,0 +1,66 @@
+{
+  "id": "tourism-communities",
+  "title": "Tourism and local communities",
+  "topic": "Tourism studies",
+  "level": "B2",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "overtourism",
+      "definition": "when too many visitors come to one place"
+    },
+    {
+      "term": "resident",
+      "definition": "a person who lives in a place"
+    },
+    {
+      "term": "income",
+      "definition": "money that people or places earn"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Relative clauses"
+    ],
+    "codes": [
+      "contrast",
+      "relative"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for who, which and that adding information about a noun."
+  },
+  "text": "Tourism brings income to many towns, and it creates jobs for people who might otherwise move away. However, popular places can suffer from overtourism. Streets become crowded, and rents rise when homes are turned into short-term holiday rentals. Residents who have lived there for years may feel pushed out. Some cities now limit the number of visitors or charge a tourist tax, which pays for local services. Although these rules can be unpopular with travellers, they aim to protect the places that tourists come to see.",
+  "keyIdeas": [
+    {
+      "text": "Tourism brings income and jobs to towns.",
+      "type": "main",
+      "label": "benefits"
+    },
+    {
+      "text": "Popular places can suffer from overtourism.",
+      "type": "main",
+      "label": "the problem"
+    },
+    {
+      "text": "Streets get crowded and rents rise because of holiday rentals.",
+      "type": "detail",
+      "label": "crowds and rents"
+    },
+    {
+      "text": "Long-time residents may feel pushed out.",
+      "type": "detail",
+      "label": "residents"
+    },
+    {
+      "text": "Some cities limit visitors or charge a tourist tax.",
+      "type": "main",
+      "label": "responses"
+    },
+    {
+      "text": "These rules aim to protect the places tourists visit.",
+      "type": "detail",
+      "label": "the aim"
+    }
+  ],
+  "audioFile": ""
+}

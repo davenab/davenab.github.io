@@ -1,0 +1,66 @@
+{
+  "id": "rewilding",
+  "title": "Bringing nature back",
+  "topic": "Ecology",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "rewilding",
+      "definition": "returning land to a natural state, often by bringing back animals"
+    },
+    {
+      "term": "ecosystem",
+      "definition": "all the living things in an area and how they affect each other"
+    },
+    {
+      "term": "species",
+      "definition": "a type of animal or plant"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Passive voice",
+      "Relative clauses"
+    ],
+    "codes": [
+      "passive",
+      "relative"
+    ],
+    "listenFor": "Listen for passive verbs: is/are/was/were + past participle (for example, is collected). Listen for who, which and that adding information about a noun."
+  },
+  "text": "Rewilding is an approach to conservation that aims to restore natural processes rather than manage every detail of a landscape. Instead of planting trees in neat rows, land is often left to recover on its own, and species that have disappeared from an area may be reintroduced. Large animals, which shape their environment by grazing or hunting, are seen as especially important. Supporters argue that rewilding creates richer ecosystems that can cope better with climate change. Nevertheless, the idea has met resistance, particularly from farmers, who worry that predators could threaten their animals or that productive land will be lost. Successful projects, therefore, tend to be those that are planned with local communities rather than imposed on them.",
+  "keyIdeas": [
+    {
+      "text": "Rewilding restores natural processes instead of managing every detail.",
+      "type": "main",
+      "label": "definition"
+    },
+    {
+      "text": "Land is left to recover and lost species may be reintroduced.",
+      "type": "detail",
+      "label": "methods"
+    },
+    {
+      "text": "Large animals that graze or hunt are especially important.",
+      "type": "detail",
+      "label": "large animals"
+    },
+    {
+      "text": "Supporters say it creates richer ecosystems that cope with climate change.",
+      "type": "main",
+      "label": "benefits"
+    },
+    {
+      "text": "Farmers worry about predators and losing productive land.",
+      "type": "main",
+      "label": "opposition"
+    },
+    {
+      "text": "Successful projects are planned with local communities.",
+      "type": "main",
+      "label": "what works"
+    }
+  ],
+  "audioFile": ""
+}

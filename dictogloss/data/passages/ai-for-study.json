@@ -1,0 +1,59 @@
+{
+  "id": "ai-for-study",
+  "title": "Using AI tools to study",
+  "topic": "Technology and learning",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "AI tool",
+      "definition": "a computer program that can answer questions and write text"
+    },
+    {
+      "term": "explain",
+      "definition": "to make something clear"
+    },
+    {
+      "term": "check",
+      "definition": "to make sure something is correct"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "contrast"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand."
+  },
+  "text": "Many students now use AI tools when they study. These tools can explain a difficult idea in simple words, and they can give you practice questions. However, they sometimes make mistakes. They can also give answers that sound correct but are not. Although AI can help you learn, you should always check the information and do your own thinking.",
+  "keyIdeas": [
+    {
+      "text": "Many students use AI tools to study.",
+      "type": "main",
+      "label": "who uses AI"
+    },
+    {
+      "text": "They can explain ideas simply and give practice questions.",
+      "type": "detail",
+      "label": "how they help"
+    },
+    {
+      "text": "They sometimes make mistakes.",
+      "type": "main",
+      "label": "the problem"
+    },
+    {
+      "text": "Some answers sound correct but are wrong.",
+      "type": "detail",
+      "label": "wrong answers"
+    },
+    {
+      "text": "Check the information and do your own thinking.",
+      "type": "main",
+      "label": "advice"
+    }
+  ],
+  "audioFile": ""
+}

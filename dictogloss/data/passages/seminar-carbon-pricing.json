@@ -1,0 +1,97 @@
+{
+  "id": "seminar-carbon-pricing",
+  "title": "Seminar: Paying for pollution",
+  "topic": "Environmental economics",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "carbon price",
+      "definition": "a charge on carbon emissions that polluters must pay"
+    },
+    {
+      "term": "emissions",
+      "definition": "gases released into the air, such as carbon dioxide"
+    },
+    {
+      "term": "household",
+      "definition": "all the people living in one home"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: cause and result",
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "cause",
+      "contrast"
+    ],
+    "listenFor": "Listen for because, so, as a result and therefore. Listen for however, although, while and on the other hand."
+  },
+  "text": "Let's discuss carbon pricing. What's the basic idea? If polluters have to pay for their emissions, cleaner options become cheaper by comparison. As a result, companies have a reason to cut pollution. Good. So why is it politically difficult? Because the cost is often passed on to consumers. Energy and transport become more expensive, and poorer households feel that most. Is there a way around that? Some schemes return the money to households as a regular payment. However, people don't always notice the refund, whereas they definitely notice higher prices.",
+  "format": "seminar",
+  "speakers": {
+    "A": "Lecturer",
+    "B": "Student"
+  },
+  "turns": [
+    {
+      "s": "A",
+      "t": "Let's discuss carbon pricing. What's the basic idea?"
+    },
+    {
+      "s": "B",
+      "t": "If polluters have to pay for their emissions, cleaner options become cheaper by comparison. As a result, companies have a reason to cut pollution."
+    },
+    {
+      "s": "A",
+      "t": "Good. So why is it politically difficult?"
+    },
+    {
+      "s": "B",
+      "t": "Because the cost is often passed on to consumers. Energy and transport become more expensive, and poorer households feel that most."
+    },
+    {
+      "s": "A",
+      "t": "Is there a way around that?"
+    },
+    {
+      "s": "B",
+      "t": "Some schemes return the money to households as a regular payment. However, people don't always notice the refund, whereas they definitely notice higher prices."
+    }
+  ],
+  "keyIdeas": [
+    {
+      "text": "A carbon price makes polluters pay for emissions.",
+      "type": "main",
+      "label": "the idea"
+    },
+    {
+      "text": "Cleaner options become cheaper, so companies cut pollution.",
+      "type": "main",
+      "label": "how it works"
+    },
+    {
+      "text": "Costs are often passed on to consumers.",
+      "type": "detail",
+      "label": "passing on costs"
+    },
+    {
+      "text": "Poorer households feel higher prices most.",
+      "type": "main",
+      "label": "the political problem"
+    },
+    {
+      "text": "Some schemes return the money to households.",
+      "type": "detail",
+      "label": "refunds"
+    },
+    {
+      "text": "People notice higher prices more than refunds.",
+      "type": "detail",
+      "label": "perception"
+    }
+  ],
+  "audioFile": ""
+}

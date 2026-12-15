@@ -1,0 +1,59 @@
+{
+  "id": "part-time-work",
+  "title": "Working while you study",
+  "topic": "Student life",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "part-time",
+      "definition": "working only some hours of the week"
+    },
+    {
+      "term": "shift",
+      "definition": "a period of time when you work"
+    },
+    {
+      "term": "experience",
+      "definition": "skills you get by doing something"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast"
+    ],
+    "codes": [
+      "contrast"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand."
+  },
+  "text": "Many students have a part-time job. A job gives you money and useful experience. However, it can be hard to balance work and study. Long shifts can leave you too tired for class. Although extra money is helpful, most universities suggest working no more than a few shifts a week. Your studies should always come first.",
+  "keyIdeas": [
+    {
+      "text": "Many students have a part-time job.",
+      "type": "main",
+      "label": "who works"
+    },
+    {
+      "text": "A job gives money and experience.",
+      "type": "detail",
+      "label": "benefits"
+    },
+    {
+      "text": "It can be hard to balance work and study.",
+      "type": "main",
+      "label": "the problem"
+    },
+    {
+      "text": "Long shifts can make you too tired for class.",
+      "type": "detail",
+      "label": "tiredness"
+    },
+    {
+      "text": "Universities suggest only a few shifts a week; study comes first.",
+      "type": "main",
+      "label": "advice"
+    }
+  ],
+  "audioFile": ""
+}
