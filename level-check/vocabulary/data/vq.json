@@ -1,0 +1,1240 @@
+{
+ "_help": "Built by _tools/vocab-check/build.py from words.txt and pseudo.txt. Do not edit by hand. verified=false until Dave has checked the words and the pilot has set the cut-offs. Word data is shared under CC BY-SA 4.0 (it is built from the NGSL, NAWL and wordfreq lists).",
+ "version": "VQ1",
+ "verified": false,
+ "example": {
+  "real": "garden",
+  "pseudo": "glemmet"
+ },
+ "cuts": {
+  "B2": 60,
+  "C1": 80
+ },
+ "cutsProvisional": true,
+ "flags": {
+  "pseudoYes": 5,
+  "mcWrong": 4
+ },
+ "groups": [
+  {
+   "id": "2k",
+   "label": "Common words (1,001-2,000)"
+  },
+  {
+   "id": "3k",
+   "label": "Common words (2,001-3,000)"
+  },
+  {
+   "id": "4k",
+   "label": "Less common words (3,001-4,000)"
+  },
+  {
+   "id": "5k",
+   "label": "Less common words (4,001-5,000)"
+  },
+  {
+   "id": "aw",
+   "label": "Academic words"
+  }
+ ],
+ "words": [
+  {
+   "w": "weather",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1068,
+   "live": true,
+   "m": "how hot, cold, wet or windy it is outside",
+   "d": [
+    "the feeling you have when you want to thank someone",
+    "a situation that seems impossible because two opposite things are both true",
+    "tables, chairs, beds and similar things in a home"
+   ]
+  },
+  {
+   "w": "mistake",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1152,
+   "live": true,
+   "m": "something you do wrong without meaning to",
+   "d": [
+    "agreement among most people in a group",
+    "a light wind",
+    "a forest in a hot, wet place with many trees and plants"
+   ]
+  },
+  {
+   "w": "prison",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1462,
+   "live": true,
+   "m": "a building where criminals are kept",
+   "d": [
+    "kindness to someone you could punish or hurt",
+    "the chance that something will happen",
+    "a small amount of water in the air or on a surface"
+   ]
+  },
+  {
+   "w": "witness",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1642,
+   "live": true,
+   "m": "a person who sees a crime or an accident happen",
+   "d": [
+    "a situation that seems impossible because two opposite things are both true",
+    "a very thin, sharp piece of metal, used to make clothes or give medicine",
+    "low land between hills or mountains"
+   ]
+  },
+  {
+   "w": "borrow",
+   "g": "2k",
+   "pos": "v",
+   "rank": 1880,
+   "live": true,
+   "m": "to take something that you will give back later",
+   "d": [
+    "to say that you will not do something",
+    "to upset someone because they cannot do what they want",
+    "to make someone a little angry"
+   ]
+  },
+  {
+   "w": "refuse",
+   "g": "2k",
+   "pos": "v",
+   "rank": 1209,
+   "live": true,
+   "m": "to say that you will not do something",
+   "d": [
+    "to speak very quietly",
+    "to run away from danger",
+    "to make someone agree to do something"
+   ]
+  },
+  {
+   "w": "narrow",
+   "g": "2k",
+   "pos": "adj",
+   "rank": 1585,
+   "live": true,
+   "m": "not wide",
+   "d": [
+    "responsible for doing something wrong, such as a crime",
+    "wanting to know or learn about something",
+    "with an empty space inside"
+   ]
+  },
+  {
+   "w": "lucky",
+   "g": "2k",
+   "pos": "adj",
+   "rank": 1866,
+   "live": true,
+   "m": "having good things happen by chance",
+   "d": [
+    "happy to give money, time or help to others",
+    "not talking much about your own skills or success",
+    "strong, angry and ready to attack"
+   ]
+  },
+  {
+   "w": "journey",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1621,
+   "live": false,
+   "m": "a trip from one place to another",
+   "d": [
+    "a building where criminals are kept",
+    "the point or level at which something begins or changes",
+    "a small hard block used to build walls and houses"
+   ]
+  },
+  {
+   "w": "crowd",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1187,
+   "live": false,
+   "m": "a large group of people in one place",
+   "d": [
+    "how hot, cold, wet or windy it is outside",
+    "words that say you are sorry",
+    "kindness to someone you could punish or hurt"
+   ]
+  },
+  {
+   "w": "ticket",
+   "g": "2k",
+   "pos": "n",
+   "rank": 1249,
+   "live": false,
+   "m": "a piece of paper that lets you travel or go into an event",
+   "d": [
+    "a very thin, sharp piece of metal, used to make clothes or give medicine",
+    "the point or level at which something begins or changes",
+    "low land between hills or mountains"
+   ]
+  },
+  {
+   "w": "warn",
+   "g": "2k",
+   "pos": "v",
+   "rank": 1132,
+   "live": false,
+   "m": "to tell someone that something bad may happen",
+   "d": [
+    "to make someone agree to do something",
+    "to make an action or process easier",
+    "to take something that is not yours"
+   ]
+  },
+  {
+   "w": "steal",
+   "g": "2k",
+   "pos": "v",
+   "rank": 1707,
+   "live": false,
+   "m": "to take something that is not yours",
+   "d": [
+    "to tell people something that was secret",
+    "to run away from danger",
+    "to make an action or process easier"
+   ]
+  },
+  {
+   "w": "empty",
+   "g": "2k",
+   "pos": "adj",
+   "rank": 1592,
+   "live": false,
+   "m": "with nothing inside",
+   "d": [
+    "stated clearly and directly",
+    "based on chance, not on a reason or a plan",
+    "responsible for doing something wrong, such as a crime"
+   ]
+  },
+  {
+   "w": "poverty",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2275,
+   "live": true,
+   "m": "the state of being very poor",
+   "d": [
+    "a light wind",
+    "a formal event, for example a wedding",
+    "a very thin, sharp piece of metal, used to make clothes or give medicine"
+   ]
+  },
+  {
+   "w": "furniture",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2166,
+   "live": true,
+   "m": "tables, chairs, beds and similar things in a home",
+   "d": [
+    "a person who sees a crime or an accident happen",
+    "an event where people say goodbye to someone who has died",
+    "a trip from one place to another"
+   ]
+  },
+  {
+   "w": "wound",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2175,
+   "live": true,
+   "m": "an injury where the skin is cut or broken",
+   "d": [
+    "a flat board on a wall for keeping things on",
+    "a situation that seems impossible because two opposite things are both true",
+    "a small amount of water in the air or on a surface"
+   ]
+  },
+  {
+   "w": "valley",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2415,
+   "live": true,
+   "m": "low land between hills or mountains",
+   "d": [
+    "a forest in a hot, wet place with many trees and plants",
+    "a small amount of water in the air or on a surface",
+    "a system where people or things are ranked from high to low"
+   ]
+  },
+  {
+   "w": "persuade",
+   "g": "3k",
+   "pos": "v",
+   "rank": 2091,
+   "live": true,
+   "m": "to make someone agree to do something",
+   "d": [
+    "to upset someone because they cannot do what they want",
+    "to speak very quietly",
+    "to put your arms around someone to show love"
+   ]
+  },
+  {
+   "w": "bury",
+   "g": "3k",
+   "pos": "v",
+   "rank": 2406,
+   "live": true,
+   "m": "to put something in the ground and cover it",
+   "d": [
+    "to run away from danger",
+    "to give an amount of something to a person or for a purpose",
+    "to communicate an idea or a feeling"
+   ]
+  },
+  {
+   "w": "guilty",
+   "g": "3k",
+   "pos": "adj",
+   "rank": 2129,
+   "live": true,
+   "m": "responsible for doing something wrong, such as a crime",
+   "d": [
+    "with nothing inside",
+    "hard and difficult to bend or move",
+    "not talking much about your own skills or success"
+   ]
+  },
+  {
+   "w": "curious",
+   "g": "3k",
+   "pos": "adj",
+   "rank": 2543,
+   "live": true,
+   "m": "wanting to know or learn about something",
+   "d": [
+    "unhappy because someone has something that you want",
+    "strong, angry and ready to attack",
+    "having good things happen by chance"
+   ]
+  },
+  {
+   "w": "ceremony",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2517,
+   "live": false,
+   "m": "a formal event, for example a wedding",
+   "d": [
+    "the middle part of your arm, where it bends",
+    "an injury where the skin is cut or broken",
+    "a system where people or things are ranked from high to low"
+   ]
+  },
+  {
+   "w": "shelf",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2538,
+   "live": false,
+   "m": "a flat board on a wall for keeping things on",
+   "d": [
+    "a building where criminals are kept",
+    "a situation where there is not enough of something",
+    "kindness to someone you could punish or hurt"
+   ]
+  },
+  {
+   "w": "thirst",
+   "g": "3k",
+   "pos": "n",
+   "rank": 2809,
+   "live": false,
+   "m": "the feeling that you need to drink",
+   "d": [
+    "a trip from one place to another",
+    "the chance that something will happen",
+    "the state of being very poor"
+   ]
+  },
+  {
+   "w": "whisper",
+   "g": "3k",
+   "pos": "v",
+   "rank": 2595,
+   "live": false,
+   "m": "to speak very quietly",
+   "d": [
+    "to give an amount of something to a person or for a purpose",
+    "to tell someone that something bad may happen",
+    "to make something weaker, often slowly"
+   ]
+  },
+  {
+   "w": "hesitate",
+   "g": "3k",
+   "pos": "v",
+   "rank": 2631,
+   "live": false,
+   "m": "to stop for a moment before you act because you are not sure",
+   "d": [
+    "to run away from danger",
+    "to give an amount of something to a person or for a purpose",
+    "to take something that is not yours"
+   ]
+  },
+  {
+   "w": "ashamed",
+   "g": "3k",
+   "pos": "adj",
+   "rank": 2806,
+   "live": false,
+   "m": "feeling bad about yourself because of something you did",
+   "d": [
+    "not wide",
+    "wanting to know or learn about something",
+    "with nothing inside"
+   ]
+  },
+  {
+   "w": "funeral",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3116,
+   "live": true,
+   "m": "an event where people say goodbye to someone who has died",
+   "d": [
+    "a set of steps that you can carry and climb to reach high places",
+    "something you do wrong without meaning to",
+    "a small amount of water in the air or on a surface"
+   ]
+  },
+  {
+   "w": "ladder",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3939,
+   "live": true,
+   "m": "a set of steps that you can carry and climb to reach high places",
+   "d": [
+    "a person who sees a crime or an accident happen",
+    "an event where people say goodbye to someone who has died",
+    "a very thin, sharp piece of metal, used to make clothes or give medicine"
+   ]
+  },
+  {
+   "w": "brick",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3297,
+   "live": true,
+   "m": "a small hard block used to build walls and houses",
+   "d": [
+    "a situation that seems impossible because two opposite things are both true",
+    "an injury where the skin is cut or broken",
+    "a person who buys and sells things, often in other countries"
+   ]
+  },
+  {
+   "w": "mercy",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3306,
+   "live": true,
+   "m": "kindness to someone you could punish or hurt",
+   "d": [
+    "a trip from one place to another",
+    "a situation where you must make a difficult choice between two options",
+    "the feeling you have when you want to thank someone"
+   ]
+  },
+  {
+   "w": "flee",
+   "g": "4k",
+   "pos": "v",
+   "rank": 3862,
+   "live": true,
+   "m": "to run away from danger",
+   "d": [
+    "to tell someone that something bad may happen",
+    "to tell someone officially about something",
+    "to check that something is true or correct"
+   ]
+  },
+  {
+   "w": "annoy",
+   "g": "4k",
+   "pos": "v",
+   "rank": 3081,
+   "live": true,
+   "m": "to make someone a little angry",
+   "d": [
+    "to tell someone that something bad may happen",
+    "to speak very quietly",
+    "to run away from danger"
+   ]
+  },
+  {
+   "w": "generous",
+   "g": "4k",
+   "pos": "adj",
+   "rank": 3414,
+   "live": true,
+   "m": "happy to give money, time or help to others",
+   "d": [
+    "not talking much about your own skills or success",
+    "based on chance, not on a reason or a plan",
+    "feeling bad about yourself because of something you did"
+   ]
+  },
+  {
+   "w": "jealous",
+   "g": "4k",
+   "pos": "adj",
+   "rank": 3324,
+   "live": true,
+   "m": "unhappy because someone has something that you want",
+   "d": [
+    "likely to be true; reasonable",
+    "stated clearly and directly",
+    "based on chance, not on a reason or a plan"
+   ]
+  },
+  {
+   "w": "merchant",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3767,
+   "live": false,
+   "m": "a person who buys and sells things, often in other countries",
+   "d": [
+    "a forest in a hot, wet place with many trees and plants",
+    "a situation where there is not enough of something",
+    "a system where people or things are ranked from high to low"
+   ]
+  },
+  {
+   "w": "apology",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3850,
+   "live": false,
+   "m": "words that say you are sorry",
+   "d": [
+    "low land between hills or mountains",
+    "a set of steps that you can carry and climb to reach high places",
+    "a forest in a hot, wet place with many trees and plants"
+   ]
+  },
+  {
+   "w": "jungle",
+   "g": "4k",
+   "pos": "n",
+   "rank": 3633,
+   "live": false,
+   "m": "a forest in a hot, wet place with many trees and plants",
+   "d": [
+    "a large group of people in one place",
+    "an injury where the skin is cut or broken",
+    "kindness to someone you could punish or hurt"
+   ]
+  },
+  {
+   "w": "frustrate",
+   "g": "4k",
+   "pos": "v",
+   "rank": 3760,
+   "live": false,
+   "m": "to upset someone because they cannot do what they want",
+   "d": [
+    "to put your arms around someone to show love",
+    "to tell someone that something bad may happen",
+    "to say that you will not do something"
+   ]
+  },
+  {
+   "w": "hug",
+   "g": "4k",
+   "pos": "v",
+   "rank": 3720,
+   "live": false,
+   "m": "to put your arms around someone to show love",
+   "d": [
+    "to give an amount of something to a person or for a purpose",
+    "to run away from danger",
+    "to make someone agree to do something"
+   ]
+  },
+  {
+   "w": "modest",
+   "g": "4k",
+   "pos": "adj",
+   "rank": 3942,
+   "live": false,
+   "m": "not talking much about your own skills or success",
+   "d": [
+    "happy to give money, time or help to others",
+    "responsible for doing something wrong, such as a crime",
+    "not wide"
+   ]
+  },
+  {
+   "w": "gratitude",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4416,
+   "live": true,
+   "m": "the feeling you have when you want to thank someone",
+   "d": [
+    "an event where people say goodbye to someone who has died",
+    "a person who sees a crime or an accident happen",
+    "a building where criminals are kept"
+   ]
+  },
+  {
+   "w": "shortage",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4486,
+   "live": true,
+   "m": "a situation where there is not enough of something",
+   "d": [
+    "a person who sees a crime or an accident happen",
+    "the feeling that you need to drink",
+    "a very thin, sharp piece of metal, used to make clothes or give medicine"
+   ]
+  },
+  {
+   "w": "receipt",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4427,
+   "live": true,
+   "m": "a piece of paper that shows you have paid for something",
+   "d": [
+    "a trip from one place to another",
+    "tables, chairs, beds and similar things in a home",
+    "a building where criminals are kept"
+   ]
+  },
+  {
+   "w": "moisture",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4528,
+   "live": true,
+   "m": "a small amount of water in the air or on a surface",
+   "d": [
+    "a very thin, sharp piece of metal, used to make clothes or give medicine",
+    "a small hard block used to build walls and houses",
+    "the feeling that you need to drink"
+   ]
+  },
+  {
+   "w": "verify",
+   "g": "5k",
+   "pos": "v",
+   "rank": 4347,
+   "live": true,
+   "m": "to check that something is true or correct",
+   "d": [
+    "to make someone agree to do something",
+    "to upset someone because they cannot do what they want",
+    "to give an amount of something to a person or for a purpose"
+   ]
+  },
+  {
+   "w": "disclose",
+   "g": "5k",
+   "pos": "v",
+   "rank": 4805,
+   "live": true,
+   "m": "to tell people something that was secret",
+   "d": [
+    "to give an amount of something to a person or for a purpose",
+    "to make an action or process easier",
+    "to make someone agree to do something"
+   ]
+  },
+  {
+   "w": "fierce",
+   "g": "5k",
+   "pos": "adj",
+   "rank": 4414,
+   "live": true,
+   "m": "strong, angry and ready to attack",
+   "d": [
+    "wanting to know or learn about something",
+    "based on chance, not on a reason or a plan",
+    "stated clearly and directly"
+   ]
+  },
+  {
+   "w": "hollow",
+   "g": "5k",
+   "pos": "adj",
+   "rank": 4278,
+   "live": true,
+   "m": "with an empty space inside",
+   "d": [
+    "having good things happen by chance",
+    "happy to give money, time or help to others",
+    "wanting to know or learn about something"
+   ]
+  },
+  {
+   "w": "needle",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4136,
+   "live": false,
+   "m": "a very thin, sharp piece of metal, used to make clothes or give medicine",
+   "d": [
+    "an injury where the skin is cut or broken",
+    "a set of steps that you can carry and climb to reach high places",
+    "low land between hills or mountains"
+   ]
+  },
+  {
+   "w": "elbow",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4807,
+   "live": false,
+   "m": "the middle part of your arm, where it bends",
+   "d": [
+    "a set of steps that you can carry and climb to reach high places",
+    "a quality that is part of someone's character",
+    "the feeling that you need to drink"
+   ]
+  },
+  {
+   "w": "breeze",
+   "g": "5k",
+   "pos": "n",
+   "rank": 4705,
+   "live": false,
+   "m": "a light wind",
+   "d": [
+    "a small hard block used to build walls and houses",
+    "an injury where the skin is cut or broken",
+    "a set of steps that you can carry and climb to reach high places"
+   ]
+  },
+  {
+   "w": "convey",
+   "g": "5k",
+   "pos": "v",
+   "rank": 4849,
+   "live": false,
+   "m": "to communicate an idea or a feeling",
+   "d": [
+    "to put something in the ground and cover it",
+    "to speak very quietly",
+    "to take something that you will give back later"
+   ]
+  },
+  {
+   "w": "notify",
+   "g": "5k",
+   "pos": "v",
+   "rank": 4866,
+   "live": false,
+   "m": "to tell someone officially about something",
+   "d": [
+    "to make someone a little angry",
+    "to communicate an idea or a feeling",
+    "to say that you will not do something"
+   ]
+  },
+  {
+   "w": "stiff",
+   "g": "5k",
+   "pos": "adj",
+   "rank": 4545,
+   "live": false,
+   "m": "hard and difficult to bend or move",
+   "d": [
+    "with nothing inside",
+    "strong, angry and ready to attack",
+    "not wide"
+   ]
+  },
+  {
+   "w": "consensus",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": true,
+   "m": "agreement among most people in a group",
+   "d": [
+    "tables, chairs, beds and similar things in a home",
+    "the chance that something will happen",
+    "an event where people say goodbye to someone who has died"
+   ]
+  },
+  {
+   "w": "dilemma",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": true,
+   "m": "a situation where you must make a difficult choice between two options",
+   "d": [
+    "a light wind",
+    "a piece of paper that shows you have paid for something",
+    "low land between hills or mountains"
+   ]
+  },
+  {
+   "w": "threshold",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": true,
+   "m": "the point or level at which something begins or changes",
+   "d": [
+    "a set of steps that you can carry and climb to reach high places",
+    "agreement among most people in a group",
+    "a forest in a hot, wet place with many trees and plants"
+   ]
+  },
+  {
+   "w": "hierarchy",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": true,
+   "m": "a system where people or things are ranked from high to low",
+   "d": [
+    "a piece of paper that shows you have paid for something",
+    "something you do wrong without meaning to",
+    "a light wind"
+   ]
+  },
+  {
+   "w": "allocate",
+   "g": "aw",
+   "pos": "v",
+   "rank": 0,
+   "live": true,
+   "m": "to give an amount of something to a person or for a purpose",
+   "d": [
+    "to make someone a little angry",
+    "to stop for a moment before you act because you are not sure",
+    "to make someone agree to do something"
+   ]
+  },
+  {
+   "w": "facilitate",
+   "g": "aw",
+   "pos": "v",
+   "rank": 0,
+   "live": true,
+   "m": "to make an action or process easier",
+   "d": [
+    "to take something that is not yours",
+    "to put your arms around someone to show love",
+    "to run away from danger"
+   ]
+  },
+  {
+   "w": "plausible",
+   "g": "aw",
+   "pos": "adj",
+   "rank": 0,
+   "live": true,
+   "m": "likely to be true; reasonable",
+   "d": [
+    "stated clearly and directly",
+    "wanting to know or learn about something",
+    "responsible for doing something wrong, such as a crime"
+   ]
+  },
+  {
+   "w": "arbitrary",
+   "g": "aw",
+   "pos": "adj",
+   "rank": 0,
+   "live": true,
+   "m": "based on chance, not on a reason or a plan",
+   "d": [
+    "unhappy because someone has something that you want",
+    "strong, angry and ready to attack",
+    "not wide"
+   ]
+  },
+  {
+   "w": "trait",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": false,
+   "m": "a quality that is part of someone's character",
+   "d": [
+    "a large group of people in one place",
+    "a set of steps that you can carry and climb to reach high places",
+    "a small amount of water in the air or on a surface"
+   ]
+  },
+  {
+   "w": "likelihood",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": false,
+   "m": "the chance that something will happen",
+   "d": [
+    "how hot, cold, wet or windy it is outside",
+    "a light wind",
+    "agreement among most people in a group"
+   ]
+  },
+  {
+   "w": "paradox",
+   "g": "aw",
+   "pos": "n",
+   "rank": 0,
+   "live": false,
+   "m": "a situation that seems impossible because two opposite things are both true",
+   "d": [
+    "the point or level at which something begins or changes",
+    "a piece of paper that shows you have paid for something",
+    "a small amount of water in the air or on a surface"
+   ]
+  },
+  {
+   "w": "undermine",
+   "g": "aw",
+   "pos": "v",
+   "rank": 0,
+   "live": false,
+   "m": "to make something weaker, often slowly",
+   "d": [
+    "to make someone a little angry",
+    "to check that something is true or correct",
+    "to take something that is not yours"
+   ]
+  },
+  {
+   "w": "inhibit",
+   "g": "aw",
+   "pos": "v",
+   "rank": 0,
+   "live": false,
+   "m": "to slow down or stop a process",
+   "d": [
+    "to check that something is true or correct",
+    "to give an amount of something to a person or for a purpose",
+    "to communicate an idea or a feeling"
+   ]
+  },
+  {
+   "w": "explicit",
+   "g": "aw",
+   "pos": "adj",
+   "rank": 0,
+   "live": false,
+   "m": "stated clearly and directly",
+   "d": [
+    "not talking much about your own skills or success",
+    "hard and difficult to bend or move",
+    "likely to be true; reasonable"
+   ]
+  }
+ ],
+ "pseudo": [
+  {
+   "w": "drostle",
+   "live": true
+  },
+  {
+   "w": "tarsome",
+   "live": true
+  },
+  {
+   "w": "sculpen",
+   "live": true
+  },
+  {
+   "w": "trossel",
+   "live": true
+  },
+  {
+   "w": "trelmish",
+   "live": true
+  },
+  {
+   "w": "varbid",
+   "live": true
+  },
+  {
+   "w": "plosken",
+   "live": true
+  },
+  {
+   "w": "gronce",
+   "live": true
+  },
+  {
+   "w": "mollack",
+   "live": true
+  },
+  {
+   "w": "porbish",
+   "live": true
+  },
+  {
+   "w": "contrapse",
+   "live": true
+  },
+  {
+   "w": "fleminate",
+   "live": true
+  },
+  {
+   "w": "pradocate",
+   "live": true
+  },
+  {
+   "w": "extravise",
+   "live": true
+  },
+  {
+   "w": "clastrify",
+   "live": true
+  },
+  {
+   "w": "wendify",
+   "live": true
+  },
+  {
+   "w": "ebritude",
+   "live": true
+  },
+  {
+   "w": "delvation",
+   "live": true
+  },
+  {
+   "w": "obrastic",
+   "live": true
+  },
+  {
+   "w": "fosterous",
+   "live": true
+  },
+  {
+   "w": "scorpent",
+   "live": false
+  },
+  {
+   "w": "nathery",
+   "live": false
+  },
+  {
+   "w": "resonth",
+   "live": false
+  },
+  {
+   "w": "thribble",
+   "live": false
+  },
+  {
+   "w": "sintrel",
+   "live": false
+  },
+  {
+   "w": "quorbic",
+   "live": false
+  },
+  {
+   "w": "imprody",
+   "live": false
+  },
+  {
+   "w": "mestrify",
+   "live": false
+  },
+  {
+   "w": "vintomy",
+   "live": false
+  },
+  {
+   "w": "marvidge",
+   "live": false
+  }
+ ],
+ "order": {
+  "L": [
+   "w35",
+   "w17",
+   "w0",
+   "p15",
+   "p17",
+   "w47",
+   "p2",
+   "w62",
+   "w49",
+   "p3",
+   "w1",
+   "w33",
+   "w43",
+   "w42",
+   "w18",
+   "p8",
+   "w2",
+   "w3",
+   "p4",
+   "w4",
+   "w19",
+   "w56",
+   "w31",
+   "w44",
+   "p18",
+   "w63",
+   "p0",
+   "w30",
+   "p19",
+   "w29",
+   "w48",
+   "w59",
+   "w5",
+   "p5",
+   "p12",
+   "w28",
+   "w15",
+   "w45",
+   "w14",
+   "p9",
+   "p13",
+   "w34",
+   "p1",
+   "w7",
+   "p16",
+   "p14",
+   "w16",
+   "w60",
+   "p7",
+   "p6",
+   "w6",
+   "p11",
+   "p10",
+   "w58",
+   "w21",
+   "w32",
+   "w57",
+   "w61",
+   "w20",
+   "w46"
+  ],
+  "P": [
+   "w45",
+   "w5",
+   "p2",
+   "w67",
+   "p5",
+   "w66",
+   "w13",
+   "w44",
+   "p18",
+   "w54",
+   "w60",
+   "w59",
+   "p10",
+   "w37",
+   "w19",
+   "w8",
+   "w53",
+   "w31",
+   "w30",
+   "w38",
+   "w18",
+   "w15",
+   "w68",
+   "w32",
+   "p29",
+   "p11",
+   "w62",
+   "p4",
+   "p3",
+   "w27",
+   "w56",
+   "w55",
+   "w29",
+   "p14",
+   "w7",
+   "w34",
+   "p21",
+   "w47",
+   "p27",
+   "w21",
+   "p15",
+   "p24",
+   "w48",
+   "w11",
+   "w50",
+   "w20",
+   "p13",
+   "p7",
+   "p23",
+   "w64",
+   "w46",
+   "p16",
+   "w61",
+   "w24",
+   "p19",
+   "w51",
+   "w40",
+   "w33",
+   "w0",
+   "w28",
+   "p20",
+   "p28",
+   "w17",
+   "p26",
+   "w2",
+   "w3",
+   "w22",
+   "w49",
+   "w69",
+   "w23",
+   "w25",
+   "p1",
+   "w52",
+   "w1",
+   "w63",
+   "w58",
+   "p25",
+   "w43",
+   "w65",
+   "w9",
+   "p17",
+   "p0",
+   "w39",
+   "w42",
+   "p12",
+   "w12",
+   "w36",
+   "w41",
+   "p22",
+   "w26",
+   "w57",
+   "w14",
+   "p9",
+   "w35",
+   "w4",
+   "p6",
+   "p8",
+   "w16",
+   "w10",
+   "w6"
+  ]
+ }
+}
