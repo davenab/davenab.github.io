@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build level-check/pilot/data/pilot.json from texts.txt and the main Level Check items.
+"""Build level-check/data/ctest.json from texts.txt and the main Level Check items.
 
 C-texts: rule of two. The first sentence stays whole. From the second word of the second
 sentence, every second word loses its second half (keep len//2 letters, so the larger half
 goes when the length is odd). One-letter words are skipped and not counted. Stops at GAPS gaps.
 
-Study-list questions: DIAG ids are copied from level-check/data/test.json (they do not count
+Study-list questions: DIAG ids are copied from level-check/v1/data/test.json (the earlier test) (they do not count
 towards the level).
 
 Run from the repo root: python3 _tools/level-check-pilot/build.py
@@ -15,8 +15,8 @@ import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "_tools/level-check-pilot/texts.txt"
-OUT = ROOT / "level-check/pilot/data/pilot.json"
-MAIN = ROOT / "level-check/data/test.json"
+OUT = ROOT / "level-check/data/ctest.json"
+MAIN = ROOT / "level-check/v1/data/test.json"
 GAPS = 20
 VERSION = "LP2"
 # 12 study-list questions from the main test: 4 per level, each linked to a Grammar or Vocabulary Hub unit.

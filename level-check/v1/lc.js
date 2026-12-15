@@ -1,4 +1,4 @@
-/* Level Check (B1–C1), davenab.com/level-check/
+/* Level Check, earlier 51-question version (B1–C1), davenab.com/level-check/v1/ (replaced by the C-test version at /level-check/ on 15 Dec 2026; kept, noindex and unlinked, so teachers can still read LC1 result codes)
    A fixed-form placement test: 51 questions, 17 at each level (B1, B2, C1), in three parts:
    grammar (24), vocabulary and collocations (15) and short academic texts with gaps (12).
    Scoring: a level is "passed" with at least 11 of its 17 questions right (about 65%).
@@ -46,8 +46,8 @@
   /* ---------- load ---------- */
   Promise.all([
     fetch("data/test.json").then(function (r) { return r.json(); }),
-    fetch("../grammar-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; }),
-    fetch("../vocabulary-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; })
+    fetch("../../grammar-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; }),
+    fetch("../../vocabulary-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; })
   ]).then(function (res) {
     T = res[0]; ITEMS = T.items; HUBS.grammar = res[1].units || []; HUBS.vocab = res[2].units || [];
     if (S && S.version !== T.version) S = null; // a new version of the test: start again
@@ -192,7 +192,7 @@
         .sort(function (x, y) { return missed[pre + y.id] - missed[pre + x.id] || RANK[x.level] - RANK[y.level]; });
       var byLevel = units.filter(function (u) { return fromAnswers.indexOf(u) < 0 && (want.indexOf(u.level) > -1 || (u.quick && level !== "C1")); });
       return fromAnswers.concat(byLevel).slice(0, 6)
-        .map(function (u) { return '<li><a href="../' + path + "/#/u/" + esc(u.id) + '">' + esc(u.title) + '</a> <span class="lvl-tag" data-level="' + esc(u.level) + '">' + esc(u.level) + "</span>" + (missed[pre + u.id] ? ' <span class="small muted">· from your answers</span>' : "") + "</li>"; }).join("");
+        .map(function (u) { return '<li><a href="../../' + path + "/#/u/" + esc(u.id) + '">' + esc(u.title) + '</a> <span class="lvl-tag" data-level="' + esc(u.level) + '">' + esc(u.level) + "</span>" + (missed[pre + u.id] ? ' <span class="small muted">· from your answers</span>' : "") + "</li>"; }).join("");
     }
     return '<div class="panel" style="margin-top:14px"><h2>What to study next</h2><p class="small muted">Units marked “from your answers” teach points you missed in the test. The rest suit your level.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><h3>Grammar Hub</h3><ul>' + list("grammar", "grammar-hub", "g:") + '</ul></div><div><h3>Vocabulary Hub</h3><ul>' + list("vocab", "vocabulary-hub", "v:") + "</ul></div></div></div>";
   }
@@ -227,7 +227,7 @@
   function viewTeacher() {
     app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">For teachers</p><h1>Using the level check in a first lesson</h1>' +
       '<div class="stage"><h2>In class (about 40 minutes)</h2><ol>' +
-      "<li>Share the link <b>davenab.com/level-check</b> (phones, tablets or laptops all work).</li>" +
+      "<li>Share the link <b>davenab.com/level-check/v1/</b> (phones, tablets or laptops all work).</li>" +
       "<li>Explain the rules: no dictionaries, translators or AI; press “I don’t know” instead of guessing; about 30 minutes.</li>" +
       "<li>When students finish, they press <b>Copy my result code</b> and send it to you with their name (by chat, email, your LMS or a form). The code contains only scores.</li>" +
       '<li>Paste all the codes into the <a href="#/class">class summary</a> to see everyone’s level in one table, and copy it into a spreadsheet.</li></ol>' +
