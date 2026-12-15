@@ -14,6 +14,7 @@
     grammarhub: { t: "Grammar Hub", d: "Test yourself, work out the rule, practise (A2–C1)", u: "/grammar-hub/" },
     vocabhub: { t: "Vocabulary Hub", d: "IELTS writing vocabulary by topic (B1–C1)", u: "/vocabulary-hub/" },
     levelcheck: { t: "Level Check (B1–C1)", d: "Find your level and what to study next", u: "/level-check/" },
+    vocabcheck: { t: "Vocabulary Level Check", d: "A 5-minute estimate of your vocabulary level", u: "/level-check/vocabulary/" },
     dictogloss: { t: "Dictogloss Trainer", d: "Listen, take notes and rebuild a short academic talk", u: "/dictogloss/" },
     coach:    { t: "Feedback-to-Mastery Coach", d: "Turn your teacher's feedback into skills you can use", u: "/feedback-coach/" }
   };
@@ -27,7 +28,8 @@
     grammarhub: { lead: "Finished a unit? Keep going:", items: [APPS.vocabhub, APPS.grammar, APPS.nomhedge] },
     vocabhub: { lead: "Finished a lesson? Keep going:", items: [APPS.grammarhub, APPS.cite, APPS.nomhedge] },
     dictogloss: { lead: "Finished your dictogloss? Try this next:", items: [APPS.notes, APPS.grammarhub, APPS.grammar] },
-    coach:    { lead: "Finished your lesson? Keep going:", items: [APPS.grammarhub, APPS.grammar, APPS.vocabhub] }
+    coach:    { lead: "Finished your lesson? Keep going:", items: [APPS.grammarhub, APPS.grammar, APPS.vocabhub] },
+    vocabcheck: { lead: "Got your estimate? Keep going:", items: [APPS.vocabhub, APPS.levelcheck, APPS.grammarhub] }
   };
 
   var CSS =
