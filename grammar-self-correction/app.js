@@ -184,7 +184,7 @@
     return '<section class="code" id="' + esc(codeId(c.code)) + '">' +
       '<h3><span class="codepill">' + esc(c.code) + "</span> " + esc(c.name) + "</h3>" +
       "<p>" + esc(c.meaning) + "</p>" +
-      (c.wrong ? '<div class="ex"><span class="w">' + esc(c.wrong) + '</span><span class="r">' + esc(c.right) + "</span></div>" : "") +
+      (c.wrong ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") +
       (c.rule ? '<p class="rule"><b>Remember:</b> ' + esc(c.rule) + "</p>" : "") +
       (withLinks && links.length ? '<p class="small"><b>Study more:</b> ' + links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.title) + "</a>"; }).join(" · ") + "</p>" : "") +
       "</section>";
@@ -198,7 +198,7 @@
   }
 
   /* ================= setup ================= */
-  var SETUP = { focus: [], level: "guide", textId: "", cefr: "B2" };
+  var SETUP = { focus: [], level: "guide", textId: "", cefr: "B2", showTexts: false };
   var LEVEL_NAMES = { guide: "Guide me", sentence: "Show me the sentence", hunt: "Let me hunt" };
   function cefrOK(t) { return SETUP.cefr === "any" || t.level === SETUP.cefr; }
 
@@ -218,6 +218,10 @@
         var n = activeErrors(t, f).length, d = timesDone(t.id);
         return '<li><button type="button" class="tile" data-act="text" data-id="' + esc(t.id) + '" aria-pressed="' + (SETUP.textId === t.id) + '"><b>' + esc(t.title) + "</b><span>" + esc(t.level) + " · " + esc(t.topic) + " · " + plural(n, "error") + " to fix" + (d ? " · done " + plural(d, "time") : "") + "</span></button></li>";
       }).join("") + "</ul>";
+    var pickOpen = SETUP.showTexts || !!SETUP.textId;
+    var chosen = SETUP.textId && D.textMap[SETUP.textId];
+    texts = '<p class="hint-text">' + (chosen ? "Your text: <b>" + esc(chosen.title) + "</b>" : "The app chooses a text you have practised least.") + "</p>" +
+      '<details class="pick" id="textPick"' + (pickOpen ? " open" : "") + '><summary>Choose a text yourself (' + list.length + ")</summary>" + texts + "</details>";
     return '<h1>Set up your practice</h1>' +
       '<p class="muted">One session takes about 8 to 12 minutes.</p>' +
       '<fieldset><legend>1. What do you want to practise?</legend>' +
@@ -226,7 +230,7 @@
       '<div class="chips" aria-describedby="focusHelp">' + chips + "</div>" +
       (f.length === 2 ? '<p class="hint-text">You have chosen two codes. Tap one again to remove it.</p>' : "") +
       "</fieldset>" +
-      '<fieldset><legend>2. How much help do you want?</legend><div class="tiles">' +
+      '<fieldset><legend>2. How much help do you want?</legend><div class="tiles three">' +
       '<button type="button" class="tile" data-act="level" data-level="guide" aria-pressed="' + (SETUP.level === "guide") + '"><b>Guide me</b><span>The errors are marked from the start.</span></button>' +
       '<button type="button" class="tile" data-act="level" data-level="sentence" aria-pressed="' + (SETUP.level === "sentence") + '"><b>Show me the sentence</b><span>The sentences with errors are marked. You find the wrong words.</span></button>' +
       '<button type="button" class="tile" data-act="level" data-level="hunt" aria-pressed="' + (SETUP.level === "hunt") + '"><b>Let me hunt</b><span>First, you find the errors. Then you see what you found and missed.</span></button>' +
@@ -235,10 +239,77 @@
       [["B1", "B1 intermediate"], ["B2", "B2 upper-intermediate"], ["C1", "C1 advanced"], ["any", "Any level"]].map(function (l) {
         return '<button type="button" class="chip" data-act="cefr" data-cefr="' + l[0] + '" aria-pressed="' + (SETUP.cefr === l[0]) + '">' + l[1] + "</button>";
       }).join("") + "</div></fieldset>" +
-      '<fieldset><legend>4. Which text?</legend>' + (list.length ? texts : '<p class="notice">No texts have these codes yet. Choose different codes.</p>') + "</fieldset>" +
-      '<div class="btnrow"><button type="button" class="btn primary" data-act="start"' + (list.length ? "" : " disabled") + ">Start</button></div>" +
+      (f.length
+        ? '<fieldset><legend>4. What you get</legend><p class="notice">' + setCount(f) + " sentences with " + (f.length === 2 ? "these errors" : "this error") + ", taken from different texts and topics.</p></fieldset>" +
+          '<div class="btnrow"><button type="button" class="btn primary" data-act="start"' + (setCount(f) ? "" : " disabled") + ">Start</button></div>"
+        : '<fieldset><legend>4. Which text?</legend>' + (list.length ? texts : '<p class="notice">No texts found for this level.</p>') + "</fieldset>" +
+          '<div class="btnrow"><button type="button" class="btn primary" data-act="start"' + (list.length ? "" : " disabled") + ">Start</button></div>") +
       '<p style="margin-top:16px">Short on time? <a href="#/warmup">Try a two-minute warm-up</a>.</p>' +
       why("Practising one or two error types at a time helps you notice the same pattern again and again.");
+  }
+
+  /* ---------- focused practice: a set of sentences with the chosen code(s) ----------
+     Each text has only about one error of each type, so a chosen code gives SET_SIZE sentences instead:
+     sentences cut from the practice texts (other errors in them corrected) and warm-up sentences. */
+  var SET_SIZE = 8;
+  var SENT_RE = /[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g;
+  function sentenceItems(c) {
+    var out = [];
+    D.texts.forEach(function (t) {
+      var spans = [], m; SENT_RE.lastIndex = 0;
+      while ((m = SENT_RE.exec(t.text))) spans.push([m.index, m.index + m[0].replace(/\s+$/, "").length]);
+      t.errors.forEach(function (e, k) {
+        if (e.code !== c) return;
+        var a = spans.filter(function (sp) { return e.start < sp[1] && e.end > sp[0]; });
+        if (!a.length) return;
+        var s0 = a[0][0], s1 = a[a.length - 1][1];
+        if (t.errors.some(function (o) { return o !== e && o.start < s1 && o.end > s0 && (o.start < s0 || o.end > s1); })) return;
+        var txt = "", pos = s0, at = -1;
+        t.errors.forEach(function (o) {
+          if (o.start < s0 || o.end > s1) return;
+          txt += t.text.slice(pos, o.start);
+          if (o === e) { at = txt.length; txt += o.wrong; } else txt += o.acceptedAnswers[0] || o.wrong;
+          pos = o.end;
+        });
+        txt += t.text.slice(pos, s1);
+        out.push({ key: t.id + ":" + k, level: t.level, text: txt.trim(), at: at - (txt.length - txt.replace(/^\s+/, "").length), wrong: e.wrong, code: c,
+          acceptedAnswers: e.acceptedAnswers, ruleReminder: e.ruleReminder, explanation: e.explanation });
+      });
+    });
+    return out;
+  }
+  function warmItems(c) {
+    return D.warm.filter(function (it) { return it.code === c; }).map(function (it) {
+      return { key: it.id, level: "", text: it.text, at: it.text.indexOf(it.wrong), wrong: it.wrong, code: c,
+        acceptedAnswers: it.acceptedAnswers || [], ruleReminder: code(c).rule, explanation: it.explanation || "" };
+    });
+  }
+  function setPool(c) {
+    var fromTexts = sentenceItems(c);
+    var mine = fromTexts.filter(function (x) { return SETUP.cefr === "any" || x.level === SETUP.cefr; });
+    var other = fromTexts.filter(function (x) { return mine.indexOf(x) === -1; });
+    return shuffle(mine).concat(shuffle(warmItems(c)), shuffle(other));
+  }
+  function setCount(focus) {
+    var n = 0; focus.forEach(function (c) { n += sentenceItems(c).length + warmItems(c).length; });
+    return Math.min(SET_SIZE, n);
+  }
+  function buildSet(focus) {
+    var pools = focus.map(setPool), items = [], k = 0;
+    while (items.length < SET_SIZE && pools.some(function (p) { return p.length; })) {   // take in turn from each code
+      var p = pools[k % pools.length]; if (p.length) items.push(p.shift()); k++;
+    }
+    if (!items.length) return null;
+    items = shuffle(items);
+    var text = "", errors = [];
+    items.forEach(function (it, i) {
+      if (i) text += "\n\n";   // a blank line between sentences
+      errors.push({ start: text.length + it.at, end: text.length + it.at + it.wrong.length, wrong: it.wrong, code: it.code,
+        acceptedAnswers: it.acceptedAnswers, ruleReminder: it.ruleReminder, explanation: it.explanation });
+      text += it.text;
+    });
+    return { id: "set-" + focus.join("+"), title: focus.map(codeName).join(" + ") + ": " + items.length + " sentences", topic: "Sentences from different texts",
+      level: SETUP.cefr === "any" ? "" : SETUP.cefr, verified: true, text: text, errors: errors, isSet: true };
   }
 
   function pickText(focus) {
@@ -263,7 +334,7 @@
         n++;
         errs.push({ n: n, ds: display.length, de: display.length + e.wrong.length, wrong: e.wrong, code: e.code,
           acceptedAnswers: e.acceptedAnswers, ruleReminder: e.ruleReminder, explanation: e.explanation,
-          level: 1, tries: 0, status: "open", outcome: null, answer: e.wrong, final: null, self: false, found: false });
+          level: mode === "ai" ? 1 : 2, tries: 0, status: "open", outcome: null, answer: e.wrong, final: null, self: false, found: false });
         display += e.wrong;
       } else display += e.acceptedAnswers[0] || e.wrong;
       pos = e.end;
@@ -277,7 +348,7 @@
       sents.push({ s: st, e: en, n: errs.filter(function (x) { return x.ds >= st && x.ds < en; }).length });
     }
     return { mode: mode, text: t, focus: focus.slice(), level: level, display: display, errs: errs, tokens: tokens, sents: sents,
-      taps: {}, stage: mode === "ai" ? "fix" : "read", cur: 0, recorded: false, ruleSaved: false };
+      taps: {}, stage: mode === "ai" || level === "guide" ? "fix" : "hunt", cur: 0, recorded: false, ruleSaved: false };
   }
 
   function chunks(X, finalText) {
@@ -292,7 +363,27 @@
     return out;
   }
 
+  // Join plain parts and marks. Punctuation right after a mark stays on the same line as the mark,
+  // so a line never starts with "." or ",".
+  function glue(parts, markFn) {
+    var html = "";
+    parts.forEach(function (c, k) {
+      if (c.i != null) {
+        var next = parts[k + 1], m = next && next.i == null && /^[.,;:!?)\]]+/.exec(next.t);
+        if (m) { html += '<span class="mkwrap">' + markFn(c) + esc(m[0]) + "</span>"; next.t = next.t.slice(m[0].length); next.s += m[0].length; }
+        else html += markFn(c);
+      } else html += esc(c.t);
+    });
+    return html;
+  }
+
+  // Practice and warm-up start with the code shown (level 2). Hints: 3 = rule, 4 = example, 5 = answer.
+  // My own writing (AI) keeps the older ladder: 1 = marked, 2 = code, 3 = rule, 4 = suggestion.
+  function newLadder(X) { return X.mode !== "ai"; }
+  function topLevel(X) { return newLadder(X) ? 5 : 4; }
+  function hintsUsed(X, e) { return Math.max(0, e.level - (newLadder(X) ? 2 : 1)); }
   function hintLabel(X, e) {
+    if (newLadder(X)) return (e.level === 2 ? "Show me the rule" : e.level === 3 ? "Show me an example" : "Show me the answer") + " (hint " + (e.level - 1) + " of 3)";
     var full = code(e.code).fullHintEarly;
     if (e.level === 1) return full ? "Show me the code and the rule" : "Show me the code";
     if (e.level === 2) return full ? "Show me another example" : "Show me the rule";
@@ -301,38 +392,35 @@
 
   /* ================= session views ================= */
   function viewSession(X) {
+    if (X.mode === "again") return viewAgainFix(X);
     var t = X.text, head = "";
     if (X.mode === "practice") {
-      head = '<div class="progressline"><span>' + esc(t.topic) + "</span><span>" + (X.focus.length ? "Focus: " + X.focus.map(esc).join(" + ") : "Mixed practice") + "</span><span>" + esc(LEVEL_NAMES[X.level] || "") + "</span><span>" + esc(t.level) + "</span></div>";
+      head = '<div class="sessmeta">' + [t.topic, X.focus.length ? "Focus: " + X.focus.map(codeName).join(" + ") : "Mixed practice", LEVEL_NAMES[X.level] || "", t.level]
+        .filter(Boolean).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
     }
+    var body = "";
     switch (X.stage) {
-      case "read": return head + viewRead(X);
-      case "hunt": return head + viewHunt(X);
-      case "huntResult": return head + viewHuntResult(X);
-      case "fix": return head + viewFix(X);
-      case "summary": return head + viewSummary(X);
-      case "reflect": return head + viewReflect(X);
+      case "hunt": body = viewHunt(X); break;
+      case "huntResult": body = viewHuntResult(X); break;
+      case "fix": body = viewFix(X); break;
+      case "summary": body = viewSummary(X); break;
+      case "reflect": body = viewReflect(X); break;
     }
-    return "";
+    return '<div class="sess' + (t.isSet ? " isset" : "") + '">' + head + body + "</div>";
   }
 
   function ruleBox(X) {
     if (X.mode !== "practice") return "";
     if (!X.focus.length) return '<p class="small muted">Not sure what a code means? <a href="#/codes">Open the code key</a>.</p>';
-    return '<section class="card rulebox"><h2>Before you start</h2>' + X.focus.map(function (k) {
+    var started = X.errs.some(function (e) { return e.status === "done" || e.tries; }) || Object.keys(X.taps || {}).length || X.stage === "huntResult";
+    return '<details class="card rulebox"' + (started ? "" : " open") + '><summary><h2>The rule' + (X.focus.length > 1 ? "s" : "") + " for this practice</h2></summary>" + X.focus.map(function (k) {
       var c = code(k); if (!c || !c.name) return "";
-      return '<div class="rb"><h3><span class="codetag">' + esc(c.code) + "</span> " + esc(c.name) + "</h3><p>" + esc(c.meaning) + "</p>" +
+      return '<div class="rb"><h3><span class="codepill">' + esc(c.code) + "</span> " + esc(c.name) + "</h3><p>" + esc(c.meaning) + "</p>" +
         (c.rule ? '<p><b>Rule:</b> ' + esc(c.rule) + "</p>" : "") +
         (c.wrong && c.right ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") + "</div>";
-    }).join("") + "</section>";
+    }).join("") + "</details>";
   }
-  function viewRead(X) {
-    return '<h1>' + esc(X.text.title) + "</h1>" + ruleBox(X) +
-      '<p class="lead">Read the paragraph once, just for meaning. Do not look for errors yet.</p>' +
-      '<p class="para plain">' + esc(X.display) + "</p>" +
-      '<div class="btnrow"><button type="button" class="btn primary" data-act="readDone">' + (X.level === "hunt" ? "I have read it. Let me hunt" : X.level === "sentence" ? "I have read it. Show me the sentences" : "I have read it. Show the errors") + "</button></div>" +
-      why("When you understand the message first, it is easier to notice where something sounds wrong.");
-  }
+
 
   function tokButton(X, tk, k) {
     return '<button type="button" class="tok" data-act="tap" data-k="' + k + '" aria-pressed="' + (!!X.taps[k]) + '">' + esc(tk.w) + "</button>";
@@ -362,10 +450,10 @@
       });
     }
     var nt = Object.keys(X.taps).length;
-    return '<h1>' + (bySent ? "Find the wrong words" : "Hunt for the errors") + "</h1>" +
+    return '<h1>' + esc(X.text.title) + "</h1>" + ruleBox(X) + '<h2 class="step">' + (bySent ? "Find the wrong words" : "Hunt for the errors") + "</h2>" +
       (bySent
         ? '<p class="lead">The marked sentences have errors' + (X.focus.length ? " (" + X.focus.map(esc).join(" and ") + ")" : "") + ". Each label says how many. Tap the words you think are wrong. Tap again to undo.</p>"
-        : '<p class="lead">There ' + (X.errs.length === 1 ? "is 1 error" : "are " + X.errs.length + " errors") + " in this paragraph" + (X.focus.length ? " (" + X.focus.map(esc).join(" and ") + ")" : "") + ". Tap the words you think are wrong. Tap again to undo.</p>") +
+        : '<p class="lead">There ' + (X.errs.length === 1 ? "is 1 error" : "are " + X.errs.length + " errors") + (X.text.isSet ? " in these sentences" : " in this paragraph") + (X.focus.length ? " (" + X.focus.map(esc).join(" and ") + ")" : "") + ". Tap the words you think are wrong. Tap again to undo.</p>") +
       '<p class="para" aria-label="Paragraph. Each word is a button.">' + html + "</p>" +
       '<p class="hint-text" aria-live="polite">You have tapped ' + plural(nt, "word") + ".</p>" +
       '<div class="btnrow"><button type="button" class="btn primary" data-act="huntDone">I have finished looking</button><button type="button" class="btn" data-act="openKey">Code key</button></div>' +
@@ -422,7 +510,7 @@
   }
 
   function paraWithMarks(X) {
-    return '<p class="para">' + chunks(X, false).map(function (c) { return c.i == null ? esc(c.t) : markHTML(X, X.errs[c.i], c.i); }).join("") + "</p>";
+    return '<p class="para">' + glue(chunks(X, false), function (c) { return markHTML(X, X.errs[c.i], c.i); }) + "</p>";
   }
 
   function viewFix(X) {
@@ -430,7 +518,7 @@
     var e = X.errs[X.cur];
     var top = X.mode === "ai"
       ? '<h1>Fix your errors</h1><p class="notice strong"><b>AI suggestions. They can be wrong or miss errors.</b></p>'
-      : "<h1>" + esc(X.text.title) + "</h1>";
+      : "<h1>" + esc(X.text.title) + "</h1>" + (X.mode === "practice" ? ruleBox(X) : "");
     var dots = '<div class="progressline"><span>' + done + " of " + X.errs.length + ' fixed</span><span class="dots" aria-hidden="true">' + X.errs.map(function (x) { return "<i" + (x.status === "done" ? ' class="d"' : "") + "></i>"; }).join("") + "</span></div>";
     if (!X.errs.length) {
       return top + '<p class="para plain">' + esc(X.display) + "</p>" +
@@ -446,6 +534,12 @@
 
   function hintsHTML(X, e) {
     var c = code(e.code), full = c.fullHintEarly, out = "";
+    if (newLadder(X)) {
+      out += '<p class="codeline"><span class="codepill">' + esc(e.code) + "</span> <b>" + esc(c.name) + ".</b> " + esc(c.meaning) + "</p>";
+      if (e.level >= 3) out += '<div class="hintbox"><span class="lbl">Hint 1: the rule</span><p>' + esc(e.ruleReminder || c.rule) + "</p></div>";
+      if (e.level >= 4 && c.wrong) out += '<div class="hintbox"><span class="lbl">Hint 2: an example</span><div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div></div>";
+      return out;
+    }
     if (e.level >= 2) {
       out += '<div class="hintbox"><span class="lbl">Hint: the code</span><p><span class="codepill">' + esc(e.code) + "</span> <b>" + esc(c.name) + ".</b> " + esc(c.meaning) + "</p>";
       if (full) out += "<p><b>Rule:</b> " + esc(e.ruleReminder || c.rule) + "</p>";
@@ -454,7 +548,7 @@
     if (e.level >= 3) {
       out += '<div class="hintbox"><span class="lbl">Hint: ' + (full ? "another example" : "the rule") + "</span>" +
         (full ? "" : "<p>" + esc(e.ruleReminder || c.rule) + "</p>") +
-        (c.wrong ? '<div class="ex"><span class="w">' + esc(c.wrong) + '</span><span class="r">' + esc(c.right) + "</span></div>" : "") + "</div>";
+        (c.wrong ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") + "</div>";
     }
     return out;
   }
@@ -466,11 +560,11 @@
   }
 
   function panelHTML(X, e) {
-    var i = X.cur, head = '<h2 id="panelTitle" tabindex="-1">' + (X.mode === "warmup" ? "Sentence " : "Error ") + e.n + " of " + X.errs.length + ": <q>" + esc(e.wrong) + "</q></h2>";
+    var i = X.cur, head = '<h2 id="panelTitle" tabindex="-1">' + (X.mode === "warmup" || X.mode === "again" ? "Sentence " : "Error ") + e.n + " of " + X.errs.length + ": <q>" + esc(e.wrong) + "</q></h2>";
     var next = nextOpen(X, i);
     var nextBtn = next === -1
       ? '<button type="button" class="btn primary" data-act="toSummary">See my summary</button>'
-      : '<button type="button" class="btn primary" data-act="next">' + (X.mode === "warmup" ? "Next sentence" : "Next error") + "</button>";
+      : '<button type="button" class="btn primary" data-act="next">' + (X.mode === "warmup" || X.mode === "again" ? "Next sentence" : "Next error") + "</button>";
 
     if (e.status === "done") {
       var msg;
@@ -492,11 +586,12 @@
     }
 
     var fb = "";
-    if (e.tries === 1) fb = '<div class="fb" role="status">This is not one of the answers I expected. Look again and have one more try.</div>';
+    if (e.tries === 1) fb = '<div class="fb" role="status">' + (newLadder(X) ? esc(tryAgainMsg(e)) + " Have one more try." : "This is not one of the answers I expected. Look again and have one more try.") + "</div>";
     var canAnswer = !(X.mode === "ai" && e.level === 3 && e.tries === 0);
-    var hintBtn = '<button type="button" class="btn" data-act="hint"' + (canAnswer ? "" : " disabled") + ">" + esc(hintLabel(X, e)) + (X.mode === "ai" ? "" : " (hint " + (e.level + 1) + " of 4)") + "</button>";
+    var hintBtn = '<button type="button" class="btn" data-act="hint"' + (canAnswer ? "" : " disabled") + ">" + esc(hintLabel(X, e)) + "</button>";
     return head +
-      (e.level === 1 ? '<p class="muted small">The error is marked. ' + (X.mode === "ai" ? "" : "Try to fix it with no more help.") + "</p>" : "") +
+      (e.level === 1 ? '<p class="muted small">The error is marked.</p>' : "") +
+      (newLadder(X) && e.level === 2 && !e.tries ? '<p class="muted small">Use the code to fix it. Ask for a hint only if you need one.</p>' : "") +
       hintsHTML(X, e) +
       '<form data-form="check" autocomplete="off">' +
       '<label class="q" for="ans">What should this be?</label>' +
@@ -509,22 +604,62 @@
       "</form>";
   }
 
+  // What to look at, per code, after a first wrong try (short sentences for B1-B2).
+  var CODE_TIP = {
+    "T": "Look for time words in the sentence. Which time is it: past, present or future?",
+    "vf": "Look at the word before the verb (has, is, to, can). Which form comes after it?",
+    "sv": "Find the subject. Is it one thing or many? Make the verb match.",
+    "art": "Look at the noun. Is it countable? Is it the first time you mention it?",
+    "N": "Do you mean one or many? Check the noun ending.",
+    "uncn/cn": "Can you count this noun? Some nouns have no plural.",
+    "prep": "Which small word goes with the word before it? Try a different one.",
+    "wf": "Do you need a noun, verb, adjective or adverb here?",
+    "ww": "The meaning is not right. Which word usually goes with the words around it?",
+    "wo": "The words are right, but the order is wrong. Try a different order.",
+    "P": "Check the commas, full stops and capital letters.",
+    "SS": "Read the whole sentence. Is a part missing, doubled or in the wrong place?",
+    "i.s.": "Does the sentence have a subject and a main verb?",
+    "^": "A word is missing. What do you need to add?",
+    "/": "A word is not needed. What can you take out?"
+  };
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+  function tryAgainMsg(e) {
+    var v = norm(e.answer), w = norm(e.wrong), acc = e.acceptedAnswers.map(norm);
+    if (v === w) return "You have not changed it yet.";
+    var close = acc.some(function (a) { return a.length > 3 && lev(a, v) <= 2; });
+    if (close) return "Very close. Check the spelling and the word endings.";
+    if (acc.some(function (a) { return a && v.indexOf(a) !== -1; })) return "The right words are there, but you added something extra.";
+    if (acc.some(function (a) { return v && a.indexOf(v) !== -1; })) return "Nearly. Something is still missing.";
+    return "Not yet. " + (CODE_TIP[e.code] || "Read the code again.");
+  }
+
   function nextOpen(X, from) {
     if (X.timeUp) return -1;
     for (var k = 1; k <= X.errs.length; k++) { var j = (from + k) % X.errs.length; if (X.errs[j].status !== "done") return j; }
     return -1;
   }
 
-  function bucket(e) {
+  function bucket(e, X) {
     if (e.outcome === "kept") return "kept";
     if (e.outcome === "revealed") return "revealed";
+    if (X && newLadder(X)) {
+      if (e.outcome === "self") return "self";
+      var h = e.level - 2;
+      return h <= 0 ? "none" : h === 1 ? "rule" : "example";
+    }
     return e.level <= 1 ? "none" : e.level === 2 ? "code" : "rule";
   }
 
   function viewSummary(X) {
-    var b = { none: 0, code: 0, rule: 0, revealed: 0, kept: 0 };
+    var b = { none: 0, code: 0, rule: 0, example: 0, self: 0, revealed: 0, kept: 0 };
     var isAI = X.mode === "ai";
-    X.errs.forEach(function (e) { b[bucket(e)]++; });
+    X.errs.forEach(function (e) { b[bucket(e, X)]++; });
     var orig = "", fixed = "";
     chunks(X, true).forEach(function (c) {
       if (c.i == null) { orig += esc(c.t); fixed += esc(c.t); return; }
@@ -535,12 +670,15 @@
       fixed += '<span class="ins">' + esc(model) + "<sup>" + e.n + "</sup></span>";
     });
     var rows = X.errs.map(function (e) {
-      var how = { none: "No hint", code: "With the code", rule: "With the rule", revealed: "Answer shown", kept: "Kept as it was" }[bucket(e)];
+      var how = { none: isAI ? "No hint" : "With the code only", code: "With the code", rule: "With the rule", example: "With an example", self: "You marked it right", revealed: "Answer shown", kept: "Kept as it was" }[bucket(e, X)];
       return "<tr><td>" + e.n + "</td><td>" + esc(e.code) + "</td><td>" + esc(e.wrong) + " → " + esc(e.final != null ? e.final : "") + "</td><td>" + how + "</td></tr>";
     }).join("");
     var huntLine = X.hunt ? '<p>In the hunt, you found <b>' + X.hunt.found + " of " + X.hunt.total + "</b> errors" + (X.hunt.falseTaps ? " and tapped " + plural(X.hunt.falseTaps, "word") + " that " + (X.hunt.falseTaps === 1 ? "was" : "were") + " not errors" : "") + ".</p>" : "";
     return "<h1>Your summary</h1>" + huntLine +
-      '<div class="tally"><div><b>' + b.none + "</b><span>fixed with no hint</span></div><div><b>" + b.code + "</b><span>fixed with the code only</span></div><div><b>" + b.rule + "</b><span>fixed with the rule</span></div><div><b>" + b.revealed + "</b><span>answer shown</span></div></div>" +
+      (isAI
+        ? '<div class="tally"><div><b>' + b.none + "</b><span>fixed with no hint</span></div><div><b>" + b.code + "</b><span>fixed with the code only</span></div><div><b>" + b.rule + "</b><span>fixed with the rule</span></div><div><b>" + b.revealed + "</b><span>answer shown</span></div></div>"
+        : '<div class="tally"><div><b>' + b.none + "</b><span>fixed with the code only</span></div><div><b>" + (b.rule + b.example) + "</b><span>fixed with a hint</span></div><div><b>" + b.self + "</b><span>you marked right yourself</span></div><div><b>" + b.revealed + "</b><span>answer shown</span></div></div>") +
+      againHTML(X) +
       (isAI && b.kept ? '<p class="small muted" style="margin-top:8px">You kept ' + plural(b.kept, "suggestion") + " as it was.</p>" : "") +
       '<div class="compare" style="margin-top:18px"><div><h2>' + (isAI ? "Your paragraph" : "Original") + '</h2><p class="para plain">' + orig + '</p></div><div><h2>' + (isAI ? "With your fixes" : "Corrected") + '</h2><p class="para plain">' + fixed + "</p></div></div>" +
       '<div class="tablewrap" style="margin-top:16px"><table><caption class="sr">Each error and how you fixed it</caption><thead><tr><th>#</th><th>Code</th><th>Your change</th><th>Help used</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
@@ -573,14 +711,15 @@
     DB.sessions.push({
       date: Date.now(), kind: warm ? "warmup" : "text", textId: warm ? null : X.text.id, title: X.text.title, focus: X.focus, level: X.level,
       // warm-ups show the code from the start, so their help level is counted from there (h - 1)
-      results: X.errs.filter(function (e) { return e.status === "done"; }).map(function (e) { return { c: e.code, h: warm ? Math.max(1, e.level - 1) : e.level, o: e.outcome }; }),
+      results: X.errs.filter(function (e) { return e.status === "done"; }).map(function (e) { return { c: e.code, h: hintsUsed(X, e), o: e.outcome, v: 2 }; })
+        .concat((X.againErrs || []).filter(function (e) { return e.status === "done"; }).map(function (e) { return { c: e.code, h: hintsUsed(X, e), o: e.outcome, v: 2, a: 1 }; })),
       hunt: X.hunt ? { found: X.hunt.found, total: X.hunt.total, falseTaps: X.hunt.falseTaps } : null
     });
     saveDB();
   }
 
   /* ================= profile ================= */
-  // Help points per error: 0 = no hint, 1 = code, 2 = rule, 3 = answer shown.
+  // Help points per error: see helpPts().
   function stats() {
     var s = {};
     DB.sessions.forEach(function (ss) {
@@ -618,10 +757,10 @@
       return '<li><span class="when">' + esc(r.d) + (r.c && r.c.length ? " · " + r.c.map(esc).join(", ") : "") + "</span><br>" + esc(r.t) + "</li>";
     }).join("") + "</ul>" : '<p class="muted">No rules saved yet.</p>';
     return "<h1>My error profile</h1>" + storeNote() +
-      "<p>" + plural(DB.sessions.filter(function (x) { return x.kind !== "warmup"; }).length, "text") + " · " + plural(DB.sessions.filter(function (x) { return x.kind === "warmup"; }).length, "warm-up") + " · " + plural(total, "error") + " fixed · " + none + " with no hint</p>" +
+      "<p>" + plural(DB.sessions.filter(function (x) { return x.kind !== "warmup"; }).length, "text") + " · " + plural(DB.sessions.filter(function (x) { return x.kind === "warmup"; }).length, "warm-up") + " · " + plural(total, "error") + " fixed · " + none + " with the code only</p>" +
       '<div class="card"><h2>Top three to work on</h2>' + weakHTML + (weak.length ? '<div class="btnrow"><a class="btn sm" href="#/warmup">Two-minute warm-up on my weakest code</a></div>' : "") + "</div>" +
       '<div class="card"><h2>My progress over time</h2>' + progressChart() + trendHTML() + "</div>" +
-      '<div class="card"><h2>Which codes needed the most help</h2><p class="small muted">Help per error: no hint = 0, code = 1, rule = 2, answer shown = 3.</p>' + (st.length ? bars : "<p>No results yet.</p>") + "</div>" +
+      '<div class="card"><h2>Which codes needed the most help</h2><p class="small muted">Help per error: code only = 0, rule = 1, example = 2, answer shown = 3.</p>' + (st.length ? bars : "<p>No results yet.</p>") + "</div>" +
       '<div class="card"><h2>My rules</h2>' + rules + "</div>" +
       '<div class="btnrow">' + (weak.length ? '<button type="button" class="btn primary" data-act="weak">Practise my weak areas</button>' : "") +
       '<button type="button" class="btn" data-act="copy">Copy summary</button><button type="button" class="btn" data-act="print">Print</button><button type="button" class="btn" data-act="clear">Clear my data</button></div>' +
@@ -642,7 +781,7 @@
 
   function summaryText() {
     var st = stats(), weak = weakCodes(), lines = ["My grammar error profile (Grammar Self-Correction Trainer)", (DB.name ? "Name: " + DB.name + "\n" : "") + "Date: " + today(), "Sessions: " + DB.sessions.length, ""];
-    lines.push("Average help per code (0 = no hint, 3 = answer shown):");
+    lines.push("Average help per code (0 = code only, 3 = answer shown):");
     st.forEach(function (x) { lines.push("- " + x.code + " " + codeName(x.code) + ": " + x.avg.toFixed(1) + " (" + plural(x.n, "error") + ")"); });
     var tr = trendByCode();
     if (tr.length) { lines.push("", "Earlier -> recent:"); tr.forEach(function (x) { lines.push("- " + x.code + ": " + x.earlier.toFixed(1) + " -> " + x.recent.toFixed(1) + " (" + trendWord(x).replace(" ✓", "") + ")"); }); }
@@ -749,8 +888,8 @@
     X.errs.forEach(function (e) {
       if (e.status !== "done") b.missed++;
       else if (e.outcome === "revealed") b.revealed++;
-      else if (e.level <= 2) b.none++;
-      else b.rule++;
+      else if (e.outcome === "self" || e.level > 2) b.rule++;
+      else b.none++;
     });
     var list = X.errs.map(function (e) {
       var fixed = e.status === "done" ? (e.outcome === "fixed" || e.outcome === "self" ? e.final : e.acceptedAnswers[0]) : e.acceptedAnswers[0];
@@ -758,11 +897,51 @@
         (e.status !== "done" ? ' <span class="badge">not reached</span>' : "") + '<br><span class="small muted">' + esc(e.explanation) + "</span></li>";
     }).join("");
     return "<h1>Warm-up done</h1>" +
-      '<div class="tally"><div><b>' + b.none + "</b><span>fixed with no extra help</span></div><div><b>" + b.rule + "</b><span>fixed with the rule</span></div><div><b>" + b.revealed + "</b><span>answer shown</span></div><div><b>" + b.missed + "</b><span>not reached</span></div></div>" +
+      '<div class="tally"><div><b>' + b.none + "</b><span>fixed with the code only</span></div><div><b>" + b.rule + "</b><span>fixed with a hint</span></div><div><b>" + b.revealed + "</b><span>answer shown</span></div><div><b>" + b.missed + "</b><span>not reached</span></div></div>" +
       '<ol class="warmlist">' + list + "</ol>" +
       '<div class="btnrow"><button type="button" class="btn primary" data-act="warmAgain">Do another warm-up</button><a class="btn" href="#/setup">Practise a full text</a><a class="btn" href="#/profile">My profile</a></div>' +
       (window.DNNext ? DNNext.html("grammar") : "") +
       why("Short, regular practice on your weakest errors helps the correct form become automatic.");
+  }
+
+  /* ================= second chance: new sentences for the errors that needed help ================= */
+  var AGAIN_MAX = 3;
+  function needsAgain(e) { return e.status === "done" && (e.outcome === "revealed" || e.outcome === "self" || e.level >= 4); }
+  function buildAgain(X) {
+    var codes = uniq(X.errs.filter(needsAgain).map(function (e) { return e.code; })).slice(0, AGAIN_MAX), items = [];
+    codes.forEach(function (c) {
+      var pool = shuffle(D.warm.filter(function (it) { return it.code === c && X.display.indexOf(it.text) === -1; }));
+      if (pool.length) items.push(pool[0]);
+    });
+    if (!items.length) return null;
+    return {
+      mode: "again", stage: "fix", cur: 0, parent: X, focus: codes, level: "again", recorded: true,
+      text: { id: "again", title: "One more try", topic: "", level: "", verified: true },
+      errs: items.map(function (it, i) {
+        var at = it.text.indexOf(it.wrong);
+        return { n: i + 1, sentence: it.text, before: it.text.slice(0, at), after: it.text.slice(at + it.wrong.length),
+          wrong: it.wrong, code: it.code, acceptedAnswers: it.acceptedAnswers || [], ruleReminder: code(it.code).rule, explanation: it.explanation || "",
+          level: 2, tries: 0, status: "open", outcome: null, answer: it.wrong, final: null, self: false };
+      })
+    };
+  }
+  function viewAgainFix(X) {
+    var e = X.errs[X.cur], done = X.errs.filter(function (x) { return x.status === "done"; }).length;
+    return '<div class="progressline"><span>' + done + " of " + X.errs.length + ' done</span><span class="dots" aria-hidden="true">' + X.errs.map(function (x) { return "<i" + (x.status === "done" ? ' class="d"' : "") + "></i>"; }).join("") + "</span></div>" +
+      "<h1>One more try</h1>" +
+      '<p class="lead">You needed help with ' + (X.errs.length === 1 ? "this code" : "these codes") + ". Here " + (X.errs.length === 1 ? "is a new sentence" : "are " + X.errs.length + " new sentences") + " with the same kind of error.</p>" +
+      '<p class="para warm">' + esc(e.before) + markHTML(X, e, X.cur) + esc(e.after) + "</p>" +
+      '<div class="card panel" id="panel">' + panelHTML(X, e) + "</div>" +
+      why("Trying the same kind of error again, in a new sentence, shows whether you can use the rule on your own.");
+  }
+  function againHTML(X) {
+    var A = X.againErrs;
+    if (!A || !A.length) return "";
+    var ok = A.filter(function (e) { return e.status === "done" && (e.outcome === "fixed") && e.level === 2; }).length;
+    return '<div class="card" style="margin-top:16px"><h2>One more try: ' + ok + " of " + A.length + " with the code only</h2><ul class=\"textlist\">" + A.map(function (e) {
+      var fixed = e.status === "done" && (e.outcome === "fixed" || e.outcome === "self") ? e.final : e.acceptedAnswers[0];
+      return '<li><span class="codepill">' + esc(e.code) + "</span> " + esc(e.before) + '<span class="ins">' + esc(fixed) + "</span>" + esc(e.after) + "</li>";
+    }).join("") + "</ul></div>";
   }
 
   /* ================= progress over time ================= */
@@ -772,7 +951,13 @@
     var t = 0; r.forEach(function (x) { t += helpPts(x); });
     return t / r.length;
   }
-  function helpPts(r) { return r.o === "revealed" ? 3 : Math.max(0, Math.min(3, (r.h || 1) - 1)); }
+  // v2 results (Dec 2026) store the number of hints used: 0 = code only, 1 = rule, 2 = example, 3 = answer shown.
+  // Older results stored the level: 1 = marked, 2 = code, 3 = rule.
+  function helpPts(r) {
+    if (r.o === "revealed") return 3;
+    if (r.v === 2) return Math.min(3, r.o === "self" ? Math.max(1, r.h || 0) : (r.h || 0));
+    return Math.max(0, Math.min(3, (r.h || 1) - 1));
+  }
   function shortDate(ms) { try { return new Date(ms).toLocaleDateString("en-AU", { day: "numeric", month: "short" }); } catch (e) { return ""; } }
 
   function trendByCode() {
@@ -808,7 +993,7 @@
         '<text x="' + cx + '" y="' + (H0 - 8) + '" class="ax" text-anchor="middle">' + (i + 1) + "</text></g>";
     }).join("");
     var rows = list.map(function (x, i) { return "<tr><td>" + (i + 1) + "</td><td>" + esc(shortDate(x.ss.date)) + "</td><td>" + esc(x.ss.kind === "warmup" ? "Warm-up" : x.ss.title || "") + "</td><td>" + x.v.toFixed(1) + "</td></tr>"; }).join("");
-    return '<figure class="chart"><figcaption class="small muted">Average help per error in your last ' + list.length + " sessions (0 = no hint, 3 = answer shown). Lower is better.</figcaption>" +
+    return '<figure class="chart"><figcaption class="small muted">Average help per error in your last ' + list.length + " sessions (0 = the code only, 3 = answer shown). Lower is better.</figcaption>" +
       '<svg viewBox="0 0 ' + W0 + " " + H0 + '" role="group" aria-label="Bar chart: average help per error for each session">' + grid + bars + "</svg>" +
       '<details><summary>Show as a table</summary><div class="tablewrap"><table><thead><tr><th>#</th><th>Date</th><th>Session</th><th>Average help</th></tr></thead><tbody>' + rows + "</tbody></table></div></details></figure>";
   }
@@ -886,8 +1071,8 @@
       para("Practice period: " + shortDate(first) + " to " + shortDate(last) + " · " + texts + " text" + (texts === 1 ? "" : "s") + " · " + warms + " warm-up" + (warms === 1 ? "" : "s"), 10, MUTED);
 
       heading("Overview");
-      para(total + " errors practised. Help used: " + by[0] + " with no hint, " + by[1] + " with the code only, " + by[2] + " with the rule, " + by[3] + " answer shown.");
-      if (total) para(Math.round(by[0] / total * 100) + "% of errors were fixed with no hint. Average help per error: " + ((by[1] + by[2] * 2 + by[3] * 3) / total).toFixed(1) + " of 3.");
+      para(total + " errors practised. Help used: " + by[0] + " with the code only, " + by[1] + " with one hint, " + by[2] + " with two hints, " + by[3] + " answer shown.");
+      if (total) para(Math.round(by[0] / total * 100) + "% of errors were fixed with the code only. Average help per error: " + ((by[1] + by[2] * 2 + by[3] * 3) / total).toFixed(1) + " of 3.");
       if (ht) para("Hunting for errors (no marks shown): found " + hf + " of " + ht + " errors (" + Math.round(hf / ht * 100) + "%).");
 
       heading("Top areas to work on");
@@ -906,7 +1091,7 @@
         DB.sessions.slice(-10).reverse().map(function (ss) {
           var c = [0, 0, 0, 0]; (ss.results || []).forEach(function (r) { c[helpPts(r)]++; });
           var what = ss.kind === "warmup" ? "Two-minute warm-up" : (ss.title || "") + (ss.focus && ss.focus.length ? " (focus " + ss.focus.join(" + ") + ")" : "");
-          return [shortDate(ss.date), what, ss.kind === "warmup" ? "-" : LEVEL_NAMES[ss.level] || "", c[0] + " no hint, " + c[1] + " code, " + c[2] + " rule, " + c[3] + " answer" + (ss.hunt ? "; found " + ss.hunt.found + "/" + ss.hunt.total : "")];
+          return [shortDate(ss.date), what, ss.kind === "warmup" ? "-" : LEVEL_NAMES[ss.level] || "", c[0] + " code only, " + c[1] + " 1 hint, " + c[2] + " 2 hints, " + c[3] + " answer" + (ss.hunt ? "; found " + ss.hunt.found + "/" + ss.hunt.total : "")];
         }));
 
       heading("Rules the student wrote");
@@ -916,7 +1101,7 @@
       var pages = doc.getNumberOfPages();
       for (var pg = 1; pg <= pages; pg++) {
         doc.setPage(pg); doc.setFont("helvetica", "normal"); doc.setFontSize(8); color(MUTED);
-        doc.text("Help scale: 0 = no hint, 1 = code shown, 2 = rule shown, 3 = answer shown. Made on the student's device; no data was sent anywhere.", M0, PH - 10);
+        doc.text("Help scale: 0 = code only, 1 = rule, 2 = example, 3 = answer shown (older sessions: 1 = code, 2 = rule). Made on the student's device; no data was sent anywhere.", M0, PH - 10);
         doc.text("davenab.com/grammar-self-correction · page " + pg + " of " + pages, PW - M0, PH - 6, { align: "right" });
       }
       var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
@@ -1020,13 +1205,10 @@
     level: function (b) { SETUP.level = b.dataset.level; rerender('[data-act="level"][data-level="' + b.dataset.level + '"]'); },
     text: function (b) { SETUP.textId = b.dataset.id; rerender('[data-act="text"][data-id="' + cssEsc(b.dataset.id) + '"]'); },
     start: function () {
-      var t = SETUP.textId ? D.textMap[SETUP.textId] : pickText(SETUP.focus);
+      var t = SETUP.focus.length ? buildSet(SETUP.focus) : SETUP.textId ? D.textMap[SETUP.textId] : pickText(SETUP.focus);
       if (!t) return;
       S = buildSession(t, SETUP.focus, SETUP.level, "practice");
       if (location.hash === "#/session") rerender(null, true); else location.hash = "#/session";
-    },
-    readDone: function () {
-      var X = cur(); X.stage = X.level === "guide" ? "fix" : "hunt"; rerender(null, true);
     },
     tap: function (b) {
       var X = cur(), k = b.dataset.k;
@@ -1044,9 +1226,10 @@
     },
     hint: function () {
       var X = cur(), e = X.errs[X.cur];
-      if (e.level >= 4) return;
+      var top = topLevel(X);
+      if (e.level >= top) return;
       e.level++;
-      if (e.level === 4) {
+      if (e.level === top) {
         e.status = "done"; e.outcome = "revealed"; e.final = e.acceptedAnswers[0] != null ? e.acceptedAnswers[0] : e.wrong;
         rerender("#panelTitle");
       } else rerender("#ans");
@@ -1055,7 +1238,12 @@
     selfNo: function () { var X = cur(), e = X.errs[X.cur]; e.awaitSelf = false; e.status = "done"; e.outcome = "revealed"; e.self = true; e.final = e.acceptedAnswers[0] != null ? e.acceptedAnswers[0] : e.wrong; rerender("#panelTitle"); },
     keep: function () { var X = cur(), e = X.errs[X.cur]; e.status = "done"; e.outcome = "kept"; e.final = e.wrong; rerender("#panelTitle"); },
     next: function () { var X = cur(), j = nextOpen(X, X.cur); if (j === -1) { ACT.toSummary(); return; } X.cur = j; rerender("#ans"); },
-    toSummary: function () { var X = cur(); X.stage = "summary"; if (X.mode === "warmup") stopTimer(); recordSession(X); rerender(null, true); },
+    toSummary: function () {
+      var X = cur();
+      if (X.mode === "again") { var P = X.parent; P.againErrs = X.errs; S = P; X = P; }
+      else if (X.mode === "practice" && !X.againErrs) { var Y = buildAgain(X); if (Y) { S = Y; rerender("#ans", true); return; } }
+      X.stage = "summary"; if (X.mode === "warmup") stopTimer(); recordSession(X); rerender(null, true);
+    },
     toReflect: function () { var X = cur(); X.stage = "reflect"; rerender("#rule", true); },
     skipRule: function () { var X = cur(); X.ruleSaved = true; rerender(null, true); },
     openKey: function (b) { openKey(b.dataset.code); },
@@ -1085,6 +1273,9 @@
     var f = ACT[b.dataset.act];
     if (f) { ev.preventDefault(); f(b, ev); }
   });
+
+  // "toggle" does not bubble, so listen in the capture phase
+  app.addEventListener("toggle", function (ev) { if (ev.target.id === "textPick") SETUP.showTexts = ev.target.open; }, true);
 
   app.addEventListener("submit", function (ev) {
     var form = ev.target, kind = form.dataset.form;
