@@ -304,7 +304,7 @@
     items = shuffle(items);
     var text = "", errors = [];
     items.forEach(function (it, i) {
-      if (i) text += "\n";
+      if (i) text += "\n\n";   // a blank line between sentences
       errors.push({ start: text.length + it.at, end: text.length + it.at + it.wrong.length, wrong: it.wrong, code: it.code,
         acceptedAnswers: it.acceptedAnswers, ruleReminder: it.ruleReminder, explanation: it.explanation });
       text += it.text;
