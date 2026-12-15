@@ -1,6 +1,6 @@
 # Dictogloss Trainer
 
-Listening-and-writing practice for EAP students (about CEFR B2). A student hears a short academic passage twice, notes key words, rebuilds the passage in full sentences, gets hints on meaning and grammar, revises once, compares with the original, and sets a goal.
+Listening-and-writing practice for EAP students (CEFR B1 to C1: 48 passages, 16 per level, including four C1 seminar discussions). A student hears a short academic passage twice, notes key words, rebuilds the passage in full sentences, gets hints on meaning and grammar, revises once, compares with the original, and sets a goal.
 
 Live address: https://davenab.com/dictogloss/
 
@@ -57,6 +57,17 @@ Rules: write passages yourself, and don't invent statistics, study names or cita
 3. Open the passage file (for example `data/passages/street-trees.json`), click Edit, and set `"audioFile": "street-trees.mp3"`. Commit.
 
 The app then plays your recording instead of the computer voice. The "easier" speed plays it at 0.85×.
+
+## Recordings made with ElevenLabs (Dec 2026)
+
+- Each recording is `audio/<id>.mp3`, with its word timings in `audio/<id>.words.json` (`{"words": [[word, start, end], ...]}`, seconds). ElevenLabs returns these timings with every generation.
+- The timings power **Hear this part** on the Compare step: the student taps a difference and hears just that bit of the recording (one word either side), at normal speed or slower. Without a timings file, or if the words don't line up with the passage text, the device voice reads those words instead.
+- Set `"voice"` in the passage file (for example `"Kareem (Australian)"`) and `"audio": true` in its `data/index.json` entry so the start screen shows "Recorded voice".
+- If you edit a passage's text after it is recorded, record it again: the old timings no longer match.
+
+## Seminar passages (two speakers)
+
+A passage can be a short seminar discussion. Add `"format": "seminar"`, `"speakers": {"A": "Lecturer", "B": "Student"}` and `"turns": [{"s": "A", "t": "..."}, ...]`. Keep `"text"` as all the turns joined, without names (the AI feedback and the Compare step use it). Without a recording, the device reads the two speakers with two different voices (or a lower pitch if it has only one). Add `"format": "seminar"` to the `data/index.json` entry too.
 
 ## How live feedback is connected
 

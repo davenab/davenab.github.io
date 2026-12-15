@@ -1,0 +1,71 @@
+{
+  "id": "gig-economy",
+  "title": "Work in the gig economy",
+  "topic": "Business and society",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "gig economy",
+      "definition": "work made up of short jobs, often found through an app"
+    },
+    {
+      "term": "contractor",
+      "definition": "a worker who is not an employee and works job by job"
+    },
+    {
+      "term": "entitlement",
+      "definition": "a right, such as paid leave"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: contrast",
+      "Relative clauses"
+    ],
+    "codes": [
+      "contrast",
+      "relative"
+    ],
+    "listenFor": "Listen for however, although, while and on the other hand. Listen for who, which and that adding information about a noun."
+  },
+  "text": "Food delivery riders, rideshare drivers and freelance designers are all part of what is known as the gig economy, in which work is organised as a series of short tasks rather than ongoing jobs. For workers, the main attraction is flexibility: they can choose when and how much to work. However, most gig workers are classed as independent contractors, which means they usually miss out on entitlements such as sick leave and a minimum wage. Platform companies argue that this model keeps services cheap and gives people extra income. Critics, on the other hand, believe that it shifts risk from businesses onto individuals. Several countries are now reviewing their laws, although it remains unclear how flexibility and protection can best be balanced.",
+  "keyIdeas": [
+    {
+      "text": "In the gig economy, work is a series of short tasks.",
+      "type": "main",
+      "label": "definition"
+    },
+    {
+      "text": "Riders, drivers and freelancers are examples.",
+      "type": "detail",
+      "label": "examples"
+    },
+    {
+      "text": "The main attraction for workers is flexibility.",
+      "type": "main",
+      "label": "flexibility"
+    },
+    {
+      "text": "Most are contractors, so they miss sick leave and a minimum wage.",
+      "type": "main",
+      "label": "lost entitlements"
+    },
+    {
+      "text": "Companies say it keeps services cheap and adds income.",
+      "type": "detail",
+      "label": "companies' view"
+    },
+    {
+      "text": "Critics say it shifts risk onto individuals.",
+      "type": "detail",
+      "label": "critics' view"
+    },
+    {
+      "text": "Countries are reviewing laws to balance flexibility and protection.",
+      "type": "detail",
+      "label": "law reform"
+    }
+  ],
+  "audioFile": ""
+}

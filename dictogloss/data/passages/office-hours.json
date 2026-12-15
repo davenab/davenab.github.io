@@ -1,0 +1,59 @@
+{
+  "id": "office-hours",
+  "title": "Asking your teachers for help",
+  "topic": "Study skills",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "office hours",
+      "definition": "times when a teacher is free to see students"
+    },
+    {
+      "term": "lecturer",
+      "definition": "a teacher at a university"
+    },
+    {
+      "term": "feedback",
+      "definition": "comments that help you improve your work"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Relative clauses"
+    ],
+    "codes": [
+      "relative"
+    ],
+    "listenFor": "Listen for who, which and that adding information about a noun."
+  },
+  "text": "Many lecturers have office hours, which are times when students can visit them with questions. Some students feel shy about going. However, lecturers want to help, and students who ask questions often do better. Bring a short list of questions. You can ask about an assignment, a difficult idea or the feedback that you got on your work.",
+  "keyIdeas": [
+    {
+      "text": "Lecturers have office hours when students can visit.",
+      "type": "main",
+      "label": "office hours"
+    },
+    {
+      "text": "Some students feel shy about going.",
+      "type": "detail",
+      "label": "feeling shy"
+    },
+    {
+      "text": "Lecturers want to help, and students who ask often do better.",
+      "type": "main",
+      "label": "why go"
+    },
+    {
+      "text": "Bring a short list of questions.",
+      "type": "detail",
+      "label": "preparing"
+    },
+    {
+      "text": "You can ask about assignments, ideas or feedback.",
+      "type": "main",
+      "label": "what to ask"
+    }
+  ],
+  "audioFile": ""
+}

@@ -1,0 +1,71 @@
+{
+  "id": "nudge-theory",
+  "title": "Nudging people to choose well",
+  "topic": "Behavioural economics",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "nudge",
+      "definition": "a small change that makes one choice easier without forcing it"
+    },
+    {
+      "term": "default",
+      "definition": "the option you get if you do nothing"
+    },
+    {
+      "term": "policymaker",
+      "definition": "a person who makes government rules"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Relative clauses",
+      "Linking words: cause and result"
+    ],
+    "codes": [
+      "relative",
+      "cause"
+    ],
+    "listenFor": "Listen for who, which and that adding information about a noun. Listen for because, so, as a result and therefore."
+  },
+  "text": "Nudge theory suggests that small changes in how choices are presented can influence behaviour without restricting freedom. A well-known example involves defaults, which are the options people receive if they take no action. Because many people simply accept whatever is already selected, making a healthy or sensible option the default can have a large effect. A canteen that places fruit at eye level, for instance, may sell more fruit without banning anything. Governments have used similar ideas to encourage saving for retirement and organ donation. Critics, however, argue that nudging can be manipulative, particularly when the people who design the choices do not explain what they are doing. The debate, therefore, is less about whether nudges work than about when they are fair.",
+  "keyIdeas": [
+    {
+      "text": "Small changes in how choices are shown can influence behaviour without force.",
+      "type": "main",
+      "label": "the idea"
+    },
+    {
+      "text": "Defaults are what people get if they do nothing.",
+      "type": "detail",
+      "label": "defaults"
+    },
+    {
+      "text": "People often accept the default, so a sensible default has a big effect.",
+      "type": "main",
+      "label": "why defaults matter"
+    },
+    {
+      "text": "A canteen with fruit at eye level may sell more fruit.",
+      "type": "detail",
+      "label": "canteen example"
+    },
+    {
+      "text": "Governments use nudges for retirement saving and organ donation.",
+      "type": "detail",
+      "label": "government use"
+    },
+    {
+      "text": "Critics say nudges can be manipulative if not explained.",
+      "type": "main",
+      "label": "criticism"
+    },
+    {
+      "text": "The question is when nudges are fair, not whether they work.",
+      "type": "detail",
+      "label": "the real debate"
+    }
+  ],
+  "audioFile": ""
+}

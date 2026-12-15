@@ -1,0 +1,59 @@
+{
+  "id": "eating-on-a-budget",
+  "title": "Eating well on a budget",
+  "topic": "Health and wellbeing",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "budget",
+      "definition": "the amount of money you plan to spend"
+    },
+    {
+      "term": "ingredients",
+      "definition": "the foods you use to make a meal"
+    },
+    {
+      "term": "takeaway",
+      "definition": "food you buy cooked and eat somewhere else"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Comparatives"
+    ],
+    "codes": [
+      "comparatives"
+    ],
+    "listenFor": "Listen for -er than, more … than and less … than."
+  },
+  "text": "Students often eat takeaway food because it is quick. However, cooking at home is usually cheaper and healthier. Simple meals with rice, beans and vegetables cost less than most takeaway meals. Cooking a large meal and keeping some for the next day saves even more time. Markets are often cheaper than supermarkets late in the day.",
+  "keyIdeas": [
+    {
+      "text": "Students often eat takeaway because it is quick.",
+      "type": "main",
+      "label": "the habit"
+    },
+    {
+      "text": "Cooking at home is cheaper and healthier.",
+      "type": "main",
+      "label": "cooking at home"
+    },
+    {
+      "text": "Rice, beans and vegetables cost less than takeaway.",
+      "type": "detail",
+      "label": "cheap meals"
+    },
+    {
+      "text": "Cooking a large meal for the next day saves time.",
+      "type": "detail",
+      "label": "saving time"
+    },
+    {
+      "text": "Markets can be cheaper than supermarkets late in the day.",
+      "type": "detail",
+      "label": "where to shop"
+    }
+  ],
+  "audioFile": ""
+}

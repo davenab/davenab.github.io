@@ -1,0 +1,71 @@
+{
+  "id": "ageing-populations",
+  "title": "Living with an ageing population",
+  "topic": "Demography",
+  "level": "C1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "demographic",
+      "definition": "to do with the size and make-up of a population"
+    },
+    {
+      "term": "life expectancy",
+      "definition": "how long people are expected to live"
+    },
+    {
+      "term": "workforce",
+      "definition": "all the people who work in a country"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Linking words: cause and result",
+      "Relative clauses"
+    ],
+    "codes": [
+      "cause",
+      "relative"
+    ],
+    "listenFor": "Listen for because, so, as a result and therefore. Listen for who, which and that adding information about a noun."
+  },
+  "text": "In many countries, the average age of the population is rising, a change that will shape economic policy for decades. Two trends lie behind this shift. People are living longer because of better healthcare and nutrition, and families are having fewer children. As a result, there are fewer working-age people to support a growing number of retirees, which puts pressure on pension systems and health budgets. Governments have responded in different ways. Some have raised the retirement age, while others have encouraged migration to strengthen the workforce. There is also growing interest in older workers, who often bring experience that employers value. An ageing society, in other words, is not only a cost but also an opportunity.",
+  "keyIdeas": [
+    {
+      "text": "The average age of the population is rising in many countries.",
+      "type": "main",
+      "label": "the trend"
+    },
+    {
+      "text": "People live longer because of better healthcare and nutrition.",
+      "type": "detail",
+      "label": "longer lives"
+    },
+    {
+      "text": "Families are having fewer children.",
+      "type": "detail",
+      "label": "fewer children"
+    },
+    {
+      "text": "Fewer workers support more retirees, pressuring pensions and health budgets.",
+      "type": "main",
+      "label": "the pressure"
+    },
+    {
+      "text": "Some countries raise the retirement age; others encourage migration.",
+      "type": "detail",
+      "label": "policy responses"
+    },
+    {
+      "text": "Older workers bring valued experience.",
+      "type": "detail",
+      "label": "older workers"
+    },
+    {
+      "text": "An ageing society is a cost and an opportunity.",
+      "type": "main",
+      "label": "the conclusion"
+    }
+  ],
+  "audioFile": ""
+}

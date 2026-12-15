@@ -1,0 +1,59 @@
+{
+  "id": "sharing-a-flat",
+  "title": "Sharing a flat",
+  "topic": "Student life",
+  "level": "B1",
+  "verified": false,
+  "keyTerms": [
+    {
+      "term": "flatmate",
+      "definition": "a person who lives in the same flat as you"
+    },
+    {
+      "term": "rent",
+      "definition": "money you pay to live in a place"
+    },
+    {
+      "term": "bills",
+      "definition": "money you pay for electricity, water and internet"
+    }
+  ],
+  "targetGrammar": {
+    "points": [
+      "Comparatives"
+    ],
+    "codes": [
+      "comparatives"
+    ],
+    "listenFor": "Listen for -er than, more … than and less … than."
+  },
+  "text": "Many students share a flat with other people. Sharing is usually cheaper than living alone, because you split the rent and the bills. It can also be more fun, and you are less lonely. However, sharing can be harder when flatmates have different habits. It is a good idea to agree on simple rules for cleaning and noise early.",
+  "keyIdeas": [
+    {
+      "text": "Many students share a flat.",
+      "type": "main",
+      "label": "the situation"
+    },
+    {
+      "text": "Sharing is cheaper because you split rent and bills.",
+      "type": "main",
+      "label": "cost"
+    },
+    {
+      "text": "It can be more fun and less lonely.",
+      "type": "detail",
+      "label": "social benefits"
+    },
+    {
+      "text": "It can be harder when flatmates have different habits.",
+      "type": "main",
+      "label": "problems"
+    },
+    {
+      "text": "Agree on rules for cleaning and noise early.",
+      "type": "detail",
+      "label": "advice"
+    }
+  ],
+  "audioFile": ""
+}
