@@ -62,5 +62,6 @@
       "label": "what to do with inedible food"
     }
   ],
-  "audioFile": ""
+  "audioFile": "food-waste.mp3",
+  "voice": "Alice (British)"
 }

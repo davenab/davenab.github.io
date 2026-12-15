@@ -60,5 +60,6 @@
       "label": "plastic that can't be recycled"
     }
   ],
-  "audioFile": ""
+  "audioFile": "plastic-recycling.mp3",
+  "voice": "Bella (Australian)"
 }
