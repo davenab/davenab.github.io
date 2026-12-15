@@ -407,7 +407,8 @@
         "Passive voice",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "misinformation",
@@ -419,7 +420,8 @@
         "Relative clauses",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "four-day-week",
@@ -431,7 +433,8 @@
         "Linking words: contrast",
         "Comparatives"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "bilingual-children",
@@ -443,7 +446,8 @@
         "Relative clauses",
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "ai-academic-integrity",
@@ -455,7 +459,8 @@
         "Linking words: contrast",
         "Passive voice"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "ageing-populations",
@@ -467,7 +472,8 @@
         "Linking words: cause and result",
         "Relative clauses"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "antibiotic-resistance",
@@ -479,7 +485,8 @@
         "Passive voice",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "gig-economy",
@@ -491,7 +498,8 @@
         "Linking words: contrast",
         "Relative clauses"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "rewilding",
@@ -503,7 +511,8 @@
         "Passive voice",
         "Relative clauses"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "nudge-theory",
@@ -515,7 +524,8 @@
         "Relative clauses",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "citizen-science",
@@ -527,7 +537,8 @@
         "Present perfect and past simple",
         "Passive voice"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "open-access",
@@ -539,7 +550,8 @@
         "Linking words: contrast",
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "seminar-urban-density",

@@ -62,5 +62,6 @@
       "label": "the home language"
     }
   ],
-  "audioFile": ""
+  "audioFile": "bilingual-children.mp3",
+  "voice": "Alice (British)"
 }
