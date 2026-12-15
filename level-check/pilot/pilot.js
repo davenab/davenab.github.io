@@ -194,7 +194,7 @@
   }
   function bitsToHex(bits) { var h = ""; for (var i = 0; i < bits.length; i += 4) { h += parseInt((bits.slice(i, i + 4).join("") + "000").slice(0, 4), 2).toString(16); } return h.toUpperCase(); }
   function hexToBits(hex, n) { var b = []; hex.split("").forEach(function (c) { var v = parseInt(c, 16).toString(2); b = b.concat(("0000" + v).slice(-4).split("").map(Number)); }); return b.slice(0, n); }
-  function codeOf(s) { // e.g. LP1.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17
+  function codeOf(s) { // e.g. LP2.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17
     var r = s.result;
     return P.version + "." + (r.level === "Below B1" ? "A2" : r.level) + "." + r.perText.join("-") + ".D" + bitsToHex(r.dbits) + ".G" + bitsToHex(r.gbits) + "." + s.minutes;
   }
@@ -219,14 +219,15 @@
   function viewResult() {
     var r = S.result, code = codeOf(S);
     var h = '<div class="wrap narrow player"><p class="eyebrow">Your result' + (S.name ? " · " + esc(S.name) : "") + " · " + esc(S.date) + '</p><div class="stage">' +
-      '<p class="small muted" style="margin:0">Your level <span class="prov">first estimate</span></p><p class="result-level">' + esc(r.level) + "</p>" +
+      '<p class="small muted" style="margin:0">Your estimated level <span class="prov">first estimate</span></p><p class="result-level">' + esc(r.level) + "</p>" +
+      (r.level === "Below B1" ? '<p class="small muted" style="margin-top:0">This means A2 or lower.</p>' : "") +
       "<p>" + esc(BANDS[r.level]) + "</p>" +
       '<p class="small muted">This is a pilot version, so treat your level as a first estimate. It is based on Part 1 only (' + r.total + " of " + r.max + " gaps right). The test checks reading, grammar and vocabulary in short academic texts. It does not test listening, speaking or writing, and it can’t predict an IELTS score.</p>" +
       "<h2>Your Part 1 scores</h2><div class=\"levelbars\">" + P.texts.map(function (t, i) {
         var v = r.perText[i], n = gaps(t).length;
         return '<div class="lb t3"><span>Text ' + (i + 1) + '</span><span class="track nomark"><i style="width:' + Math.round(100 * v / n) + '%"></i></span><span class="pass">' + v + "/" + n + "</span></div>";
       }).join("") + '</div><p class="small muted">The texts get harder from Text 1 to Text 3. Empty gaps: ' + r.empty + " · Time: " + S.minutes + " minutes</p></div>" +
-      '<div class="panel" style="margin-top:14px"><h2>Your result code</h2><p class="small">If your teacher asks for it, send this code. It contains only your scores, not your name.</p><p class="code" id="code">' + esc(code) + '</p><div class="actions lc-print-hide"><button class="btn primary" type="button" id="copy">Copy my result code</button><button class="btn" type="button" id="print">Print or save as PDF</button><a class="btn ghost" href="#/">Back to start</a></div><p class="small" id="msg" role="status"></p></div>' +
+      '<div class="panel" style="margin-top:14px"><h2>Your result code</h2><p class="small">Your estimated level: <b>' + esc(r.level) + '</b>. If your teacher asks for it, send this code. It contains only your level and scores, not your name.</p><p class="code" id="code">' + esc(code) + '</p><div class="actions lc-print-hide"><button class="btn primary" type="button" id="copy">Copy my result code</button><button class="btn" type="button" id="print">Print or save as PDF</button><a class="btn ghost" href="#/">Back to start</a></div><p class="small" id="msg" role="status"></p></div>' +
       recs(r.level) + (window.DNNext ? DNNext.html("levelcheck") : "") + "</div>";
     app.innerHTML = h;
     on("#copy", "click", function () {
@@ -246,7 +247,7 @@
       "<li>Choose students whose level you already know well, for example from a recent placement test or IELTS result. Aim for about 30 students at each level (B1, B2, C1) across all classes.</li>" +
       "<li>Share the link <b>davenab.com/level-check/pilot/</b>. Rules: no dictionaries, translators or AI; about 18 minutes; leave a gap empty if you don’t know.</li>" +
       "<li>Students press <b>Copy my result code</b> and send it to you.</li>" +
-      "<li>For each student, write one line: name, the level you already know, and the code. For example: <code>Mina, B2, LP1.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17</code></li>" +
+      "<li>For each student, write one line: name, the level you already know, and the code. For example: <code>Mina, B2, LP2.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17</code></li>" +
       '<li>Paste all the lines into the <a href="#/pilot">pilot sheet</a>. It shows how well the test agrees with the levels you know, suggests better cut-off scores and lists gaps that don’t work. Download the CSV and send it to Dave.</li></ol>' +
       "<h2>How the level is worked out</h2><ul>" +
       "<li>Part 1 has three texts with 20 gaps each (60 in total). Each correctly completed word scores 1. Spelling counts; a few other correct words are accepted.</li>" +
@@ -282,14 +283,14 @@
     return sx && sy ? sxy / Math.sqrt(sx * sy) : null;
   }
   function viewPilot() {
-    app.innerHTML = '<div class="wrap player"><p class="eyebrow">For teachers</p><h1>Pilot sheet</h1><p class="muted">Paste one student per line: name, the level you already know, and their result code. For example <code>Mina, B2, LP1.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17</code>. Nothing is sent anywhere: this works only in your browser.</p>' +
+    app.innerHTML = '<div class="wrap player"><p class="eyebrow">For teachers</p><h1>Pilot sheet</h1><p class="muted">Paste one student per line: name, the level you already know, and their result code. For example <code>Mina, B2, LP2.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17</code>. Nothing is sent anywhere: this works only in your browser.</p>' +
       '<label for="codes" class="small muted">Result lines</label><textarea class="input" id="codes" rows="8" spellcheck="false"></textarea>' +
       '<div class="actions"><button class="btn primary" type="button" id="run">Analyse</button><button class="btn" type="button" id="csv" disabled>Download CSV</button></div><div id="out" aria-live="polite"></div></div>';
     var rows = [];
     on("#run", "click", function () {
       rows = $("#codes").value.split(/\n/).map(parseLine).filter(Boolean);
       var out = $("#out");
-      if (!rows.length) { out.innerHTML = '<p class="notice">No result codes found. Check that each line has a code that starts with LP1.</p>'; $("#csv").disabled = true; return; }
+      if (!rows.length) { out.innerHTML = '<p class="notice">No result codes found. Check that each line has a code that starts with LP</p>'; $("#csv").disabled = true; return; }
       $("#csv").disabled = false;
       var known = rows.filter(function (x) { return knownRank(x.known) > -1; });
       var by = { 0: [], 1: [], 2: [], 3: [] }; known.forEach(function (x) { by[knownRank(x.known)].push(x.total); });
