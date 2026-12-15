@@ -125,7 +125,7 @@
   var lb = document.getElementById("lightbox");
   if (lb && lb.showModal) {
     var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
-    document.querySelectorAll(".gallery figure").forEach(function (f) {
+    document.querySelectorAll(".gallery figure, .quals figure").forEach(function (f) {
       f.tabIndex = 0;
       function open() { var i = f.querySelector("img"); lbImg.src = i.currentSrc || i.src; lbImg.alt = i.alt; lbCap.textContent = f.querySelector("figcaption").textContent; lb.showModal(); }
       f.addEventListener("click", open);

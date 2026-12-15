@@ -821,6 +821,30 @@ def gallery(L):
 '''
 page("gallery/index.html", "Gallery · Dave Nab", "Photos of Dave Nab with students and colleagues at IH Sydney, Macquarie University College and UTS College.", gallery, cur="gallery/")
 
+# ------------------------------------------------------------------ ABOUT: qualifications
+# Certificate images in assets/img/quals/ (private details blurred, legal first name covered).
+# (file, title, issuer and year, width, height)
+QUALS = [
+    ("celta.webp", "CELTA, Pass A", "Cambridge English · 2023", 1011, 1400),
+    ("fhea.webp", "Fellow of the Higher Education Academy (FHEA)", "Advance HE · 2026", 991, 1400),
+    ("ih-dos.webp", "IH Director of Studies Certificate", "International House · 2024", 1400, 990),
+]
+PD_AWARDS = [
+    ("action-research.webp", "Action Research Project award", "Macquarie University College", 988, 1400),
+    ("emi.webp", "Teaching English as a Medium of Instruction (EMI)", "Macquarie University microcredential · 2025", 1400, 1039),
+    ("open-mooc.webp", "OPEN Professional Development for Teacher Trainers", "OPEN, U.S. Department of State · 2025", 1400, 1076),
+    ("practicum.webp", "Practicum in TESOL mentoring and supervision", "Macquarie University · 2024", 1400, 990),
+]
+
+def qual_cards(L, items, alt_prefix):
+    # One row per certificate, like a CV entry: small image left, name and issuer beside it.
+    return "".join(
+        f'<figure class="q-row reveal" style="--d:{(i%4)*.05:.2f}s" aria-label="{html.escape(t)}. View certificate">'
+        f'<div class="q-img">{img(L, "quals/"+f, alt_prefix+": "+t, w, h)}</div>'
+        f'<figcaption><b>{html.escape(t)}</b><span>{html.escape(m)}</span></figcaption>'
+        f'<span class="q-view" aria-hidden="true">View</span></figure>'
+        for i, (f, t, m, w, h) in enumerate(items))
+
 # ------------------------------------------------------------------ ABOUT
 def about(L):
     marq = "".join(img(L, f, "Dave Nab with students and colleagues", w, h, lazy=False) for f, w, h in MOMENTS)
@@ -837,6 +861,13 @@ def about(L):
   <div><div class="n">Band 7</div><div class="l">Results students report</div></div>
   <div><div class="n">CEFR</div><div class="l">Calibrated speaking examiner</div></div>
 </div></div>
+<section id="qualifications" style="padding-top:clamp(32px,5vw,64px);padding-bottom:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow reveal">Qualifications</span><h2 class="reveal">Teaching qualifications and recognition.</h2></div></div>
+  <div class="quals">{qual_cards(L, QUALS, "Certificate")}</div>
+  <h3 class="reveal quals-sub">Professional development and awards</h3>
+  <div class="quals quals-sm">{qual_cards(L, PD_AWARDS, "Certificate")}</div>
+  <p class="quals-note reveal">Tap a certificate to see it larger. ID numbers, signatures and other private details are blurred.</p>
+</div></section>
 <section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap split" style="align-items:start">
   <div style="position:sticky;top:96px;display:grid;gap:18px">
     <div class="photo reveal-scale">{img(L,"dave-ih-sydney.webp","Dave Nab at International House Sydney City",734,1070,lazy=False)}</div>
@@ -863,6 +894,7 @@ def about(L):
 </section>
 <div id="contact"></div>
 {contact_band(L)}
+<dialog class="lightbox" id="lightbox" aria-label="Certificate"><button class="x" aria-label="Close">×</button><img src="" alt=""><p></p></dialog>
 '''
 page("about/index.html", "About Dave Nab · CELTA & DELTA English Teacher", "Dave Nab is a CELTA and DELTA qualified English educator with 15+ years in higher education, ELICOS and international assessment, teaching at Macquarie University College and UTS College.", about, cur="about/")
 
