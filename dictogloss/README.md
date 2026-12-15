@@ -62,7 +62,7 @@ The app then plays your recording instead of the computer voice. The "easier" sp
 
 - Each recording is `audio/<id>.mp3`, with its word timings in `audio/<id>.words.json` (`{"words": [[word, start, end], ...]}`, seconds). ElevenLabs returns these timings with every generation.
 - The timings power **Hear this part** on the Compare step: the student taps a difference and hears just that bit of the recording (one word either side), at normal speed or slower. Without a timings file, or if the words don't line up with the passage text, the device voice reads those words instead.
-- Set `"voice"` in the passage file (for example `"Kareem (Australian)"`) and `"audio": true` in its `data/index.json` entry so the start screen shows "Recorded voice".
+- Set `"voice"` in the passage file (for example `"Kareem (Australian)"`) and `"audio": true` in its `data/index.json` entry (the start screen no longer shows a label for recordings).
 - If you edit a passage's text after it is recorded, record it again: the old timings no longer match.
 
 ## Seminar passages (two speakers)
