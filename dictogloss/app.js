@@ -256,7 +256,7 @@
     h += '<h2>Choose a passage</h2>' + levels.map(function (lv) { return '<h3 class="lvhead">' + esc(LV[lv] || lv) + '</h3><div class="plist">' + INDEX.filter(function (p) { return p.level === lv; }).map(function (p) {
       return '<article class="card pcard"><h3>' + esc(p.title) + "</h3>" +
         '<p class="meta">' + esc(p.topic) + " · about " + p.words + " words · " + esc(p.level) + "</p>" +
-        ((p.format === "seminar" || p.audio) ? '<p class="tags">' + (p.format === "seminar" ? '<span class="chip">Seminar · two speakers</span>' : "") + (p.audio ? '<span class="chip">Recorded voice</span>' : "") + "</p>" : "") +
+        (p.format === "seminar" ? '<p class="tags"><span class="chip">Seminar · two speakers</span></p>' : "") +
         "<p class=\"small\" style=\"margin:0\"><b>Listen for:</b> " + p.targetGrammar.map(esc).join(", ") + "</p>" +
         '<button class="btn primary" type="button" data-start="' + esc(p.id) + '">Start<span class="sr">: ' + esc(p.title) + "</span></button></article>";
     }).join("") + "</div>"; }).join("") + "</div>";
