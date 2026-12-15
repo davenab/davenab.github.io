@@ -296,3 +296,14 @@ th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid
 .wr .r{background:var(--ok-bg);border-left:4px solid var(--ok)}
 .wr .w,.wr .r{font-size:.98rem}
 @media (min-width:640px){.wr{grid-template-columns:1fr 1fr}}
+
+/* practice session rework (Dec 2026) */
+h2.step{font-size:1.1rem;margin:18px 0 6px}
+.codeline{margin:0 0 10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2)}
+.codeline .codepill{margin-right:4px}
+details.rulebox>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--tap)}
+details.rulebox>summary::-webkit-details-marker{display:none}
+details.rulebox>summary h2{margin:0;font-size:1.1rem}
+details.rulebox>summary::after{content:"Show";font-size:.88rem;font-weight:600;color:var(--ink)}
+details.rulebox[open]>summary::after{content:"Hide"}
+details.rulebox[open]>summary{margin-bottom:8px}
