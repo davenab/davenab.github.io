@@ -184,7 +184,7 @@
     return '<section class="code" id="' + esc(codeId(c.code)) + '">' +
       '<h3><span class="codepill">' + esc(c.code) + "</span> " + esc(c.name) + "</h3>" +
       "<p>" + esc(c.meaning) + "</p>" +
-      (c.wrong ? '<div class="ex"><span class="w">' + esc(c.wrong) + '</span><span class="r">' + esc(c.right) + "</span></div>" : "") +
+      (c.wrong ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") +
       (c.rule ? '<p class="rule"><b>Remember:</b> ' + esc(c.rule) + "</p>" : "") +
       (withLinks && links.length ? '<p class="small"><b>Study more:</b> ' + links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.title) + "</a>"; }).join(" · ") + "</p>" : "") +
       "</section>";
@@ -198,7 +198,7 @@
   }
 
   /* ================= setup ================= */
-  var SETUP = { focus: [], level: "guide", textId: "", cefr: "B2" };
+  var SETUP = { focus: [], level: "guide", textId: "", cefr: "B2", showTexts: false };
   var LEVEL_NAMES = { guide: "Guide me", sentence: "Show me the sentence", hunt: "Let me hunt" };
   function cefrOK(t) { return SETUP.cefr === "any" || t.level === SETUP.cefr; }
 
@@ -218,6 +218,10 @@
         var n = activeErrors(t, f).length, d = timesDone(t.id);
         return '<li><button type="button" class="tile" data-act="text" data-id="' + esc(t.id) + '" aria-pressed="' + (SETUP.textId === t.id) + '"><b>' + esc(t.title) + "</b><span>" + esc(t.level) + " · " + esc(t.topic) + " · " + plural(n, "error") + " to fix" + (d ? " · done " + plural(d, "time") : "") + "</span></button></li>";
       }).join("") + "</ul>";
+    var pickOpen = SETUP.showTexts || !!SETUP.textId;
+    var chosen = SETUP.textId && D.textMap[SETUP.textId];
+    texts = '<p class="hint-text">' + (chosen ? "Your text: <b>" + esc(chosen.title) + "</b>" : "The app chooses a text you have practised least.") + "</p>" +
+      '<details class="pick" id="textPick"' + (pickOpen ? " open" : "") + '><summary>Choose a text yourself (' + list.length + ")</summary>" + texts + "</details>";
     return '<h1>Set up your practice</h1>' +
       '<p class="muted">One session takes about 8 to 12 minutes.</p>' +
       '<fieldset><legend>1. What do you want to practise?</legend>' +
@@ -226,7 +230,7 @@
       '<div class="chips" aria-describedby="focusHelp">' + chips + "</div>" +
       (f.length === 2 ? '<p class="hint-text">You have chosen two codes. Tap one again to remove it.</p>' : "") +
       "</fieldset>" +
-      '<fieldset><legend>2. How much help do you want?</legend><div class="tiles">' +
+      '<fieldset><legend>2. How much help do you want?</legend><div class="tiles three">' +
       '<button type="button" class="tile" data-act="level" data-level="guide" aria-pressed="' + (SETUP.level === "guide") + '"><b>Guide me</b><span>The errors are marked from the start.</span></button>' +
       '<button type="button" class="tile" data-act="level" data-level="sentence" aria-pressed="' + (SETUP.level === "sentence") + '"><b>Show me the sentence</b><span>The sentences with errors are marked. You find the wrong words.</span></button>' +
       '<button type="button" class="tile" data-act="level" data-level="hunt" aria-pressed="' + (SETUP.level === "hunt") + '"><b>Let me hunt</b><span>First, you find the errors. Then you see what you found and missed.</span></button>' +
@@ -292,6 +296,20 @@
     return out;
   }
 
+  // Join plain parts and marks. Punctuation right after a mark stays on the same line as the mark,
+  // so a line never starts with "." or ",".
+  function glue(parts, markFn) {
+    var html = "";
+    parts.forEach(function (c, k) {
+      if (c.i != null) {
+        var next = parts[k + 1], m = next && next.i == null && /^[.,;:!?)\]]+/.exec(next.t);
+        if (m) { html += '<span class="mkwrap">' + markFn(c) + esc(m[0]) + "</span>"; next.t = next.t.slice(m[0].length); next.s += m[0].length; }
+        else html += markFn(c);
+      } else html += esc(c.t);
+    });
+    return html;
+  }
+
   function hintLabel(X, e) {
     var full = code(e.code).fullHintEarly;
     if (e.level === 1) return full ? "Show me the code and the rule" : "Show me the code";
@@ -303,7 +321,7 @@
   function viewSession(X) {
     var t = X.text, head = "";
     if (X.mode === "practice") {
-      head = '<div class="progressline"><span>' + esc(t.topic) + "</span><span>" + (X.focus.length ? "Focus: " + X.focus.map(esc).join(" + ") : "Mixed practice") + "</span><span>" + esc(LEVEL_NAMES[X.level] || "") + "</span><span>" + esc(t.level) + "</span></div>";
+      head = '<div class="sessmeta"><span>' + esc(t.topic) + "</span><span>" + (X.focus.length ? "Focus: " + X.focus.map(function (k) { return esc(codeName(k)); }).join(" + ") : "Mixed practice") + "</span><span>" + esc(LEVEL_NAMES[X.level] || "") + "</span><span>" + esc(t.level) + "</span></div>";
     }
     switch (X.stage) {
       case "read": return head + viewRead(X);
@@ -321,7 +339,7 @@
     if (!X.focus.length) return '<p class="small muted">Not sure what a code means? <a href="#/codes">Open the code key</a>.</p>';
     return '<section class="card rulebox"><h2>Before you start</h2>' + X.focus.map(function (k) {
       var c = code(k); if (!c || !c.name) return "";
-      return '<div class="rb"><h3><span class="codetag">' + esc(c.code) + "</span> " + esc(c.name) + "</h3><p>" + esc(c.meaning) + "</p>" +
+      return '<div class="rb"><h3><span class="codepill">' + esc(c.code) + "</span> " + esc(c.name) + "</h3><p>" + esc(c.meaning) + "</p>" +
         (c.rule ? '<p><b>Rule:</b> ' + esc(c.rule) + "</p>" : "") +
         (c.wrong && c.right ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") + "</div>";
     }).join("") + "</section>";
@@ -422,7 +440,7 @@
   }
 
   function paraWithMarks(X) {
-    return '<p class="para">' + chunks(X, false).map(function (c) { return c.i == null ? esc(c.t) : markHTML(X, X.errs[c.i], c.i); }).join("") + "</p>";
+    return '<p class="para">' + glue(chunks(X, false), function (c) { return markHTML(X, X.errs[c.i], c.i); }) + "</p>";
   }
 
   function viewFix(X) {
@@ -454,7 +472,7 @@
     if (e.level >= 3) {
       out += '<div class="hintbox"><span class="lbl">Hint: ' + (full ? "another example" : "the rule") + "</span>" +
         (full ? "" : "<p>" + esc(e.ruleReminder || c.rule) + "</p>") +
-        (c.wrong ? '<div class="ex"><span class="w">' + esc(c.wrong) + '</span><span class="r">' + esc(c.right) + "</span></div>" : "") + "</div>";
+        (c.wrong ? '<div class="wr"><p class="w"><span>✗ Wrong</span>' + esc(c.wrong) + '</p><p class="r"><span>✓ Right</span>' + esc(c.right) + "</p></div>" : "") + "</div>";
     }
     return out;
   }
@@ -1085,6 +1103,9 @@
     var f = ACT[b.dataset.act];
     if (f) { ev.preventDefault(); f(b, ev); }
   });
+
+  // "toggle" does not bubble, so listen in the capture phase
+  app.addEventListener("toggle", function (ev) { if (ev.target.id === "textPick") SETUP.showTexts = ev.target.open; }, true);
 
   app.addEventListener("submit", function (ev) {
     var form = ev.target, kind = form.dataset.form;
