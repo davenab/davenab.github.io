@@ -837,10 +837,12 @@ PD_AWARDS = [
 ]
 
 def qual_cards(L, items, alt_prefix):
+    # One row per certificate, like a CV entry: small image left, name and issuer beside it.
     return "".join(
-        f'<figure class="reveal" style="--d:{(i%4)*.06:.2f}s" aria-label="{html.escape(t)}. View certificate">'
+        f'<figure class="q-row reveal" style="--d:{(i%4)*.05:.2f}s" aria-label="{html.escape(t)}. View certificate">'
         f'<div class="q-img">{img(L, "quals/"+f, alt_prefix+": "+t, w, h)}</div>'
-        f'<figcaption><b>{html.escape(t)}</b><span>{html.escape(m)}</span></figcaption></figure>'
+        f'<figcaption><b>{html.escape(t)}</b><span>{html.escape(m)}</span></figcaption>'
+        f'<span class="q-view" aria-hidden="true">View</span></figure>'
         for i, (f, t, m, w, h) in enumerate(items))
 
 # ------------------------------------------------------------------ ABOUT
