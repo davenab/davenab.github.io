@@ -239,10 +239,77 @@
       [["B1", "B1 intermediate"], ["B2", "B2 upper-intermediate"], ["C1", "C1 advanced"], ["any", "Any level"]].map(function (l) {
         return '<button type="button" class="chip" data-act="cefr" data-cefr="' + l[0] + '" aria-pressed="' + (SETUP.cefr === l[0]) + '">' + l[1] + "</button>";
       }).join("") + "</div></fieldset>" +
-      '<fieldset><legend>4. Which text?</legend>' + (list.length ? texts : '<p class="notice">No texts have these codes yet. Choose different codes.</p>') + "</fieldset>" +
-      '<div class="btnrow"><button type="button" class="btn primary" data-act="start"' + (list.length ? "" : " disabled") + ">Start</button></div>" +
+      (f.length
+        ? '<fieldset><legend>4. What you get</legend><p class="notice">' + setCount(f) + " sentences with " + (f.length === 2 ? "these errors" : "this error") + ", taken from different texts and topics.</p></fieldset>" +
+          '<div class="btnrow"><button type="button" class="btn primary" data-act="start"' + (setCount(f) ? "" : " disabled") + ">Start</button></div>"
+        : '<fieldset><legend>4. Which text?</legend>' + (list.length ? texts : '<p class="notice">No texts found for this level.</p>') + "</fieldset>" +
+          '<div class="btnrow"><button type="button" class="btn primary" data-act="start"' + (list.length ? "" : " disabled") + ">Start</button></div>") +
       '<p style="margin-top:16px">Short on time? <a href="#/warmup">Try a two-minute warm-up</a>.</p>' +
       why("Practising one or two error types at a time helps you notice the same pattern again and again.");
+  }
+
+  /* ---------- focused practice: a set of sentences with the chosen code(s) ----------
+     Each text has only about one error of each type, so a chosen code gives SET_SIZE sentences instead:
+     sentences cut from the practice texts (other errors in them corrected) and warm-up sentences. */
+  var SET_SIZE = 8;
+  var SENT_RE = /[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g;
+  function sentenceItems(c) {
+    var out = [];
+    D.texts.forEach(function (t) {
+      var spans = [], m; SENT_RE.lastIndex = 0;
+      while ((m = SENT_RE.exec(t.text))) spans.push([m.index, m.index + m[0].replace(/\s+$/, "").length]);
+      t.errors.forEach(function (e, k) {
+        if (e.code !== c) return;
+        var a = spans.filter(function (sp) { return e.start < sp[1] && e.end > sp[0]; });
+        if (!a.length) return;
+        var s0 = a[0][0], s1 = a[a.length - 1][1];
+        if (t.errors.some(function (o) { return o !== e && o.start < s1 && o.end > s0 && (o.start < s0 || o.end > s1); })) return;
+        var txt = "", pos = s0, at = -1;
+        t.errors.forEach(function (o) {
+          if (o.start < s0 || o.end > s1) return;
+          txt += t.text.slice(pos, o.start);
+          if (o === e) { at = txt.length; txt += o.wrong; } else txt += o.acceptedAnswers[0] || o.wrong;
+          pos = o.end;
+        });
+        txt += t.text.slice(pos, s1);
+        out.push({ key: t.id + ":" + k, level: t.level, text: txt.trim(), at: at - (txt.length - txt.replace(/^\s+/, "").length), wrong: e.wrong, code: c,
+          acceptedAnswers: e.acceptedAnswers, ruleReminder: e.ruleReminder, explanation: e.explanation });
+      });
+    });
+    return out;
+  }
+  function warmItems(c) {
+    return D.warm.filter(function (it) { return it.code === c; }).map(function (it) {
+      return { key: it.id, level: "", text: it.text, at: it.text.indexOf(it.wrong), wrong: it.wrong, code: c,
+        acceptedAnswers: it.acceptedAnswers || [], ruleReminder: code(c).rule, explanation: it.explanation || "" };
+    });
+  }
+  function setPool(c) {
+    var fromTexts = sentenceItems(c);
+    var mine = fromTexts.filter(function (x) { return SETUP.cefr === "any" || x.level === SETUP.cefr; });
+    var other = fromTexts.filter(function (x) { return mine.indexOf(x) === -1; });
+    return shuffle(mine).concat(shuffle(warmItems(c)), shuffle(other));
+  }
+  function setCount(focus) {
+    var n = 0; focus.forEach(function (c) { n += sentenceItems(c).length + warmItems(c).length; });
+    return Math.min(SET_SIZE, n);
+  }
+  function buildSet(focus) {
+    var pools = focus.map(setPool), items = [], k = 0;
+    while (items.length < SET_SIZE && pools.some(function (p) { return p.length; })) {   // take in turn from each code
+      var p = pools[k % pools.length]; if (p.length) items.push(p.shift()); k++;
+    }
+    if (!items.length) return null;
+    items = shuffle(items);
+    var text = "", errors = [];
+    items.forEach(function (it, i) {
+      if (i) text += "\n";
+      errors.push({ start: text.length + it.at, end: text.length + it.at + it.wrong.length, wrong: it.wrong, code: it.code,
+        acceptedAnswers: it.acceptedAnswers, ruleReminder: it.ruleReminder, explanation: it.explanation });
+      text += it.text;
+    });
+    return { id: "set-" + focus.join("+"), title: focus.map(codeName).join(" + ") + ": " + items.length + " sentences", topic: "Sentences from different texts",
+      level: SETUP.cefr === "any" ? "" : SETUP.cefr, verified: true, text: text, errors: errors, isSet: true };
   }
 
   function pickText(focus) {
@@ -328,16 +395,18 @@
     if (X.mode === "again") return viewAgainFix(X);
     var t = X.text, head = "";
     if (X.mode === "practice") {
-      head = '<div class="sessmeta"><span>' + esc(t.topic) + "</span><span>" + (X.focus.length ? "Focus: " + X.focus.map(function (k) { return esc(codeName(k)); }).join(" + ") : "Mixed practice") + "</span><span>" + esc(LEVEL_NAMES[X.level] || "") + "</span><span>" + esc(t.level) + "</span></div>";
+      head = '<div class="sessmeta">' + [t.topic, X.focus.length ? "Focus: " + X.focus.map(codeName).join(" + ") : "Mixed practice", LEVEL_NAMES[X.level] || "", t.level]
+        .filter(Boolean).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
     }
+    var body = "";
     switch (X.stage) {
-      case "hunt": return head + viewHunt(X);
-      case "huntResult": return head + viewHuntResult(X);
-      case "fix": return head + viewFix(X);
-      case "summary": return head + viewSummary(X);
-      case "reflect": return head + viewReflect(X);
+      case "hunt": body = viewHunt(X); break;
+      case "huntResult": body = viewHuntResult(X); break;
+      case "fix": body = viewFix(X); break;
+      case "summary": body = viewSummary(X); break;
+      case "reflect": body = viewReflect(X); break;
     }
-    return "";
+    return '<div class="sess' + (t.isSet ? " isset" : "") + '">' + head + body + "</div>";
   }
 
   function ruleBox(X) {
@@ -384,7 +453,7 @@
     return '<h1>' + esc(X.text.title) + "</h1>" + ruleBox(X) + '<h2 class="step">' + (bySent ? "Find the wrong words" : "Hunt for the errors") + "</h2>" +
       (bySent
         ? '<p class="lead">The marked sentences have errors' + (X.focus.length ? " (" + X.focus.map(esc).join(" and ") + ")" : "") + ". Each label says how many. Tap the words you think are wrong. Tap again to undo.</p>"
-        : '<p class="lead">There ' + (X.errs.length === 1 ? "is 1 error" : "are " + X.errs.length + " errors") + " in this paragraph" + (X.focus.length ? " (" + X.focus.map(esc).join(" and ") + ")" : "") + ". Tap the words you think are wrong. Tap again to undo.</p>") +
+        : '<p class="lead">There ' + (X.errs.length === 1 ? "is 1 error" : "are " + X.errs.length + " errors") + (X.text.isSet ? " in these sentences" : " in this paragraph") + (X.focus.length ? " (" + X.focus.map(esc).join(" and ") + ")" : "") + ". Tap the words you think are wrong. Tap again to undo.</p>") +
       '<p class="para" aria-label="Paragraph. Each word is a button.">' + html + "</p>" +
       '<p class="hint-text" aria-live="polite">You have tapped ' + plural(nt, "word") + ".</p>" +
       '<div class="btnrow"><button type="button" class="btn primary" data-act="huntDone">I have finished looking</button><button type="button" class="btn" data-act="openKey">Code key</button></div>' +
@@ -841,7 +910,7 @@
   function buildAgain(X) {
     var codes = uniq(X.errs.filter(needsAgain).map(function (e) { return e.code; })).slice(0, AGAIN_MAX), items = [];
     codes.forEach(function (c) {
-      var pool = shuffle(D.warm.filter(function (it) { return it.code === c; }));
+      var pool = shuffle(D.warm.filter(function (it) { return it.code === c && X.display.indexOf(it.text) === -1; }));
       if (pool.length) items.push(pool[0]);
     });
     if (!items.length) return null;
@@ -1136,7 +1205,7 @@
     level: function (b) { SETUP.level = b.dataset.level; rerender('[data-act="level"][data-level="' + b.dataset.level + '"]'); },
     text: function (b) { SETUP.textId = b.dataset.id; rerender('[data-act="text"][data-id="' + cssEsc(b.dataset.id) + '"]'); },
     start: function () {
-      var t = SETUP.textId ? D.textMap[SETUP.textId] : pickText(SETUP.focus);
+      var t = SETUP.focus.length ? buildSet(SETUP.focus) : SETUP.textId ? D.textMap[SETUP.textId] : pickText(SETUP.focus);
       if (!t) return;
       S = buildSession(t, SETUP.focus, SETUP.level, "practice");
       if (location.hash === "#/session") rerender(null, true); else location.hash = "#/session";
