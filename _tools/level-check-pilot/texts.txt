@@ -1,0 +1,34 @@
+# Level Check pilot: C-test texts. Written by Claude for Dave Nab (Dec 2026), original texts.
+# Build with: python3 _tools/level-check-pilot/build.py
+# One text per block. Header lines: id, title, aim (the level the text is pitched at; this is a guide only:
+# the pilot decides the real cut-off scores). The first sentence stays whole. From the second sentence,
+# the second half of every second word is removed (rule of two; one-letter words are skipped),
+# until there are 20 gaps. The rest of the text stays whole.
+# Optional "alt:" lines give other answers that are also correct, as  word=other1,other2  (word = the original word).
+
+id: t1
+title: Managing study time
+aim: B1
+text: Many students find it hard to manage their time at university. In their first year, they often have more free time than they had at school, but they also have more work to do on their own. Some students spend too many hours on social media and then try to finish their assignments the night before the deadline. This usually leads to stress and lower marks. A simple weekly plan can help, and good habits take time to build.
+alt: their=the
+alt: also=all
+alt: try=tend
+
+id: t2
+title: Green spaces in cities
+aim: B2
+text: Cities around the world are investing in parks and other green spaces. Research suggests that access to green areas can reduce stress and improve both physical and mental health. People who live near a park are more likely to exercise regularly, and children who play outdoors tend to develop better concentration. Green spaces also help to lower temperatures during heatwaves. However, the benefits are not shared equally, and wealthier neighbourhoods usually have far more trees than poorer ones.
+alt: suggests=suggested
+alt: green=greener
+alt: can=could
+alt: stress=strain
+alt: more=most
+
+id: t3
+title: The limits of peer review
+aim: C1
+text: Scientific knowledge is often assumed to be reliable because it has been checked by other experts. In practice, however, peer review is far from perfect, since reviewers are rarely paid for their work and seldom have the time or the data needed to repeat an analysis in full. Consequently, studies containing serious errors are occasionally published in respected journals. Over the past decade, attempts to replicate well-known findings have frequently failed. In response, many journals now ask authors to share their data.
+alt: their=the,this
+alt: the=their
+alt: repeat=replicate
+alt: serious=several
