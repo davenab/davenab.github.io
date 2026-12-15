@@ -5,7 +5,8 @@
 
    One session (about 12–18 min):
    ready → listen1 → listen2 (notes) → write → predict → feedback (AI #1 or self-check) → revise (+ optional AI #2)
-   → compare (label differences; optional 3rd listen) → reflect (goal) → done
+   → compare (label differences; optional 3rd listen) → done (session summary saved)
+   From Listen 1 onwards a closed "Check the original text" panel lets students look at the passage for sentence structure and spelling; opening it is recorded (peek).
    Pages: #/  #/s (current session)  #/progress  #/about
    Recordings: audio/<id>.mp3 (set audioFile) + optional audio/<id>.words.json (word timings from ElevenLabs)
    for “Hear this part” on the Compare step. Without timings, that button reads the words with the device voice.
@@ -41,11 +42,10 @@
     predict: "Guessing first, then checking, trains you to notice what you really understood.",
     feedback: "Hints, not answers, make you do the thinking. That is how the skill grows.",
     revise: "Fixing your own text helps you remember the grammar and the ideas much better than reading a correction.",
-    compare: "Comparing your version with the original helps you notice grammar words you didn’t hear, like articles and endings.",
-    reflect: "One clear goal for next time turns practice into progress."
+    compare: "Comparing your version with the original helps you notice grammar words you didn’t hear, like articles and endings."
   };
-  var STAGES = ["ready", "listen1", "listen2", "write", "predict", "feedback", "revise", "compare", "reflect"];
-  var STAGE_NAMES = { ready: "Get ready", listen1: "Listen 1", listen2: "Listen 2", write: "Write", predict: "Predict", feedback: "Feedback", revise: "Revise", compare: "Compare", reflect: "Reflect" };
+  var STAGES = ["ready", "listen1", "listen2", "write", "predict", "feedback", "revise", "compare"];
+  var STAGE_NAMES = { ready: "Get ready", listen1: "Listen 1", listen2: "Listen 2", write: "Write", predict: "Predict", feedback: "Feedback", revise: "Revise", compare: "Compare" };
 
   /* ---------- storage ---------- */
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
@@ -240,14 +240,13 @@
      ===================================================================== */
   function viewHome() {
     var h = '<div class="wrap page"><h1>Dictogloss Trainer</h1><p class="muted">Listen to a short talk. Write key words. Then write the talk again in your own sentences. About 15 minutes.</p>' +
-      '<details class="card howit"' + (S.goal || D ? "" : " open") + '><summary><b>How it works</b></summary><ol class="how5">' +
+      '<details class="card howit"' + (S.history.length || D ? "" : " open") + '><summary><b>How it works</b></summary><ol class="how5">' +
       "<li><b>Get ready.</b> Learn the key words and the grammar.</li>" +
       "<li><b>Listen 1.</b> Just listen. Don’t write.</li>" +
       "<li><b>Listen 2.</b> Write key words only (names, numbers, nouns).</li>" +
       "<li><b>Write.</b> Use your notes to write the talk again. It does not need to be the same words.</li>" +
       "<li><b>Check.</b> Get hints, fix your text, then compare it with the original.</li></ol>" +
       '<p class="small muted" style="margin:0">Example: you hear “Cycling is cheaper than driving.” You write: <i>cycling · cheaper · driving</i>. Later you write: <i>Cycling costs less than driving.</i></p></details>';
-    if (S.goal) h += '<div class="goalbox"><b>Your goal from last time:</b> ' + esc(S.goal) + "</div>";
     if (D) {
       var p0 = INDEX.filter(function (x) { return x.id === D.id; })[0];
       h += '<div class="card"><p style="margin:0 0 8px"><b>You have a session in progress:</b> ' + esc(p0 ? p0.title : D.id) + " · " + STAGE_NAMES[D.stage] + '</p><div class="row"><a class="btn primary" href="#/s">Continue</a><button class="btn" type="button" id="discard">Start again</button></div></div>';
@@ -287,9 +286,31 @@
       '<div class="steps" aria-hidden="true">' + STAGES.map(function (s, k) { return '<span class="' + (k < i ? "done" : k === i ? "now" : "") + '"></span>'; }).join("") + "</div>";
   }
   function renderStage(p) {
-    var fn = { ready: stReady, listen1: stListen, listen2: stListen, write: stWrite, predict: stPredict, feedback: stFeedback, revise: stRevise, compare: stCompare, reflect: stReflect }[D.stage];
+    if (D.stage === "reflect") { D.stage = "compare"; saveDraft(); }  // drafts saved before the Reflect step was removed
+    var fn = { ready: stReady, listen1: stListen, listen2: stListen, write: stWrite, predict: stPredict, feedback: stFeedback, revise: stRevise, compare: stCompare }[D.stage];
+    CUR_P = p;
     fn(p);
+    addPeek(p);
   }
+
+  /* Check the original text: a closed panel shown from Listen 1 onwards (after the first listen), up to Compare. */
+  var CUR_P = null, PEEK_STAGES = ["listen1", "listen2", "write", "predict", "feedback", "revise"];
+  function peekHtml(p) {
+    var body = p.turns
+      ? p.turns.map(function (t) { return '<p class="turn"><b>' + esc((p.speakers && p.speakers[t.s]) || t.s) + ":</b> " + esc(t.t) + "</p>"; }).join("")
+      : "<p>" + esc(p.text) + "</p>";
+    return '<details class="card peek" id="peek"><summary><b>Check the original text</b></summary>' +
+      '<p class="small muted">Open this when you want to check sentence structure or spelling. Try to write from memory first, then check.</p>' +
+      '<div class="peek-text">' + body + "</div></details>";
+  }
+  function addPeek(p) {
+    if (!D || !p || D.id !== p.id || D.heard < 1 || PEEK_STAGES.indexOf(D.stage) < 0 || document.getElementById("peek")) return;
+    var a = app.querySelector(".page > .actions");
+    if (!a) return;
+    a.insertAdjacentHTML("beforebegin", peekHtml(p));
+    document.getElementById("peek").addEventListener("toggle", function () { if (this.open && D && !D.peek) { D.peek = true; saveDraft(); } });
+  }
+  if (window.MutationObserver) new MutationObserver(function () { if (CUR_P) addPeek(CUR_P); }).observe(app, { childList: true });
 
   /* 1–2 Get ready */
   function stReady(p) {
@@ -340,7 +361,7 @@
       Player.check(p, function (ok) {
         if (!ok) { $("#audioMsg").innerHTML = "<b>Your device has no English voice for reading the passage aloud.</b> Try another browser (Chrome, Edge or Safari), or turn on an English voice in your device’s language settings."; return; }
         D.listens = Math.max(D.listens, n); saveDraft();
-        Player.start(p, { rate: D.rate, onChange: paint, onEnd: function () { D.heard = Math.max(D.heard, n); saveDraft(); paint(); $("#next").focus(); } });
+        Player.start(p, { rate: D.rate, onChange: paint, onEnd: function () { D.heard = Math.max(D.heard, n); saveDraft(); paint(); addPeek(p); $("#next").focus(); } });
       });
     });
     if (second) {
@@ -631,7 +652,7 @@
           }).join("") + "</div></li>";
       }).join("") + "</ol>" + (diffs.length > shown.length ? '<p class="small muted">Showing the first ' + shown.length + " of " + diffs.length + " differences.</p>" : "") : "<p>✓ Your version matches the original very closely.</p>") +
       '<div class="card"><p style="margin:0 0 8px">Want to hear it once more, now that you have compared? This third listen is recorded in your summary.</p><div class="row"><button class="btn" type="button" id="third">' + (D.third ? "▶ Play the third listen again" : "▶ Third listen") + '</button><span class="small" id="tl" role="status"></span></div></div>' +
-      '<div class="actions"><button class="btn primary" type="button" id="next">Next: reflect</button></div>' + why("compare") + "</div>";
+      '<div class="actions"><button class="btn primary" type="button" id="next">Save and finish</button></div>' + why("compare") + "</div>";
     $$(".seg input").forEach(function (r) { r.addEventListener("change", function () { D.labels[r.name.slice(1)] = r.value; saveDraft(); }); });
     $$("[data-hear]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -655,7 +676,7 @@
         tb.textContent = "❚❚ Pause"; $("#tl").textContent = "Playing…";
       });
     });
-    on("#next", "click", function () { go("reflect"); });
+    on("#next", "click", function () { finish(p); });
     focusTop();
   }
 
@@ -668,30 +689,24 @@
     var lab = { same: 0, changed: 0, slip: 0 }; Object.keys(D.labels).forEach(function (k) { lab[D.labels[k]]++; });
     return { kept: kept, total: p.keyIdeas.length, source: fb ? "ai" : "self", codes: codes, labels: lab, target: fb ? fb.target.used : null };
   }
-  function stReflect(p) {
-    var r = result(p), codeList = Object.keys(r.codes);
-    app.innerHTML = '<div class="wrap page">' + header(p) + "<h1>Look back on this session</h1>" +
-      '<div class="card"><p><b>Key ideas:</b> you guessed ' + D.predicted + " of " + r.total + ". " + (r.source === "ai" ? "The feedback says" : "Your self-check says") + " about <b>" + fmtKept(r.kept) + "</b>." +
-      (D.predicted > r.kept + 0.5 ? " You were a little too hopeful: listen for the links between ideas (why, how, so)." : D.predicted < r.kept - 0.5 ? " You kept more than you thought. Well done!" : " Your guess was close. Good self-monitoring!") + "</p>" +
+  function finish(p) {
+    Player.stop();
+    var r = result(p);
+    S.history.push({ date: today(), id: p.id, title: p.title, predicted: D.predicted, kept: r.kept, total: r.total, source: r.source, codes: r.codes, labels: r.labels,
+      listens: D.third ? 3 : 2, rate: D.rate, target: r.target, words: words(D.text2 || D.text1), peek: !!D.peek });
+    save();
+    var peek = !!D.peek;
+    D = null; saveDraft();
+    viewDone(p, r, peek);
+  }
+  function viewDone(p, r, peek) {
+    var codeList = Object.keys(r.codes), last = S.history[S.history.length - 1] || {};
+    app.innerHTML = '<div class="wrap page"><h1>Session saved. Well done!</h1>' +
+      '<div class="card"><p><b>Key ideas:</b> you guessed ' + last.predicted + " of " + r.total + ". " + (r.source === "ai" ? "The feedback says" : "Your self-check says") + " you kept about <b>" + fmtKept(r.kept) + "</b>." +
+      (last.predicted > r.kept + 0.5 ? " You were a little too hopeful: listen for the links between ideas (why, how, so)." : last.predicted < r.kept - 0.5 ? " You kept more than you thought. Well done!" : " Your guess was close. Good self-monitoring!") + "</p>" +
       "<p><b>Grammar codes that came up:</b> " + (codeList.length ? codeList.map(function (c) { return esc(c) + " (" + esc(CODES[c]) + ")" + (r.codes[c] > 1 ? " ×" + r.codes[c] : ""); }).join(", ") : "none") + "</p>" +
       "<p><b>Your labels:</b> " + r.labels.same + " same meaning, " + r.labels.changed + " changed meaning, " + r.labels.slip + " grammar slips.</p>" +
-      "<p style=\"margin:0\"><b>Listens:</b> " + (D.third ? "3 (with a third listen after writing)" : "2") + ", at " + (D.rate === 1 ? "normal speed" : "the easier speed") + ".</p></div>" +
-      '<div class="card"><label class="q" for="goal">What will you listen for next time?</label><textarea id="goal" style="min-height:5em" placeholder="For example: I will listen for -ed endings and the small words a and the.">' + esc(D.goal || "") + "</textarea></div>" +
-      '<div class="actions"><button class="btn primary" type="button" id="finish">Save and finish</button></div>' + why("reflect") + "</div>";
-    on("#goal", "input", function (e) { D.goal = e.target.value; saveDraft(); });
-    on("#finish", "click", function () {
-      var g = ($("#goal").value || "").trim();
-      if (g.length < 5) { $("#goal").focus(); $("#goal").insertAdjacentHTML("afterend", '<p class="small" role="alert">Write one short goal first.</p>'); return; }
-      S.history.push({ date: today(), id: p.id, title: p.title, predicted: D.predicted, kept: r.kept, total: r.total, source: r.source, codes: r.codes, labels: r.labels,
-        listens: D.third ? 3 : 2, rate: D.rate, target: r.target, words: words(D.text2 || D.text1), goal: g });
-      S.goal = g; save();
-      D = null; saveDraft();
-      viewDone(p, r);
-    });
-    focusTop();
-  }
-  function viewDone(p, r) {
-    app.innerHTML = '<div class="wrap page"><h1>Session saved. Well done!</h1><div class="card"><p>You kept about <b>' + fmtKept(r.kept) + " of " + r.total + "</b> key ideas in “" + esc(p.title) + "”.</p><p style=\"margin:0\"><b>Your goal for next time:</b> " + esc(S.goal) + "</p></div>" +
+      "<p style=\"margin:0\"><b>Listens:</b> " + last.listens + ", at " + (last.rate === 1 ? "normal speed" : "the easier speed") + ". " + (peek ? "You checked the original text before comparing." : "You didn’t open the original text before comparing.") + "</p></div>" +
       '<div class="actions"><a class="btn primary" href="#/">Try another passage</a><a class="btn" href="#/progress">See my progress</a></div>' +
       (window.DNNext ? DNNext.html("dictogloss") : "") + "</div>";
     focusTop();
@@ -702,7 +717,7 @@
      ===================================================================== */
   function summaryText() {
     var L = ["Dictogloss Trainer – my summary (" + today() + ")", ""];
-    S.history.forEach(function (h) { L.push(h.date + " · " + h.title + ": guessed " + h.predicted + ", kept " + fmtKept(h.kept) + "/" + h.total + (h.source === "self" ? " (self-check)" : "") + ", listens " + h.listens + ", codes: " + (Object.keys(h.codes || {}).join(", ") || "none") + ". Goal: " + h.goal); });
+    S.history.forEach(function (h) { L.push(h.date + " · " + h.title + ": guessed " + h.predicted + ", kept " + fmtKept(h.kept) + "/" + h.total + (h.source === "self" ? " (self-check)" : "") + ", listens " + h.listens + ", codes: " + (Object.keys(h.codes || {}).join(", ") || "none") + (h.peek === undefined ? "" : h.peek ? ", checked the original text" : ", didn't check the original text") + (h.goal ? ". Goal: " + h.goal : "")); });
     if (S.disagree.length) { L.push("", "Times I didn’t agree with the AI feedback:"); S.disagree.forEach(function (d) { L.push("- " + d.date + " · " + d.passage + " (" + (d.round === 1 ? "first" : "second") + " feedback): " + d.what); }); }
     return L.join("\n");
   }
@@ -710,7 +725,7 @@
     var codeCount = {}; S.history.forEach(function (h) { Object.keys(h.codes || {}).forEach(function (c) { codeCount[c] = (codeCount[c] || 0) + 1; }); });
     var repeat = Object.keys(codeCount).filter(function (c) { return codeCount[c] >= 2; }).sort(function (a, b) { return codeCount[b] - codeCount[a]; });
     var h = '<div class="wrap page"><h1>My progress</h1><p class="muted">Saved only on this device.</p>' +
-      (S.goal ? '<div class="goalbox"><b>My last goal:</b> ' + esc(S.goal) + "</div>" : "");
+      "";
     if (!S.history.length) h += '<div class="card"><p style="margin:0">No sessions yet. <a href="#/">Choose a passage</a> to start.</p></div>';
     else {
       h += '<div class="card"><h2>Key ideas kept over time</h2><ul class="bars">' + S.history.slice(-12).map(function (x) {
@@ -720,8 +735,8 @@
       h += '<div class="card"><h2>Grammar codes that keep coming up</h2>' + (repeat.length ? "<ul>" + repeat.slice(0, 4).map(function (c) {
         var s = STUDY[c]; return "<li><b>" + esc(c) + "</b> (" + esc(CODES[c]) + "), " + codeCount[c] + " sessions" + (s ? ' · Study: <a href="' + s[1] + '">' + esc(s[0]) + "</a>" : "") + "</li>";
       }).join("") + "</ul>" : "<p style=\"margin:0\">No code has come up in more than one session yet.</p>") + "</div>";
-      h += '<div class="card tblwrap"><h2>My sessions</h2><table class="hist"><thead><tr><th>Date</th><th>Passage</th><th>Guess</th><th>Kept</th><th>Listens</th><th>Goal</th></tr></thead><tbody>' +
-        S.history.slice().reverse().map(function (x) { return "<tr><td>" + esc(x.date) + "</td><td>" + esc(x.title) + "</td><td>" + x.predicted + "</td><td>" + fmtKept(x.kept) + "/" + x.total + (x.source === "self" ? " (self)" : "") + "</td><td>" + x.listens + "</td><td>" + esc(x.goal) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      h += '<div class="card tblwrap"><h2>My sessions</h2><table class="hist"><thead><tr><th>Date</th><th>Passage</th><th>Guess</th><th>Kept</th><th>Listens</th><th>Checked text</th></tr></thead><tbody>' +
+        S.history.slice().reverse().map(function (x) { return "<tr><td>" + esc(x.date) + "</td><td>" + esc(x.title) + "</td><td>" + x.predicted + "</td><td>" + fmtKept(x.kept) + "/" + x.total + (x.source === "self" ? " (self)" : "") + "</td><td>" + x.listens + "</td><td>" + (x.peek === undefined ? "–" : x.peek ? "Yes" : "No") + "</td></tr>"; }).join("") + "</tbody></table></div>";
     }
     if (S.disagree.length) h += '<div class="card"><h2>Times I didn’t agree with the AI</h2><p class="small muted">Show this list to your teacher.</p><ul>' + S.disagree.map(function (d) { return "<li>" + esc(d.date) + " · " + esc(d.passage) + ": " + esc(d.what) + "</li>"; }).join("") + "</ul></div>";
     h += '<div class="actions noprint"><button class="btn" type="button" id="copy">Copy summary</button><button class="btn" type="button" id="print">Print</button><button class="btn" type="button" id="clear">Clear my data</button></div><div id="confirm" class="confirm" aria-live="polite"></div><p class="small" id="msg" role="status"></p></div>';
@@ -734,7 +749,7 @@
     });
     on("#print", "click", function () { window.print(); });
     on("#clear", "click", function () {
-      $("#confirm").innerHTML = '<div class="notice"><p style="margin:0 0 8px">Delete all your sessions, goals and notes on this device? This can’t be undone.</p><div class="row"><button class="btn primary" type="button" id="yes">Yes, delete</button><button class="btn" type="button" id="no">Keep my data</button></div></div>';
+      $("#confirm").innerHTML = '<div class="notice"><p style="margin:0 0 8px">Delete all your sessions and notes on this device? This can’t be undone.</p><div class="row"><button class="btn primary" type="button" id="yes">Yes, delete</button><button class="btn" type="button" id="no">Keep my data</button></div></div>';
       on("#yes", "click", function () { S = { v: 1, history: [], disagree: [], goal: "" }; save(); D = null; saveDraft(); viewProgress(); $("#msg").textContent = "Your data has been deleted."; });
       on("#no", "click", function () { $("#confirm").innerHTML = ""; });
       $("#yes").focus();

@@ -1,6 +1,6 @@
 # Dictogloss Trainer
 
-Listening-and-writing practice for EAP students (CEFR B1 to C1: 48 passages, 16 per level, including four C1 seminar discussions). A student hears a short academic passage twice, notes key words, rebuilds the passage in full sentences, gets hints on meaning and grammar, revises once, compares with the original, and sets a goal.
+Listening-and-writing practice for EAP students (CEFR B1 to C1: 48 passages, 16 per level, including four C1 seminar discussions). A student hears a short academic passage twice, notes key words, rebuilds the passage in full sentences, gets hints on meaning and grammar, revises once, compares with the original, and gets a session summary. From Listen 1 onwards a closed "Check the original text" panel lets them check sentence structure and spelling; the app records whether they opened it.
 
 Live address: https://davenab.com/dictogloss/
 
