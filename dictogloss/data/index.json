@@ -10,7 +10,8 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "libraries-today",
@@ -21,7 +22,8 @@
       "targetGrammar": [
         "Passive voice"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "group-work",
@@ -32,7 +34,8 @@
       "targetGrammar": [
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "online-shopping",
@@ -43,7 +46,8 @@
       "targetGrammar": [
         "Present perfect and past simple"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "study-timetable",
@@ -54,7 +58,8 @@
       "targetGrammar": [
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "first-week",
@@ -65,7 +70,8 @@
       "targetGrammar": [
         "Articles (a, an, the)"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "exam-stress",
@@ -76,7 +82,8 @@
       "targetGrammar": [
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "part-time-work",
@@ -87,7 +94,8 @@
       "targetGrammar": [
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "ai-for-study",
@@ -98,7 +106,8 @@
       "targetGrammar": [
         "Linking words: contrast"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "sharing-a-flat",
@@ -109,7 +118,8 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "eating-on-a-budget",
@@ -120,7 +130,8 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "volunteering",
@@ -131,7 +142,8 @@
       "targetGrammar": [
         "Relative clauses"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "giving-a-presentation",
@@ -142,7 +154,8 @@
       "targetGrammar": [
         "Linking words: cause and result"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "student-discounts",

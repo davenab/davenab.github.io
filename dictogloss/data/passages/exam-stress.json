@@ -55,5 +55,6 @@
       "label": "getting help"
     }
   ],
-  "audioFile": ""
+  "audioFile": "exam-stress.mp3",
+  "voice": "Alice (British)"
 }
