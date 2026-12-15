@@ -1,4 +1,4 @@
-/* Vocabulary Level Check (DRAFT, Dec 2026), davenab.com/level-check/vocabulary/  (noindex, not linked yet)
+/* Vocabulary Level Check (live since 16 Dec 2026), davenab.com/level-check/vocabulary/
    About 5-6 minutes. Part 1 "Word or not?": 60 letter strings (40 real words: 8 from each frequency group
    2k, 3k, 4k, 5k and 8 academic words; 20 made-up words). The student taps Yes (I know this word) or No.
    Score (0-100) = average of % real words marked Yes and % made-up words marked No (LexTALE's main score).
@@ -38,7 +38,7 @@
   function today() { return new Date().toISOString().slice(0, 10); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function item(id) { return id[0] === "w" ? P.words[+id.slice(1)] : P.pseudo[+id.slice(1)]; }
-  function draftTag() { return P && !P.verified ? ' <span class="draft-tag">Draft</span>' : ""; }
+  function draftTag() { return ""; } // public since 16 Dec 2026 (Dave: "go public"); words still marked unchecked in vq.json
 
   on("#theme", "click", function () {
     var root = document.documentElement;
@@ -231,7 +231,7 @@
   function viewResult() {
     var r = S.result, code = codeOf(S), list = studyWords(), g = {}; P.groups.forEach(function (x) { g[x.id] = x.label; });
     var h = '<div class="wrap narrow player"><p class="eyebrow">Your result' + (S.name ? " · " + esc(S.name) : "") + " · " + esc(S.date) + "</p>" +
-      (P.verified ? "" : '<p class="notice small">Draft version. The words and cut-off scores have not been checked yet.</p>') +
+      (P.cutsProvisional ? '<p class="notice small">This is a new test, so treat your level as a first estimate. We are still checking the cut-off scores with students whose level is known.</p>' : "") +
       '<div class="stage"><p class="small muted" style="margin:0">Your estimated vocabulary level <span class="prov">estimate only</span></p><p class="result-level">' + esc(r.level) + "</p>" +
       "<p>" + esc(BANDS[r.level]) + "</p>" +
       (r.flag ? '<p class="notice">Some answers suggest guessing: you said Yes to ' + r.pYes + " made-up word" + (r.pYes === 1 ? "" : "s") + (r.mcN ? " and got " + (r.mcN - r.mcRight) + " of " + r.mcN + " meanings wrong" : "") + ". Your real level may be lower. Try again and only tap Yes for words you know.</p>" : "") +
@@ -243,7 +243,7 @@
         '<div class="actions lc-print-hide"><button class="btn" type="button" id="copylist">Copy my word list</button></div>' : "<p>You knew every word in this test. Well done.</p>") +
       "<h3>Keep building your vocabulary</h3>" + hubLinks(r.level) + "</div>" +
       '<div class="panel" style="margin-top:14px"><h2>Your result code</h2><p class="small">If your teacher asks for it, send this code. It contains only your answers and scores, not your name.</p><p class="code" id="code">' + esc(code) + '</p><div class="actions lc-print-hide"><button class="btn primary" type="button" id="copy">Copy my result code</button><button class="btn" type="button" id="print">Print or save as PDF</button><a class="btn ghost" href="#/">Back to start</a></div><p class="small" id="msg" role="status"></p></div>' +
-      (window.DNNext ? DNNext.html("levelcheck") : "") + "</div>";
+      (window.DNNext ? DNNext.html("vocabcheck") : "") + "</div>";
     app.innerHTML = h;
     function copy(text, okMsg) { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { $("#msg").textContent = okMsg; }, function () { $("#msg").textContent = "Copying didn’t work. Select the text and copy it."; }); }
     on("#copy", "click", function () { copy(code, "Result code copied."); });
@@ -369,7 +369,7 @@
   }
   function viewCheck() { // for Dave: every word, meaning, wrong options and made-up word. Not linked from the student pages.
     var g = {}; P.groups.forEach(function (x) { g[x.id] = x.label; });
-    app.innerHTML = '<div class="wrap player"><p class="eyebrow">For Dave</p><h1>Check the words' + draftTag() + '</h1><p class="muted">Every real word with its group, frequency rank, meaning and the three wrong meanings used in Part 2, then every made-up word. “Live” items are in the 60-word test; the rest are in the pilot version only. To change anything, edit <code>_tools/vocab-check/words.txt</code> or <code>pseudo.txt</code> and run the build. Please don’t share this page with students.</p>' +
+    app.innerHTML = '<div class="wrap player"><p class="eyebrow">For Dave</p><h1>Check the words' + draftTag() + '</h1><p class="notice small">' + (P.verified ? "Checked." : "Not yet checked: words are marked verified: no in words.txt.") + '</p><p class="muted">Every real word with its group, frequency rank, meaning and the three wrong meanings used in Part 2, then every made-up word. “Live” items are in the 60-word test; the rest are in the pilot version only. To change anything, edit <code>_tools/vocab-check/words.txt</code> or <code>pseudo.txt</code> and run the build. Please don’t share this page with students.</p>' +
       P.groups.map(function (gr) {
         return '<div class="stage" style="margin-top:14px"><h2>' + esc(gr.label) + '</h2><div class="scroll-x"><table class="lc-table check-table"><thead><tr><th>Word</th><th>Type</th><th class="num">Rank</th><th>Meaning</th><th>Wrong options</th></tr></thead><tbody>' +
           P.words.filter(function (w) { return w.g === gr.id; }).map(function (w) { return "<tr><td>" + esc(w.w) + (w.live ? "" : ' <span class="small muted">(pilot)</span>') + "</td><td>" + esc(w.pos) + '</td><td class="num">' + (w.rank || "–") + "</td><td>" + esc(w.m) + '</td><td class="small muted">' + w.d.map(esc).join("<br>") + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
@@ -379,7 +379,7 @@
   }
   function viewAbout() {
     app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">About</p><h1>About the Vocabulary Level Check' + draftTag() + '</h1><div class="stage">' +
-      "<p>This free test was written by Dave Nab, an EAP teacher, for university and IELTS students at about B1 to C1 (CEFR). It is a draft and has not been released yet.</p>" +
+      "<p>This free test was written by Dave Nab, an EAP teacher, for university and IELTS students at about B1 to C1 (CEFR). It was released in December 2026.</p>" +
       "<ul><li>Part 1 is a “Word or not?” test. This format is quick and widely used in research, for example in LexTALE (Lemhöfer and Broersma, 2012). Made-up words show when someone says Yes to words they don’t know.</li>" +
       "<li>Part 2 checks the meaning of some words you said you know.</li>" +
       "<li>Your level is an estimate. The cut-off scores are first estimates until we have checked the test with students whose level is already known.</li>" +
