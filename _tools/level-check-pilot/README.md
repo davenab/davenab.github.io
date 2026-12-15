@@ -18,4 +18,4 @@ Why C-texts: research reports very high reliability (person separation .94 to .9
 ## Build
 `python3 _tools/level-check-pilot/build.py` writes `level-check/pilot/data/pilot.json` and prints every gap. Never edit `pilot.json` by hand. If you change a text or a gap, bump `VERSION` (old in-progress tests restart, and old result codes no longer match the gaps).
 
-Result code: `LP1.<level>.<text1>-<text2>-<text3>.D<12 study-list answers as hex>.G<60 gaps as hex>.<minutes>` (A2 = below B1). Scores only, no name.
+Result code: `LP2.<level>.<text1>-<text2>-<text3>.D<12 study-list answers as hex>.G<60 gaps as hex>.<minutes>` (A2 = below B1). Scores only, no name.
