@@ -832,7 +832,6 @@ QUALS = [
 PD_AWARDS = [
     ("action-research.webp", "Action Research Project award", "Macquarie University College", 988, 1400),
     ("emi.webp", "Teaching English as a Medium of Instruction (EMI)", "Macquarie University microcredential · 2025", 1400, 1039),
-    ("practicum.webp", "Practicum in TESOL mentoring and supervision", "Macquarie University · 2024", 1400, 990),
     ("open-mooc.webp", "OPEN Professional Development for Teacher Trainers", "OPEN, U.S. Department of State · 2025", 1400, 1076),
 ]
 
