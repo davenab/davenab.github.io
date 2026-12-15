@@ -126,7 +126,7 @@
     html += '<section class="hero"><p class="eyebrow">' + D.hero.eyebrow + '</p><h1>' + D.hero.title + '</h1><p class="lead">' + D.hero.lead + '</p>' +
       '<ol class="steps" aria-label="How every unit works">' + STEPS.map(function (s) { return '<li' + (s[2] ? ' class="t"' : "") + '><b>' + s[0] + '</b><span class="muted">' + s[1] + "</span></li>"; }).join("") + "</ol>" +
       '<p class="steps-note">You test yourself first, so the lesson focuses on what <em>you</em> need. Then you test again and see your progress.</p>' +
-      '<p class="steps-note"><b>Not sure of your level?</b> <a href="../level-check/">Take the 30-minute level check</a> (B1–C1), then start with the units it suggests.</p></section>';
+      '<p class="steps-note"><b>Not sure of your level?</b> <a href="../level-check/">Take the 18-minute level check</a> (B1–C1), then start with the units it suggests.</p></section>';
 
     if (API && S.share === null)
       html += '<div class="panel optin" id="optin"><p><b>Help improve this hub?</b> Share your before-and-after scores anonymously, for example “passive voice: 40% → 80%”. No name, no email, no tracking. <a href="#/about">What is shared</a></p><div class="row"><button class="btn primary sm" data-share="1" type="button">Yes, share anonymously</button><button class="btn sm" data-share="0" type="button">No thanks</button></div></div>';

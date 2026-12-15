@@ -1,12 +1,12 @@
-/* Level Check PILOT (about 18 minutes), davenab.com/level-check/pilot/
+/* Level Check (about 18 minutes), davenab.com/level-check/ (live since 15 Dec 2026; the earlier 51-question test is at /level-check/v1/)
    Part 1 (the level): three short academic C-texts, 20 gaps each (rule of two: the second half of every
    second word is missing; the student types the missing letters). Score out of 60.
    Part 2 (the study list): 12 multiple-choice questions from the main Level Check. They choose the
    Grammar Hub and Vocabulary Hub units to study next and do NOT count towards the level.
-   Level: cut-off scores in data/pilot.json ("cuts"). They are PROVISIONAL until the pilot sets them:
+   Level: cut-off scores in data/ctest.json ("cuts"). They are PROVISIONAL until the pilot sets them:
    teachers paste result codes with each student's known level into #/pilot, which suggests cut-offs
    (contrasting groups) and flags gaps that don't separate levels.
-   Data: built by _tools/level-check-pilot/build.py from _tools/level-check-pilot/texts.txt.
+   Data: data/ctest.json, built by _tools/level-check-pilot/build.py from _tools/level-check-pilot/texts.txt.
    Pages: #/ #/text/1-3 #/quiz #/result #/teacher #/pilot #/check (answers, not linked) #/about
    Storage: localStorage "levelcheck-pilot-v1" on this device only. No server, no AI, nothing sent. */
 (function () {
@@ -47,9 +47,9 @@
 
   /* ---------- load ---------- */
   Promise.all([
-    fetch("data/pilot.json").then(function (r) { return r.json(); }),
-    fetch("../../grammar-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; }),
-    fetch("../../vocabulary-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; })
+    fetch("data/ctest.json").then(function (r) { return r.json(); }),
+    fetch("../grammar-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; }),
+    fetch("../vocabulary-hub/data/units.json").then(function (r) { return r.json(); }).catch(function () { return { units: [] }; })
   ]).then(function (res) {
     P = res[0]; HUBS.grammar = res[1].units || []; HUBS.vocab = res[2].units || [];
     if (S && S.version !== P.version) S = null;
@@ -75,9 +75,9 @@
      START
      ===================================================================== */
   function viewStart() {
-    var h = '<div class="wrap narrow player"><p class="eyebrow">Pilot · about 18 minutes · B1 to C1</p><h1>English level check</h1>' +
+    var h = '<div class="wrap narrow player"><p class="eyebrow">Free · about 18 minutes · B1 to C1</p><h1>English level check</h1>' +
       '<p class="lead muted">Part 1: complete three short academic texts (about 12 minutes). Part 2: answer 12 quick questions (about 6 minutes). You get your level and the units to study next.</p>' +
-      '<p class="notice small" style="margin-top:12px"><b>This is a pilot version.</b> Your level is a first estimate while we check the test with real students.</p>';
+      '<p class="notice small" style="margin-top:12px"><b>New version.</b> Your level is a first estimate while we check the test with real students.</p>';
     if (S && !S.done) h += '<div class="panel continue"><div class="grow"><p class="small muted">You have a test in progress</p><p><b>' + (S.stage === "quiz" ? "Part 2, question " + (S.q + 1) + " of " + P.diag.length : "Part 1, text " + (S.text + 1) + " of 3") + '</b></p></div><a class="btn primary" href="' + where() + '">Continue</a><button class="btn" type="button" id="restart">Start again</button></div>';
     if (S && S.done) h += '<div class="panel continue"><div class="grow"><p class="small muted">Your last result (' + esc(S.date) + ')</p><p><b>' + esc(S.result.level) + '</b></p></div><a class="btn primary" href="#/result">See my result</a></div>';
     h += '<div class="stage" style="margin-top:18px"><h2>How Part 1 works</h2>' +
@@ -90,7 +90,7 @@
       "<li>You can go back and change answers before you finish.</li></ul>" +
       '<label class="q" for="nm" style="display:block;font-weight:700;margin:14px 0 6px">Your first name (optional: it is only shown on your result, on this device)</label><input class="input" id="nm" autocomplete="given-name" maxlength="40" value="' + esc((S && S.name) || "") + '">' +
       '<div class="actions"><button class="btn primary" type="button" id="go">' + (S && !S.done ? "Start a new test" : "Start the test") + "</button></div></div>" +
-      '<p class="small muted" style="margin-top:14px">Teachers: <a href="#/teacher">how to pilot this test with your class</a>.</p></div>';
+      '<p class="small muted" style="margin-top:14px">Teachers: <a href="#/teacher">how to use this test with your class</a>.</p></div>';
     app.innerHTML = h;
     on("#go", "click", start); on("#restart", "click", start);
     focusTop();
@@ -211,7 +211,7 @@
       var fromAnswers = units.filter(function (u) { return missed[pre + u.id] && RANK[u.level] <= ceiling; });
       var byLevel = units.filter(function (u) { return fromAnswers.indexOf(u) < 0 && (want.indexOf(u.level) > -1 || (u.quick && level !== "C1")); });
       return fromAnswers.concat(byLevel).slice(0, 6).map(function (u) {
-        return '<li><a href="../../' + path + "/#/u/" + esc(u.id) + '">' + esc(u.title) + '</a> <span class="lvl-tag" data-level="' + esc(u.level) + '">' + esc(u.level) + "</span>" + (missed[pre + u.id] ? ' <span class="small muted">· from your answers</span>' : "") + "</li>";
+        return '<li><a href="../' + path + "/#/u/" + esc(u.id) + '">' + esc(u.title) + '</a> <span class="lvl-tag" data-level="' + esc(u.level) + '">' + esc(u.level) + "</span>" + (missed[pre + u.id] ? ' <span class="small muted">· from your answers</span>' : "") + "</li>";
       }).join("");
     }
     return '<div class="panel" style="margin-top:14px"><h2>What to study next</h2><p class="small muted">Units marked “from your answers” teach points you missed in Part 2. The rest suit your level.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><h3>Grammar Hub</h3><ul>' + list("grammar", "grammar-hub", "g:") + '</ul></div><div><h3>Vocabulary Hub</h3><ul>' + list("vocab", "vocabulary-hub", "v:") + "</ul></div></div></div>";
@@ -222,7 +222,7 @@
       '<p class="small muted" style="margin:0">Your estimated level <span class="prov">first estimate</span></p><p class="result-level">' + esc(r.level) + "</p>" +
       (r.level === "Below B1" ? '<p class="small muted" style="margin-top:0">This means A2 or lower.</p>' : "") +
       "<p>" + esc(BANDS[r.level]) + "</p>" +
-      '<p class="small muted">This is a pilot version, so treat your level as a first estimate. It is based on Part 1 only (' + r.total + " of " + r.max + " gaps right). The test checks reading, grammar and vocabulary in short academic texts. It does not test listening, speaking or writing, and it can’t predict an IELTS score.</p>" +
+      '<p class="small muted">This is a new version of the test, so treat your level as a first estimate. It is based on Part 1 only (' + r.total + " of " + r.max + " gaps right). The test checks reading, grammar and vocabulary in short academic texts. It does not test listening, speaking or writing, and it can’t predict an IELTS score.</p>" +
       "<h2>Your Part 1 scores</h2><div class=\"levelbars\">" + P.texts.map(function (t, i) {
         var v = r.perText[i], n = gaps(t).length;
         return '<div class="lb t3"><span>Text ' + (i + 1) + '</span><span class="track nomark"><i style="width:' + Math.round(100 * v / n) + '%"></i></span><span class="pass">' + v + "/" + n + "</span></div>";
@@ -241,11 +241,11 @@
      TEACHERS: PILOT GUIDE AND PILOT SHEET
      ===================================================================== */
   function viewTeacher() {
-    app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">For teachers</p><h1>Piloting the new Level Check</h1><div class="stage">' +
+    app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">For teachers</p><h1>Using the Level Check with your class</h1><div class="stage">' +
       "<p>This version is shorter (about 18 minutes) and gets the level from three academic C-texts, a format with strong research evidence for reliability. Its cut-off scores are placeholders until a pilot sets them. You can help by trying it with students whose level you already know.</p>" +
-      "<h2>Pilot it in class (about 25 minutes)</h2><ol>" +
-      "<li>Choose students whose level you already know well, for example from a recent placement test or IELTS result. Aim for about 30 students at each level (B1, B2, C1) across all classes.</li>" +
-      "<li>Share the link <b>davenab.com/level-check/pilot/</b>. Rules: no dictionaries, translators or AI; about 18 minutes; leave a gap empty if you don’t know.</li>" +
+      "<h2>In class (about 25 minutes)</h2><ol>" +
+      "<li>To help set the cut-off scores, include students whose level you already know well, for example from a recent placement test or IELTS result. About 30 at each level (B1, B2, C1) across all classes is the aim.</li>" +
+      "<li>Share the link <b>davenab.com/level-check</b>. Rules: no dictionaries, translators or AI; about 18 minutes; leave a gap empty if you don’t know.</li>" +
       "<li>Students press <b>Copy my result code</b> and send it to you.</li>" +
       "<li>For each student, write one line: name, the level you already know, and the code. For example: <code>Mina, B2, LP2.B2.20-10-6.DAAA.GFFFFFFFC00F9000.17</code></li>" +
       '<li>Paste all the lines into the <a href="#/pilot">pilot sheet</a>. It shows how well the test agrees with the levels you know, suggests better cut-off scores and lists gaps that don’t work. Download the CSV and send it to Dave.</li></ol>' +
@@ -254,7 +254,7 @@
       "<li>Current cut-off scores (placeholders): B1 from " + P.cuts.B1 + ", B2 from " + P.cuts.B2 + ", C1 from " + P.cuts.C1 + " out of 60.</li>" +
       "<li>Part 2 (12 questions from the main Level Check) only chooses the study list. It does not change the level.</li></ul>" +
       "<h2>Before you use the results</h2><ul><li>Only use students’ results for the pilot if your school allows it, and send codes without full names.</li></ul>" +
-      '<div class="actions"><a class="btn primary" href="#/pilot">Open the pilot sheet</a></div></div></div>';
+      '<div class="actions"><a class="btn primary" href="#/pilot">Open the pilot sheet</a></div><p class="small muted" style="margin-top:12px">Codes from the earlier 51-question test (they start with LC1) still work in <a href="v1/#/class">its class summary</a>.</p></div></div>';
     focusTop();
   }
   function parseLine(line) {
@@ -347,8 +347,8 @@
     focusTop();
   }
   function viewAbout() {
-    app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">About</p><h1>About the Level Check pilot</h1><div class="stage">' +
-      "<p>This free test was written by Dave Nab, an EAP teacher, for university and IELTS students at about B1 to C1 (CEFR). It is a shorter pilot version of the <a href=\"../\">Level Check</a>.</p>" +
+    app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">About</p><h1>About the Level Check</h1><div class="stage">' +
+      "<p>This free test was written by Dave Nab, an EAP teacher, for university and IELTS students at about B1 to C1 (CEFR). It replaced the earlier 51-question version in December 2026.</p>" +
       "<ul><li>Part 1 uses C-texts: short texts where the second half of some words is missing. Research on this format shows high reliability and a strong link with reading and listening ability.</li>" +
       "<li>Your level comes from Part 1. The cut-off scores are first estimates until we have checked the test with students whose level is already known.</li>" +
       "<li>Part 2 only chooses the units you should study next.</li>" +
