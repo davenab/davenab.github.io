@@ -207,3 +207,7 @@ mark{background:var(--sun,#ff0);color:#14181f;padding:0 .15em;border-radius:3px}
 .btn.ghost{border-color:var(--border);background:transparent}
 .script .turn{margin:0 0 6px}
 .script .turn b{display:inline-block;min-width:5.5em}
+/* Check the original text (from Listen 1 onwards) */
+details.peek summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}
+details.peek .peek-text{border-top:1px solid var(--border);margin-top:8px;padding-top:8px;line-height:1.6}
+details.peek .peek-text p{margin:0 0 8px}
