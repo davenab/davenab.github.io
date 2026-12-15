@@ -528,6 +528,7 @@ def home(L):
     <div class="float f1"><b>CELTA</b>&nbsp;&amp;&nbsp;<b>DELTA</b></div>
     <div class="float f2"><b>15+</b>&nbsp;years teaching</div>
     <div class="float f3">Speaking examiner</div>
+    <div class="float f4"><b>FHEA</b>&nbsp;Fellow</div>
   </div>
 </div>
 <div class="wrap"><nav class="who fade-up" style="--d:1s" aria-label="Who are you?"><span class="who-q">Who are you?</span>
