@@ -76,8 +76,7 @@
      ===================================================================== */
   function viewStart() {
     var h = '<div class="wrap narrow player"><p class="eyebrow">Free · about 18 minutes · B1 to C1</p><h1>English level check</h1>' +
-      '<p class="lead muted">Part 1: complete three short academic texts (about 12 minutes). Part 2: answer 12 quick questions (about 6 minutes). You get your level and the units to study next.</p>' +
-      '<p class="notice small" style="margin-top:12px"><b>New version.</b> Your level is a first estimate while we check the test with real students.</p>';
+      '<p class="lead muted">Part 1: complete three short academic texts (about 12 minutes). Part 2: answer 12 quick questions (about 6 minutes). You get your level and the units to study next.</p>';
     if (S && !S.done) h += '<div class="panel continue"><div class="grow"><p class="small muted">You have a test in progress</p><p><b>' + (S.stage === "quiz" ? "Part 2, question " + (S.q + 1) + " of " + P.diag.length : "Part 1, text " + (S.text + 1) + " of 3") + '</b></p></div><a class="btn primary" href="' + where() + '">Continue</a><button class="btn" type="button" id="restart">Start again</button></div>';
     if (S && S.done) h += '<div class="panel continue"><div class="grow"><p class="small muted">Your last result (' + esc(S.date) + ')</p><p><b>' + esc(S.result.level) + '</b></p></div><a class="btn primary" href="#/result">See my result</a></div>';
     h += '<div class="stage" style="margin-top:18px"><h2>How Part 1 works</h2>' +
