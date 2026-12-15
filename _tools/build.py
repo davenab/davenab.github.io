@@ -306,6 +306,7 @@ LIVE = {**({"Feedback-to-Mastery Coach": "feedback-coach/"} if COACH_ON else {})
 FEATURE = {
  "Feedback-to-Mastery Coach": ("F", "Paste your teacher’s feedback: the coach explains it, teaches the skill and checks your practice.", "Start coaching"),
  "Level Check": ("L", "An 18-minute test with three short academic texts, B1 to C1: your estimated level and what to study next.", "Check my level"),
+ "Vocabulary Level Check": ("Vl", "A 5-minute test, B1 to C1: say which words you know, check a few meanings, get your vocabulary level and words to study.", "Check my vocabulary"),
  "Grammar Hub": ("G", "B1–C1 grammar for essay writing: clear explanations and examples, with optional exercises and a writing task.", "Open the lessons"),
  "Vocabulary Hub": ("V", "IELTS Writing Task 2 vocabulary for 20 essay topics, B1–C1, with essay language and a searchable word bank.", "Learn words"),
  "Dictogloss": ("Dg", "Listen to a short talk twice, write key words, then write it again in your own sentences.", "Start listening"),
@@ -363,11 +364,19 @@ def _launched(title):
         return out[-1] if out else "0000"
     except Exception:
         return "0000"
+# Apps that always sit straight after another app's card (Dave, Dec 2026: the Vocabulary Level Check card goes next to Level Check).
+COMPANIONS = {"Level Check": "Vocabulary Level Check"}
+
 def ordered_apps():
     pinned = [a for t in PINNED for a in APPS if a[2] == t and t in LIVE]
     rest = sorted([a for a in APPS if a[2] in LIVE and a[2] not in PINNED], key=lambda a: _launched(a[2]), reverse=True)
     dev = [a for a in APPS if a[2] not in LIVE]
-    return pinned + rest + dev
+    out = pinned + rest + dev
+    for first, second in COMPANIONS.items():
+        a = next((x for x in out if x[2] == first), None); b = next((x for x in out if x[2] == second), None)
+        if a and b:
+            out.remove(b); out.insert(out.index(a) + 1, b)
+    return out
 
 
 # ------------------------------------------------------------------ IELTS RESULTS (49 students; certificates in assets/img/results/result-NN.webp)
