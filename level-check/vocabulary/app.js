@@ -81,7 +81,6 @@
       (pilot ? '<p class="notice small">This is the longer pilot version for teachers’ classes (' + n + " words). Students who take it help us choose the best words for the short test.</p>" : "") +
       '<p class="lead muted">Part 1: decide if ' + n + " words are real English words that you know. Part 2: answer up to 10 quick meaning questions. You get an estimate of your level and a list of words to study.</p>";
     if (S && !S.done) h += '<div class="panel continue"><div class="grow"><p class="small muted">You have a test in progress</p><p><b>' + (S.stage === "part2" ? "Part 2, question " + (S.q + 1) + " of " + S.mc.length : "Part 1, word " + (S.i + 1) + " of " + S.items.length) + '</b></p></div><a class="btn primary" href="#/' + (S.stage === "part2" ? "part2" : "part1") + '">Continue</a></div>';
-    if (S && S.done) h += '<div class="panel continue"><div class="grow"><p class="small muted">Your last result (' + esc(S.date) + ')</p><p><b>' + esc(S.result.level) + '</b></p></div><a class="btn primary" href="#/result">See my result</a></div>';
     h += '<div class="stage" style="margin-top:18px"><h2>How Part 1 works</h2>' +
       "<p>You see one word at a time. Some are real English words. Some are made up and are not English words.</p>" +
       "<p>Tap <b>Yes</b> only if it is a real word and you know what it means. Tap <b>No</b> if it is not a real word, or if you don’t know it.</p>" +
@@ -92,7 +91,8 @@
       "<li>Don’t guess. Saying Yes to made-up words lowers your score.</li>" +
       "<li>Work quickly. Your first idea is usually right.</li></ul>" +
       '<label class="q" for="nm" style="display:block;font-weight:700;margin:14px 0 6px">Your first name (optional: it is only shown on your result, on this device)</label><input class="input" id="nm" autocomplete="given-name" maxlength="40" value="' + esc((S && S.name) || "") + '">' +
-      '<div class="actions"><button class="btn primary" type="button" id="go">' + (S && !S.done ? "Start a new test" : "Start the test") + "</button></div></div>" +
+      '<div class="actions"><button class="btn primary" type="button" id="go">' + (S && !S.done ? "Start a new test" : "Start the test") + "</button></div>" +
+      (S && S.done ? '<p class="small muted" style="margin-top:10px">Your last result (' + esc(S.date) + "): <b>" + esc(S.result.level) + '</b> · <a href="#/result">see it again</a></p>' : "") + "</div>" +
       (pilot ? "" : '<p class="small muted" style="margin-top:14px">Teachers: <a href="#/teacher">how to use this test with your class</a>.</p>') + "</div>";
     app.innerHTML = h;
     on("#go", "click", function () { start(form); });
@@ -231,8 +231,7 @@
   function viewResult() {
     var r = S.result, code = codeOf(S), list = studyWords(), g = {}; P.groups.forEach(function (x) { g[x.id] = x.label; });
     var h = '<div class="wrap narrow player"><p class="eyebrow">Your result' + (S.name ? " · " + esc(S.name) : "") + " · " + esc(S.date) + "</p>" +
-      (P.cutsProvisional ? '<p class="notice small">This is a new test, so treat your level as a first estimate. We are still checking the cut-off scores with students whose level is known.</p>' : "") +
-      '<div class="stage"><p class="small muted" style="margin:0">Your estimated vocabulary level <span class="prov">estimate only</span></p><p class="result-level">' + esc(r.level) + "</p>" +
+      '<div class="stage"><p class="small muted" style="margin:0">Your vocabulary level</p><p class="result-level">' + esc(r.level) + "</p>" +
       "<p>" + esc(BANDS[r.level]) + "</p>" +
       (r.flag ? '<p class="notice">Some answers suggest guessing: you said Yes to ' + r.pYes + " made-up word" + (r.pYes === 1 ? "" : "s") + (r.mcN ? " and got " + (r.mcN - r.mcRight) + " of " + r.mcN + " meanings wrong" : "") + ". Your real level may be lower. Try again and only tap Yes for words you know.</p>" : "") +
       '<p class="small muted">Score: ' + r.pct + " out of 100. You said Yes to " + r.wYes + " of " + r.wN + " real words and No to " + (r.pN - r.pYes) + " of " + r.pN + " made-up words" + (r.mcN ? ". Meaning check: " + r.mcRight + " of " + r.mcN + " right" : "") + ". Time: " + S.minutes + " minute" + (S.minutes === 1 ? "" : "s") + ".</p>" +
@@ -382,7 +381,7 @@
       "<p>This free test was written by Dave Nab, an EAP teacher, for university and IELTS students at about B1 to C1 (CEFR). It was released in December 2026.</p>" +
       "<ul><li>Part 1 is a “Word or not?” test. This format is quick and widely used in research, for example in LexTALE (Lemhöfer and Broersma, 2012). Made-up words show when someone says Yes to words they don’t know.</li>" +
       "<li>Part 2 checks the meaning of some words you said you know.</li>" +
-      "<li>Your level is an estimate. The cut-off scores are first estimates until we have checked the test with students whose level is already known.</li>" +
+      "<li>The cut-off scores will be fine-tuned as more students whose level is already known take the test.</li>" +
       "<li>No sign-in. Your answers and result are saved only in this browser on this device. Nothing is sent to a server, and no AI is used.</li></ul>" +
       "<h2>Word lists and credits</h2><ul>" +
       "<li>Common words: frequency ranks from the New General Service List 1.2 (Browne, Culligan and Phillips) and, after word 2,809, from wordfreq (Speer). Academic words: the New Academic Word List 1.2 (Browne, Culligan and Phillips).</li>" +
