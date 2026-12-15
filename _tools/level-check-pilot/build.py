@@ -18,7 +18,7 @@ SRC = ROOT / "_tools/level-check-pilot/texts.txt"
 OUT = ROOT / "level-check/pilot/data/pilot.json"
 MAIN = ROOT / "level-check/data/test.json"
 GAPS = 20
-VERSION = "LP1"
+VERSION = "LP2"
 # 12 study-list questions from the main test: 4 per level, each linked to a Grammar or Vocabulary Hub unit.
 DIAG = ["g01", "g08", "v26", "v28", "g11", "g12", "g14", "v32", "g17", "g19", "g22", "v35"]
 # Provisional cut-off scores on the 60 C-test gaps. Placeholders only: replace them with the
@@ -67,7 +67,7 @@ def gap_text(t):
         if n % 2:
             continue
         keep = len(w) // 2
-        parts.append({"t": rest[pos: m.start()] + w[:keep]})
+        parts.append({"t": rest[pos: m.start()]})  # the stem is shown by the gap itself
         alts = t["alt"].get(w.lower(), [])
         parts.append({"gap": count + 1, "stem": w[:keep], "a": [w] + alts})
         used.add(w.lower())
