@@ -1,0 +1,815 @@
+{
+ "_help": "Built by _tools/level-check-pilot/build.py from texts.txt. Do not edit by hand. verified=false until Dave has checked the texts and the pilot has set the cut-offs.",
+ "version": "LP2",
+ "verified": false,
+ "gapsPerText": 20,
+ "cuts": {
+  "B1": 21,
+  "B2": 33,
+  "C1": 45
+ },
+ "cutsProvisional": true,
+ "texts": [
+  {
+   "id": "t1",
+   "title": "Managing study time",
+   "aim": "B1",
+   "parts": [
+    {
+     "t": "Many students find it hard to manage their time at university. In "
+    },
+    {
+     "gap": 1,
+     "stem": "th",
+     "a": [
+      "their",
+      "the"
+     ]
+    },
+    {
+     "t": " first "
+    },
+    {
+     "gap": 2,
+     "stem": "ye",
+     "a": [
+      "year"
+     ]
+    },
+    {
+     "t": ", they "
+    },
+    {
+     "gap": 3,
+     "stem": "of",
+     "a": [
+      "often"
+     ]
+    },
+    {
+     "t": " have "
+    },
+    {
+     "gap": 4,
+     "stem": "mo",
+     "a": [
+      "more"
+     ]
+    },
+    {
+     "t": " free "
+    },
+    {
+     "gap": 5,
+     "stem": "ti",
+     "a": [
+      "time"
+     ]
+    },
+    {
+     "t": " than "
+    },
+    {
+     "gap": 6,
+     "stem": "th",
+     "a": [
+      "they"
+     ]
+    },
+    {
+     "t": " had "
+    },
+    {
+     "gap": 7,
+     "stem": "a",
+     "a": [
+      "at"
+     ]
+    },
+    {
+     "t": " school, "
+    },
+    {
+     "gap": 8,
+     "stem": "b",
+     "a": [
+      "but"
+     ]
+    },
+    {
+     "t": " they "
+    },
+    {
+     "gap": 9,
+     "stem": "al",
+     "a": [
+      "also",
+      "all"
+     ]
+    },
+    {
+     "t": " have "
+    },
+    {
+     "gap": 10,
+     "stem": "mo",
+     "a": [
+      "more"
+     ]
+    },
+    {
+     "t": " work "
+    },
+    {
+     "gap": 11,
+     "stem": "t",
+     "a": [
+      "to"
+     ]
+    },
+    {
+     "t": " do "
+    },
+    {
+     "gap": 12,
+     "stem": "o",
+     "a": [
+      "on"
+     ]
+    },
+    {
+     "t": " their "
+    },
+    {
+     "gap": 13,
+     "stem": "o",
+     "a": [
+      "own"
+     ]
+    },
+    {
+     "t": ". Some "
+    },
+    {
+     "gap": 14,
+     "stem": "stud",
+     "a": [
+      "students"
+     ]
+    },
+    {
+     "t": " spend "
+    },
+    {
+     "gap": 15,
+     "stem": "t",
+     "a": [
+      "too"
+     ]
+    },
+    {
+     "t": " many "
+    },
+    {
+     "gap": 16,
+     "stem": "ho",
+     "a": [
+      "hours"
+     ]
+    },
+    {
+     "t": " on "
+    },
+    {
+     "gap": 17,
+     "stem": "soc",
+     "a": [
+      "social"
+     ]
+    },
+    {
+     "t": " media "
+    },
+    {
+     "gap": 18,
+     "stem": "a",
+     "a": [
+      "and"
+     ]
+    },
+    {
+     "t": " then "
+    },
+    {
+     "gap": 19,
+     "stem": "t",
+     "a": [
+      "try",
+      "tend"
+     ]
+    },
+    {
+     "t": " to "
+    },
+    {
+     "gap": 20,
+     "stem": "fin",
+     "a": [
+      "finish"
+     ]
+    },
+    {
+     "t": " their assignments the night before the deadline. This usually leads to stress and lower marks. A simple weekly plan can help, and good habits take time to build."
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "title": "Green spaces in cities",
+   "aim": "B2",
+   "parts": [
+    {
+     "t": "Cities around the world are investing in parks and other green spaces. Research "
+    },
+    {
+     "gap": 1,
+     "stem": "sugg",
+     "a": [
+      "suggests",
+      "suggested"
+     ]
+    },
+    {
+     "t": " that "
+    },
+    {
+     "gap": 2,
+     "stem": "acc",
+     "a": [
+      "access"
+     ]
+    },
+    {
+     "t": " to "
+    },
+    {
+     "gap": 3,
+     "stem": "gr",
+     "a": [
+      "green",
+      "greener"
+     ]
+    },
+    {
+     "t": " areas "
+    },
+    {
+     "gap": 4,
+     "stem": "c",
+     "a": [
+      "can",
+      "could"
+     ]
+    },
+    {
+     "t": " reduce "
+    },
+    {
+     "gap": 5,
+     "stem": "str",
+     "a": [
+      "stress",
+      "strain"
+     ]
+    },
+    {
+     "t": " and "
+    },
+    {
+     "gap": 6,
+     "stem": "imp",
+     "a": [
+      "improve"
+     ]
+    },
+    {
+     "t": " both "
+    },
+    {
+     "gap": 7,
+     "stem": "phys",
+     "a": [
+      "physical"
+     ]
+    },
+    {
+     "t": " and "
+    },
+    {
+     "gap": 8,
+     "stem": "men",
+     "a": [
+      "mental"
+     ]
+    },
+    {
+     "t": " health. "
+    },
+    {
+     "gap": 9,
+     "stem": "Peo",
+     "a": [
+      "People"
+     ]
+    },
+    {
+     "t": " who "
+    },
+    {
+     "gap": 10,
+     "stem": "li",
+     "a": [
+      "live"
+     ]
+    },
+    {
+     "t": " near a "
+    },
+    {
+     "gap": 11,
+     "stem": "pa",
+     "a": [
+      "park"
+     ]
+    },
+    {
+     "t": " are "
+    },
+    {
+     "gap": 12,
+     "stem": "mo",
+     "a": [
+      "more",
+      "most"
+     ]
+    },
+    {
+     "t": " likely "
+    },
+    {
+     "gap": 13,
+     "stem": "t",
+     "a": [
+      "to"
+     ]
+    },
+    {
+     "t": " exercise "
+    },
+    {
+     "gap": 14,
+     "stem": "regu",
+     "a": [
+      "regularly"
+     ]
+    },
+    {
+     "t": ", and "
+    },
+    {
+     "gap": 15,
+     "stem": "chil",
+     "a": [
+      "children"
+     ]
+    },
+    {
+     "t": " who "
+    },
+    {
+     "gap": 16,
+     "stem": "pl",
+     "a": [
+      "play"
+     ]
+    },
+    {
+     "t": " outdoors "
+    },
+    {
+     "gap": 17,
+     "stem": "te",
+     "a": [
+      "tend"
+     ]
+    },
+    {
+     "t": " to "
+    },
+    {
+     "gap": 18,
+     "stem": "dev",
+     "a": [
+      "develop"
+     ]
+    },
+    {
+     "t": " better "
+    },
+    {
+     "gap": 19,
+     "stem": "concen",
+     "a": [
+      "concentration"
+     ]
+    },
+    {
+     "t": ". Green "
+    },
+    {
+     "gap": 20,
+     "stem": "spa",
+     "a": [
+      "spaces"
+     ]
+    },
+    {
+     "t": " also help to lower temperatures during heatwaves. However, the benefits are not shared equally, and wealthier neighbourhoods usually have far more trees than poorer ones."
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "title": "The limits of peer review",
+   "aim": "C1",
+   "parts": [
+    {
+     "t": "Scientific knowledge is often assumed to be reliable because it has been checked by other experts. In "
+    },
+    {
+     "gap": 1,
+     "stem": "prac",
+     "a": [
+      "practice"
+     ]
+    },
+    {
+     "t": ", however, "
+    },
+    {
+     "gap": 2,
+     "stem": "pe",
+     "a": [
+      "peer"
+     ]
+    },
+    {
+     "t": " review "
+    },
+    {
+     "gap": 3,
+     "stem": "i",
+     "a": [
+      "is"
+     ]
+    },
+    {
+     "t": " far "
+    },
+    {
+     "gap": 4,
+     "stem": "fr",
+     "a": [
+      "from"
+     ]
+    },
+    {
+     "t": " perfect, "
+    },
+    {
+     "gap": 5,
+     "stem": "si",
+     "a": [
+      "since"
+     ]
+    },
+    {
+     "t": " reviewers "
+    },
+    {
+     "gap": 6,
+     "stem": "a",
+     "a": [
+      "are"
+     ]
+    },
+    {
+     "t": " rarely "
+    },
+    {
+     "gap": 7,
+     "stem": "pa",
+     "a": [
+      "paid"
+     ]
+    },
+    {
+     "t": " for "
+    },
+    {
+     "gap": 8,
+     "stem": "th",
+     "a": [
+      "their",
+      "the",
+      "this"
+     ]
+    },
+    {
+     "t": " work "
+    },
+    {
+     "gap": 9,
+     "stem": "a",
+     "a": [
+      "and"
+     ]
+    },
+    {
+     "t": " seldom "
+    },
+    {
+     "gap": 10,
+     "stem": "ha",
+     "a": [
+      "have"
+     ]
+    },
+    {
+     "t": " the "
+    },
+    {
+     "gap": 11,
+     "stem": "ti",
+     "a": [
+      "time"
+     ]
+    },
+    {
+     "t": " or "
+    },
+    {
+     "gap": 12,
+     "stem": "t",
+     "a": [
+      "the",
+      "their"
+     ]
+    },
+    {
+     "t": " data "
+    },
+    {
+     "gap": 13,
+     "stem": "nee",
+     "a": [
+      "needed"
+     ]
+    },
+    {
+     "t": " to "
+    },
+    {
+     "gap": 14,
+     "stem": "rep",
+     "a": [
+      "repeat",
+      "replicate"
+     ]
+    },
+    {
+     "t": " an "
+    },
+    {
+     "gap": 15,
+     "stem": "anal",
+     "a": [
+      "analysis"
+     ]
+    },
+    {
+     "t": " in "
+    },
+    {
+     "gap": 16,
+     "stem": "fu",
+     "a": [
+      "full"
+     ]
+    },
+    {
+     "t": ". Consequently, "
+    },
+    {
+     "gap": 17,
+     "stem": "stu",
+     "a": [
+      "studies"
+     ]
+    },
+    {
+     "t": " containing "
+    },
+    {
+     "gap": 18,
+     "stem": "ser",
+     "a": [
+      "serious",
+      "several"
+     ]
+    },
+    {
+     "t": " errors "
+    },
+    {
+     "gap": 19,
+     "stem": "a",
+     "a": [
+      "are"
+     ]
+    },
+    {
+     "t": " occasionally "
+    },
+    {
+     "gap": 20,
+     "stem": "publ",
+     "a": [
+      "published"
+     ]
+    },
+    {
+     "t": " in respected journals. Over the past decade, attempts to replicate well-known findings have frequently failed. In response, many journals now ask authors to share their data."
+    }
+   ]
+  }
+ ],
+ "diag": [
+  {
+   "id": "g01",
+   "level": "B1",
+   "q": "I ___ in this city since 2019.",
+   "o": [
+    "have lived",
+    "live",
+    "am living",
+    "lived"
+   ],
+   "a": 0,
+   "unit": "g:present-perfect-past-simple"
+  },
+  {
+   "id": "g08",
+   "level": "B1",
+   "q": "If I ___ more time, I would learn another language.",
+   "o": [
+    "had",
+    "have",
+    "would have",
+    "will have"
+   ],
+   "a": 0,
+   "unit": "g:conditionals-argument"
+  },
+  {
+   "id": "v26",
+   "level": "B1",
+   "q": "The price of fuel ___ sharply last year.",
+   "o": [
+    "rose",
+    "raised",
+    "arose",
+    "lifted"
+   ],
+   "a": 0,
+   "unit": "v:describing-trends"
+  },
+  {
+   "id": "v28",
+   "level": "B1",
+   "q": "The flight was cancelled ___ bad weather.",
+   "o": [
+    "due to",
+    "because",
+    "so",
+    "despite"
+   ],
+   "a": 0,
+   "unit": "v:cause-effect"
+  },
+  {
+   "id": "g11",
+   "level": "B2",
+   "q": "If she had studied harder, she ___ the exam.",
+   "o": [
+    "would have passed",
+    "would pass",
+    "will have passed",
+    "had passed"
+   ],
+   "a": 0,
+   "unit": "g:conditionals-argument"
+  },
+  {
+   "id": "g12",
+   "level": "B2",
+   "q": "The new policy, ___ was introduced in 2020, has been a success.",
+   "o": [
+    "which",
+    "that",
+    "what",
+    "who"
+   ],
+   "a": 0,
+   "unit": "g:relative-clauses"
+  },
+  {
+   "id": "g14",
+   "level": "B2",
+   "q": "Despite ___ very tired, she finished the essay.",
+   "o": [
+    "being",
+    "she was",
+    "be",
+    "of being"
+   ],
+   "a": 0,
+   "unit": "g:contrast-linkers"
+  },
+  {
+   "id": "v32",
+   "level": "B2",
+   "q": "Rising sea levels ___ a serious threat to coastal cities.",
+   "o": [
+    "pose",
+    "make",
+    "give",
+    "put"
+   ],
+   "a": 0,
+   "unit": "v:problems-solutions"
+  },
+  {
+   "id": "g17",
+   "level": "C1",
+   "q": "Not until the results were published ___ the scale of the problem.",
+   "o": [
+    "did people realise",
+    "people realised",
+    "people did realise",
+    "had realised people"
+   ],
+   "a": 0,
+   "unit": "g:inversion"
+  },
+  {
+   "id": "g19",
+   "level": "C1",
+   "q": "The new drug is thought ___ fewer side effects than the old one.",
+   "o": [
+    "to have",
+    "having",
+    "that it has",
+    "to having"
+   ],
+   "a": 0,
+   "unit": "g:distancing"
+  },
+  {
+   "id": "g22",
+   "level": "C1",
+   "q": "___ in the 1990s, the theory is still widely used today.",
+   "o": [
+    "Developed",
+    "Developing",
+    "Having developed",
+    "To develop"
+   ],
+   "a": 0,
+   "unit": "g:participle-clauses"
+  },
+  {
+   "id": "v35",
+   "level": "C1",
+   "q": "There is ___ evidence that smoking causes cancer.",
+   "o": [
+    "compelling",
+    "heavy",
+    "high",
+    "large"
+   ],
+   "a": 0,
+   "unit": "v:evaluating-evidence"
+  }
+ ]
+}
