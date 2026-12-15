@@ -55,5 +55,6 @@
       "label": "what to ask"
     }
   ],
-  "audioFile": ""
+  "audioFile": "office-hours.mp3",
+  "voice": "Daniel (British)"
 }

@@ -166,7 +166,8 @@
       "targetGrammar": [
         "Passive voice"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "campus-sport",
@@ -177,7 +178,8 @@
       "targetGrammar": [
         "Present perfect and past simple"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "office-hours",
@@ -188,7 +190,8 @@
       "targetGrammar": [
         "Relative clauses"
       ],
-      "verified": false
+      "verified": false,
+      "audio": true
     },
     {
       "id": "street-trees",
@@ -213,7 +216,8 @@
         "Relative clauses",
         "Linking words: cause and result"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "plastic-recycling",
@@ -224,7 +228,8 @@
       "targetGrammar": [
         "Passive voice"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "remote-work",
@@ -236,7 +241,8 @@
         "Comparatives",
         "Linking words: contrast"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "household-water",
@@ -247,7 +253,8 @@
       "targetGrammar": [
         "Articles"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "language-learning",
@@ -259,7 +266,8 @@
         "Present perfect and past simple",
         "Relative clauses"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "public-transport",
@@ -270,7 +278,8 @@
       "targetGrammar": [
         "Comparatives"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "food-waste",
@@ -282,7 +291,8 @@
         "Passive voice",
         "Articles"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "coral-reefs",
@@ -293,7 +303,8 @@
       "targetGrammar": [
         "Present perfect and past simple"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "note-taking-methods",
@@ -305,7 +316,8 @@
         "Linking words: contrast",
         "Comparatives"
       ],
-      "verified": true
+      "verified": true,
+      "audio": true
     },
     {
       "id": "urban-heat",
