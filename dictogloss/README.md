@@ -78,3 +78,6 @@ A passage can be a short seminar discussion. Add `"format": "seminar"`, `"speake
 - Limits: 250 words per text; 2 requests per session; 10 requests per hour per device (in the browser); 10 per minute per visitor and a daily cap for the whole site (on the server).
 - If feedback fails or takes more than 20 seconds, the app switches to self-check: the student sees each key idea and taps "Got it", "Partly" or "Missed".
 - Cost: Cloudflare's free plan includes 10,000 AI units ("neurons") a day. One dictogloss feedback request uses roughly 15–30 units, so a few hundred requests a day are free. On the free plan, Cloudflare stops when the allowance runs out; it never charges.
+
+### How the seminar recordings were made
+Each seminar was recorded as two takes, one per speaker (all of that speaker's turns, with a blank line between turns). The turns were then cut at the word timings and joined in order with a 0.6 s gap, so `audio/<id>.mp3` and `audio/<id>.words.json` cover the whole discussion like any other passage.
