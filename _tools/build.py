@@ -364,6 +364,10 @@ def _launched(title):
         return out[-1] if out else "0000"
     except Exception:
         return "0000"
+# Name shown on an app card when it differs from the app's title (Dave, 16 Dec 2026: the vocabulary card is called
+# "Level Check" like the grammar one, because the Grammar / Vocabulary labels above the names tell them apart).
+CARD_NAME = {"Vocabulary Level Check": "Level Check"}
+
 # Apps that always sit straight after another app's card (Dave, Dec 2026: the Vocabulary Level Check card goes next to Level Check).
 COMPANIONS = {"Level Check": "Vocabulary Level Check"}
 
@@ -520,7 +524,7 @@ def prompt_strip(L):
 def home(L):
     q = "".join(quote(L, t, n, p, d=i*.08) for i, (t, n, p) in enumerate(T_HOME))
     marq = "".join(img(L, f, "Dave Nab with students and colleagues", w, h, lazy=False) for f, w, h in MOMENTS)
-    feat = "".join(f'''<article class="card feature {c} reveal" style="--d:{i*.06:.2f}s" data-cat="{c}"><span class="f-icon" aria-hidden="true">{FEATURE[t][0]}</span><div class="f-main"><div class="top"><span class="tag">{s}</span><span class="status live">Live</span></div><h3>{t}</h3><p>{FEATURE[t][1]}</p></div><div class="go"><a class="btn-card stretch" href="{L(LIVE[t])}">{FEATURE[t][2]} {ARR}</a></div></article>''' for i,(c,s,t,d,fo) in enumerate(x for x in ordered_apps() if x[2] in FEATURE and x[2] in LIVE))
+    feat = "".join(f'''<article class="card feature {c} reveal" style="--d:{i*.06:.2f}s" data-cat="{c}"><span class="f-icon" aria-hidden="true">{FEATURE[t][0]}</span><div class="f-main"><div class="top"><span class="tag">{s}</span><span class="status live">Live</span></div><h3>{CARD_NAME.get(t, t)}</h3><p>{FEATURE[t][1]}</p></div><div class="go"><a class="btn-card stretch" href="{L(LIVE[t])}">{FEATURE[t][2]} {ARR}</a></div></article>''' for i,(c,s,t,d,fo) in enumerate(x for x in ordered_apps() if x[2] in FEATURE and x[2] in LIVE))
     apps = ", ".join(t for c,s_,t,d,fo in APPS if t not in LIVE)
     soon = [("res-nominalisation.webp","Nominalisation"),("res-dependent-clauses.webp","Dependent clauses"),("res-paraphrasing.webp","Paraphrasing")]
     soonh = "".join(f'<a class="res reveal" style="--d:{i*.06:.2f}s" href="{L("resources/")}"><div class="thumb">{img(L,f,t+" lesson slides",600,600)}</div><div><h3>{t}</h3><div class="meta">Coming soon</div></div></a>' for i,(f,t) in enumerate(soon))
@@ -1119,7 +1123,7 @@ page("ai-prompts/index.html", "AI Prompts for Academic English Students · Dave 
 
 # ------------------------------------------------------------------ APPS
 def apps(L):
-    cards = "".join(f'''<article class="card {c} reveal" style="--d:{(i%3)*.06:.2f}s" data-cat="{c}"><div class="top"><span class="tag">{s}</span>{'<span class="status live">Live</span>' if t in LIVE else '<span class="status">In development</span>'}</div><h3>{t}</h3>{meta(t)}<p>{d}</p><div class="focus">{''.join(f'<span>{x}</span>' for x in fo)}</div><div class="go">{f'<a class="btn-card stretch" href="{L(LIVE[t])}">Try it {ARR}</a>' if t in LIVE else '<span class="soon">Coming soon</span>'}</div></article>''' for i,(c,s,t,d,fo) in enumerate(ordered_apps()))
+    cards = "".join(f'''<article class="card {c} reveal" style="--d:{(i%3)*.06:.2f}s" data-cat="{c}"><div class="top"><span class="tag">{s}</span>{'<span class="status live">Live</span>' if t in LIVE else '<span class="status">In development</span>'}</div><h3>{CARD_NAME.get(t, t)}</h3>{meta(t)}<p>{d}</p><div class="focus">{''.join(f'<span>{x}</span>' for x in fo)}</div><div class="go">{f'<a class="btn-card stretch" href="{L(LIVE[t])}">Try it {ARR}</a>' if t in LIVE else '<span class="soon">Coming soon</span>'}</div></article>''' for i,(c,s,t,d,fo) in enumerate(ordered_apps()))
     return f'''
 <header class="page-hero"><div class="wrap">
   {crumb(L, "Apps")}
