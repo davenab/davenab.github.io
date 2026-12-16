@@ -342,7 +342,7 @@
   /* ---------------- rewrite coach (sentences and paragraphs) ----------------
      Check 1: underlines + codes.  Check 2: + question hints, meaning, grammar.  Check 3 or "Show me": models + self-check. */
   function renderRewrite(it, box, done, isPara) {
-    var checks = 0, finished = false, lastFlags = [], before = scanText(it.text || it.prompt).length;
+    var checks = 0, finished = false, lastFlags = [], lastText = "", before = scanText(it.text || it.prompt).length;
     var original = isPara ? it.text : it.prompt;
     var points = it.points || [];
     box.innerHTML = (isPara ? '<p class="small muted">' + esc(it.setting) + "</p>" : "") +
@@ -370,10 +370,12 @@
       var v = ta.value.trim();
       if (words(v) < 3) { $("#fb", box).innerHTML = '<p class="notice">Write your version first (at least a few words).</p>'; ta.focus(); return; }
       if (norm(v) === norm(original)) { $("#fb", box).innerHTML = '<p class="notice">This is the same as the original. Change the spoken parts first.</p>'; ta.focus(); return; }
+      if (lastText && norm(v) === norm(lastText)) { var nt = $("#fb .notice.same", box); if (!nt) $("#fb", box).insertAdjacentHTML("afterbegin", '<p class="notice same">You have not changed anything since the last check. Fix the underlined words first, or press Show me good answers.</p>'); ta.focus(); return; }
+      lastText = v;
       checks++;
       var sc = scanText(v);
       if (!aiOn()) return show(v, null, sc, "AI feedback is switched off, so only the word scan ran. Check the meaning yourself.");
-      $("#fb", box).innerHTML = '<p class="muted"><span class="spin" aria-hidden="true"></span> Checking check ' + checks + " of 3…</p>";
+      $("#fb", box).innerHTML = '<p class="muted"><span class="spin" aria-hidden="true"></span> Checking… (check ' + checks + " of 3)</p>";
       $("#chk", box).disabled = true;
       aiPost({ mode: "rewrite", source: original, models: it.models, meaningPoints: points, answer: v, paragraph: !!isPara }).then(function (r) {
         $("#chk", box).disabled = false; show(v, r, sc, "");
@@ -388,7 +390,7 @@
       var works = r ? r.verdict === "works" && !flags.length : false;
       var html = '<div class="feedback ' + (works ? "ok" : "neutral") + '"><p class="checkno">Check ' + checks + " of 3</p>";
       if (works) {
-        html += '<h2 tabindex="-1">✓ This works</h2>' + (r.well ? "<p>" + esc(r.well) + "</p>" : "") + meterHtml(level, false) +
+        html += '<h2 tabindex="-1">✓ This works</h2>' + (r.well ? "<p><b>Good:</b> " + esc(r.well) + "</p>" : "") + meterHtml(level, false) +
           (isPara ? '<p class="count">Spoken features: ' + before + " → 0</p>" : "") +
           "<p><b>Other good answers:</b></p><ul class=\"models\">" + it.models.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
           '<p class="small muted">Checked by AI. It can be wrong or miss things.</p></div>';
