@@ -29,7 +29,8 @@
     vocabhub: { lead: "Finished a lesson? Keep going:", items: [APPS.grammarhub, APPS.cite, APPS.nomhedge] },
     dictogloss: { lead: "Finished your dictogloss? Try this next:", items: [APPS.notes, APPS.grammarhub, APPS.grammar] },
     coach:    { lead: "Finished your lesson? Keep going:", items: [APPS.grammarhub, APPS.grammar, APPS.vocabhub] },
-    vocabcheck: { lead: "Got your estimate? Keep going:", items: [APPS.vocabhub, APPS.levelcheck, APPS.grammarhub] }
+    vocabcheck: { lead: "Got your estimate? Keep going:", items: [APPS.vocabhub, APPS.levelcheck, APPS.grammarhub] },
+    register: { lead: "Finished your swaps? Try this next:", items: [APPS.nomhedge, APPS.vocabhub, APPS.grammar] }
   };
 
   var CSS =

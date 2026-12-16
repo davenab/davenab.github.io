@@ -1,0 +1,3223 @@
+{
+ "note": "Draft content written by Claude for Dave Nab, Dec 2026. Every item is unchecked (verified: false) until Dave checks it.",
+ "version": 1,
+ "items": [
+  {
+   "id": "CT-S1",
+   "type": "spot",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "[It's] clear that students [don't] always have time to read [everything] before class.",
+   "targets": [
+    {
+     "t": "It's",
+     "code": "CT",
+     "fix": "It is"
+    },
+    {
+     "t": "don't",
+     "code": "CT",
+     "fix": "do not"
+    }
+   ],
+   "model": "It is clear that students do not always have time to read everything before class.",
+   "hint": [
+    "Look for words with an apostrophe that join two words.",
+    "It's = it is."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-S2",
+   "type": "spot",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "cities",
+   "prompt": "[The city's] buses [aren't] reliable, so [there's] [a lot of] traffic in the centre.",
+   "targets": [
+    {
+     "t": "aren't",
+     "code": "CT",
+     "fix": "are not"
+    },
+    {
+     "t": "there's",
+     "code": "CT",
+     "fix": "there is"
+    },
+    {
+     "t": "a lot of",
+     "code": "AM",
+     "fix": "heavy"
+    }
+   ],
+   "model": "The city's buses are not reliable, so there is heavy traffic in the centre.",
+   "hint": [
+    "Contractions join two words. Possessives (the city's buses) are fine.",
+    "aren't = are not."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-C1",
+   "type": "choose",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "work",
+   "prompt": "Many employees [[won't]] accept lower pay.",
+   "options": [
+    {
+     "t": "will not",
+     "ok": true,
+     "why": "The full form of won't is will not."
+    },
+    {
+     "t": "want not",
+     "why": "Won't comes from will, not want."
+    },
+    {
+     "t": "wouldn't",
+     "why": "This is still a contraction, and it changes the meaning."
+    }
+   ],
+   "hint": [
+    "Write the contraction in full.",
+    "can't = cannot."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-C2",
+   "type": "choose",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "technology",
+   "prompt": "[[It's]] impact on young people is widely debated.",
+   "question": "This sentence has a mistake. Which word is correct here?",
+   "options": [
+    {
+     "t": "Its",
+     "ok": true,
+     "why": "Its (no apostrophe) means 'belonging to it'. It's always means it is."
+    },
+    {
+     "t": "It is",
+     "why": "'It is impact' does not make sense. Here we need the possessive its."
+    },
+    {
+     "t": "Its'",
+     "why": "Its' is never correct."
+    }
+   ],
+   "hint": [
+    "It's = it is. Its = belonging to it.",
+    "The dog wagged its tail."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-C3",
+   "type": "choose",
+   "swap": "CT",
+   "level": "B2",
+   "topic": "health",
+   "prompt": "The new rules [[shouldn't've]] been introduced so quickly.",
+   "options": [
+    {
+     "t": "should not have",
+     "ok": true,
+     "why": "Both short forms are written in full: should not have."
+    },
+    {
+     "t": "should not of",
+     "why": "'Of' is a spelling mistake for have. It comes from how 've sounds."
+    },
+    {
+     "t": "shouldn't have",
+     "why": "Better, but shouldn't is still a contraction."
+    }
+   ],
+   "hint": [
+    "There are two contractions here: n't and 've.",
+    "could've = could have."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-G1",
+   "type": "gap",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "environment",
+   "prompt": "Recycling alone isn't enough to solve the problem.",
+   "original": "isn't",
+   "frame": "Recycling alone ___ enough to solve the problem.",
+   "accepted": [
+    "is not"
+   ],
+   "near": {
+    "isnt": [
+     "grammar",
+     "Write both words in full: is not."
+    ],
+    "is'nt": [
+     "grammar",
+     "Write both words in full, with no apostrophe."
+    ],
+    "ain't": [
+     "informal",
+     "Ain't is very informal."
+    ]
+   },
+   "why": "isn't = is not.",
+   "hint": [
+    "Write both words in full.",
+    "doesn't = does not."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-G2",
+   "type": "gap",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "government",
+   "prompt": "Governments can't control every price.",
+   "original": "can't",
+   "frame": "Governments ___ control every price.",
+   "accepted": [
+    "cannot",
+    "can not"
+   ],
+   "near": {
+    "could not": [
+     "wrong_meaning",
+     "Could not is the past form. The sentence is about now."
+    ]
+   },
+   "why": "can't = cannot (one word is the usual spelling).",
+   "hint": [
+    "Write the full form.",
+    "Cannot is usually written as one word."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-G3",
+   "type": "gap",
+   "swap": "CT",
+   "level": "B2",
+   "topic": "science",
+   "prompt": "The results they've collected so far are promising.",
+   "original": "they've",
+   "frame": "The results ___ collected so far are promising.",
+   "accepted": [
+    "they have"
+   ],
+   "near": {
+    "they had": [
+     "wrong_meaning",
+     "'ve is have, not had. So far needs the present perfect."
+    ],
+    "they've": [
+     "informal",
+     "This is still the contraction."
+    ]
+   },
+   "why": "they've = they have.",
+   "hint": [
+    "'ve = have.",
+    "we've = we have."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-R1",
+   "type": "rewrite",
+   "swap": "CT",
+   "level": "B1",
+   "topic": "universities",
+   "prompt": "Universities don't always explain why fees've gone up.",
+   "models": [
+    "Universities do not always explain why fees have increased.",
+    "Universities do not always explain the reasons for higher fees."
+   ],
+   "points": [
+    "universities do not always explain",
+    "the reasons",
+    "fees are higher than before"
+   ],
+   "why": "Two contractions (don't, 've) and one phrasal verb (gone up).",
+   "hint": [
+    "Find every apostrophe. Then look for a two-word verb.",
+    "gone up → increased."
+   ],
+   "verified": false
+  },
+  {
+   "id": "CT-R2",
+   "type": "rewrite",
+   "swap": "CT",
+   "level": "B2",
+   "topic": "media",
+   "prompt": "It's obvious that news sites won't stop using clickbait.",
+   "models": [
+    "It is clear that news websites will not stop using misleading headlines.",
+    "News websites are unlikely to stop using misleading headlines."
+   ],
+   "points": [
+    "news websites",
+    "will continue to use clickbait",
+    "the writer is sure about this"
+   ],
+   "why": "Contractions (It's, won't) and an informal word (clickbait).",
+   "hint": [
+    "Write each contraction in full. Is clickbait a word for an essay?",
+    "clickbait → misleading headlines."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-S1",
+   "type": "spot",
+   "swap": "AM",
+   "level": "B1",
+   "topic": "food-sport",
+   "prompt": "[Lots of] [kids] [don't] eat enough vegetables, and [that's] a [really big] problem.",
+   "targets": [
+    {
+     "t": "Lots of",
+     "code": "AM",
+     "fix": "Many"
+    },
+    {
+     "t": "kids",
+     "code": "VN",
+     "fix": "children"
+    },
+    {
+     "t": "don't",
+     "code": "CT",
+     "fix": "do not"
+    },
+    {
+     "t": "that's",
+     "code": "CT",
+     "fix": "this is"
+    },
+    {
+     "t": "really big",
+     "code": "VR",
+     "fix": "serious"
+    }
+   ],
+   "model": "Many children do not eat enough vegetables, and this is a serious problem.",
+   "hint": [
+    "There are five: an amount, a noun, two short forms and a 'very' phrase.",
+    "Lots of → many."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-S2",
+   "type": "spot",
+   "swap": "AM",
+   "level": "B2",
+   "topic": "society",
+   "prompt": "Older people often feel [a bit] lonely, and [a lot of] them live alone.",
+   "targets": [
+    {
+     "t": "a bit",
+     "code": "AM",
+     "fix": "somewhat"
+    },
+    {
+     "t": "a lot of",
+     "code": "AM",
+     "fix": "many"
+    }
+   ],
+   "model": "Older people often feel somewhat lonely, and many of them live alone.",
+   "hint": [
+    "Find the two spoken amount phrases.",
+    "a bit → slightly or somewhat."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-C1",
+   "type": "choose",
+   "swap": "AM",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "[[A lot of]] studies show that sleep affects memory.",
+   "options": [
+    {
+     "t": "Many",
+     "ok": true,
+     "why": "Studies is countable, so many fits."
+    },
+    {
+     "t": "Much",
+     "why": "Much is for uncountable nouns (much research), not studies."
+    },
+    {
+     "t": "A considerable amount of",
+     "why": "Amount is for uncountable nouns. Studies needs number or many."
+    }
+   ],
+   "hint": [
+    "Is studies countable or uncountable?",
+    "many students, much time."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-C2",
+   "type": "choose",
+   "swap": "AM",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "Factories still produce [[lots of]] plastic waste.",
+   "options": [
+    {
+     "t": "a large amount of",
+     "ok": true,
+     "why": "Waste is uncountable, so a large amount of fits."
+    },
+    {
+     "t": "many",
+     "why": "Many is for countable nouns. Waste is uncountable."
+    },
+    {
+     "t": "a plethora of",
+     "why": "Plethora is very rare and sounds unnatural here."
+    }
+   ],
+   "hint": [
+    "Waste is uncountable.",
+    "a large amount of + uncountable noun."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-C3",
+   "type": "choose",
+   "swap": "AM",
+   "level": "B2",
+   "topic": "business",
+   "prompt": "Online sales were [[a bit]] higher than last year.",
+   "options": [
+    {
+     "t": "slightly",
+     "ok": true,
+     "why": "Slightly is the usual academic word for a small difference."
+    },
+    {
+     "t": "a little bit",
+     "why": "This is still spoken."
+    },
+    {
+     "t": "marginally insignificantly",
+     "why": "These two words clash, and the phrase is not natural."
+    }
+   ],
+   "hint": [
+    "Which adverb describes a small change?",
+    "slightly higher, slightly lower."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-G1",
+   "type": "gap",
+   "swap": "AM",
+   "level": "B1",
+   "topic": "universities",
+   "prompt": "A lot of international students work part-time.",
+   "original": "A lot of",
+   "frame": "___ international students work part-time.",
+   "accepted": [
+    "Many",
+    "Most",
+    "A large number of",
+    "Numerous",
+    "A significant number of",
+    "Large numbers of"
+   ],
+   "near": {
+    "much": [
+     "grammar",
+     "Students is countable, so we need many, not much."
+    ],
+    "a great deal of": [
+     "grammar",
+     "A great deal of is for uncountable nouns."
+    ],
+    "lots of": [
+     "informal",
+     "Lots of is still spoken."
+    ],
+    "plenty of": [
+     "informal",
+     "Plenty of sounds spoken."
+    ],
+    "a considerable amount of": [
+     "grammar",
+     "Amount is for uncountable nouns."
+    ]
+   },
+   "why": "Students is countable: many or a large number of.",
+   "hint": [
+    "Students is countable.",
+    "many people, many students."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-G2",
+   "type": "gap",
+   "swap": "AM",
+   "level": "B2",
+   "topic": "health",
+   "prompt": "Hospitals spend a lot of money on paperwork.",
+   "original": "a lot of",
+   "frame": "Hospitals spend ___ money on paperwork.",
+   "accepted": [
+    "a great deal of",
+    "a large amount of",
+    "a considerable amount of",
+    "much",
+    "significant amounts of",
+    "substantial amounts of",
+    "considerable amounts of"
+   ],
+   "near": {
+    "many": [
+     "grammar",
+     "Money is uncountable, so many does not fit."
+    ],
+    "a large number of": [
+     "grammar",
+     "Number is for countable nouns. Money needs amount."
+    ],
+    "lots of": [
+     "informal",
+     "Lots of is still spoken."
+    ]
+   },
+   "why": "Money is uncountable: a great deal of or a large amount of.",
+   "hint": [
+    "Money is uncountable.",
+    "a great deal of time."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-G3",
+   "type": "gap",
+   "swap": "AM",
+   "level": "C1",
+   "topic": "ageing",
+   "prompt": "Not a lot of companies hire people over 60.",
+   "original": "Not a lot of",
+   "frame": "___ companies hire people over 60.",
+   "accepted": [
+    "Few",
+    "Very few",
+    "Relatively few",
+    "Only a few",
+    "Not many"
+   ],
+   "near": {
+    "a few": [
+     "wrong_meaning",
+     "A few means some. Not a lot of means almost none: few."
+    ],
+    "little": [
+     "grammar",
+     "Little is for uncountable nouns. Companies is countable."
+    ],
+    "not much": [
+     "grammar",
+     "Not much is for uncountable nouns, and it is still spoken."
+    ]
+   },
+   "why": "Not a lot of + countable noun → few.",
+   "hint": [
+    "One short word means 'not many'.",
+    "few people, little money."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-R1",
+   "type": "rewrite",
+   "swap": "AM",
+   "level": "B1",
+   "topic": "social-media",
+   "prompt": "Lots of teenagers spend a lot of time on their phones.",
+   "models": [
+    "Many teenagers spend a great deal of time on their phones.",
+    "Many teenagers spend considerable time on their phones."
+   ],
+   "points": [
+    "many teenagers",
+    "a large amount of time",
+    "on their phones"
+   ],
+   "why": "Two vague amounts: lots of (countable) and a lot of (uncountable).",
+   "hint": [
+    "One amount is countable (teenagers), one is not (time).",
+    "many teenagers, much time."
+   ],
+   "verified": false
+  },
+  {
+   "id": "AM-R2",
+   "type": "rewrite",
+   "swap": "AM",
+   "level": "B2",
+   "topic": "globalisation",
+   "prompt": "Prices in a lot of countries went up a bit last year.",
+   "models": [
+    "Prices in many countries rose slightly last year.",
+    "Prices in many countries increased slightly last year."
+   ],
+   "points": [
+    "many countries",
+    "prices increased",
+    "a small increase",
+    "last year"
+   ],
+   "why": "Vague amounts (a lot of, a bit) and a phrasal verb (went up).",
+   "hint": [
+    "Find two amount phrases and a two-word verb.",
+    "went up a bit → rose slightly."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-S1",
+   "type": "spot",
+   "swap": "PV",
+   "level": "B1",
+   "topic": "crime",
+   "prompt": "Crime has [gone down] since police started to [look into] [every] report.",
+   "targets": [
+    {
+     "t": "gone down",
+     "code": "PV",
+     "fix": "fallen"
+    },
+    {
+     "t": "look into",
+     "code": "PV",
+     "fix": "investigate"
+    }
+   ],
+   "model": "Crime has fallen since police started to investigate every report.",
+   "hint": [
+    "Find two verbs made of two words.",
+    "go down → fall."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-S2",
+   "type": "spot",
+   "swap": "PV",
+   "level": "B2",
+   "topic": "science",
+   "prompt": "Researchers [came up with] a new test and [carried out] a trial to [find out] if it works.",
+   "targets": [
+    {
+     "t": "came up with",
+     "code": "PV",
+     "fix": "developed"
+    },
+    {
+     "t": "find out",
+     "code": "PV",
+     "fix": "determine"
+    }
+   ],
+   "model": "Researchers developed a new test and carried out a trial to determine whether it works.",
+   "hint": [
+    "Two phrasal verbs are informal. One is neutral and fine in essays.",
+    "carry out is fine."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-C1",
+   "type": "choose",
+   "swap": "PV",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "The number of international students has [[gone up]] since 2015.",
+   "options": [
+    {
+     "t": "increased",
+     "ok": true,
+     "why": "Increase is the usual verb for numbers rising."
+    },
+    {
+     "t": "ascended",
+     "why": "Ascend means moving upwards in space, like climbing. It is not used for numbers."
+    },
+    {
+     "t": "got bigger",
+     "why": "Got bigger is still spoken."
+    }
+   ],
+   "hint": [
+    "Which one-word verb is used for numbers?",
+    "prices rose, numbers increased."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-C2",
+   "type": "choose",
+   "swap": "PV",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "Governments must [[cut down on]] carbon emissions.",
+   "options": [
+    {
+     "t": "reduce",
+     "ok": true,
+     "why": "Reduce is the exact one-word verb."
+    },
+    {
+     "t": "diminish",
+     "why": "Diminish usually describes something becoming smaller by itself, not an action people take."
+    },
+    {
+     "t": "cut back",
+     "why": "This is still a phrasal verb."
+    }
+   ],
+   "hint": [
+    "One verb means 'make less'.",
+    "reduce costs, reduce waste."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-C3",
+   "type": "choose",
+   "swap": "PV",
+   "level": "C1",
+   "topic": "work",
+   "prompt": "Many workers [[put up with]] long hours because they need the money.",
+   "options": [
+    {
+     "t": "tolerate",
+     "ok": true,
+     "why": "Tolerate means accept something unpleasant."
+    },
+    {
+     "t": "endure",
+     "why": "Endure is possible, but it suggests great suffering. Tolerate fits better."
+    },
+    {
+     "t": "postpone",
+     "why": "Postpone means delay. The meaning changes."
+    }
+   ],
+   "hint": [
+    "One verb means 'accept something you do not like'.",
+    "tolerate noise, tolerate delays."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-G1",
+   "type": "gap",
+   "swap": "PV",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "Researchers want to find out why some students leave university early.",
+   "original": "find out",
+   "frame": "Researchers want to ___ why some students leave university early.",
+   "accepted": [
+    "determine",
+    "discover",
+    "establish",
+    "identify",
+    "understand",
+    "investigate",
+    "examine",
+    "explore",
+    "learn"
+   ],
+   "near": {
+    "ascertain": [
+     "ok_rare",
+     "Correct, but rare. Determine or discover is more common."
+    ],
+    "look into": [
+     "informal",
+     "This is still a phrasal verb."
+    ],
+    "know": [
+     "wrong_meaning",
+     "Know is a state. Find out means get the information."
+    ],
+    "see": [
+     "informal",
+     "See is too general here."
+    ]
+   },
+   "why": "find out → determine, discover or establish.",
+   "hint": [
+    "One verb means 'get the information'.",
+    "discover the cause."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-G2",
+   "type": "gap",
+   "swap": "PV",
+   "level": "B2",
+   "topic": "business",
+   "prompt": "The company got rid of 200 jobs last year.",
+   "original": "got rid of",
+   "frame": "The company ___ 200 jobs last year.",
+   "accepted": [
+    "cut",
+    "eliminated",
+    "removed",
+    "abolished",
+    "shed"
+   ],
+   "near": {
+    "deleted": [
+     "wrong_meaning",
+     "Delete is for files or words, not jobs."
+    ],
+    "terminated": [
+     "ok_rare",
+     "Possible, but terminate is more often used for contracts."
+    ],
+    "axed": [
+     "informal",
+     "Axe is a newspaper word and sounds informal in an essay."
+    ],
+    "fired": [
+     "grammar",
+     "We fire people, not jobs."
+    ]
+   },
+   "why": "got rid of → cut, eliminated or abolished (past tense).",
+   "hint": [
+    "Use the past tense.",
+    "eliminated 200 positions."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-G3",
+   "type": "gap",
+   "swap": "PV",
+   "level": "B2",
+   "topic": "technology",
+   "prompt": "Engineers came up with a cheaper battery.",
+   "original": "came up with",
+   "frame": "Engineers ___ a cheaper battery.",
+   "accepted": [
+    "developed",
+    "designed",
+    "created",
+    "invented",
+    "produced"
+   ],
+   "near": {
+    "proposed": [
+     "wrong_meaning",
+     "Propose means suggest an idea. They made a real battery."
+    ],
+    "thought of": [
+     "informal",
+     "This is still a phrasal verb."
+    ],
+    "made up": [
+     "wrong_meaning",
+     "Make up can mean invent a story that is not true."
+    ]
+   },
+   "why": "came up with → developed or designed.",
+   "hint": [
+    "Use the past tense of an exact verb.",
+    "developed a vaccine."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-R1",
+   "type": "rewrite",
+   "swap": "PV",
+   "level": "B1",
+   "topic": "cities",
+   "prompt": "House prices keep on going up, so young people end up living with their parents.",
+   "models": [
+    "House prices continue to rise, so many young people have to live with their parents.",
+    "As house prices continue to rise, many young adults remain in their parents' homes."
+   ],
+   "points": [
+    "house prices continue to increase",
+    "young people",
+    "live with their parents as a result"
+   ],
+   "why": "Three phrasal verbs: keep on, go up, end up.",
+   "hint": [
+    "Find three verbs with two parts.",
+    "keep on → continue."
+   ],
+   "verified": false
+  },
+  {
+   "id": "PV-R2",
+   "type": "rewrite",
+   "swap": "PV",
+   "level": "C1",
+   "topic": "government",
+   "prompt": "The government should look into why fewer people are turning up to vote.",
+   "models": [
+    "The government should investigate why voter turnout is falling.",
+    "The government should examine the reasons for the decline in voter turnout."
+   ],
+   "points": [
+    "the government should investigate",
+    "the reasons",
+    "fewer people vote than before"
+   ],
+   "why": "Two phrasal verbs: look into, turn up.",
+   "hint": [
+    "Find two phrasal verbs. Is there a noun for 'people turning up to vote'?",
+    "turn up to vote → turnout."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-S1",
+   "type": "spot",
+   "swap": "VN",
+   "level": "B1",
+   "topic": "family",
+   "prompt": "Parents buy their [kids] [lots of] [stuff] they do not need.",
+   "targets": [
+    {
+     "t": "kids",
+     "code": "VN",
+     "fix": "children"
+    },
+    {
+     "t": "lots of",
+     "code": "AM",
+     "fix": "many"
+    },
+    {
+     "t": "stuff",
+     "code": "VN",
+     "fix": "products"
+    }
+   ],
+   "model": "Parents buy their children many products they do not need.",
+   "hint": [
+    "Find two vague or informal nouns and one amount phrase.",
+    "stuff → products, items."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-S2",
+   "type": "spot",
+   "swap": "VN",
+   "level": "B2",
+   "topic": "health",
+   "prompt": "Stress is a [big thing] for students, and [people] around them often [do not] notice.",
+   "targets": [
+    {
+     "t": "big thing",
+     "code": "VN",
+     "fix": "major problem"
+    }
+   ],
+   "model": "Stress is a major problem for students, and people around them often do not notice.",
+   "hint": [
+    "Only one phrase is too vague. People and do not are fine here.",
+    "a big thing → a major problem."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-C1",
+   "type": "choose",
+   "swap": "VN",
+   "level": "B1",
+   "topic": "work",
+   "prompt": "Salary is not the only [[thing]] that keeps employees happy.",
+   "options": [
+    {
+     "t": "factor",
+     "ok": true,
+     "why": "A factor is one of the things that cause a result."
+    },
+    {
+     "t": "object",
+     "why": "An object is a physical thing. Salary is not physical."
+    },
+    {
+     "t": "stuff",
+     "why": "Stuff is informal and uncountable."
+    }
+   ],
+   "hint": [
+    "What kind of thing is salary here: a cause of happiness?",
+    "Price is an important factor."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-C2",
+   "type": "choose",
+   "swap": "VN",
+   "level": "B2",
+   "topic": "technology",
+   "prompt": "Phones and laptops are useful [[things]] for study.",
+   "options": [
+    {
+     "t": "tools",
+     "ok": true,
+     "why": "Tools are things used to do a job."
+    },
+    {
+     "t": "items",
+     "why": "Possible, but items does not say why they are useful. Tools is more exact."
+    },
+    {
+     "t": "gadgetry",
+     "why": "Gadgetry is rare and sounds strange here."
+    }
+   ],
+   "hint": [
+    "What are phones and laptops used as?",
+    "learning tools."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-C3",
+   "type": "choose",
+   "swap": "VN",
+   "level": "C1",
+   "topic": "government",
+   "prompt": "Traffic is one of the biggest [[things]] facing city councils.",
+   "options": [
+    {
+     "t": "challenges",
+     "ok": true,
+     "why": "Facing a challenge is a natural academic phrase."
+    },
+    {
+     "t": "phenomena",
+     "why": "Phenomena is too general and does not show that traffic is a problem."
+    },
+    {
+     "t": "stuffs",
+     "why": "Stuff has no plural, and it is informal."
+    }
+   ],
+   "hint": [
+    "What do councils face?",
+    "face a challenge."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-G1",
+   "type": "gap",
+   "swap": "VN",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "Kids learn languages faster than adults.",
+   "original": "Kids",
+   "frame": "___ learn languages faster than adults.",
+   "accepted": [
+    "Children",
+    "Young children",
+    "Young learners"
+   ],
+   "near": {
+    "offspring": [
+     "too_formal",
+     "Offspring is used in biology. Children is right here."
+    ],
+    "youngsters": [
+     "informal",
+     "Youngsters sounds a little informal."
+    ],
+    "minors": [
+     "wrong_meaning",
+     "Minor is a legal word for under-18s."
+    ],
+    "infants": [
+     "wrong_meaning",
+     "Infants are babies."
+    ]
+   },
+   "why": "kids → children.",
+   "hint": [
+    "Use the neutral word.",
+    "children, not kids."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-G2",
+   "type": "gap",
+   "swap": "VN",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "Supermarkets throw away tonnes of stuff every day.",
+   "original": "stuff",
+   "frame": "Supermarkets throw away tonnes of ___ every day.",
+   "accepted": [
+    "food",
+    "produce",
+    "products",
+    "goods",
+    "unsold food",
+    "waste"
+   ],
+   "near": {
+    "things": [
+     "informal",
+     "Things is still vague."
+    ],
+    "items": [
+     "ok_rare",
+     "Possible, but food or produce says exactly what."
+    ],
+    "material": [
+     "wrong_meaning",
+     "Material is too general for what supermarkets throw away."
+    ]
+   },
+   "why": "stuff → food, products or goods.",
+   "hint": [
+    "What do supermarkets throw away?",
+    "tonnes of food."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-G3",
+   "type": "gap",
+   "swap": "VN",
+   "level": "B2",
+   "topic": "universities",
+   "prompt": "Cost is the main thing students think about when they choose a course.",
+   "original": "thing",
+   "frame": "Cost is the main ___ students consider when they choose a course.",
+   "accepted": [
+    "factor",
+    "consideration",
+    "issue",
+    "concern",
+    "criterion"
+   ],
+   "near": {
+    "element": [
+     "ok_rare",
+     "Possible, but factor is more natural with main."
+    ],
+    "object": [
+     "wrong_meaning",
+     "An object is a physical thing."
+    ],
+    "point": [
+     "informal",
+     "Point is still quite general."
+    ]
+   },
+   "why": "thing → factor or consideration.",
+   "hint": [
+    "Which noun means 'something that affects a decision'?",
+    "the main factor."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-R1",
+   "type": "rewrite",
+   "swap": "VN",
+   "level": "B1",
+   "topic": "food-sport",
+   "prompt": "Kids eat too much junk food and other bad stuff.",
+   "models": [
+    "Children eat too much unhealthy food.",
+    "Children consume too much processed and unhealthy food."
+   ],
+   "points": [
+    "children",
+    "eat too much",
+    "unhealthy food"
+   ],
+   "why": "Informal nouns: kids, junk food, stuff.",
+   "hint": [
+    "Find three informal nouns. Can one phrase replace two of them?",
+    "junk food and other bad stuff → unhealthy food."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VN-R2",
+   "type": "rewrite",
+   "swap": "VN",
+   "level": "C1",
+   "topic": "arts-tourism",
+   "prompt": "Tourism brings lots of good things but also some bad things to small towns.",
+   "models": [
+    "Tourism brings many benefits to small towns, but it also has some drawbacks.",
+    "Tourism has both advantages and disadvantages for small towns."
+   ],
+   "points": [
+    "tourism",
+    "positive effects",
+    "negative effects",
+    "small towns"
+   ],
+   "why": "Vague nouns (good things, bad things) and an amount (lots of).",
+   "hint": [
+    "Which nouns mean good things and bad things?",
+    "benefits and drawbacks."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-S1",
+   "type": "spot",
+   "swap": "WV",
+   "level": "B1",
+   "topic": "work",
+   "prompt": "It is hard to [get] a job, and many graduates [get] [really] worried.",
+   "targets": [
+    {
+     "t": "get",
+     "code": "WV",
+     "fix": "find (a job) / become (worried)"
+    },
+    {
+     "t": "really",
+     "code": "VR",
+     "fix": "(remove it)"
+    }
+   ],
+   "model": "It is difficult to find a job, and many graduates become anxious.",
+   "hint": [
+    "Get appears twice. Tap each one, then the filler word.",
+    "get a job → find a job."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-S2",
+   "type": "spot",
+   "swap": "WV",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "Air pollution [makes] health problems, and [things] are [getting] worse.",
+   "targets": [
+    {
+     "t": "makes",
+     "code": "WV",
+     "fix": "causes"
+    },
+    {
+     "t": "things",
+     "code": "VN",
+     "fix": "the situation"
+    },
+    {
+     "t": "getting",
+     "code": "WV",
+     "fix": "(is deteriorating)"
+    }
+   ],
+   "model": "Air pollution causes health problems, and the situation is deteriorating.",
+   "hint": [
+    "Find two weak verbs and one vague noun.",
+    "make problems → cause problems."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-C1",
+   "type": "choose",
+   "swap": "WV",
+   "level": "B1",
+   "topic": "science",
+   "prompt": "Scientists [[got]] the data from 2,000 patients.",
+   "options": [
+    {
+     "t": "collected",
+     "ok": true,
+     "why": "Collect data is a natural academic partner."
+    },
+    {
+     "t": "took",
+     "why": "Took is still a weak, general verb here."
+    },
+    {
+     "t": "procured",
+     "why": "Procure is used for buying supplies. It sounds strange with data."
+    }
+   ],
+   "hint": [
+    "Which verb goes with data?",
+    "collect data, gather data."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-C2",
+   "type": "choose",
+   "swap": "WV",
+   "level": "B2",
+   "topic": "crime",
+   "prompt": "Longer prison sentences do not always [[make]] crime fall.",
+   "options": [
+    {
+     "t": "cause",
+     "ok": true,
+     "why": "Cause something to happen is exact and academic."
+    },
+    {
+     "t": "do",
+     "why": "Do is even weaker than make here."
+    },
+    {
+     "t": "oblige",
+     "why": "Oblige is for people (oblige someone to do something), not crime."
+    }
+   ],
+   "hint": [
+    "Which verb means 'be the reason for'?",
+    "cause prices to rise."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-C3",
+   "type": "choose",
+   "swap": "WV",
+   "level": "C1",
+   "topic": "health",
+   "prompt": "Patients' health often [[gets better]] after they start exercising.",
+   "options": [
+    {
+     "t": "improves",
+     "ok": true,
+     "why": "Improve is the one-word verb for get better."
+    },
+    {
+     "t": "ameliorates",
+     "why": "Ameliorate is very rare and sounds unnatural here."
+    },
+    {
+     "t": "grows",
+     "why": "Health does not grow. The meaning changes."
+    }
+   ],
+   "hint": [
+    "One verb means 'get better'.",
+    "Results improved."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-G1",
+   "type": "gap",
+   "swap": "WV",
+   "level": "B1",
+   "topic": "universities",
+   "prompt": "Students can get information about scholarships online.",
+   "original": "get",
+   "frame": "Students can ___ information about scholarships online.",
+   "accepted": [
+    "find",
+    "obtain",
+    "access",
+    "receive",
+    "gather",
+    "locate"
+   ],
+   "near": {
+    "acquire": [
+     "ok_rare",
+     "Possible, but find or obtain is more natural with information."
+    ],
+    "take": [
+     "wrong_meaning",
+     "Take does not go with information here."
+    ],
+    "grab": [
+     "informal",
+     "Grab is informal."
+    ]
+   },
+   "why": "get information → find, obtain or access information.",
+   "hint": [
+    "Which verb goes with information?",
+    "access information online."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-G2",
+   "type": "gap",
+   "swap": "WV",
+   "level": "B2",
+   "topic": "business",
+   "prompt": "Small shops often get into debt in their first year.",
+   "original": "get into",
+   "frame": "Small shops often ___ debt in their first year.",
+   "accepted": [
+    "fall into",
+    "go into",
+    "incur",
+    "accumulate"
+   ],
+   "near": {
+    "enter": [
+     "ok_rare",
+     "Enter debt is possible but unusual. Fall into debt is more natural."
+    ],
+    "make": [
+     "wrong_meaning",
+     "Make debt is not a natural partner."
+    ]
+   },
+   "why": "get into debt → fall into debt or incur debt.",
+   "hint": [
+    "Which verb goes with debt?",
+    "incur debts."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-G3",
+   "type": "gap",
+   "swap": "WV",
+   "level": "B2",
+   "topic": "government",
+   "prompt": "The council put a new rule in place last year.",
+   "original": "put … in place",
+   "frame": "The council ___ a new rule last year.",
+   "accepted": [
+    "introduced",
+    "adopted",
+    "implemented",
+    "established",
+    "passed",
+    "created"
+   ],
+   "near": {
+    "made": [
+     "informal",
+     "Made is still a weak verb."
+    ],
+    "placed": [
+     "wrong_meaning",
+     "Place is for objects, not rules."
+    ],
+    "instituted": [
+     "ok_rare",
+     "Correct, but introduced is more common."
+    ]
+   },
+   "why": "put a rule in place → introduced or implemented a rule.",
+   "hint": [
+    "Use the past tense.",
+    "introduce a law."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-R1",
+   "type": "rewrite",
+   "swap": "WV",
+   "level": "B1",
+   "topic": "social-media",
+   "prompt": "Social media makes a lot of teenagers feel bad about how they look.",
+   "models": [
+    "Social media causes many teenagers to feel unhappy about their appearance.",
+    "Social media damages many teenagers' body image."
+   ],
+   "points": [
+    "social media is the cause",
+    "many teenagers",
+    "feel unhappy",
+    "about their appearance"
+   ],
+   "why": "A weak verb (makes), a vague amount (a lot of) and spoken words (feel bad, how they look).",
+   "hint": [
+    "Which verb means 'is the reason'? Which noun means how you look?",
+    "how they look → their appearance."
+   ],
+   "verified": false
+  },
+  {
+   "id": "WV-R2",
+   "type": "rewrite",
+   "swap": "WV",
+   "level": "C1",
+   "topic": "ageing",
+   "prompt": "As people get older, they get more health problems.",
+   "models": [
+    "As people age, they experience more health problems.",
+    "Health problems become more common with age."
+   ],
+   "points": [
+    "as people grow older",
+    "more health problems"
+   ],
+   "why": "Two weak verbs: get older, get problems.",
+   "hint": [
+    "Get appears twice. Find one exact verb for each.",
+    "get older → age."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-S1",
+   "type": "spot",
+   "swap": "VR",
+   "level": "B1",
+   "topic": "technology",
+   "prompt": "Online banking is [really] convenient, but some older customers find it [very hard].",
+   "targets": [
+    {
+     "t": "really",
+     "code": "VR",
+     "fix": "highly"
+    },
+    {
+     "t": "very hard",
+     "code": "VR",
+     "fix": "difficult"
+    }
+   ],
+   "model": "Online banking is highly convenient, but some older customers find it difficult.",
+   "hint": [
+    "Find two spoken 'strength' words.",
+    "very hard → difficult."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-S2",
+   "type": "spot",
+   "swap": "VR",
+   "level": "B2",
+   "topic": "media",
+   "prompt": "People check the news [all the time], and that is [kind of] worrying.",
+   "targets": [
+    {
+     "t": "all the time",
+     "code": "VR",
+     "fix": "constantly"
+    },
+    {
+     "t": "kind of",
+     "code": "VR",
+     "fix": "somewhat"
+    }
+   ],
+   "model": "People check the news constantly, and this is somewhat worrying.",
+   "hint": [
+    "Find two spoken fillers.",
+    "kind of → somewhat."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-C1",
+   "type": "choose",
+   "swap": "VR",
+   "level": "B1",
+   "topic": "health",
+   "prompt": "Sleep is [[really important]] for teenagers.",
+   "options": [
+    {
+     "t": "essential",
+     "ok": true,
+     "why": "Essential means very important, in one word."
+    },
+    {
+     "t": "super important",
+     "why": "Super is very informal."
+    },
+    {
+     "t": "indispensable to the utmost degree",
+     "why": "This is far too much and sounds unnatural."
+    }
+   ],
+   "hint": [
+    "Find one word that means very important.",
+    "crucial, essential, vital."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-C2",
+   "type": "choose",
+   "swap": "VR",
+   "level": "B2",
+   "topic": "cities",
+   "prompt": "The new railway was a [[very big]] investment.",
+   "options": [
+    {
+     "t": "substantial",
+     "ok": true,
+     "why": "Substantial means large in amount or value."
+    },
+    {
+     "t": "huge",
+     "why": "Huge is quite informal in essays."
+    },
+    {
+     "t": "gigantic",
+     "why": "Gigantic describes physical size, not money."
+    }
+   ],
+   "hint": [
+    "Which word describes a large amount of money?",
+    "a substantial increase."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-C3",
+   "type": "choose",
+   "swap": "VR",
+   "level": "C1",
+   "topic": "society",
+   "prompt": "Housing costs have risen [[so much]] that many families struggle.",
+   "options": [
+    {
+     "t": "so sharply",
+     "ok": true,
+     "why": "Sharply is the exact adverb for a fast, large rise."
+    },
+    {
+     "t": "loads",
+     "why": "Loads is very informal."
+    },
+    {
+     "t": "so tremendously much",
+     "why": "This is wordy and unnatural."
+    }
+   ],
+   "hint": [
+    "Which adverb describes a fast rise?",
+    "rise sharply, fall steeply."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-G1",
+   "type": "gap",
+   "swap": "VR",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "Learning a new language is very hard for adults.",
+   "original": "very hard",
+   "frame": "Learning a new language is ___ for adults.",
+   "accepted": [
+    "difficult",
+    "challenging",
+    "demanding",
+    "hard"
+   ],
+   "near": {
+    "very difficult": [
+     "ok_rare",
+     "Better, but very is still there. Try one word."
+    ],
+    "arduous": [
+     "ok_rare",
+     "Correct, but rare. Challenging is more common."
+    ],
+    "tough": [
+     "informal",
+     "Tough is informal."
+    ]
+   },
+   "why": "very hard → difficult or challenging.",
+   "hint": [
+    "One word, no very.",
+    "a challenging task."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-G2",
+   "type": "gap",
+   "swap": "VR",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "Some cities have a really big problem with air pollution.",
+   "original": "really big",
+   "frame": "Some cities have a ___ problem with air pollution.",
+   "accepted": [
+    "serious",
+    "major",
+    "severe",
+    "significant",
+    "considerable"
+   ],
+   "near": {
+    "huge": [
+     "informal",
+     "Huge sounds informal in an essay."
+    ],
+    "gigantic": [
+     "wrong_meaning",
+     "Gigantic describes physical size."
+    ],
+    "grave": [
+     "ok_rare",
+     "Correct, but serious is more common."
+    ]
+   },
+   "why": "really big problem → serious or major problem.",
+   "hint": [
+    "Which adjective goes with problem?",
+    "a serious problem."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-G3",
+   "type": "gap",
+   "swap": "VR",
+   "level": "B2",
+   "topic": "social-media",
+   "prompt": "Teenagers check social media all the time.",
+   "original": "all the time",
+   "frame": "Teenagers check social media ___.",
+   "accepted": [
+    "constantly",
+    "frequently",
+    "regularly",
+    "continually",
+    "repeatedly",
+    "often"
+   ],
+   "near": {
+    "always": [
+     "wrong_meaning",
+     "Always is too strong and still general."
+    ],
+    "perpetually": [
+     "ok_rare",
+     "Correct but rare. Constantly is more natural."
+    ],
+    "24/7": [
+     "informal",
+     "24/7 is very informal."
+    ]
+   },
+   "why": "all the time → constantly or frequently.",
+   "hint": [
+    "One adverb.",
+    "check constantly."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-R1",
+   "type": "rewrite",
+   "swap": "VR",
+   "level": "B1",
+   "topic": "work",
+   "prompt": "Working from home is really popular now and it saves a really big amount of time.",
+   "models": [
+    "Working from home is now very common, and it saves a considerable amount of time.",
+    "Remote work has become popular because it saves a substantial amount of time."
+   ],
+   "points": [
+    "working from home",
+    "is popular now",
+    "saves a lot of time"
+   ],
+   "why": "Fillers: really (twice), really big.",
+   "hint": [
+    "Remove really, and find one word for really big.",
+    "a considerable amount of time."
+   ],
+   "verified": false
+  },
+  {
+   "id": "VR-R2",
+   "type": "rewrite",
+   "swap": "VR",
+   "level": "C1",
+   "topic": "arts-tourism",
+   "prompt": "At the end of the day, museums are kind of boring for most kids.",
+   "models": [
+    "Ultimately, many children find museums somewhat boring.",
+    "Museums often fail to interest children."
+   ],
+   "points": [
+    "in the end / overall",
+    "museums",
+    "not interesting",
+    "for children"
+   ],
+   "why": "Spoken fillers (at the end of the day, kind of) and an informal noun (kids).",
+   "hint": [
+    "Find two fillers and one informal noun.",
+    "at the end of the day → ultimately."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-S1",
+   "type": "spot",
+   "swap": "YM",
+   "level": "B1",
+   "topic": "health",
+   "prompt": "If [you] exercise every day, [your] heart [gets] stronger.",
+   "targets": [
+    {
+     "t": "you",
+     "code": "YM",
+     "fix": "people"
+    },
+    {
+     "t": "your",
+     "code": "YM",
+     "fix": "their"
+    },
+    {
+     "t": "gets",
+     "code": "WV",
+     "fix": "becomes"
+    }
+   ],
+   "model": "Daily exercise makes the heart stronger.",
+   "hint": [
+    "Find two words that speak to the reader, and a weak verb.",
+    "you → people."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-S2",
+   "type": "spot",
+   "swap": "YM",
+   "level": "B2",
+   "topic": "technology",
+   "prompt": "As [you] can see, smartphones have changed [the way] [we] shop.",
+   "targets": [
+    {
+     "t": "you",
+     "code": "YM",
+     "fix": "(clearly)"
+    }
+   ],
+   "model": "Clearly, smartphones have changed the way people shop.",
+   "hint": [
+    "Only one word speaks directly to the reader. We is common in some essays.",
+    "As you can see → Clearly."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-C1",
+   "type": "choose",
+   "swap": "YM",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "[[You should]] read the instructions carefully before an exam.",
+   "options": [
+    {
+     "t": "Students should",
+     "ok": true,
+     "why": "Name the people you mean instead of speaking to the reader."
+    },
+    {
+     "t": "One ought to",
+     "why": "One is very formal and old-fashioned in modern essays."
+    },
+    {
+     "t": "U should",
+     "why": "U is text-message spelling."
+    }
+   ],
+   "hint": [
+    "Who should read the instructions?",
+    "Students should…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-C2",
+   "type": "choose",
+   "swap": "YM",
+   "level": "B2",
+   "topic": "cities",
+   "prompt": "[[You can't]] drive in the city centre on weekends.",
+   "options": [
+    {
+     "t": "Cars are not allowed",
+     "ok": true,
+     "why": "Make the rule the subject, not the reader."
+    },
+    {
+     "t": "You cannot",
+     "why": "Better, but it still speaks to the reader."
+    },
+    {
+     "t": "It is impossible for you to",
+     "why": "This still uses you, and impossible changes the meaning."
+    }
+   ],
+   "hint": [
+    "Make cars or drivers the subject.",
+    "Drivers are not permitted…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-C3",
+   "type": "choose",
+   "swap": "YM",
+   "level": "C1",
+   "topic": "science",
+   "prompt": "[[Let's look at]] the evidence.",
+   "options": [
+    {
+     "t": "The evidence suggests",
+     "ok": true,
+     "why": "Essays present evidence directly instead of inviting the reader."
+    },
+    {
+     "t": "Let us look at",
+     "why": "This is still a spoken invitation."
+    },
+    {
+     "t": "Behold",
+     "why": "Behold is old-fashioned and dramatic."
+    }
+   ],
+   "hint": [
+    "Present the evidence directly.",
+    "The evidence shows that…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-G1",
+   "type": "gap",
+   "swap": "YM",
+   "level": "B1",
+   "topic": "health",
+   "prompt": "If you smoke, your risk of cancer goes up.",
+   "original": "If you smoke",
+   "frame": "___ increases the risk of cancer.",
+   "accepted": [
+    "Smoking",
+    "Tobacco use",
+    "Cigarette smoking"
+   ],
+   "near": {
+    "to smoke": [
+     "grammar",
+     "Use the -ing form as the subject: smoking."
+    ],
+    "smoker": [
+     "grammar",
+     "The subject should be the habit: smoking."
+    ]
+   },
+   "why": "If you smoke → smoking (the habit becomes the subject).",
+   "hint": [
+    "Turn the action into an -ing subject.",
+    "Exercising improves health."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-G2",
+   "type": "gap",
+   "swap": "YM",
+   "level": "B2",
+   "topic": "universities",
+   "prompt": "When you move to a new country to study, you often feel lonely.",
+   "original": "you",
+   "frame": "When ___ move to a new country to study, they often feel lonely.",
+   "accepted": [
+    "students",
+    "international students",
+    "people",
+    "young people",
+    "learners"
+   ],
+   "near": {
+    "one": [
+     "too_formal",
+     "One sounds old-fashioned. Name the people you mean."
+    ],
+    "we": [
+     "informal",
+     "We still speaks for the reader."
+    ],
+    "they": [
+     "grammar",
+     "Name the people first, then use they."
+    ]
+   },
+   "why": "you → students (name the people).",
+   "hint": [
+    "Who moves to a new country to study?",
+    "international students."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-G3",
+   "type": "gap",
+   "swap": "YM",
+   "level": "B2",
+   "topic": "globalisation",
+   "prompt": "You can buy almost anything online from anywhere in the world.",
+   "original": "You can buy",
+   "frame": "Almost anything ___ online from anywhere in the world.",
+   "accepted": [
+    "can be bought",
+    "can be purchased",
+    "can be ordered",
+    "is available"
+   ],
+   "near": {
+    "could be bought": [
+     "ok_rare",
+     "Could is less certain. Can be bought fits better."
+    ],
+    "can buy": [
+     "grammar",
+     "The subject is anything, so use the passive: can be bought."
+    ]
+   },
+   "why": "You can buy → can be bought (passive, no reader).",
+   "hint": [
+    "The thing bought is the subject now. Use the passive.",
+    "can be + past participle."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-R1",
+   "type": "rewrite",
+   "swap": "YM",
+   "level": "B1",
+   "topic": "family",
+   "prompt": "If you work long hours, you don't see your kids much.",
+   "models": [
+    "Parents who work long hours spend little time with their children.",
+    "Long working hours reduce the time parents spend with their children."
+   ],
+   "points": [
+    "long working hours",
+    "parents",
+    "less time with their children"
+   ],
+   "why": "Speaking to the reader (you, your), a contraction, an informal noun and a spoken amount.",
+   "hint": [
+    "Who is this about? Make them the subject.",
+    "you → parents."
+   ],
+   "verified": false
+  },
+  {
+   "id": "YM-R2",
+   "type": "rewrite",
+   "swap": "YM",
+   "level": "C1",
+   "topic": "crime",
+   "prompt": "You might think more police means less crime, but you'd be wrong.",
+   "models": [
+    "Although more police officers might seem to reduce crime, this is not always the case.",
+    "It is often assumed that more police reduce crime, but the evidence does not always support this."
+   ],
+   "points": [
+    "a common belief",
+    "more police",
+    "less crime",
+    "the belief is not always correct"
+   ],
+   "why": "Speaking to the reader (you, you'd) and a contraction.",
+   "hint": [
+    "Turn 'you might think' into a statement about a common belief.",
+    "It is often assumed that…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-S1",
+   "type": "spot",
+   "swap": "QX",
+   "level": "B1",
+   "topic": "environment",
+   "prompt": "[Why] do people still drive to work[?] Public transport is [so] cheap[!]",
+   "targets": [
+    {
+     "t": "?",
+     "code": "QX",
+     "fix": "(make it a statement)"
+    },
+    {
+     "t": "so",
+     "code": "VR",
+     "fix": "relatively"
+    },
+    {
+     "t": "!",
+     "code": "QX",
+     "fix": "."
+    }
+   ],
+   "model": "Many people still drive to work, although public transport is relatively cheap.",
+   "hint": [
+    "Tap the punctuation that sounds like speech, and the filler.",
+    "! → ."
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-S2",
+   "type": "spot",
+   "swap": "QX",
+   "level": "B2",
+   "topic": "science",
+   "prompt": "[So] what causes climate change[?] [Mainly], burning fossil fuels.",
+   "targets": [
+    {
+     "t": "So",
+     "code": "SO",
+     "fix": "(remove)"
+    },
+    {
+     "t": "?",
+     "code": "QX",
+     "fix": "(make it a statement)"
+    }
+   ],
+   "model": "Climate change is mainly caused by burning fossil fuels.",
+   "hint": [
+    "Find the spoken start and the question mark.",
+    "The main cause of X is…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-C1",
+   "type": "choose",
+   "swap": "QX",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "[[Should homework be banned?]]",
+   "question": "Which sentence would start an essay paragraph best?",
+   "options": [
+    {
+     "t": "There are strong arguments for and against banning homework.",
+     "ok": true,
+     "why": "It states the issue as a statement."
+    },
+    {
+     "t": "Should homework be banned? Let's see.",
+     "why": "This is still a question, plus a spoken invitation."
+    },
+    {
+     "t": "Homework: banned or not?!",
+     "why": "This sounds like a magazine headline."
+    }
+   ],
+   "hint": [
+    "Turn the question into a statement about the debate.",
+    "There are arguments for and against…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-C2",
+   "type": "choose",
+   "swap": "QX",
+   "level": "B2",
+   "topic": "work",
+   "prompt": "[[Who wants to work until they are 70?]]",
+   "question": "Which statement says this best in an essay?",
+   "options": [
+    {
+     "t": "Few people wish to work until the age of 70.",
+     "ok": true,
+     "why": "The question becomes a clear statement."
+    },
+    {
+     "t": "Nobody wants to work until 70, right?",
+     "why": "This is still a question, and nobody is too strong."
+    },
+    {
+     "t": "Who indeed desires to labour until 70?",
+     "why": "Still a question, and the words are old-fashioned."
+    }
+   ],
+   "hint": [
+    "What is the writer really saying? Say it as a statement.",
+    "Few people…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-C3",
+   "type": "choose",
+   "swap": "QX",
+   "level": "C1",
+   "topic": "media",
+   "prompt": "The number of fake news stories doubled in one year[[!]]",
+   "question": "How should this sentence end in an essay?",
+   "options": [
+    {
+     "t": "Use a full stop, and add a word like remarkably at the start if needed.",
+     "ok": true,
+     "why": "Essays use full stops. One adverb can show surprise."
+    },
+    {
+     "t": "Keep the ! because the fact is surprising.",
+     "why": "Essays show importance with words, not !."
+    },
+    {
+     "t": "Use !!! to show it is very important.",
+     "why": "Never in an essay."
+    }
+   ],
+   "hint": [
+    "Essays do not use !.",
+    "Remarkably, the number doubled."
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-G1",
+   "type": "gap",
+   "swap": "QX",
+   "level": "B1",
+   "topic": "health",
+   "prompt": "Why do so many people skip breakfast?",
+   "original": "Why do",
+   "frame": "There are several ___ why so many people skip breakfast.",
+   "accepted": [
+    "reasons"
+   ],
+   "near": {
+    "causes": [
+     "grammar",
+     "We say reasons why, but causes of."
+    ],
+    "reason": [
+     "grammar",
+     "Several needs a plural: reasons."
+    ]
+   },
+   "why": "A why-question becomes: There are several reasons why…",
+   "hint": [
+    "Which noun goes with why?",
+    "the reasons why…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-G2",
+   "type": "gap",
+   "swap": "QX",
+   "level": "B2",
+   "topic": "government",
+   "prompt": "What can governments do about homelessness?",
+   "original": "What can … do",
+   "frame": "Governments can take several ___ to reduce homelessness.",
+   "accepted": [
+    "steps",
+    "measures",
+    "actions"
+   ],
+   "near": {
+    "things": [
+     "informal",
+     "Things is vague."
+    ],
+    "stages": [
+     "wrong_meaning",
+     "Stages are parts of a process, not actions."
+    ],
+    "methods": [
+     "ok_rare",
+     "Possible, but take steps or take measures is the usual partner."
+    ]
+   },
+   "why": "The question becomes a statement: take steps / take measures.",
+   "hint": [
+    "Which noun goes with take … to solve a problem?",
+    "take measures."
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-G3",
+   "type": "gap",
+   "swap": "QX",
+   "level": "C1",
+   "topic": "family",
+   "prompt": "How much does childcare really cost families?",
+   "original": "How much",
+   "frame": "The ___ cost of childcare for families is often underestimated.",
+   "accepted": [
+    "true",
+    "real",
+    "actual",
+    "full"
+   ],
+   "near": {
+    "very": [
+     "grammar",
+     "Very cannot describe a noun here."
+    ],
+    "genuine": [
+     "ok_rare",
+     "Possible, but true or real cost is more natural."
+    ]
+   },
+   "why": "The question becomes a statement about the true cost.",
+   "hint": [
+    "Which adjective means 'really'?",
+    "the true cost."
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-R1",
+   "type": "rewrite",
+   "swap": "QX",
+   "level": "B1",
+   "topic": "cities",
+   "prompt": "Why are cities so expensive? Rent is crazy!",
+   "models": [
+    "Cities are expensive mainly because rents are extremely high.",
+    "Living costs in cities are high, mainly because of rent."
+   ],
+   "points": [
+    "cities are expensive",
+    "rent is the main reason",
+    "rent is very high"
+   ],
+   "why": "A question, an exclamation and spoken words (so, crazy).",
+   "hint": [
+    "Answer the question as a statement, and replace crazy.",
+    "extremely high."
+   ],
+   "verified": false
+  },
+  {
+   "id": "QX-R2",
+   "type": "rewrite",
+   "swap": "QX",
+   "level": "C1",
+   "topic": "technology",
+   "prompt": "Will robots take our jobs? Who knows!",
+   "models": [
+    "It is unclear whether robots will replace human workers.",
+    "It remains uncertain whether automation will replace many jobs."
+   ],
+   "points": [
+    "robots/automation",
+    "may replace jobs",
+    "it is not certain"
+   ],
+   "why": "A question, an exclamation and our.",
+   "hint": [
+    "What does 'Who knows!' mean? Say it as a statement.",
+    "It is unclear whether…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-S1",
+   "type": "spot",
+   "swap": "SO",
+   "level": "B1",
+   "topic": "business",
+   "prompt": "Online shops are cheaper. [But] delivery can be slow. [So] [many] people still shop locally.",
+   "targets": [
+    {
+     "t": "But",
+     "code": "SO",
+     "fix": "However,"
+    },
+    {
+     "t": "So",
+     "code": "SO",
+     "fix": "As a result,"
+    }
+   ],
+   "model": "Online shops are cheaper. However, delivery can be slow. As a result, many people still shop locally.",
+   "hint": [
+    "Look at the first word of each sentence.",
+    "But → However,"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-S2",
+   "type": "spot",
+   "swap": "SO",
+   "level": "B2",
+   "topic": "ageing",
+   "prompt": "People are living longer. [And] [they] need more care. [Also], pensions cost more.",
+   "targets": [
+    {
+     "t": "And",
+     "code": "SO",
+     "fix": "As a result,"
+    },
+    {
+     "t": "Also",
+     "code": "SO",
+     "fix": "In addition,"
+    }
+   ],
+   "model": "People are living longer and, as a result, need more care. In addition, pensions cost more.",
+   "hint": [
+    "Two sentences start in a spoken way.",
+    "Also, → In addition,"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-C1",
+   "type": "choose",
+   "swap": "SO",
+   "level": "B1",
+   "topic": "health",
+   "prompt": "Fast food is cheap. [[But]] it is often unhealthy.",
+   "options": [
+    {
+     "t": "However,",
+     "ok": true,
+     "why": "However, starts a contrasting sentence in an essay."
+    },
+    {
+     "t": "Although",
+     "why": "Although needs a second clause: Although it is cheap, it is unhealthy."
+    },
+    {
+     "t": "Nonetheless notwithstanding,",
+     "why": "Two linkers together are wrong."
+    }
+   ],
+   "hint": [
+    "Which linker starts a sentence that contrasts?",
+    "However, …"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-C2",
+   "type": "choose",
+   "swap": "SO",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "Petrol prices rose sharply. [[So]] more people bought electric cars.",
+   "options": [
+    {
+     "t": "As a result,",
+     "ok": true,
+     "why": "As a result, shows a consequence at the start of a sentence."
+    },
+    {
+     "t": "Because",
+     "why": "Because shows a reason, not a result. The meaning changes."
+    },
+    {
+     "t": "So,",
+     "why": "Adding a comma does not change the spoken start."
+    }
+   ],
+   "hint": [
+    "The second sentence is a result.",
+    "As a result, / Consequently, …"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-C3",
+   "type": "choose",
+   "swap": "SO",
+   "level": "C1",
+   "topic": "education",
+   "prompt": "Small classes help students. [[And]] they reduce teacher stress.",
+   "options": [
+    {
+     "t": "Small classes help students and also reduce teacher stress.",
+     "ok": true,
+     "why": "Joining the sentences is often the smoothest fix."
+    },
+    {
+     "t": "Small classes help students. Plus they reduce teacher stress.",
+     "why": "Plus is spoken."
+    },
+    {
+     "t": "Small classes help students. Furthermore and additionally, they reduce stress.",
+     "why": "Two linkers together are wrong."
+    }
+   ],
+   "hint": [
+    "Can you join the two sentences?",
+    "…and also…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-G1",
+   "type": "gap",
+   "swap": "SO",
+   "level": "B1",
+   "topic": "universities",
+   "prompt": "University is expensive. But it can lead to a better job.",
+   "original": "But",
+   "frame": "University is expensive. ___, it can lead to a better job.",
+   "accepted": [
+    "However",
+    "Nevertheless",
+    "Nonetheless",
+    "Even so"
+   ],
+   "near": {
+    "Although": [
+     "grammar",
+     "Although joins two clauses in one sentence."
+    ],
+    "Despite": [
+     "grammar",
+     "Despite needs a noun after it."
+    ],
+    "But": [
+     "informal",
+     "This is the spoken start again."
+    ],
+    "Yet": [
+     "ok_rare",
+     "Yet can start a sentence, but However is safer in an essay."
+    ]
+   },
+   "why": "But at the start → However,",
+   "hint": [
+    "A contrast linker that can start a sentence and take a comma.",
+    "However,"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-G2",
+   "type": "gap",
+   "swap": "SO",
+   "level": "B2",
+   "topic": "crime",
+   "prompt": "Street lighting was improved. So the number of burglaries fell.",
+   "original": "So",
+   "frame": "Street lighting was improved. ___, the number of burglaries fell.",
+   "accepted": [
+    "As a result",
+    "Consequently",
+    "Therefore",
+    "As a consequence",
+    "Subsequently"
+   ],
+   "near": {
+    "Thus": [
+     "ok_rare",
+     "Possible, but As a result or Consequently is more common at the start."
+    ],
+    "Because": [
+     "wrong_meaning",
+     "Because introduces a reason, not a result."
+    ],
+    "So": [
+     "informal",
+     "This is the spoken start again."
+    ],
+    "Hence": [
+     "ok_rare",
+     "Possible, but rare at the start of a sentence with a comma."
+    ]
+   },
+   "why": "So at the start → As a result, / Consequently,",
+   "hint": [
+    "A result linker that takes a comma.",
+    "Consequently, …"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-G3",
+   "type": "gap",
+   "swap": "SO",
+   "level": "B2",
+   "topic": "food-sport",
+   "prompt": "Sport improves fitness. And it teaches teamwork.",
+   "original": "And",
+   "frame": "Sport improves fitness. ___, it teaches teamwork.",
+   "accepted": [
+    "In addition",
+    "Furthermore",
+    "Moreover",
+    "Additionally",
+    "Also"
+   ],
+   "near": {
+    "And": [
+     "informal",
+     "This is the spoken start again."
+    ],
+    "Besides": [
+     "informal",
+     "Besides sounds spoken at the start of a sentence."
+    ]
+   },
+   "why": "And at the start → In addition, / Furthermore,",
+   "hint": [
+    "An adding linker that takes a comma.",
+    "In addition, …"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-R1",
+   "type": "rewrite",
+   "swap": "SO",
+   "level": "B1",
+   "topic": "technology",
+   "prompt": "Phones help students learn. But they can be a distraction. So some schools ban them.",
+   "models": [
+    "Phones can help students learn. However, they can also be a distraction. As a result, some schools ban them.",
+    "Although phones can help students learn, they can also distract them, so some schools ban them."
+   ],
+   "points": [
+    "phones help learning",
+    "phones distract",
+    "some schools ban phones as a result"
+   ],
+   "why": "Two sentences start with But and So.",
+   "hint": [
+    "Change the first word of sentences 2 and 3, or join the sentences.",
+    "However, … As a result, …"
+   ],
+   "verified": false
+  },
+  {
+   "id": "SO-R2",
+   "type": "rewrite",
+   "swap": "SO",
+   "level": "C1",
+   "topic": "globalisation",
+   "prompt": "Global trade creates jobs. And it lowers prices. But some local industries close.",
+   "models": [
+    "Global trade creates jobs and lowers prices. However, it also causes some local industries to close.",
+    "Although global trade creates jobs and lowers prices, it also forces some local industries to close."
+   ],
+   "points": [
+    "global trade creates jobs",
+    "lowers prices",
+    "some local industries close"
+   ],
+   "why": "Sentences start with And and But.",
+   "hint": [
+    "Join the first two ideas, then use a contrast linker.",
+    "…and… However, …"
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-S1",
+   "type": "spot",
+   "swap": "NE",
+   "level": "B1",
+   "topic": "education",
+   "prompt": "[Not many] schools teach coding, art, music, [etc.]",
+   "targets": [
+    {
+     "t": "Not many",
+     "code": "NE",
+     "fix": "Few"
+    },
+    {
+     "t": "etc.",
+     "code": "NE",
+     "fix": "(name the items, or use such as)"
+    }
+   ],
+   "model": "Few schools teach practical subjects such as coding, art and music.",
+   "hint": [
+    "Find a two-word negative and a list ending.",
+    "Not many → Few."
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-S2",
+   "type": "spot",
+   "swap": "NE",
+   "level": "B2",
+   "topic": "health",
+   "prompt": "Patients do [not get much] support after surgery, like physio [and so on].",
+   "targets": [
+    {
+     "t": "not get much",
+     "code": "NE",
+     "fix": "receive little"
+    },
+    {
+     "t": "and so on",
+     "code": "NE",
+     "fix": "(name the items)"
+    }
+   ],
+   "model": "Patients receive little support after surgery, such as physiotherapy.",
+   "hint": [
+    "Find the spoken negative and the list ending.",
+    "not get much → receive little."
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-C1",
+   "type": "choose",
+   "swap": "NE",
+   "level": "B1",
+   "topic": "work",
+   "prompt": "[[Not many]] employees use the company gym.",
+   "options": [
+    {
+     "t": "Few",
+     "ok": true,
+     "why": "Few means not many."
+    },
+    {
+     "t": "A few",
+     "why": "A few means some. The meaning changes."
+    },
+    {
+     "t": "Little",
+     "why": "Little is for uncountable nouns."
+    }
+   ],
+   "hint": [
+    "Few or a few? Few means almost none.",
+    "Few students passed."
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-C2",
+   "type": "choose",
+   "swap": "NE",
+   "level": "B2",
+   "topic": "science",
+   "prompt": "There is [[not much]] evidence that the drug works.",
+   "options": [
+    {
+     "t": "little",
+     "ok": true,
+     "why": "Little means not much, for uncountable nouns like evidence."
+    },
+    {
+     "t": "few",
+     "why": "Few is for countable nouns. Evidence is uncountable."
+    },
+    {
+     "t": "a little",
+     "why": "A little means some. The meaning changes."
+    }
+   ],
+   "hint": [
+    "Evidence is uncountable.",
+    "little time, little money."
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-C3",
+   "type": "choose",
+   "swap": "NE",
+   "level": "C1",
+   "topic": "environment",
+   "prompt": "Solar, wind, [[etc.]] are growing fast.",
+   "options": [
+    {
+     "t": "Renewable sources such as solar and wind are growing fast.",
+     "ok": true,
+     "why": "Name the group, then give examples with such as."
+    },
+    {
+     "t": "Solar, wind and so on are growing fast.",
+     "why": "And so on is the same problem as etc."
+    },
+    {
+     "t": "Solar, wind, et cetera, et cetera, are growing fast.",
+     "why": "This is even more vague."
+    }
+   ],
+   "hint": [
+    "Name the group, then give examples.",
+    "…such as…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-G1",
+   "type": "gap",
+   "swap": "NE",
+   "level": "B1",
+   "topic": "universities",
+   "prompt": "Not many students live on campus.",
+   "original": "Not many",
+   "frame": "___ students live on campus.",
+   "accepted": [
+    "Few",
+    "Very few",
+    "Relatively few",
+    "Only a few"
+   ],
+   "near": {
+    "a few": [
+     "wrong_meaning",
+     "A few means some. Not many means few."
+    ],
+    "little": [
+     "grammar",
+     "Students is countable: few."
+    ],
+    "less": [
+     "grammar",
+     "Less is for uncountable nouns: fewer students."
+    ]
+   },
+   "why": "Not many → Few.",
+   "hint": [
+    "One word means not many.",
+    "few people."
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-G2",
+   "type": "gap",
+   "swap": "NE",
+   "level": "B2",
+   "topic": "government",
+   "prompt": "The plan did not get much public support.",
+   "original": "did not get much",
+   "frame": "The plan received ___ public support.",
+   "accepted": [
+    "little",
+    "limited",
+    "minimal",
+    "very little",
+    "only limited"
+   ],
+   "near": {
+    "few": [
+     "grammar",
+     "Support is uncountable: little."
+    ],
+    "a little": [
+     "wrong_meaning",
+     "A little means some. The meaning becomes more positive."
+    ],
+    "no": [
+     "wrong_meaning",
+     "No is stronger than not much."
+    ]
+   },
+   "why": "did not get much → received little.",
+   "hint": [
+    "Support is uncountable.",
+    "little support."
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-G3",
+   "type": "gap",
+   "swap": "NE",
+   "level": "B2",
+   "topic": "food-sport",
+   "prompt": "Junk food has a lot of salt, sugar, fat, etc.",
+   "original": "etc.",
+   "frame": "Junk food contains large amounts of salt, sugar and fat, ___ other ingredients that harm health.",
+   "accepted": [
+    "as well as",
+    "along with",
+    "and",
+    "together with"
+   ],
+   "near": {
+    "etc": [
+     "informal",
+     "This is the vague ending again."
+    ],
+    "plus": [
+     "informal",
+     "Plus is spoken."
+    ]
+   },
+   "why": "Instead of etc., name the items and link them.",
+   "hint": [
+    "Which phrase adds more items to a list?",
+    "as well as…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-R1",
+   "type": "rewrite",
+   "swap": "NE",
+   "level": "B1",
+   "topic": "arts-tourism",
+   "prompt": "Not many young people go to museums, galleries, etc.",
+   "models": [
+    "Few young people visit cultural venues such as museums and galleries.",
+    "Few young people visit museums and galleries."
+   ],
+   "points": [
+    "few young people",
+    "visit",
+    "museums and galleries (cultural places)"
+   ],
+   "why": "A two-word negative (not many) and etc.",
+   "hint": [
+    "Use one word for not many, and remove etc.",
+    "Few … such as…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "NE-R2",
+   "type": "rewrite",
+   "swap": "NE",
+   "level": "C1",
+   "topic": "society",
+   "prompt": "There isn't much money for libraries, parks and so on.",
+   "models": [
+    "There is little funding for public services such as libraries and parks.",
+    "Public facilities such as libraries and parks receive little funding."
+   ],
+   "points": [
+    "little money",
+    "libraries and parks",
+    "public services in general"
+   ],
+   "why": "A contraction, a two-word negative and and so on.",
+   "hint": [
+    "Change isn't much, and name the group instead of and so on.",
+    "little funding for public services such as…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C1",
+   "type": "choose",
+   "swap": "TM",
+   "level": "B1",
+   "topic": "food-sport",
+   "prompt": "Kids should eat less junk food.",
+   "question": "Which sentence suits an essay best?",
+   "options": [
+    {
+     "t": "Children should eat less unhealthy food.",
+     "ok": true,
+     "why": "Clear, precise and natural."
+    },
+    {
+     "t": "Offspring ought to consume a diminished quantity of nutritionally deficient comestibles.",
+     "why": "Every word is longer, but the sentence is hard to read and sounds strange."
+    },
+    {
+     "t": "Kids should eat less junk food.",
+     "why": "Kids and junk food are informal."
+    }
+   ],
+   "hint": [
+    "Academic does not mean the longest words.",
+    "Clear and precise wins."
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C2",
+   "type": "choose",
+   "swap": "TM",
+   "level": "B1",
+   "topic": "technology",
+   "prompt": "Many people use apps to plan their day.",
+   "question": "Which version is best for an essay?",
+   "options": [
+    {
+     "t": "Many people use apps to plan their day.",
+     "ok": true,
+     "why": "This is already fine. Use is a normal academic verb."
+    },
+    {
+     "t": "Many individuals utilise applications to orchestrate their diurnal schedule.",
+     "why": "Utilise, orchestrate and diurnal make a simple idea hard to read."
+    },
+    {
+     "t": "Loads of people use apps to sort out their day.",
+     "why": "Loads of and sort out are spoken."
+    }
+   ],
+   "hint": [
+    "Is the original sentence already academic enough?",
+    "Not every sentence needs changing."
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C3",
+   "type": "choose",
+   "swap": "TM",
+   "level": "B2",
+   "topic": "universities",
+   "prompt": "Most students [[start]] university at 18.",
+   "question": "Which word fits best?",
+   "options": [
+    {
+     "t": "start",
+     "ok": true,
+     "why": "Start (or begin) is clear and normal in essays."
+    },
+    {
+     "t": "commence",
+     "why": "Commence is used for ceremonies and legal texts. It sounds stiff here."
+    },
+    {
+     "t": "embark upon",
+     "why": "Embark upon sounds dramatic for a simple fact."
+    }
+   ],
+   "hint": [
+    "Keep it clear.",
+    "begin, start."
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C4",
+   "type": "choose",
+   "swap": "TM",
+   "level": "B2",
+   "topic": "health",
+   "prompt": "If the trial fails, doctors will try another drug.",
+   "question": "Which version is best for an essay?",
+   "options": [
+    {
+     "t": "If the trial fails, doctors will try another drug.",
+     "ok": true,
+     "why": "Already clear and academic."
+    },
+    {
+     "t": "In the event that the trial is unsuccessful, medical practitioners will endeavour to employ an alternative pharmaceutical.",
+     "why": "Far too long. In the event that, endeavour and employ add nothing."
+    },
+    {
+     "t": "If the trial doesn't work, docs will try another drug.",
+     "why": "Doesn't and docs are informal."
+    }
+   ],
+   "hint": [
+    "Which one would a newspaper science report use?",
+    "If… will…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C5",
+   "type": "choose",
+   "swap": "TM",
+   "level": "B2",
+   "topic": "environment",
+   "prompt": "We need to [[help]] people recycle more.",
+   "question": "Which word fits best in an essay?",
+   "options": [
+    {
+     "t": "encourage",
+     "ok": true,
+     "why": "Encourage people to do something is exact and natural."
+    },
+    {
+     "t": "facilitate",
+     "why": "We facilitate a process, not people. Facilitate people recycle is wrong."
+    },
+    {
+     "t": "assist",
+     "why": "Possible, but assist people recycle is not grammatical. You need assist people to recycle or assist people in recycling."
+    }
+   ],
+   "hint": [
+    "Check the grammar after each verb.",
+    "encourage people to…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C6",
+   "type": "choose",
+   "swap": "TM",
+   "level": "C1",
+   "topic": "society",
+   "prompt": "[[There are a plethora of]] reasons why people move to cities.",
+   "question": "Which phrase fits best?",
+   "options": [
+    {
+     "t": "There are many",
+     "ok": true,
+     "why": "Many is clear and correct."
+    },
+    {
+     "t": "There exists a myriad multitude of",
+     "why": "Myriad and multitude say the same thing, and the phrase is hard to read."
+    },
+    {
+     "t": "There's loads of",
+     "why": "There's and loads of are spoken."
+    }
+   ],
+   "hint": [
+    "Choose the clearest correct phrase.",
+    "There are many reasons…"
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C7",
+   "type": "choose",
+   "swap": "TM",
+   "level": "C1",
+   "topic": "work",
+   "prompt": "The company [[used]] new software to cut costs.",
+   "question": "Which verb fits best?",
+   "options": [
+    {
+     "t": "introduced",
+     "ok": true,
+     "why": "Introduced is more exact: the software was new to the company."
+    },
+    {
+     "t": "utilised",
+     "why": "Utilised adds length but not meaning. Used was fine; introduced is better."
+    },
+    {
+     "t": "weaponised",
+     "why": "This changes the meaning completely."
+    }
+   ],
+   "hint": [
+    "Choose the most exact verb, not the longest.",
+    "introduce a system."
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-C8",
+   "type": "choose",
+   "swap": "TM",
+   "level": "B2",
+   "topic": "family",
+   "prompt": "Parents should read to their kids every night.",
+   "question": "Which version is best for an essay?",
+   "options": [
+    {
+     "t": "Parents should read to their children every night.",
+     "ok": true,
+     "why": "Only kids needed to change."
+    },
+    {
+     "t": "Progenitors ought to recite literature to their offspring nocturnally.",
+     "why": "Every word is replaced, and the sentence sounds ridiculous."
+    },
+    {
+     "t": "Parents should read to their kids every night.",
+     "why": "Kids is informal."
+    }
+   ],
+   "hint": [
+    "Change only what is informal.",
+    "kids → children."
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-R1",
+   "type": "rewrite",
+   "swap": "TM",
+   "level": "B2",
+   "topic": "government",
+   "prompt": "The government should endeavour to utilise its resources in the event that a crisis commences.",
+   "models": [
+    "The government should try to use its resources if a crisis begins.",
+    "The government should be ready to use its resources if a crisis occurs."
+   ],
+   "points": [
+    "the government",
+    "should use its resources",
+    "if a crisis happens"
+   ],
+   "why": "This sentence is too formal: endeavour, utilise, in the event that, commences.",
+   "hint": [
+    "Make it simpler, but keep it academic.",
+    "utilise → use."
+   ],
+   "verified": false
+  },
+  {
+   "id": "TM-R2",
+   "type": "rewrite",
+   "swap": "TM",
+   "level": "C1",
+   "topic": "education",
+   "prompt": "Pedagogues must facilitate the amelioration of pupils' literacy competencies.",
+   "models": [
+    "Teachers must help to improve pupils' reading and writing skills.",
+    "Teachers must help pupils improve their literacy skills."
+   ],
+   "points": [
+    "teachers",
+    "help improve",
+    "pupils' reading and writing (literacy) skills"
+   ],
+   "why": "Too formal: pedagogues, facilitate the amelioration, competencies.",
+   "hint": [
+    "Who are pedagogues? What does amelioration mean?",
+    "teachers, improve."
+   ],
+   "verified": false
+  }
+ ]
+}
