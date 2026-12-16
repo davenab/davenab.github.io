@@ -1,0 +1,248 @@
+{
+ "note": "Draft content written by Claude for Dave Nab, Dec 2026. Every item is unchecked (verified: false) until Dave checks it.",
+ "version": 1,
+ "swaps": [
+  {
+   "code": "CT",
+   "name": "Contractions",
+   "fold": "don't → do not",
+   "why": "Short forms like don't and it's are for speaking and messages. Essays use the full form.",
+   "how": "Write both words in full.",
+   "examples": [
+    [
+     "It's clear that…",
+     "It is clear that…"
+    ],
+    [
+     "Students don't have time.",
+     "Students do not have time."
+    ],
+    [
+     "They've changed the rules.",
+     "They have changed the rules."
+    ]
+   ],
+   "watch": "The apostrophe in possessives stays: the government's plan is correct."
+  },
+  {
+   "code": "AM",
+   "name": "Vague amounts",
+   "fold": "a lot of → many",
+   "why": "A lot of, lots of and a bit sound spoken and say little. Essays use one clear amount word.",
+   "how": "Use many (countable) or much (uncountable), or a more exact word: most, several, slightly.",
+   "examples": [
+    [
+     "a lot of students",
+     "many students"
+    ],
+    [
+     "lots of pollution",
+     "a great deal of pollution"
+    ],
+    [
+     "a bit more expensive",
+     "slightly more expensive"
+    ]
+   ],
+   "watch": "A considerable number of works only with countable nouns. Many is often the best choice."
+  },
+  {
+   "code": "PV",
+   "name": "Phrasal verbs",
+   "fold": "go up → increase",
+   "why": "Many two-word verbs sound spoken. Essays often use one exact verb instead.",
+   "how": "Ask: is there a one-word verb with the same meaning? go up → increase, find out → discover.",
+   "examples": [
+    [
+     "Prices went up.",
+     "Prices increased."
+    ],
+    [
+     "Scientists want to find out why.",
+     "Scientists want to discover why."
+    ],
+    [
+     "We need to look into this.",
+     "This needs to be investigated."
+    ]
+   ],
+   "watch": "Some are neutral and fine in essays: carry out, point out, bring about."
+  },
+  {
+   "code": "VN",
+   "name": "Vague nouns",
+   "fold": "thing → factor",
+   "why": "Thing, stuff and kids are vague or informal. A precise noun shows exactly what you mean.",
+   "how": "Ask: what kind of thing? A factor, an issue, a benefit, a reason, a device?",
+   "examples": [
+    [
+     "Money is a big thing.",
+     "Money is an important factor."
+    ],
+    [
+     "kids",
+     "children"
+    ],
+    [
+     "all this stuff",
+     "these products"
+    ]
+   ],
+   "watch": "People is fine when you mean people. Use citizens, residents or students when you mean them."
+  },
+  {
+   "code": "WV",
+   "name": "Weak verbs",
+   "fold": "get → obtain",
+   "why": "Get, make, do and put have many meanings, so they are not exact. Essays prefer an exact verb.",
+   "how": "Ask what really happens: get a job → find a job; get worse → deteriorate; make a problem → cause a problem.",
+   "examples": [
+    [
+     "get information",
+     "obtain information"
+    ],
+    [
+     "Pollution makes health problems.",
+     "Pollution causes health problems."
+    ],
+    [
+     "Things are getting worse.",
+     "The situation is deteriorating."
+    ]
+   ],
+   "watch": "Some partners are fixed and fine: make a decision, do research."
+  },
+  {
+   "code": "VR",
+   "name": "Very, really and fillers",
+   "fold": "very big → substantial",
+   "why": "Very, really and all the time sound spoken. One strong word is clearer.",
+   "how": "Replace very + adjective with one word, or remove the filler.",
+   "examples": [
+    [
+     "very big",
+     "substantial"
+    ],
+    [
+     "really important",
+     "crucial"
+    ],
+    [
+     "all the time",
+     "constantly"
+    ]
+   ],
+   "watch": "Do not add a strong word if your evidence is weak. That is hedging: see the Nominalisation and Hedging Trainer."
+  },
+  {
+   "code": "YM",
+   "name": "You and me",
+   "fold": "you can see → this shows",
+   "why": "Essays do not speak to the reader. You and your sound like a conversation.",
+   "how": "Make people, the evidence or the idea the subject: you can see → this shows; if you study → if students study.",
+   "examples": [
+    [
+     "You can see that prices rose.",
+     "Prices clearly rose."
+    ],
+    [
+     "If you exercise, your health improves.",
+     "Regular exercise improves health."
+    ],
+    [
+     "I think this is wrong.",
+     "This view seems mistaken."
+    ]
+   ],
+   "watch": "In an IELTS opinion essay, I believe once in the introduction and conclusion is fine."
+  },
+  {
+   "code": "QX",
+   "name": "Questions and exclamations",
+   "fold": "Why? → The reason is…",
+   "why": "Questions and ! sound like speech. Essays state ideas.",
+   "how": "Turn the question into a statement, and use a full stop instead of !.",
+   "examples": [
+    [
+     "Why does this happen?",
+     "There are several reasons for this."
+    ],
+    [
+     "What can governments do?",
+     "Governments can take several steps."
+    ],
+    [
+     "This is amazing!",
+     "This is remarkable."
+    ]
+   ],
+   "watch": "A research question in a report is fine. In an essay, use statements."
+  },
+  {
+   "code": "SO",
+   "name": "And, But, So at the start",
+   "fold": "So, … → As a result, …",
+   "why": "Starting a sentence with And, But or So sounds spoken.",
+   "how": "Use a linking word (However, As a result, In addition) or join the two sentences.",
+   "examples": [
+    [
+     "But this is expensive.",
+     "However, this is expensive."
+    ],
+    [
+     "So, many people move.",
+     "As a result, many people move."
+    ],
+    [
+     "And it saves time.",
+     "It also saves time."
+    ]
+   ],
+   "watch": "But and so are fine in the middle of a sentence: It is cheap, but slow."
+  },
+  {
+   "code": "NE",
+   "name": "Negatives and etc.",
+   "fold": "not many → few",
+   "why": "Not many and not much are spoken. Etc. and and so on make the reader guess.",
+   "how": "Use few, little, no. Instead of etc., name the items or use such as.",
+   "examples": [
+    [
+     "not many people",
+     "few people"
+    ],
+    [
+     "not much money",
+     "little money"
+    ],
+    [
+     "cars, buses, etc.",
+     "vehicles such as cars and buses"
+    ]
+   ],
+   "watch": "Few means almost none. A few means some. Choose the one you mean."
+  },
+  {
+   "code": "TM",
+   "name": "Too much",
+   "fold": "academic ≠ the longest word",
+   "why": "Very rare or long words do not make writing academic. They can sound strange.",
+   "how": "Choose the clear, exact word: use, not utilise; start, not commence; children, not offspring.",
+   "examples": [
+    [
+     "Kids should eat less junk food.",
+     "Children should eat less unhealthy food."
+    ],
+    [
+     "utilise",
+     "use"
+    ],
+    [
+     "in the event that",
+     "if"
+    ]
+   ],
+   "watch": "If you would not find the word in a newspaper report, think twice."
+  }
+ ]
+}
