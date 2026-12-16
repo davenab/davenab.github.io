@@ -1,0 +1,354 @@
+{
+ "note": "Draft content written by Claude for Dave Nab, Dec 2026. Every item is unchecked (verified: false) until Dave checks it.",
+ "version": 1,
+ "patterns": [
+  {
+   "re": "a lot of",
+   "code": "AM",
+   "q": "Can one word give the amount (many, much, most)?",
+   "s": "definite"
+  },
+  {
+   "re": "a lot",
+   "code": "AM",
+   "q": "A lot is spoken. Try much, greatly or considerably.",
+   "s": "definite"
+  },
+  {
+   "re": "lots of",
+   "code": "AM",
+   "q": "Can one word give the amount (many, much, most)?",
+   "s": "definite"
+  },
+  {
+   "re": "loads of|tons of|heaps of",
+   "code": "AM",
+   "q": "This is spoken. Which amount word would an essay use?",
+   "s": "definite"
+  },
+  {
+   "re": "a (little )?bit",
+   "code": "AM",
+   "q": "Is there one word for a small amount (slightly, somewhat)?",
+   "s": "definite"
+  },
+  {
+   "re": "a couple of",
+   "code": "AM",
+   "q": "Do you mean two, or a few?",
+   "s": "check"
+  },
+  {
+   "re": "plenty of",
+   "code": "AM",
+   "q": "Is there a more exact amount word?",
+   "s": "check"
+  },
+  {
+   "re": "(go|goes|going|went|gone) up",
+   "code": "PV",
+   "q": "Is there a one-word verb (increase, rise)?",
+   "s": "definite"
+  },
+  {
+   "re": "(go|goes|going|went|gone) down",
+   "code": "PV",
+   "q": "Is there a one-word verb (fall, decrease)?",
+   "s": "definite"
+  },
+  {
+   "re": "(find|finds|finding|found) out",
+   "code": "PV",
+   "q": "Is there a one-word verb (discover, determine)?",
+   "s": "definite"
+  },
+  {
+   "re": "(look|looks|looking|looked) into",
+   "code": "PV",
+   "q": "Is there a one-word verb (investigate, examine)?",
+   "s": "definite"
+  },
+  {
+   "re": "(come|comes|coming|came) up with",
+   "code": "PV",
+   "q": "Is there a one-word verb (develop, propose)?",
+   "s": "definite"
+  },
+  {
+   "re": "(get|gets|getting|got) rid of",
+   "code": "PV",
+   "q": "Is there a one-word verb (remove, eliminate)?",
+   "s": "definite"
+  },
+  {
+   "re": "(put|puts|putting) up with",
+   "code": "PV",
+   "q": "Is there a one-word verb (tolerate, accept)?",
+   "s": "definite"
+  },
+  {
+   "re": "(cut|cuts|cutting) (down|back) on",
+   "code": "PV",
+   "q": "Is there a one-word verb (reduce)?",
+   "s": "definite"
+  },
+  {
+   "re": "(figure|figures|figured|figuring) out",
+   "code": "PV",
+   "q": "Is there a one-word verb (understand, solve)?",
+   "s": "definite"
+  },
+  {
+   "re": "(talk|talks|talked|talking) about",
+   "code": "PV",
+   "q": "Is there a one-word verb (discuss, describe)?",
+   "s": "definite"
+  },
+  {
+   "re": "(bring|brings|bringing|brought) up",
+   "code": "PV",
+   "q": "Do you mean raise (a question) or raise (a child)?",
+   "s": "check"
+  },
+  {
+   "re": "(give|gives|giving|gave|given) up",
+   "code": "PV",
+   "q": "Is there a one-word verb (stop, abandon)?",
+   "s": "check"
+  },
+  {
+   "re": "(end|ends|ended|ending) up",
+   "code": "PV",
+   "q": "Is there a more exact verb (become, result in)?",
+   "s": "definite"
+  },
+  {
+   "re": "(turn|turns|turned|turning) down",
+   "code": "PV",
+   "q": "Is there a one-word verb (reject, refuse)?",
+   "s": "check"
+  },
+  {
+   "re": "(look|looks|looked|looking) for",
+   "code": "PV",
+   "q": "Is there a one-word verb (seek, search for)?",
+   "s": "check"
+  },
+  {
+   "re": "(keep|keeps|kept|keeping) on",
+   "code": "PV",
+   "q": "Is there a one-word verb (continue)?",
+   "s": "definite"
+  },
+  {
+   "re": "(get|gets|got|getting) (better|worse)",
+   "code": "PV",
+   "q": "Is there a one-word verb (improve, deteriorate)?",
+   "s": "definite"
+  },
+  {
+   "re": "(think|thinks|thought|thinking) about",
+   "code": "PV",
+   "q": "Is there a more exact verb (consider)?",
+   "s": "check"
+  },
+  {
+   "re": "things?",
+   "code": "VN",
+   "q": "What kind of thing? A factor, an issue, a benefit?",
+   "s": "definite"
+  },
+  {
+   "re": "stuff",
+   "code": "VN",
+   "q": "What exactly? Products, materials, information?",
+   "s": "definite"
+  },
+  {
+   "re": "kids?",
+   "code": "VN",
+   "q": "Which noun would an essay use for young people?",
+   "s": "definite"
+  },
+  {
+   "re": "guys|folks",
+   "code": "VN",
+   "q": "Who exactly? People, students, residents?",
+   "s": "definite"
+  },
+  {
+   "re": "people",
+   "code": "VN",
+   "q": "Fine if you mean everyone. Do you mean citizens, students, workers?",
+   "s": "check"
+  },
+  {
+   "re": "a way",
+   "code": "VN",
+   "q": "Is there a more exact noun (a method, a solution)?",
+   "s": "check"
+  },
+  {
+   "re": "(get|gets|getting|got|gotten)",
+   "code": "WV",
+   "q": "Is there a more exact verb (obtain, receive, become)?",
+   "s": "check"
+  },
+  {
+   "re": "(make|makes|making|made) (sure|it)",
+   "code": "WV",
+   "q": "Is there a more exact verb (ensure, allow)?",
+   "s": "check"
+  },
+  {
+   "re": "(put|puts|putting) (in|on)",
+   "code": "WV",
+   "q": "Is there a more exact verb (place, invest, introduce)?",
+   "s": "check"
+  },
+  {
+   "re": "very",
+   "code": "VR",
+   "q": "Can one stronger word replace very + adjective?",
+   "s": "definite"
+  },
+  {
+   "re": "really",
+   "code": "VR",
+   "q": "Can you remove really, or use one stronger word?",
+   "s": "definite"
+  },
+  {
+   "re": "pretty (good|bad|much|big|hard|easy|sure|well|high|low)",
+   "code": "VR",
+   "q": "Pretty is spoken. Can you use one exact word?",
+   "s": "definite"
+  },
+  {
+   "re": "(is|are|was|were|be|been|seem|seems|feel|feels) (so|such)",
+   "code": "VR",
+   "q": "Is so being used to mean very? Use one stronger word.",
+   "s": "check"
+  },
+  {
+   "re": "totally|super|literally|basically",
+   "code": "VR",
+   "q": "This sounds spoken. Can you remove it?",
+   "s": "definite"
+  },
+  {
+   "re": "all the time",
+   "code": "VR",
+   "q": "Which single adverb means this (constantly, frequently)?",
+   "s": "definite"
+  },
+  {
+   "re": "at the end of the day",
+   "code": "VR",
+   "q": "This is spoken. Do you mean ultimately?",
+   "s": "definite"
+  },
+  {
+   "re": "kind of|sort of",
+   "code": "VR",
+   "q": "This is spoken. Do you mean somewhat, or can you remove it?",
+   "s": "definite"
+  },
+  {
+   "re": "huge|massive",
+   "code": "VR",
+   "q": "Is there a more academic size word (considerable, significant)?",
+   "s": "check"
+  },
+  {
+   "re": "big",
+   "code": "VR",
+   "q": "Is there a more exact word (large, major, serious)?",
+   "s": "check"
+  },
+  {
+   "re": "nice|awesome|amazing|cool|crazy",
+   "code": "VR",
+   "q": "This is spoken. Which exact adjective fits?",
+   "s": "definite"
+  },
+  {
+   "re": "just",
+   "code": "VR",
+   "q": "Do you need just? Try only, or remove it.",
+   "s": "check"
+  },
+  {
+   "re": "anyway|anyhow",
+   "code": "VR",
+   "q": "This is spoken. Which linking word fits (nevertheless)?",
+   "s": "definite"
+  },
+  {
+   "re": "you|your|yourself|yourselves",
+   "code": "YM",
+   "q": "Can you say this without speaking to the reader?",
+   "s": "definite"
+  },
+  {
+   "re": "let's",
+   "code": "YM",
+   "q": "Can you make this a statement?",
+   "s": "definite"
+  },
+  {
+   "re": "I think",
+   "code": "YM",
+   "q": "Fine once in an opinion essay. Elsewhere, can the idea stand alone?",
+   "s": "check"
+  },
+  {
+   "re": "not (many|much|a lot of)",
+   "code": "NE",
+   "q": "Is there a one-word negative (few, little)?",
+   "s": "definite"
+  },
+  {
+   "re": "etc\\.?|and so on|and stuff|and things like that",
+   "code": "NE",
+   "q": "Can you name the items, or use such as?",
+   "s": "definite"
+  },
+  {
+   "re": "utili[sz](e|es|ed|ing)",
+   "code": "TM",
+   "q": "Would use be clearer?",
+   "s": "check"
+  },
+  {
+   "re": "commenc(e|es|ed|ing)",
+   "code": "TM",
+   "q": "Would start or begin be clearer?",
+   "s": "check"
+  },
+  {
+   "re": "offspring",
+   "code": "TM",
+   "q": "In an essay about families, children is clearer.",
+   "s": "check"
+  },
+  {
+   "re": "in the event that",
+   "code": "TM",
+   "q": "Would if be clearer?",
+   "s": "check"
+  },
+  {
+   "re": "endeavou?r(s|ed|ing)?",
+   "code": "TM",
+   "q": "Would try or effort be clearer?",
+   "s": "check"
+  },
+  {
+   "re": "ameliorat(e|es|ed|ing)|aforementioned|plethora",
+   "code": "TM",
+   "q": "This may sound strange. Is there a clearer word?",
+   "s": "check"
+  }
+ ]
+}
