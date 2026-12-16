@@ -26,7 +26,7 @@
    "setting": "A voice message to a study group",
    "text": "Lots of people don't get enough sleep these days. You stay up late on your phone and then you feel really bad the next day. Sleep is super important for your memory and your mood, so we should all try to go to bed earlier.",
    "models": [
-    "Many people do not get enough sleep. Using phones late at night is common, and it leaves people feeling unwell the next day. Sleep is essential for memory and mood, so going to bed earlier is advisable."
+    "Many people do not sleep enough. Using phones late at night is common, and it leaves people feeling unwell the next day. Sleep is essential for memory and mood, so going to bed earlier is advisable."
    ],
    "points": [
     "many people sleep too little",
@@ -62,7 +62,7 @@
    "setting": "A student's notes from a group discussion",
    "text": "Working from home is really popular now. You save loads of time 'cause you don't have to commute. But not many people like being alone all the time. So companies should let staff come into the office a couple of days a week.",
    "models": [
-    "Working from home has become very popular. It saves a considerable amount of time because employees do not need to commute. However, few people enjoy working alone constantly. As a result, companies should allow staff to work in the office two days a week."
+    "Working from home has become increasingly popular. It saves a considerable amount of time because employees do not need to commute. However, few people enjoy working alone constantly. As a result, companies should allow staff to work in the office two days a week."
    ],
    "points": [
     "working from home is popular",
@@ -148,7 +148,7 @@
    "setting": "A comment in a class discussion",
    "text": "Grandparents help out loads with childcare. Parents can go to work and the kids get to spend time with their grandma and grandpa. It's good for everyone, but some grandparents get really tired.",
    "models": [
-    "Grandparents provide a great deal of help with childcare. This allows parents to work, and children can spend time with their grandparents. This arrangement benefits everyone, although some grandparents become very tired."
+    "Grandparents provide a great deal of help with childcare. This allows parents to work, and children can spend time with their grandparents. This arrangement benefits everyone, although some grandparents become exhausted."
    ],
    "points": [
     "grandparents help with childcare",

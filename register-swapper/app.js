@@ -187,7 +187,7 @@
   }
   function startRun(onlySwap, retryList) {
     var list = retryList || buildSession(onlySwap);
-    RUN = { swap: onlySwap || "", list: list, i: 0, res: [], retry: !!retryList };
+    RUN = { swap: onlySwap || "", list: list, i: 0, res: [], retry: !!retryList, single: !!retryList && retryList.length === 1 && /^#\/try\//.test(location.hash) };
     if (location.hash === "#/go") { goPage(); focusH(); } else location.hash = "#/go";
   }
 
@@ -204,26 +204,37 @@
     return out;
   }
   function renderSpot(it, box, done) {
-    var toks = chunks(it.prompt), targets = it.targets.map(function (t) { return norm(t.t); }), hintN = 0;
+    // Every word is its own button, so the chunk boundaries do not give the answer away.
+    // Words of one [chunk] belong together: tapping one of them selects the whole chunk.
+    var toks = chunks(it.prompt), targets = it.targets.map(function (t) { return norm(t.t); }), hintN = 0, btns = "";
+    toks.forEach(function (t, g) {
+      t.text.split(/\s+/).forEach(function (w, k) {
+        btns += ((t.space || k) && (g || k) ? '<span aria-hidden="true"> </span>' : "") + '<button type="button" class="tok" aria-pressed="false" data-g="' + g + '">' + esc(w) + "</button>";
+      });
+    });
     box.innerHTML = '<p class="question" id="q">Tap the words that sound spoken or too informal for an essay.</p>' +
-      '<div class="tokens" role="group" aria-labelledby="q">' + toks.map(function (t, i) { return (t.space && i ? '<span aria-hidden="true"> </span>' : "") + '<button type="button" class="tok" aria-pressed="false" data-i="' + i + '">' + esc(t.text) + "</button>"; }).join("") + "</div>" +
+      '<div class="tokens" role="group" aria-labelledby="q">' + btns + "</div>" +
       '<div id="hintbox" aria-live="polite"></div><div class="actions"><button class="btn primary" type="button" id="chk">Check my answer</button><button class="btn quiet" type="button" id="hint">Hint</button></div><div id="fb" aria-live="polite"></div>';
-    $$(".tok", box).forEach(function (b) { b.addEventListener("click", function () { if (b.disabled) return; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); }); });
+    function group(g) { return $$('.tok[data-g="' + g + '"]', box); }
+    $$(".tok", box).forEach(function (b) { b.addEventListener("click", function () { if (b.disabled) return; var on = b.getAttribute("aria-pressed") !== "true"; group(b.dataset.g).forEach(function (x) { x.setAttribute("aria-pressed", on ? "true" : "false"); }); }); });
     $("#hint", box).addEventListener("click", function () {
       hintN++;
       if (hintN <= 2) $("#hintbox", box).innerHTML += '<p class="hint">' + esc(it.hint[hintN - 1] || "") + "</p>";
       if (hintN >= 2) { $("#hint", box).textContent = "Show the answer"; }
       if (hintN >= 3) finish(true);
     });
-    $("#chk", box).addEventListener("click", function () { finish(false); });
+    $("#chk", box).addEventListener("click", function () {
+      if (!$$('.tok[aria-pressed="true"]', box).length) { $("#fb", box).innerHTML = '<p class="notice">Tap at least one word first, or press Hint.</p>'; return; }
+      finish(false);
+    });
     function finish(shown) {
-      var right = 0, wrongPick = 0;
-      $$(".tok", box).forEach(function (b) {
-        var isT = targets.indexOf(norm(toks[+b.dataset.i].text)) >= 0, on = b.getAttribute("aria-pressed") === "true";
-        b.disabled = true;
-        if (isT && on) { b.classList.add("ok"); right++; } else if (isT) b.classList.add("miss"); else if (on) { b.classList.add("bad"); wrongPick++; }
+      var right = 0, wrongPick = 0, nT = 0;
+      toks.forEach(function (t, g) {
+        var isT = targets.indexOf(norm(t.text)) >= 0, bs = group(g), on = bs.length && bs[0].getAttribute("aria-pressed") === "true";
+        bs.forEach(function (b) { b.disabled = true; b.classList.add(isT && on ? "ok" : isT ? "miss" : on ? "bad" : "x"); });
+        if (isT) nT++;
+        if (isT && on) right++; else if (!isT && on) wrongPick++;
       });
-      var nT = $$(".tok", box).filter(function (b) { return targets.indexOf(norm(toks[+b.dataset.i].text)) >= 0; }).length;
       var ok = !shown && right === nT && !wrongPick;
       $(".actions", box).hidden = true;
       $("#fb", box).innerHTML = '<div class="feedback ' + (ok ? "ok" : "bad") + '"><h2 tabindex="-1">' + (ok ? "✓ Well spotted" : shown ? "Here is the answer" : "✗ Not quite: you found " + right + " of " + nT + (wrongPick ? ", and tapped " + wrongPick + " that " + (wrongPick > 1 ? "are" : "is") + " fine" : "")) + "</h2>" +
@@ -462,7 +473,7 @@
     var qRight = quick.filter(function (r) { return r.ok; }).length;
     var rw = res.filter(function (r) { return r.type === "rewrite"; }), rwOk = rw.filter(function (r) { return r.ok; }).length;
     var para = res.filter(function (r) { return r.type === "para"; })[0];
-    if (!RUN.counted) {
+    if (!RUN.counted && !RUN.single) {
       RUN.counted = true;
       S.sessions++;
       var pct = quick.length ? Math.round(qRight / quick.length * 100) : null;
@@ -586,7 +597,7 @@
     D.lessons.forEach(function (l) {
       html += '<section class="card"><h2>' + codeChip(l.code) + " " + esc(l.name) + "</h2>" + card(l.code, false);
       D.items.filter(function (it) { return it.swap === l.code; }).forEach(function (it) {
-        html += '<div class="chk-item"><h3>' + esc(it.id) + " · " + esc(it.type) + " · " + esc(it.level) + " · " + esc(it.topic) + (it.verified ? ' <span class="okline">verified</span>' : ' <span class="tag draft">not checked</span>') + "</h3><p>" + promptHtml(it.prompt).replace(/\[([^\]]+)\]/g, "<u>$1</u>") + "</p>";
+        html += '<div class="chk-item"><h3>' + esc(it.id) + " · " + esc(it.type) + " · " + esc(it.level) + " · " + esc(it.topic) + (it.verified ? ' <span class="okline">verified</span>' : ' <span class="tag draft">not checked</span>') + ' · <a href="#/try/' + esc(it.id) + '">Try it</a></h3><p>' + promptHtml(it.prompt).replace(/\[([^\]]+)\]/g, "<u>$1</u>") + "</p>";
         if (it.type === "spot") html += "<ul>" + it.targets.map(function (t) { return "<li>" + esc(t.code) + ": <b>" + esc(t.t) + "</b> → " + esc(t.fix) + "</li>"; }).join("") + "</ul><p>Model: " + esc(it.model) + "</p>";
         if (it.type === "choose") html += (it.question ? "<p><i>" + esc(it.question) + "</i></p>" : "") + "<ul>" + it.options.map(function (o) { return "<li>" + (o.ok ? "✓ " : "✗ ") + "<b>" + esc(o.t) + "</b>: " + esc(o.why) + "</li>"; }).join("") + "</ul>";
         if (it.type === "gap") html += "<p>" + esc(it.frame) + "</p><p>Accepted: " + list(it.accepted) + "</p>" + (it.near ? "<ul>" + Object.keys(it.near).map(function (k) { return "<li>" + esc(k) + " (" + esc(it.near[k][0]) + "): " + esc(it.near[k][1]) + "</li>"; }).join("") + "</ul>" : "");
@@ -595,7 +606,7 @@
       });
       html += "</section>";
     });
-    html += '<section class="card"><h2>Paragraphs</h2>' + D.paras.map(function (p) { return '<div class="chk-item"><h3>' + esc(p.id) + " · " + esc(p.level) + " · " + esc(p.topic) + " · " + esc(p.setting) + "</h3><p>" + esc(p.text) + "</p><p>Model: " + p.models.map(esc).join(" | ") + "</p><p>Ideas: " + list(p.points) + "</p></div>"; }).join("") + "</section>";
+    html += '<section class="card"><h2>Paragraphs</h2>' + D.paras.map(function (p) { return '<div class="chk-item"><h3>' + esc(p.id) + " · " + esc(p.level) + " · " + esc(p.topic) + " · " + esc(p.setting) + ' · <a href="#/try/' + esc(p.id) + '">Try it</a></h3><p>' + esc(p.text) + "</p><p>Model: " + p.models.map(esc).join(" | ") + "</p><p>Ideas: " + list(p.points) + "</p></div>"; }).join("") + "</section>";
     html += '<section class="card"><h2>Scan patterns</h2><ul>' + D.scan.map(function (p) { return "<li>" + esc(p.code) + " · " + esc(p.s) + " · <code>" + esc(p.re) + "</code>: " + esc(p.q) + "</li>"; }).join("") + "</ul></section></div>";
     app.innerHTML = html;
   }
@@ -614,6 +625,7 @@
     else if (r === "progress") progressPage();
     else if (r === "about") aboutPage();
     else if (r === "check") checkPage();
+    else if (r === "try" && (D.byId[parts[1]] || D.paras.some(function (p) { return p.id === parts[1]; }))) { var one = D.byId[parts[1]]; startRun("", [one ? { kind: "item", it: one } : { kind: "para", it: D.paras.filter(function (p) { return p.id === parts[1]; })[0] }]); return; }
     else homePage();
     focusH();
   }

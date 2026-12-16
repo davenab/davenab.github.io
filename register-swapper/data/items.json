@@ -527,10 +527,13 @@
     "Few",
     "Very few",
     "Relatively few",
-    "Only a few",
-    "Not many"
+    "Only a few"
    ],
    "near": {
+    "not many": [
+     "informal",
+     "Not many is still a two-word negative. One word is better: few."
+    ],
     "a few": [
      "wrong_meaning",
      "A few means some. Not a lot of means almost none: few."
@@ -1750,7 +1753,7 @@
    "topic": "work",
    "prompt": "Working from home is really popular now and it saves a really big amount of time.",
    "models": [
-    "Working from home is now very common, and it saves a considerable amount of time.",
+    "Working from home is now widespread, and it saves a considerable amount of time.",
     "Remote work has become popular because it saves a substantial amount of time."
    ],
    "points": [
@@ -2588,10 +2591,13 @@
     "In addition",
     "Furthermore",
     "Moreover",
-    "Additionally",
-    "Also"
+    "Additionally"
    ],
    "near": {
+    "Also": [
+     "informal",
+     "Also at the start of a sentence sounds spoken. Try In addition or Furthermore."
+    ],
     "And": [
      "informal",
      "This is the spoken start again."
