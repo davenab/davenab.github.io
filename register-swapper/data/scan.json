@@ -177,12 +177,6 @@
    "s": "definite"
   },
   {
-   "re": "people",
-   "code": "VN",
-   "q": "Fine if you mean everyone. Do you mean citizens, students, workers?",
-   "s": "check"
-  },
-  {
    "re": "a way",
    "code": "VN",
    "q": "Is there a more exact noun (a method, a solution)?",
@@ -207,7 +201,7 @@
    "s": "check"
   },
   {
-   "re": "very",
+   "re": "very(?! (few|little|much|same|first|last|end|beginning|start|least|best|top))",
    "code": "VR",
    "q": "Can one stronger word replace very + adjective?",
    "s": "definite"
