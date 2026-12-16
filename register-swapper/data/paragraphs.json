@@ -1,0 +1,180 @@
+{
+ "note": "Draft content written by Claude for Dave Nab, Dec 2026. Every item is unchecked (verified: false) until Dave checks it.",
+ "version": 1,
+ "paragraphs": [
+  {
+   "id": "P01",
+   "level": "B1",
+   "topic": "education",
+   "setting": "A student's comment in a seminar",
+   "text": "So, I think homework is kind of useless for little kids. They're tired after school and they don't learn a lot from it. And parents end up doing it for them anyway! It'd be better if kids just played or read books they like.",
+   "models": [
+    "Homework may be of limited value for young children. Many are tired after school and learn little from it. In addition, parents often complete it for them. It would be more beneficial if children spent this time playing or reading books they enjoy."
+   ],
+   "points": [
+    "homework is not useful for young children",
+    "children are tired and learn little",
+    "parents often do the homework",
+    "playing or reading would be better"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P02",
+   "level": "B1",
+   "topic": "health",
+   "setting": "A voice message to a study group",
+   "text": "Lots of people don't get enough sleep these days. You stay up late on your phone and then you feel really bad the next day. Sleep is super important for your memory and your mood, so we should all try to go to bed earlier.",
+   "models": [
+    "Many people do not get enough sleep. Using phones late at night is common, and it leaves people feeling unwell the next day. Sleep is essential for memory and mood, so going to bed earlier is advisable."
+   ],
+   "points": [
+    "many people sleep too little",
+    "late phone use is a cause",
+    "people feel bad the next day",
+    "sleep matters for memory and mood",
+    "people should go to bed earlier"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P03",
+   "level": "B2",
+   "topic": "environment",
+   "setting": "A comment in a tutorial on climate policy",
+   "text": "Plastic bags are a big thing in this debate. Loads of countries have banned them, and plastic waste has gone down a bit. But you can't fix pollution with bans alone. Governments need to look into stuff like packaging, too.",
+   "models": [
+    "Plastic bags are a major issue in this debate. Many countries have banned them, and plastic waste has fallen slightly. However, bans alone cannot solve the problem of pollution. Governments also need to investigate other sources, such as packaging."
+   ],
+   "points": [
+    "plastic bags are important in the debate",
+    "many countries banned them",
+    "plastic waste fell a little",
+    "bans alone are not enough",
+    "governments should examine other sources such as packaging"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P04",
+   "level": "B2",
+   "topic": "work",
+   "setting": "A student's notes from a group discussion",
+   "text": "Working from home is really popular now. You save loads of time 'cause you don't have to commute. But not many people like being alone all the time. So companies should let staff come into the office a couple of days a week.",
+   "models": [
+    "Working from home has become very popular. It saves a considerable amount of time because employees do not need to commute. However, few people enjoy working alone constantly. As a result, companies should allow staff to work in the office two days a week."
+   ],
+   "points": [
+    "working from home is popular",
+    "it saves time because there is no commute",
+    "few people like working alone all the time",
+    "companies should allow office days"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P05",
+   "level": "B2",
+   "topic": "technology",
+   "setting": "A comment in a seminar on social media",
+   "text": "Why do teenagers spend so much time on social media? It's basically because the apps are made to keep you scrolling. And this stuff can make kids feel bad about themselves. Schools should talk about this more.",
+   "models": [
+    "Teenagers spend a great deal of time on social media mainly because the apps are designed to keep users scrolling. This can damage young people's self-esteem. Schools should therefore discuss the issue more often."
+   ],
+   "points": [
+    "teenagers use social media a lot",
+    "apps are designed to keep people scrolling",
+    "it can harm young people's self-image",
+    "schools should discuss it"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P06",
+   "level": "B2",
+   "topic": "cities",
+   "setting": "A voice message about a group assignment",
+   "text": "Rent in big cities has gone up so much. A lot of young people can't afford it, so they end up living with their parents for ages. The government's got to build more cheap housing, or things will just get worse.",
+   "models": [
+    "Rents in large cities have risen sharply. Many young people cannot afford them and, as a result, live with their parents for longer. The government must build more affordable housing, or the situation will deteriorate."
+   ],
+   "points": [
+    "rents in big cities rose a lot",
+    "many young people cannot afford rent",
+    "they live with parents for a long time",
+    "the government must build affordable housing",
+    "otherwise the situation will become worse"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P07",
+   "level": "C1",
+   "topic": "crime",
+   "setting": "A comment in a seminar on justice",
+   "text": "You'd think longer prison sentences would cut down on crime, right? But the evidence isn't that clear. Lots of studies show that people who get out of prison often commit crimes again, so we need to think about what actually works.",
+   "models": [
+    "Longer prison sentences might be expected to reduce crime. However, the evidence is unclear. Many studies show that former prisoners often reoffend, so it is important to consider which approaches are effective."
+   ],
+   "points": [
+    "people expect longer sentences to reduce crime",
+    "the evidence is not clear",
+    "many studies show reoffending",
+    "we should consider what is effective"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P08",
+   "level": "C1",
+   "topic": "globalisation",
+   "setting": "A student's notes from a lecture discussion",
+   "text": "Global trade has made stuff way cheaper for most people. But it's also wiped out loads of local factories. So some towns have kind of fallen apart. We can't just ignore these guys who lost their jobs.",
+   "models": [
+    "Global trade has made goods considerably cheaper for most consumers. However, it has also led to the closure of many local factories. As a result, some towns have declined significantly. The needs of workers who lost their jobs should not be ignored."
+   ],
+   "points": [
+    "global trade made goods cheaper",
+    "many local factories closed",
+    "some towns declined",
+    "workers who lost jobs should not be ignored"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P09",
+   "level": "B1",
+   "topic": "family",
+   "setting": "A comment in a class discussion",
+   "text": "Grandparents help out loads with childcare. Parents can go to work and the kids get to spend time with their grandma and grandpa. It's good for everyone, but some grandparents get really tired.",
+   "models": [
+    "Grandparents provide a great deal of help with childcare. This allows parents to work, and children can spend time with their grandparents. This arrangement benefits everyone, although some grandparents become very tired."
+   ],
+   "points": [
+    "grandparents help with childcare",
+    "parents can work",
+    "children spend time with grandparents",
+    "it benefits everyone",
+    "some grandparents become tired"
+   ],
+   "verified": false
+  },
+  {
+   "id": "P10",
+   "level": "C1",
+   "topic": "science",
+   "setting": "A comment in a research methods tutorial",
+   "text": "So the study found out that coffee might be good for your heart. But they only looked at 200 people, and they didn't check what else people ate. You can't really trust results like that, can you?",
+   "models": [
+    "The study found that coffee may benefit heart health. However, it included only 200 participants, and it did not control for other aspects of diet. Results like these should therefore be treated with caution."
+   ],
+   "points": [
+    "the study suggests coffee may help the heart",
+    "only 200 people were studied",
+    "diet was not controlled",
+    "the results should be treated with caution"
+   ],
+   "verified": false
+  }
+ ]
+}
