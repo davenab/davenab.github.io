@@ -51,47 +51,211 @@ function md(text) {
   }).join(""));
 }
 
+// ---------- icons (one consistent 24px stroke set) ----------
+const ICONS = {
+  home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  chart: '<path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16v-8"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  history: '<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 2"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  cards: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7 4h11a2 2 0 0 1 2 2v11"/><path d="M7.5 13.5h4"/>',
+  note: '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12.5h7M8.5 16h5"/>',
+  bookmark: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>',
+  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 17h6M12 10v7"/>',
+  user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+  card: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.3-.9.8-.9 1.5v.4M12 17h.01"/>',
+  logout: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  more: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  focus: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', panel: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>',
+  captions: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M10 10.5a2 2 0 1 0 0 3M16.5 10.5a2 2 0 1 0 0 3"/>',
+  expand: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>', pen: '<path d="m14.5 5.5 4 4L9 19H5v-4z"/><path d="m13 7 4 4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', trash: '<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  flag: '<path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', shield: '<path d="M12 3.5 19 6v6c0 4.4-3 7.4-7 8.5-4-1.1-7-4.1-7-8.5V6z"/>',
+  sparkle: '<path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/>', mail: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+  collapse: '<path d="m14 7-5 5 5 5"/><path d="M4 4.5v15"/>', video: '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/>',
+};
+const icon = (n, cls = "") => raw(`<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`);
+const initials = (name) => String(name || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+const firstName = (name) => String(name || "").trim().split(/\s+/)[0] || "there";
+const plural = (n, w, p = w + "s") => `${n} ${n === 1 ? w : p}`;
+const mins = (m) => (!m ? "" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`);
+const isProd = () => state.env === "production";
+
+// ---------- course cover design system ----------
+// One editorial cover per skill: warm paper, the skill colour, a quiet motif and the skill name.
+// These are development placeholders until real course artwork (cover_url) is supplied.
+const SKILLS = {
+  reading: { label: "Reading", c: "#2e7d5b", bg: "#e6efe8" }, writing: { label: "Writing", c: "#7b4aa3", bg: "#efe7f4" },
+  listening: { label: "Listening", c: "#2f6fb0", bg: "#e6edf6" }, speaking: { label: "Speaking", c: "#b4553a", bg: "#f6e6df" },
+  general: { label: "General English", c: "#3d6b6b", bg: "#e3eeec" }, academic: { label: "Academic English", c: "#1f3a5f", bg: "#e6ebf2" },
+  grammar: { label: "Grammar", c: "#8a5a2b", bg: "#f3e9dc" }, vocabulary: { label: "Vocabulary", c: "#8a6800", bg: "#f6eed5" },
+};
+function skillOf(c) {
+  const t = `${c.slug || ""} ${c.title || ""} ${c.category || ""}`.toLowerCase();
+  const key = ["reading", "writing", "listening", "speaking", "grammar"].find((k) => t.includes(k)) || (t.includes("vocab") ? "vocabulary" : t.includes("academic") || t.includes("eap") ? "academic" : "general");
+  const ielts = /ielts/.test(t) && ["reading", "writing", "listening", "speaking"].includes(key);
+  return { key, label: (ielts ? "IELTS " : "") + SKILLS[key].label };
+}
+function motif(key, c) {
+  const L = (x, y, w, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${c}" opacity="${o}"/>`;
+  switch (key) {
+    case "reading": return `<rect x="196" y="58" width="150" height="180" rx="10" fill="#fff" opacity=".9"/><rect x="216" y="92" width="96" height="11" fill="#FFFF00"/>${[80, 96, 112, 128, 144, 160, 176, 192, 208].map((y, i) => L(216, y, [110, 96, 104, 86, 110, 70, 102, 90, 60][i], i === 1 ? 0.9 : 0.35)).join("")}`;
+    case "writing": return `${[90, 120, 150, 180, 210].map((y) => `<line x1="190" y1="${y}" x2="350" y2="${y}" stroke="${c}" stroke-width="2" opacity=".25"/>`).join("")}<path d="M206 196c30-40 58 14 86-28s40-8 52-30" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="m330 70 22 22-60 60-28 6 6-28z" fill="${c}" opacity=".85"/>`;
+    case "listening": return [40, 66, 92, 118].map((r, i) => `<path d="M222 ${150 - r}A${r} ${r} 0 0 1 222 ${150 + r}" fill="none" stroke="${c}" stroke-width="5" opacity="${1 - i * 0.2}" stroke-linecap="round"/>`).join("") + `<circle cx="222" cy="150" r="14" fill="${c}"/>`;
+    case "speaking": return `<rect x="190" y="70" width="128" height="86" rx="20" fill="${c}" opacity=".9"/><path d="M214 156l-6 26 30-26z" fill="${c}" opacity=".9"/><rect x="250" y="130" width="112" height="74" rx="20" fill="#fff" stroke="${c}" stroke-width="4"/><path d="M336 204l8 22-28-22z" fill="#fff" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>${[214, 232, 250].map((x) => `<circle cx="${x + 20}" cy="113" r="5" fill="#fff"/>`).join("")}`;
+    case "grammar": return `<text x="196" y="186" font-family="Georgia,serif" font-size="120" fill="${c}" opacity=".9">{ }</text><circle cx="276" cy="94" r="8" fill="${c}"/><path d="M276 102v26M276 128l-30 22M276 128l30 22" stroke="${c}" stroke-width="4" fill="none"/>`;
+    case "vocabulary": return `<rect x="206" y="64" width="120" height="150" rx="12" fill="#fff" stroke="${c}" stroke-width="3" transform="rotate(-8 266 139)"/><rect x="226" y="80" width="120" height="150" rx="12" fill="#fff" stroke="${c}" stroke-width="3"/><text x="248" y="168" font-family="Georgia,serif" font-size="58" fill="${c}">Aa</text><rect x="246" y="184" width="64" height="7" rx="3.5" fill="#FFFF00"/>`;
+    case "academic": return `<path d="M190 96 270 62l80 34-80 34z" fill="${c}"/><path d="M216 112v40c30 20 78 20 108 0v-40" fill="none" stroke="${c}" stroke-width="5"/><line x1="342" y1="100" x2="342" y2="150" stroke="${c}" stroke-width="4"/>${[180, 196, 212].map((y, i) => L(206, y + 10, [128, 104, 116][i], 0.3)).join("")}`;
+    default: return `<circle cx="268" cy="146" r="78" fill="none" stroke="${c}" stroke-width="4"/><ellipse cx="268" cy="146" rx="34" ry="78" fill="none" stroke="${c}" stroke-width="3" opacity=".6"/><path d="M192 146h152M200 108h136M200 184h136" stroke="${c}" stroke-width="3" opacity=".6"/>`;
+  }
+}
+function coverSvg(key, label, title) {
+  const s = SKILLS[key] || SKILLS.general;
+  return `<svg viewBox="0 0 400 225" role="img" aria-label="${esc(label)} course cover" preserveAspectRatio="xMidYMid slice"><rect width="400" height="225" fill="${s.bg}"/><rect x="0" y="0" width="160" height="225" fill="${s.c}" opacity=".06"/>
+    <circle cx="380" cy="10" r="90" fill="${s.c}" opacity=".05"/>${motif(key, s.c)}<text x="24" y="44" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="${s.c}">DAVENAB ACADEMY</text>
+    <text x="24" y="188" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#1b2330">${esc(label.replace(/^IELTS /, ""))}</text><text x="24" y="208" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1b2330" opacity=".6">${esc(/^IELTS/.test(label) ? "IELTS preparation" : "Course")}</text></svg>`;
+}
+function coverEl(c, { tag = true } = {}) {
+  const sk = skillOf(c);
+  if (c.cover_url && /^(https:\/\/|\/)/.test(c.cover_url)) return html`<figure class="cover"><img src="${c.cover_url}" alt="" loading="lazy"></figure>`;
+  return html`<figure class="cover">${raw(coverSvg(sk.key, sk.label, c.title))}${tag && !isProd() ? html`<span class="cover-tag">Placeholder cover</span>` : ""}</figure>`;
+}
+// Circular progress (accessible: role=img with the value in words).
+function ring(pct, { size = 150, stroke = 12, label = "completed", sub = "" } = {}) {
+  const r = (size - stroke) / 2, C = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct || 0));
+  return html`<div class="ring" role="img" aria-label="${p}% ${label}${sub ? `, ${sub}` : ""}" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}"/>
+    <circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p / 100)).toFixed(1)}"/></svg>
+    <div class="ring-label" aria-hidden="true"><strong>${p}%</strong><span>${label}</span></div></div>`;
+}
+const seg = (frac, n = 12) => html`<span class="seg" aria-hidden="true">${Array.from({ length: n }, (_, i) => html`<i class="${i < Math.round(Math.max(0, Math.min(1, frac)) * n) ? "on" : ""}"></i>`)}</span>`;
+const empty = (ic, title, text, action = "") => html`<div class="empty">${icon(ic)}<strong>${title}</strong>${text ? html`<p>${text}</p>` : ""}${action}</div>`;
+const stateDot = (st, locked) => locked ? html`<span class="state lock" title="Locked">${icon("lock")}<span class="sr">Locked</span></span>`
+  : st === "completed" ? html`<span class="state done">${icon("check")}<span class="sr">Completed</span></span>` : st ? html`<span class="state part"><span class="sr">In progress</span></span>` : html`<span class="state"><span class="sr">Not started</span></span>`;
+function accessBadge(c) {
+  if (c.access === "full" && c.is_free) return html`<span class="badge badge-ok">Free</span>`;
+  if (c.access === "full") return html`<span class="badge badge-ok">${icon("check", "ico-sm")} Full access</span>`;
+  if (c.is_free) return html`<span class="badge badge-ok">Free with an account</span>`;
+  if (c.preview_count || c.access === "preview") return html`<span class="badge badge-warn">Free preview</span>`;
+  return html`<span class="badge">Premium</span>`;
+}
+function courseTarget(c) { return c.last_lesson ? `#/learn/${c.slug}/${c.last_lesson.slug}` : c.next ? `#/learn/${c.slug}/${c.next.slug}` : `#/course/${c.slug}`; }
+function courseCard(c) {
+  const p = c.progress || { percent: 0, completed: 0, total: c.lesson_count || 0 };
+  const sk = skillOf(c);
+  const started = p.completed > 0 || c.last_lesson;
+  const label = started ? "Continue" : c.access === "full" ? "Start course" : "View course";
+  return html`<article class="course-card">${coverEl(c)}<div class="body"><div class="meta"><span class="skill">${sk.label}</span>${p.est_minutes ? html`<span class="dot"></span><span>${mins(p.est_minutes)}</span>` : ""}<span class="dot"></span><span>${plural(p.total || c.lesson_count || 0, "lesson")}</span></div>
+    <h3><a href="#/course/${c.slug}">${c.title}</a></h3>${c.subtitle ? html`<p class="small muted clamp" style="margin:0">${c.subtitle}</p>` : ""}
+    ${state.user && p.total ? html`<div style="margin-top:6px">${bar(p.percent)}<p class="xs muted" style="margin:6px 0 0">${p.completed} of ${p.total} lessons · ${p.percent}%</p></div>` : ""}
+    <div class="card-foot">${accessBadge(c)}<a class="btn btn-small ${started ? "btn-primary" : ""}" href="${courseTarget(c)}">${label}</a></div></div></article>`;
+}
+
+// Announcements: real notices only (empty in production until the owner adds some).
+const ANNOUNCEMENTS = () => (isProd() ? [] : [{ title: "You're using a test version", body: "This is a development or staging copy with sample courses. Nothing you do here affects real accounts." }]);
+// The teacher introduction on course pages. The owner can edit this text.
+const INSTRUCTOR = { name: "Dave Nab", role: "Academic English teacher and speaking examiner",
+  bio: "Dave has taught English to adults for more than fifteen years, including IELTS preparation and academic English. He has worked as a head teacher, an academic coordinator and an item writer, so his lessons focus on what examiners and universities actually look for." };
+
 // ---------- navigation ----------
 const NAV = [
-  ["Learn", [["#/", "Dashboard"], ["#/courses", "My courses"], ["#/catalogue", "Course catalogue"], ["#/progress", "My progress"], ["#/notes", "My notes"], ["#/bookmarks", "Bookmarks"], ["#/resources", "Resources"]]],
-  ["Account", [["#/billing", "Subscription and billing"], ["#/account", "Account settings"], ["#/help", "Help and support"]]],
+  ["Learning", [["#/", "Overview", "home"], ["#/courses", "My courses", "book"], ["#/catalogue", "Explore courses", "compass"], ["#/progress", "My progress", "chart"], ["#/planner", "Study planner", "calendar"]]],
+  ["Practice and revision", [["#/practice", "Practice history", "history"], ["#/mistakes", "Mistake review", "target", "mistakes"], ["#/vocab", "Vocabulary", "cards"]]],
+  ["My library", [["#/notes", "Notes", "note"], ["#/bookmarks", "Bookmarks", "bookmark"], ["#/resources", "Resources", "file"]]],
+  ["Account", [["#/account", "Profile and settings", "user"], ["#/billing", "Subscription", "card"], ["#/help", "Help and support", "help"]]],
 ];
-const ADMIN_NAV = ["Admin", [["#/admin", "Overview"], ["#/admin/students", "Students"], ["#/admin/courses", "Courses"], ["#/admin/import", "Content import"], ["#/admin/log", "Audit log"]]];
+const ADMIN_NAV = ["Admin", [["#/admin", "Admin overview", "shield"], ["#/admin/students", "Students", "user"], ["#/admin/courses", "Courses", "book"], ["#/admin/import", "Content import", "file"], ["#/admin/reports", "Lesson reports", "flag"], ["#/admin/log", "Audit log", "history"]]];
+const GUEST_NAV = [["", [["#/catalogue", "Explore courses", "compass"], ["#/login", "Sign in", "user"], ["#/register", "Create account", "plus"], ["#/help", "Help and support", "help"]]]];
+const BOTTOM = [["#/", "Overview", "home"], ["#/courses", "Courses", "book"], ["#/mistakes", "Review", "target"], ["#/vocab", "Words", "cards"]];
+const navCounts = {};
+const curHash = () => "#" + (location.hash.slice(1).split("?")[0] || "/");
+const isActive = (href) => { const cur = curHash(); return href === cur || (href !== "#/" && href !== "#/admin" && cur.startsWith(href + "/")) || (href === "#/catalogue" && cur.startsWith("#/course/")); };
 function renderNav() {
-  const groups = state.user ? [...NAV, ...(isAdmin() ? [ADMIN_NAV] : [])] : [["", [["#/catalogue", "Course catalogue"], ["#/login", "Sign in"], ["#/register", "Create account"], ["#/help", "Help"]]]];
-  const cur = "#" + (location.hash.slice(1).split("?")[0] || "/");
-  const active = (href) => href === cur || (href !== "#/" && href !== "#/admin" && cur.startsWith(href));
-  nav.innerHTML = val(groups.map(([g, items]) => html`${g ? html`<div class="group">${g}</div>` : ""}<ul>${items.map(([h, t]) => html`<li><a href="${h}" ${active(h) ? raw('aria-current="page"') : ""}>${t}</a></li>`)}</ul>`))
-    + (state.user ? val(html`<ul><li><a href="#/logout">Sign out</a></li></ul><p class="small muted" style="padding:0 12px">Signed in as ${state.user.name}</p>`) : "");
+  const groups = state.user ? [...NAV, ...(isAdmin() ? [ADMIN_NAV] : [])] : GUEST_NAV;
+  const link = ([h, t, ic, count]) => html`<li><a class="nav-link" href="${h}" data-tip="${t}" ${isActive(h) ? raw('aria-current="page"') : ""}>${icon(ic)}<span class="nav-label">${t}</span>${count && navCounts[count] ? html`<span class="nav-count" aria-label="${navCounts[count]} to review">${navCounts[count]}</span>` : ""}</a></li>`;
+  nav.innerHTML = val(html`<a class="brand" href="${state.user ? "#/" : "#/catalogue"}" aria-label="DaveNab Academy home"><img src="/logo.svg" alt="" width="34" height="34"><span>DaveNab <b>Academy</b></span></a>
+    ${groups.map(([g, items]) => html`${g ? html`<div class="nav-group">${g}</div>` : ""}<ul>${items.map(link)}</ul>`)}
+    <div class="nav-foot">${state.user ? html`${state.planLabel ? html`<a class="plan-chip" href="#/billing"><small>Your plan</small><strong>${state.planLabel}</strong></a>` : ""}
+      <ul><li><a class="nav-link" href="#/logout" data-tip="Sign out">${icon("logout")}<span class="nav-label">Sign out</span></a></li></ul>
+      <p class="who">Signed in as ${state.user.name}</p>` : ""}
+      <button class="nav-link collapse-btn" id="collapseBtn" data-tip="Expand menu" aria-pressed="${$("#app").classList.contains("nav-collapsed")}">${icon("collapse")}<span class="nav-label">Collapse menu</span></button></div>`);
+  $("#collapseBtn").addEventListener("click", () => { const on = $("#app").classList.toggle("nav-collapsed"); try { localStorage.setItem("dna_nav", on ? "c" : ""); } catch {} renderNav(); });
+  const bn = $("#bottomnav");
+  bn.hidden = !state.user;
+  if (state.user) bn.innerHTML = val(html`${BOTTOM.map(([h, t, ic]) => html`<a href="${h}" ${isActive(h) ? raw('aria-current="page"') : ""}>${icon(ic)}<span>${t}</span></a>`)}<button type="button" id="moreBtn" aria-controls="sidenav" aria-expanded="false">${icon("more")}<span>More</span></button>`);
+  $("#moreBtn")?.addEventListener("click", () => openDrawer(true));
+  $("#topSearch").hidden = !state.user;
+  const av = $("#avatar"); av.hidden = !state.user; if (state.user) { av.textContent = initials(state.user.name); av.title = state.user.name; }
 }
-$("#menuBtn").addEventListener("click", () => { const o = nav.classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", o); });
-nav.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); } });
+function openDrawer(open) {
+  nav.classList.toggle("open", open); $("#scrim").classList.toggle("open", open);
+  $("#menuBtn").setAttribute("aria-expanded", open); $("#moreBtn")?.setAttribute("aria-expanded", open);
+  if (open) nav.querySelector("a")?.focus();
+}
+try { if (localStorage.getItem("dna_nav") === "c") $("#app").classList.add("nav-collapsed"); } catch {}
+$("#menuBtn").addEventListener("click", () => openDrawer(!nav.classList.contains("open")));
+$("#scrim").addEventListener("click", () => openDrawer(false));
+nav.addEventListener("click", (e) => { if (e.target.closest("a")) openDrawer(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { openDrawer(false); $("#menuBtn").focus(); } });
+$("#topSearch").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#tsq").value.trim(); if (q) location.hash = `#/search?q=${encodeURIComponent(q)}`; });
+window.addEventListener("scroll", () => $("#topbar").classList.toggle("scrolled", window.scrollY > 4), { passive: true });
 
 function view(title, content) {
   document.title = `${title} · DaveNab Academy`;
   main.innerHTML = val(content);
+  main.firstElementChild?.classList.add("fade-in");
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
+const pageHead = (title, sub = "", actions = "") => html`<div class="page-head"><div><h1>${title}</h1>${sub ? html`<p class="muted">${sub}</p>` : ""}</div>${actions ? html`<div class="row">${actions}</div>` : ""}</div>`;
 const errorBox = (e) => html`<div class="error" role="alert">${e.message}</div>`;
 function setBusy(form, busy) { form.querySelectorAll("button, input, select, textarea").forEach((x) => (x.disabled = busy)); }
 
 // Generic form submit with error display.
 function bindForm(sel, handler) {
-  const form = $(sel);
+  const form = typeof sel === "string" ? $(sel) : sel;
   if (!form) return;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const out = form.querySelector(".form-msg");
     if (out) out.innerHTML = "";
     const data = Object.fromEntries(new FormData(form));
-    form.querySelectorAll("input[type=checkbox]").forEach((c) => (data[c.name] = c.checked));
+    form.querySelectorAll("input[type=checkbox]").forEach((c) => { if (c.name && !c.dataset.multi) data[c.name] = c.checked; });
     setBusy(form, true);
     try { await handler(data, form); }
     catch (err) { if (out) { out.innerHTML = val(errorBox(err)); out.querySelector("[role=alert]")?.focus?.(); } else toast(err.message); }
     finally { if (document.body.contains(form)) setBusy(form, false); }
   });
 }
+// Accessible confirm dialog (native <dialog>), falling back to window.confirm where <dialog> isn't supported.
+function confirmBox(title, text, okLabel = "Confirm", danger = false) {
+  const d = document.createElement("dialog");
+  if (typeof d.showModal !== "function") return Promise.resolve(window.confirm(`${title}\n\n${text}`));
+  d.className = "modal";
+  d.innerHTML = val(html`<form method="dialog" class="modal-body"><h2 style="font-size:1.15rem">${title}</h2><p class="muted">${text}</p>
+    <div class="modal-actions"><button value="cancel">Cancel</button><button value="ok" class="${danger ? "btn-danger" : "btn-primary"}">${okLabel}</button></div></form>`);
+  document.body.append(d); d.showModal();
+  return new Promise((ok) => d.addEventListener("close", () => { ok(d.returnValue === "ok"); d.remove(); }, { once: true }));
+}
+// Learning preferences: applied on this device; saved to the account when signed in.
+function applyPrefs(p = {}) {
+  const root = document.documentElement;
+  if (p.reading_size) root.dataset.size = p.reading_size;
+  root.dataset.motion = p.reduce_motion ? "reduce" : "";
+  try { if (p.playback_rate) localStorage.setItem("dna_rate", String(p.playback_rate)); if (p.reading_size) localStorage.setItem("dna_size", p.reading_size); } catch {}
+}
+async function savePrefs(patch) {
+  state.prefs = { ...(state.prefs || {}), ...patch }; applyPrefs(state.prefs);
+  if (state.user) { try { const r = await api("/api/study/prefs", { method: "PUT", body: patch }); state.prefs = r.prefs; } catch {} }
+}
+try { const s = localStorage.getItem("dna_size"); if (s) document.documentElement.dataset.size = s; } catch {}
 
 // ---------- auth pages ----------
 async function pageLogin() {
@@ -204,143 +368,281 @@ function pageWelcome() {
 }
 
 // ---------- dashboard ----------
-function courseCard(c, { showProgress = true } = {}) {
-  const p = c.progress || { percent: 0, completed: 0, total: c.lesson_count || 0 };
-  const target = c.last_lesson ? `#/learn/${c.slug}/${c.last_lesson.slug}` : c.next ? `#/learn/${c.slug}/${c.next.slug}` : `#/course/${c.slug}`;
-  const label = c.last_lesson ? "Continue" : c.access === "full" ? "Start learning" : "View course";
-  return html`<article class="card">${c.cover_url ? html`<img class="cover" src="${c.cover_url}" alt="">` : html`<div class="cover" aria-hidden="true">${c.title}</div>`}
-    <h3><a href="#/course/${c.slug}">${c.title}</a></h3><p class="small muted">${c.subtitle || ""}</p>
-    <p>${c.access === "full" ? html`<span class="badge badge-ok">Enrolled</span>` : c.access === "preview" ? html`<span class="badge badge-warn">Free preview</span>` : ""}</p>
-    ${showProgress ? html`${bar(p.percent)}<p class="small muted" style="margin-top:6px">${p.completed} of ${p.total} lessons · ${p.percent}% complete</p>` : ""}
-    <a class="btn btn-primary" href="${target}">${label}</a></article>`;
+// Weekly study tasks: deterministic rules on the student's real activity (no AI, no invented numbers).
+function weeklyTasks(d, h) {
+  const t = [], c = d.continue;
+  if (c) t.push({ label: "Continue your current lesson", why: c.last_lesson.title, href: `#/learn/${c.slug}/${c.last_lesson.slug}`, done: c.last_lesson.status === "completed" });
+  else if (d.courses[0]?.next) t.push({ label: "Start your first lesson", why: d.courses[0].next.title, href: `#/learn/${d.courses[0].slug}/${d.courses[0].next.slug}`, done: false });
+  const target = Math.max(1, h.plan?.this_week?.lessons || 2);
+  t.push({ label: `Finish ${plural(target, "lesson")} this week`, why: "From your study plan", href: "#/planner", frac: h.week.lessons_completed / target, val: `${Math.min(h.week.lessons_completed, target)} of ${target}`, done: h.week.lessons_completed >= target });
+  if (h.mistakes_open) t.push({ label: "Review your incorrect answers", why: `${plural(h.mistakes_open, "question")} to look at again`, href: "#/mistakes", done: false });
+  else if (d.stats.quiz_attempts) t.push({ label: "Review your incorrect answers", why: "Nothing to review right now", href: "#/mistakes", done: true });
+  else t.push({ label: "Try a practice activity", why: "Check your answers to see what to review", href: c ? `#/learn/${c.slug}/${(c.next || c.last_lesson).slug}` : "#/catalogue", done: false });
+  if (h.vocab.total < 3) t.push({ label: "Save 3 useful words or phrases", why: "Build your vocabulary notebook", href: "#/vocab", frac: h.vocab.total / 3, val: `${h.vocab.total} of 3`, done: false });
+  else t.push({ label: "Revise your saved vocabulary", why: h.vocab.to_review ? `${plural(h.vocab.to_review, "word")} still to learn` : "All words marked as known", href: "#/vocab", done: !h.vocab.to_review });
+  const m = Math.round(h.week.engaged_sec / 60), tm = h.week.target_minutes;
+  t.push({ label: "Reach your weekly study time", why: "Recorded while a lesson is playing or in use", href: "#/planner", frac: m / tm, val: `${m} of ${tm} min`, done: m >= tm });
+  return t;
 }
 async function pageDashboard() {
-  const d = await api("/api/dashboard");
+  const [d, h] = await Promise.all([api("/api/dashboard"), api("/api/home").catch(() => null)]);
+  const H = h || { week: { engaged_sec: 0, lessons_completed: 0, target_minutes: 150 }, vocab: { total: 0, to_review: 0 }, mistakes_open: 0, plan: null, recent_notes: [], recent_bookmarks: [] };
+  navCounts.mistakes = H.mistakes_open || 0; renderNav();
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const ob = d.onboarding || {};
-  const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(Date.now() - (6 - i) * 86400000); const k = dt.toISOString().slice(0, 10); return { k, label: dt.toLocaleDateString("en-AU", { weekday: "short" }), row: d.week.find((w) => w.day === k) }; });
+  const c = d.continue, ob = d.onboarding || {};
+  const tot = d.courses.reduce((a, x) => ({ done: a.done + (x.progress?.completed || 0), all: a.all + (x.progress?.total || 0) }), { done: 0, all: 0 });
+  const pct = tot.all ? Math.round((tot.done / tot.all) * 100) : 0;
+  const examDays = H.plan?.exam_days_left;
+  const lead = c ? `You're ${c.progress.percent}% of the way through ${c.title}. Pick up where you left off.` : d.courses.length ? "Your courses are ready when you are." : "Start with a free preview lesson to see how the academy works.";
+  const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(Date.now() - (6 - i) * 86400000); const k = dt.toISOString().slice(0, 10); return { k, label: dt.toLocaleDateString("en-AU", { weekday: "short" }), row: d.week.find((w) => w.day === k), today: i === 6 }; });
   const maxSec = Math.max(60, ...days.map((x) => x.row?.sec || 0));
-  const examDays = ob.exam_date ? Math.ceil((new Date(ob.exam_date) - new Date()) / 86400000) : null;
-  const c = d.continue;
-  view("Dashboard", html`<div class="stack">
-    <div><h1>${greet}, ${state.user.name.split(" ")[0]}</h1>
-      ${ob.target_band || examDays != null ? html`<p class="muted">${ob.target_band ? `Your target: IELTS band ${ob.target_band}. ` : ""}${examDays != null && examDays >= 0 ? `Your exam is in ${examDays} days.` : ""}</p>` : ""}
-      ${!ob.completed_at ? html`<p class="notice">Tell us what you're studying for, and we'll show what's most useful. <a href="#/welcome">Answer 5 quick questions</a></p>` : ""}</div>
-    ${c ? html`<section class="card" aria-labelledby="cl"><h2 id="cl">Continue learning</h2><p><strong>${c.title}</strong>: ${c.last_lesson.title}${c.last_lesson.position_sec > 5 ? html` <span class="muted">(from ${fmtTime(c.last_lesson.position_sec)})</span>` : ""}</p>
-      ${bar(c.progress.percent)}<p class="small muted" style="margin-top:6px">${c.progress.percent}% of the course complete</p>
-      <div class="row"><a class="btn btn-primary" href="#/learn/${c.slug}/${c.last_lesson.slug}">Resume lesson</a>
-      ${c.next && c.next.slug !== c.last_lesson.slug ? html`<a class="btn" href="#/learn/${c.slug}/${c.next.slug}">Next: ${c.next.title}</a>` : ""}</div></section>`
-      : html`<section class="card"><h2>Start learning</h2><p>You haven't opened a lesson yet. Free preview lessons are open to everyone.</p><a class="btn btn-primary" href="#/catalogue">Browse courses</a></section>`}
-    <section aria-labelledby="mc"><h2 id="mc">My courses</h2>${d.courses.length ? html`<div class="grid">${d.courses.map((x) => courseCard(x))}</div>` : html`<div class="empty">Courses you open or join will appear here.</div>`}</section>
-    <section aria-labelledby="lo"><h2 id="lo">Learning overview</h2>
-      <div class="stats"><div class="card"><div class="stat">${d.stats.lessons_completed}</div><div class="muted small">lessons completed</div></div>
-      <div class="card"><div class="stat">${fmtDur(d.stats.engaged_sec)}</div><div class="muted small">recorded learning time</div></div>
-      <div class="card"><div class="stat">${d.stats.quiz_attempts}</div><div class="muted small">practice activities submitted</div></div>
-      <div class="card"><div class="stat">${d.stats.practice_percent == null ? "–" : d.stats.practice_percent + "%"}</div><div class="muted small">correct answers in practice</div></div></div>
-      <div class="card" style="margin-top:12px"><h3>This week</h3>${d.week.length ? html`<div class="week" role="img" aria-label="${days.map((x) => `${x.label}: ${fmtDur(x.row?.sec || 0)}`).join(", ")}">${days.map((x) => html`<div><i style="height:${Math.round(((x.row?.sec || 0) / maxSec) * 90)}%"></i>${x.label}</div>`)}</div>
-        <p class="small muted">Recorded time counts minutes with a lesson open and playing or in use.</p>` : html`<p class="muted">No learning recorded in the last 7 days yet.</p>`}</div></section>
-    ${d.recent.length ? html`<section><h2>Recent activity</h2><ul class="lesson-list card">${d.recent.map((r) => html`<li><a href="#/learn/${r.course_slug}/${r.lesson_slug}">${r.lesson_title}</a><span class="small muted">${r.status === "completed" ? "Completed" : "In progress"} · ${fmtDate(r.updated_at)}</span></li>`)}</ul></section>` : ""}
-  </div>`);
+  const tasks = weeklyTasks(d, H);
+  const ann = ANNOUNCEMENTS();
+  const nextUp = c?.next && c.next.slug !== c.last_lesson.slug ? { ...c.next, course: c } : null;
+  const week = H.plan?.this_week;
+  view("Overview", html`<div>
+    <div class="welcome"><span class="avatar avatar-lg" aria-hidden="true">${initials(state.user.name)}</span><div><h1>${greet}, <span class="serif">${firstName(state.user.name)}</span></h1><p>${lead}</p></div></div>
+    ${!ob.completed_at ? html`<div class="alert" style="margin-bottom:16px"><p><strong>Tell us your goal.</strong> Five quick questions help us suggest the right lessons. <a href="#/welcome">Answer the questions</a></p></div>` : ""}
+    <div class="dash">
+      <section class="card span-2" aria-labelledby="cl">${c ? html`<div class="continue">${coverEl(c)}
+        <div><span class="eyebrow">Continue learning</span><h2 id="cl">${c.title}</h2>
+          <p class="muted" style="margin-bottom:12px">${H.outline?.module_title ? html`${H.outline.module_title} · ` : ""}<strong style="color:var(--text)">${c.last_lesson.title}</strong>${c.last_lesson.position_sec > 5 ? html` · from ${fmtTime(c.last_lesson.position_sec)}` : ""}</p>
+          ${bar(c.progress.percent)}<p class="small muted" style="margin:8px 0 14px">${c.progress.completed} of ${c.progress.total} lessons complete · ${c.progress.percent}%${H.outline?.remaining_minutes ? ` · about ${mins(H.outline.remaining_minutes)} left${H.outline.minutes_known ? "" : " (some lessons have no time yet)"}` : ""}</p>
+          <div class="row"><a class="btn btn-primary" href="#/learn/${c.slug}/${c.last_lesson.slug}">${icon("play")} Resume lesson</a>${nextUp ? html`<a class="btn" href="#/learn/${c.slug}/${nextUp.slug}">Next: ${nextUp.title}</a>` : ""}</div></div></div>`
+      : html`<div class="spread"><div><span class="eyebrow">Start learning</span><h2 id="cl">Find your first course</h2><p class="muted">Free preview lessons are open to every account.</p></div><a class="btn btn-primary" href="#/catalogue">${icon("compass")} Explore courses</a></div>`}</section>
+
+      <section class="card" aria-labelledby="lp"><div class="card-head"><h2 id="lp">Learning progress</h2><a class="small" href="#/progress">Details</a></div>
+        <div class="progress-card"><dl class="kv">
+          <dt>Courses</dt><dd>${d.courses.length}</dd>
+          <dt>Lessons completed</dt><dd>${tot.done} / ${tot.all}</dd>
+          <dt>Practice accuracy</dt><dd>${d.stats.practice_percent == null ? "No practice yet" : d.stats.practice_percent + "%"}</dd>
+          <dt>Practice activities</dt><dd>${d.stats.quiz_attempts}</dd>
+          <dt>Study time this week</dt><dd>${fmtDur(H.week.engaged_sec)}</dd></dl>
+          ${ring(pct, { size: 144, label: "of lessons done" })}</div>
+        <h3 class="small muted" style="margin:16px 0 0;font-weight:600">Last 7 days</h3>
+        ${d.week.length ? html`<div class="week" role="img" aria-label="Recorded study time: ${days.map((x) => `${x.label} ${fmtDur(x.row?.sec || 0)}`).join(", ")}">${days.map((x) => html`<div class="${x.today ? "today" : ""}"><i style="height:${Math.round(((x.row?.sec || 0) / maxSec) * 80)}%"></i>${x.label}</div>`)}</div>`
+          : html`<p class="small muted" style="margin:8px 0 0">No study time recorded in the last 7 days yet. Time is recorded while a lesson video or audio plays.</p>`}</section>
+
+      <section class="card" aria-labelledby="wt"><div class="card-head"><h2 id="wt">Weekly tasks</h2><span class="small muted">${tasks.filter((x) => x.done).length} of ${tasks.length} done</span></div>
+        <ul class="tasks">${tasks.map((x) => html`<li class="task ${x.done ? "done" : ""}"><span class="tick">${x.done ? icon("check", "ico-sm") : ""}<span class="sr">${x.done ? "Done" : "To do"}</span></span>
+          <span><a href="${x.href}">${x.label}</a><span class="why">${x.why}</span></span>${x.frac != null ? html`<span class="row" style="gap:8px"><span class="xs muted">${x.val}</span>${seg(x.frac, 10)}</span>` : html`<span></span>`}</li>`)}</ul></section>
+
+      <section class="span-2" aria-labelledby="mc"><div class="section-title"><h2 id="mc">My courses</h2>${d.courses.length > 1 ? html`<a class="small" href="#/courses">See all ${d.courses.length}</a>` : html`<a class="small" href="#/catalogue">Explore courses</a>`}</div>
+        ${d.courses.length ? html`<div class="grid">${d.courses.slice(0, 3).map((x) => courseCard(x))}</div>` : empty("book", "No courses yet", "Courses you open or join will appear here.", html`<a class="btn btn-primary" href="#/catalogue">Explore courses</a>`)}</section>
+
+      <section class="card" aria-labelledby="ug"><div class="card-head"><h2 id="ug">This week's study goals</h2><a class="small" href="#/planner">${H.plan?.saved ? "Edit plan" : "Make a plan"}</a></div>
+        ${examDays != null && examDays >= 0 ? html`<p class="small" style="margin-bottom:10px"><span class="badge badge-ink">${icon("calendar", "ico-sm")} Exam in ${plural(examDays, "day")}</span>${H.plan.settings.target_band ? html` <span class="badge badge-line">Target band ${H.plan.settings.target_band}</span>` : ""}</p>` : ""}
+        ${week ? html`<ul class="mini-list">${week.days.map((dy) => html`<li><span><strong class="small">${new Date(dy.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "short" })}</strong><br><span class="small muted">${dy.lessons.map((l) => l.title).join(", ")}</span></span><span class="xs muted">${mins(dy.minutes)}</span></li>`)}</ul>`
+          : html`<p class="muted small">${H.plan?.saved ? "Nothing left to schedule. Well done." : "Choose your study days and weekly time, and we'll spread your remaining lessons across the weeks."}</p>`}
+        ${(H.plan?.settings?.goals || []).length ? html`<h3 class="small" style="margin:14px 0 6px">Your own goals</h3><ul class="small" style="margin:0;padding-left:18px">${H.plan.settings.goals.map((g) => html`<li>${g}</li>`)}</ul>` : ""}</section>
+
+      <section class="card" aria-labelledby="rn"><div class="card-head"><h2 id="rn">Recent notes and bookmarks</h2><a class="small" href="#/notes">All notes</a></div>
+        ${H.recent_notes.length || H.recent_bookmarks.length ? html`<ul class="mini-list">${H.recent_notes.map((n) => html`<li><span>${icon("note", "ico-sm")}</span><span style="flex:1"><a class="small strong" href="#/learn/${n.course_slug}/${n.lesson_slug}">${n.lesson_title}</a><span class="small muted clamp">${n.body}</span></span></li>`)}
+          ${H.recent_bookmarks.map((b) => html`<li><span>${icon("bookmark", "ico-sm")}</span><span style="flex:1"><a class="small strong" href="#/learn/${b.course_slug}/${b.lesson_slug}">${b.lesson_title}</a><span class="small muted">${b.label || (b.video_ts >= 0 ? `Moment at ${fmtTime(b.video_ts)}` : "Lesson bookmark")}</span></span></li>`)}</ul>`
+          : html`<p class="muted small">Notes and bookmarks you add in lessons will appear here.</p>`}</section>
+
+      ${ann.length ? html`<section class="card span-2" aria-labelledby="an"><h2 id="an">Announcements</h2>${ann.map((a) => html`<div class="alert alert-info"><p><strong>${a.title}.</strong> ${a.body}</p></div>`)}</section>` : ""}
+    </div></div>`);
 }
 
 async function pageMyCourses() {
   const d = await api("/api/dashboard");
-  view("My courses", html`<h1>My courses</h1>${d.courses.length ? html`<div class="grid">${d.courses.map((c) => courseCard(c))}</div>` : html`<div class="empty">No courses yet. <a href="#/catalogue">Browse the catalogue</a>.</div>`}`);
-}
-async function pageCatalogue() {
-  const d = await api("/api/catalogue");
-  view("Course catalogue", html`<h1>Course catalogue</h1>${d.courses.length ? html`<div class="grid">${d.courses.map((c) => html`<article class="card">
-    ${c.cover_url ? html`<img class="cover" src="${c.cover_url}" alt="">` : html`<div class="cover" aria-hidden="true">${c.title}</div>`}
-    <h2 style="font-size:1.1rem"><a href="#/course/${c.slug}">${c.title}</a> ${c.is_demo ? html`<span class="badge">Sample</span>` : ""} ${c.status !== "published" ? html`<span class="badge badge-warn">${c.status}</span>` : ""}</h2>
-    <p class="small">${c.subtitle}</p><p class="small muted">${c.lesson_count} lessons${c.preview_count ? ` · ${c.preview_count} free preview` : ""}${c.level ? ` · ${c.level}` : ""}</p>
-    <p>${c.is_free ? html`<span class="badge badge-ok">Free</span>` : c.access === "full" ? html`<span class="badge badge-ok">You have access</span>` : html`<span class="badge">Premium</span>`}</p>
-    <a class="btn btn-primary" href="#/course/${c.slug}">View course</a></article>`)}</div>` : html`<div class="empty">New courses are on the way.</div>`}`);
+  view("My courses", html`<div>${pageHead("My courses", d.courses.length ? `${plural(d.courses.length, "course")} you've opened or have access to.` : "")}
+    ${d.courses.length ? html`<div class="grid">${d.courses.map((c) => courseCard(c))}</div>` : empty("book", "No courses yet", "Open a course from the catalogue and it will appear here.", html`<a class="btn btn-primary" href="#/catalogue">Explore courses</a>`)}</div>`);
 }
 
+async function pageCatalogue() {
+  const d = await api("/api/catalogue");
+  const p = qs(), q = (p.get("q") || "").toLowerCase(), cat = p.get("skill") || "", acc = p.get("access") || "";
+  const skills = [...new Map(d.courses.map((c) => { const s = skillOf(c); return [s.key, s.label]; })).entries()];
+  const shown = d.courses.filter((c) => (!cat || skillOf(c).key === cat) && (!q || `${c.title} ${c.subtitle} ${c.description}`.toLowerCase().includes(q))
+    && (!acc || (acc === "free" ? c.is_free || c.preview_count : c.access === "full")));
+  const link = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); const s = n.toString(); return `#/catalogue${s ? "?" + s : ""}`; };
+  view("Explore courses", html`<div>${pageHead("Explore courses", "Structured courses with video lessons, guided practice and feedback on every answer.")}
+    <div class="filters"><form class="search" id="cs" role="search">${icon("search")}<label class="sr" for="csq">Search courses</label><input id="csq" name="q" type="search" placeholder="Search courses" value="${p.get("q") || ""}"></form>
+      ${skills.length > 1 ? html`<div class="chips" aria-label="Filter by skill"><a class="chip" href="${link("skill", "")}" aria-pressed="${!cat}">All</a>${skills.map(([k, l]) => html`<a class="chip" href="${link("skill", k)}" aria-pressed="${cat === k}">${l}</a>`)}</div>` : ""}
+      ${state.user ? html`<label class="sr" for="cacc">Access</label><select id="cacc" style="width:auto;border-radius:999px"><option value="">All courses</option><option value="free" ${acc === "free" ? raw("selected") : ""}>Free or free preview</option><option value="mine" ${acc === "mine" ? raw("selected") : ""}>Courses I can open fully</option></select>` : ""}</div>
+    ${shown.length ? html`<div class="grid">${shown.map((c) => courseCard({ ...c, progress: c.progress ? { ...c.progress } : { percent: 0, completed: 0, total: c.lesson_count, est_minutes: 0 } }))}</div>`
+      : d.courses.length ? empty("search", "No courses match", "Try another word or remove a filter.", html`<a class="btn" href="#/catalogue">Show all courses</a>`)
+      : empty("compass", "New courses are on the way", "Courses appear here as soon as they're published.")}
+    <p class="small muted" style="margin-top:20px">Only published courses are listed. Courses still in preparation are not shown or sold.</p></div>`);
+  $("#cs").addEventListener("submit", (e) => { e.preventDefault(); location.hash = link("q", $("#csq").value.trim()); });
+  $("#cacc")?.addEventListener("change", (e) => (location.hash = link("access", e.target.value)));
+}
+
+// "What you'll learn" comes from a list under a heading with "learn" in the course description (no manifest change needed).
+function splitOutcomes(desc) {
+  const blocks = String(desc || "").split(/\n\s*\n/);
+  const i = blocks.findIndex((b) => /^#{1,3} .*learn/i.test(b.trim()));
+  if (i < 0) return { rest: desc, outcomes: [] };
+  let list = blocks[i].split("\n").slice(1).filter((l) => /^- /.test(l));
+  let j = i + 1;
+  if (!list.length && blocks[j] && blocks[j].split("\n").every((l) => /^- /.test(l))) { list = blocks[j].split("\n"); j++; }
+  return { rest: [...blocks.slice(0, i), ...blocks.slice(j)].join("\n\n"), outcomes: list.map((l) => l.replace(/^- /, "")) };
+}
 async function pageCourse(slug) {
   const d = await api(`/api/courses/${encodeURIComponent(slug)}`);
-  const c = d.course;
-  view(c.title, html`<div class="stack"><p class="crumb"><a href="#/catalogue">Courses</a> / ${c.title}</p>
-    <div class="card"><h1>${c.title} ${c.is_demo ? html`<span class="badge">Sample material</span>` : ""}</h1><p>${c.subtitle}</p><div class="prose">${md(c.description)}</div>
-      ${d.progress ? html`${bar(d.progress.percent)}<p class="small muted" style="margin-top:6px">${d.progress.completed} of ${d.progress.total} lessons complete${d.progress.est_minutes ? ` · about ${d.progress.est_minutes} min in total (estimate)` : ""}</p>` : ""}
-      <div class="row">${d.next ? html`<a class="btn btn-primary" href="#/learn/${c.slug}/${d.next.slug}">${d.enrolled ? "Continue" : "Start"}: ${d.next.title}</a>` : ""}
-      ${c.access === "preview" ? html`<span class="muted">${state.user ? html`Premium lessons need a subscription. <a href="#/billing">See options</a>` : html`<a href="#/register">Create a free account</a> to try the preview lessons.`}</span>` : ""}</div></div>
-    ${d.modules.map((m) => html`<section class="module card"><h2>${m.title} ${m.status !== "published" ? html`<span class="badge badge-warn">${m.status}</span>` : ""}</h2>${m.summary ? html`<p class="muted small">${m.summary}</p>` : ""}
-      <ul class="lesson-list">${m.lessons.map((l) => html`<li><span>${l.locked ? html`<span aria-hidden="true">🔒 </span>${l.title}<span class="sr">(locked)</span>` : html`<a href="#/learn/${c.slug}/${l.slug}">${l.title}</a>`}
-        ${l.is_preview ? html` <span class="badge badge-ok">Free preview</span>` : ""} ${l.status !== "published" ? html`<span class="badge badge-warn">${l.status}</span>` : ""}</span>
-        <span class="small muted">${l.progress === "completed" ? "✓ Done" : l.progress ? "In progress" : ""}${l.est_minutes ? ` · ${l.est_minutes} min` : ""}</span></li>`)}</ul></section>`)}</div>`);
+  const c = d.course, sk = skillOf(c);
+  const all = d.modules.flatMap((m) => m.lessons);
+  const totalMin = all.reduce((t, l) => t + (l.est_minutes || 0), 0);
+  const previews = all.filter((l) => l.is_preview && !l.locked);
+  const { rest, outcomes } = splitOutcomes(c.description);
+  const curIdx = d.modules.findIndex((m) => m.lessons.some((l) => l.slug === d.next?.slug));
+  const cta = d.next ? html`<a class="btn btn-primary" href="#/learn/${c.slug}/${d.next.slug}">${icon("play")} ${d.progress?.completed ? "Continue" : "Start"}: ${d.next.title}</a>`
+    : !state.user ? html`<a class="btn btn-primary" href="#/register">Create a free account</a>` : d.progress?.total && d.progress.completed === d.progress.total ? html`<span class="badge badge-ok">${icon("check", "ico-sm")} Course completed</span>` : "";
+  view(c.title, html`<div class="stack">
+    <p class="crumb"><a href="#/catalogue">Explore courses</a>${icon("right", "ico-sm")}<span>${c.title}</span></p>
+    <div class="course-hero"><div>
+      <span class="eyebrow">${sk.label}</span><h1>${c.title} ${c.is_demo ? html`<span class="badge">Sample material</span>` : ""}</h1>${c.subtitle ? html`<p class="lede">${c.subtitle}</p>` : ""}
+      <div class="facts"><div class="fact"><strong>${d.modules.length}</strong><span>${d.modules.length === 1 ? "module" : "modules"}</span></div><div class="fact"><strong>${all.length}</strong><span>lessons</span></div>
+        ${totalMin ? html`<div class="fact"><strong>${mins(totalMin)}</strong><span>estimated time</span></div>` : ""}${c.level ? html`<div class="fact"><strong>${c.level}</strong><span>level</span></div>` : ""}
+        ${previews.length ? html`<div class="fact"><strong>${previews.length}</strong><span>free ${previews.length === 1 ? "preview" : "previews"}</span></div>` : ""}</div>
+      <div class="row">${cta}${previews.length && !d.progress?.completed ? html`<a class="btn" href="#/learn/${c.slug}/${previews[0].slug}">${icon("video")} Watch a free preview</a>` : ""}</div>
+      ${c.access === "preview" ? html`<p class="small muted" style="margin-top:12px">${state.user ? html`Free preview lessons are open to you. The full course needs a subscription. <a href="#/billing">See your subscription</a>` : html`<a href="#/register">Create a free account</a> to open the preview lessons and save your progress.`}</p>` : ""}
+    </div>
+    <aside class="card" style="padding:12px">${coverEl(c)}${d.progress ? html`<div style="padding:12px 6px 4px">${bar(d.progress.percent)}<p class="small muted" style="margin:8px 0 0">${d.progress.completed} of ${d.progress.total} lessons complete · ${d.progress.percent}%</p></div>` : ""}
+      <div style="padding:10px 6px 2px">${accessBadge({ ...c, preview_count: previews.length })}</div></aside></div>
+
+    ${outcomes.length ? html`<section class="card"><h2>What you'll learn</h2><ul class="outcomes">${outcomes.map((o) => html`<li>${icon("check")}<span>${raw(val(md(o)).replace(/^<p>|<\/p>$/g, ""))}</span></li>`)}</ul></section>` : ""}
+    ${rest ? html`<section class="card"><h2>About this course</h2><div class="prose">${md(rest)}</div></section>` : ""}
+    <section class="card"><div class="card-head"><h2>Curriculum</h2><span class="small muted">${plural(all.length, "lesson")}${totalMin ? ` · ${mins(totalMin)}` : ""}</span></div>
+      <div class="curriculum">${d.modules.map((m, i) => { const done = m.lessons.filter((l) => l.progress === "completed").length; return html`<details ${i === Math.max(0, curIdx) ? raw("open") : ""}>
+        <summary><span><span class="small muted" style="display:block;font-weight:600">Module ${i + 1}${m.status !== "published" ? html` · <span class="badge badge-warn">${m.status}</span>` : ""}</span>${m.title}</span><span class="row" style="gap:10px"><span class="xs muted">${state.user ? `${done}/${m.lessons.length}` : plural(m.lessons.length, "lesson")}</span>${icon("down", "chev")}</span></summary>
+        ${m.summary ? html`<p class="small muted" style="margin:0 4px 8px">${m.summary}</p>` : ""}
+        <ul class="lesson-list">${m.lessons.map((l) => html`<li><span class="lrow">${stateDot(l.progress, l.locked)}${l.locked ? html`<span class="muted">${l.title}</span>` : html`<a href="#/learn/${c.slug}/${l.slug}">${l.title}</a>`}
+          ${l.is_preview ? html`<span class="badge badge-ok">Free preview</span>` : ""}${l.status !== "published" ? html`<span class="badge badge-warn">${l.status}</span>` : ""}</span><span class="xs muted">${l.est_minutes ? mins(l.est_minutes) : ""}</span></li>`)}</ul></details>`; })}</div></section>
+
+    <section class="card"><h2>Your teacher</h2><div class="instructor"><span class="avatar avatar-lg" aria-hidden="true">DN</span><div><strong>${INSTRUCTOR.name}</strong><p class="small muted" style="margin:0 0 6px">${INSTRUCTOR.role}</p><p style="margin:0">${INSTRUCTOR.bio}</p></div></div></section></div>`);
 }
 
 // ---------- lesson player ----------
 let playerCleanup = [];
-function cleanupPlayer() { playerCleanup.forEach((f) => { try { f(); } catch {} }); playerCleanup = []; }
+function cleanupPlayer() { playerCleanup.forEach((f) => { try { f(); } catch {} }); playerCleanup = []; document.body.classList.remove("focus-mode"); }
+const ROLE_LABEL = { intro: "Introduction", main: "Main lesson", outro: "Summary" };
+const mediaSrc = (s) => (s && !/^https?:/.test(s) ? `/api/media/${encodeURIComponent(s)}` : s);
+const speedSelect = (id, label) => html`<label class="small">Speed <select data-speed="${id}" aria-label="${label}">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) => html`<option value="${s}" ${s === 1 ? raw("selected") : ""}>${s}×</option>`)}</select></label>`;
+function mediaTools(a, signedIn, hasCaptions) {
+  return html`<div class="media-tools">${speedSelect(a.id, a.type === "slides" ? "Narration speed" : "Playback speed")}
+    ${hasCaptions ? html`<button class="btn-small" data-act="cc" data-id="${a.id}" aria-pressed="true">${icon("captions", "ico-sm")} Captions</button>` : ""}
+    <button class="btn-small" data-act="fs" data-id="${a.id}">${icon("expand", "ico-sm")} Full screen</button>
+    ${signedIn ? html`<button class="btn-small" data-act="bm-time" data-id="${a.id}">${icon("bookmark", "ico-sm")} Bookmark this moment</button><button class="btn-small" data-act="note-time" data-id="${a.id}">${icon("note", "ico-sm")} Note at this time</button>` : ""}</div>`;
+}
+function mediaHtml(a, signedIn, hidden) {
+  const D = a.data;
+  const head = html`<div class="stage-head"><div>${D.role ? html`<div class="role">${ROLE_LABEL[D.role] || D.role}</div>` : ""}<h2>${a.title || ""}</h2></div></div>`;
+  const track = D.captions ? html`<track kind="captions" srclang="en" label="English" src="${mediaSrc(D.captions)}" default>` : "";
+  if (a.type === "video" || a.type === "audio") {
+    const tag = a.type;
+    return html`<section class="activity" data-part="${a.id}" data-type="${a.type}" ${hidden ? raw("hidden") : ""}>${head}
+      <${raw(tag)} controls preload="metadata" playsinline data-media="${a.id}" src="${D.media ? mediaSrc(D.media) : D.src}" ${D.poster ? raw(`poster="${esc(D.poster)}"`) : ""}>${track}Your browser can't play this file.</${raw(tag)}>
+      ${mediaTools(a, signedIn, !!D.captions)}</section>`;
+  }
+  // slides (with optional narration that moves the slides along)
+  const slides = D.slides || [];
+  return html`<section class="activity" data-part="${a.id}" data-type="slides" ${hidden ? raw("hidden") : ""}>${head}<div class="slides" data-slides="${a.id}" data-i="0" data-times="${JSON.stringify(slides.map((x) => (Number.isFinite(x.start) ? x.start : null)))}">
+    ${slides.map((s, i) => html`<figure ${i ? raw("hidden") : ""} data-slide="${i}"><img src="${mediaSrc(s.image)}" alt="${s.alt || `Slide ${i + 1}`}">${s.caption ? html`<figcaption class="small muted">${s.caption}</figcaption>` : ""}</figure>`)}
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn-small" data-act="slide" data-dir="-1" data-id="${a.id}">${icon("left", "ico-sm")} Previous slide</button><span class="small" data-slide-count="${a.id}" aria-live="polite">1 / ${slides.length}</span><button class="btn-small" data-act="slide" data-dir="1" data-id="${a.id}">Next slide ${icon("right", "ico-sm")}</button></div>
+    ${D.narration ? html`<audio controls preload="metadata" data-media="${a.id}" data-slide-sync="${a.id}" src="${mediaSrc(D.narration)}">${track}</audio>${mediaTools(a, signedIn, !!D.captions)}` : html`<div class="media-tools"><button class="btn-small" data-act="fs" data-id="${a.id}">${icon("expand", "ico-sm")} Full screen</button></div>`}</div></section>`;
+}
+function otherActHtml(a, d) {
+  const D = a.data, head = html`<h2>${a.title || ""}</h2>`;
+  if (a.type === "text") return html`<section class="activity prose">${head}${md(D.body)}</section>`;
+  if (a.type === "image") return html`<section class="activity">${head}<img src="${D.src}" alt="${D.alt || ""}" style="border-radius:12px"></section>`;
+  if (a.type === "external") return html`<section class="activity">${head}<p>${D.description || ""}</p>${/^https:\/\//.test(D.url || "") ? html`<a class="btn" href="${D.url}" target="_blank" rel="noopener noreferrer">${icon("ext", "ico-sm")} Open ${D.label || "link"} (new tab)</a>` : ""}</section>`;
+  if (a.type === "pdf") return html`<section class="activity">${head}<p>${D.description || ""}</p>${D.resource_id ? html`<a class="btn" href="/api/resources/${D.resource_id}/download">${icon("file", "ico-sm")} Download PDF</a>` : ""}</section>`;
+  if (a.type === "reading") return readingHtml(a, d);
+  if (a.type === "questions") return html`<section class="activity" data-type="questions">${head}${D.instructions ? html`<p class="muted">${D.instructions}</p>` : ""}${questionsHtml(a, d)}</section>`;
+  return html`<section class="activity"><p class="muted">This activity type (${a.type}) isn't supported yet.</p></section>`;
+}
 
 async function pageLesson(courseSlug, lessonSlug) {
-  let d;
-  try { d = await api(`/api/lessons/${encodeURIComponent(courseSlug)}/${encodeURIComponent(lessonSlug)}`); }
-  catch (e) {
-    if (e.code === "locked") return view("Locked", html`<div class="form"><h1>This lesson is locked</h1><p>${e.message}</p>${state.user ? html`<a class="btn btn-primary" href="#/billing">See subscription options</a>` : html`<a class="btn btn-primary" href="#/login">Sign in</a>`} <a class="btn" href="#/course/${courseSlug}">Back to course</a></div>`);
+  let d, outline = null;
+  try {
+    [d, outline] = await Promise.all([api(`/api/lessons/${encodeURIComponent(courseSlug)}/${encodeURIComponent(lessonSlug)}`), api(`/api/courses/${encodeURIComponent(courseSlug)}`).catch(() => null)]);
+  } catch (e) {
+    if (e.code === "locked") return view("Locked", html`<div class="form card stack"><span class="eyebrow">Premium lesson</span><h1>This lesson is locked</h1><p>${e.message}</p><div class="row">${state.user ? html`<a class="btn btn-primary" href="#/billing">See subscription options</a>` : html`<a class="btn btn-primary" href="#/login">Sign in</a>`}<a class="btn" href="#/course/${courseSlug}">Back to the course</a></div></div>`);
     throw e;
   }
   const L = d.lesson, signedIn = !!state.user;
+  const parts = d.activities.filter((a) => ["video", "audio", "slides"].includes(a.type));
+  const readings = d.activities.filter((a) => a.type === "reading");
+  const practice = d.activities.filter((a) => a.type === "questions");
+  const takeaways = d.activities.filter((a) => a.type === "text");
+  const extra = d.activities.filter((a) => ["image"].includes(a.type));
+  const files = d.activities.filter((a) => ["pdf", "external"].includes(a.type));
+  const transcripts = parts.filter((a) => a.data.transcript);
   const done = new Set(d.done_activities || []);
-  const roleLabel = { intro: "Introduction", main: "Main lesson", outro: "Summary" };
-  const actHtml = (a) => {
-    const D = a.data, head = html`${D.role ? html`<div class="role">${roleLabel[D.role] || D.role}</div>` : ""}<h2>${a.title || ""}</h2>`;
-    if (a.type === "video" || a.type === "audio") {
-      const src = D.media ? `/api/media/${encodeURIComponent(D.media)}` : D.src;
-      const tag = a.type === "video" ? "video" : "audio";
-      return html`<section class="activity" data-act-id="${a.id}" data-type="${a.type}">${head}
-        <${raw(tag)} controls preload="metadata" playsinline data-media="${a.id}" src="${src}" ${D.poster ? raw(`poster="${esc(D.poster)}"`) : ""}>
-        ${D.captions ? html`<track kind="captions" srclang="en" label="English" src="${D.captions.startsWith("http") ? D.captions : `/api/media/${encodeURIComponent(D.captions)}`}" default>` : ""}
-        Your browser can't play this file.</${raw(tag)}>
-        <div class="media-tools"><label class="small" style="margin:0">Speed <select data-speed="${a.id}" aria-label="Playback speed">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((s) => html`<option value="${s}" ${s === 1 ? raw("selected") : ""}>${s}×</option>`)}</select></label>
-        ${signedIn ? html`<button class="btn-small" data-act="bm-time" data-id="${a.id}">Bookmark this moment</button><button class="btn-small" data-act="note-time" data-id="${a.id}">Note at this time</button>` : ""}</div>
-        ${D.transcript ? html`<details style="margin-top:8px"><summary>Transcript</summary><div class="prose">${md(D.transcript)}</div></details>` : ""}</section>`;
-    }
-    if (a.type === "slides") return html`<section class="activity" data-type="slides">${head}<div class="slides" data-slides="${a.id}" data-i="0" data-times="${JSON.stringify((D.slides || []).map((x) => (Number.isFinite(x.start) ? x.start : null)))}">
-      ${(D.slides || []).map((s, i) => html`<figure ${i ? raw("hidden") : ""} data-slide="${i}"><img src="${s.image && !s.image.startsWith("http") ? `/api/media/${encodeURIComponent(s.image)}` : s.image}" alt="${s.alt || `Slide ${i + 1}`}">${s.caption ? html`<figcaption class="small muted">${s.caption}</figcaption>` : ""}</figure>`)}
-      <div class="row" style="justify-content:center;margin-top:8px"><button class="btn-small" data-act="slide" data-dir="-1" data-id="${a.id}">Previous slide</button><span class="small" data-slide-count="${a.id}" aria-live="polite">1 / ${(D.slides || []).length}</span><button class="btn-small" data-act="slide" data-dir="1" data-id="${a.id}">Next slide</button></div>
-      ${D.narration ? html`<audio controls preload="metadata" data-media="${a.id}" data-slide-sync="${a.id}" src="${D.narration.startsWith("http") ? D.narration : `/api/media/${encodeURIComponent(D.narration)}`}">
-        ${D.captions ? html`<track kind="captions" srclang="en" label="English" src="${D.captions.startsWith("http") ? D.captions : `/api/media/${encodeURIComponent(D.captions)}`}" default>` : ""}</audio>
-        <div class="media-tools"><label class="small" style="margin:0">Speed <select data-speed="${a.id}" aria-label="Narration speed">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((x) => html`<option value="${x}" ${x === 1 ? raw("selected") : ""}>${x}×</option>`)}</select></label>
-        ${signedIn ? html`<button class="btn-small" data-act="bm-time" data-id="${a.id}">Bookmark this moment</button><button class="btn-small" data-act="note-time" data-id="${a.id}">Note at this time</button>` : ""}</div>
-        ${D.transcript ? html`<details style="margin-top:8px"><summary>Transcript</summary><div class="prose">${md(D.transcript)}</div></details>` : ""}` : ""}</div></section>`;
-    if (a.type === "text") return html`<section class="activity prose">${head}${md(D.body)}</section>`;
-    if (a.type === "image") return html`<section class="activity">${head}<img src="${D.src}" alt="${D.alt || ""}"></section>`;
-    if (a.type === "external") return html`<section class="activity">${head}<p>${D.description || ""}</p>${/^https:\/\//.test(D.url || "") ? html`<a class="btn" href="${D.url}" target="_blank" rel="noopener noreferrer">Open ${D.label || "link"} (new tab)</a>` : ""}</section>`;
-    if (a.type === "pdf") return html`<section class="activity">${head}<p>${D.description || ""}</p>${D.resource_id ? html`<a class="btn" href="/api/resources/${D.resource_id}/download">Download PDF</a>` : ""}</section>`;
-    if (a.type === "reading") return readingHtml(a, d);
-    if (a.type === "questions") return html`<section class="activity" data-type="questions">${head}${D.instructions ? html`<p class="muted">${D.instructions}</p>` : ""}${questionsHtml(a, d)}</section>`;
-    return html`<section class="activity"><p class="muted">This activity type (${a.type}) isn't supported yet.</p></section>`;
-  };
-  const sideTabs = ["notes", "bookmarks", "resources"];
-  view(L.title, html`<p class="crumb"><a href="#/course/${d.course.slug}">${d.course.title}</a> / ${L.title}</p>
-    <div class="spread"><h1>${L.title}</h1><span class="small muted">${L.est_minutes ? `About ${L.est_minutes} min (estimate)` : ""} ${L.is_preview ? html`<span class="badge badge-ok">Free preview</span>` : ""}</span></div>
-    ${L.summary ? html`<p class="muted">${L.summary}</p>` : ""}
-    ${!signedIn ? html`<p class="notice"><a href="#/register">Create a free account</a> to save your progress, notes and answers.</p>` : ""}
-    <div class="player"><div>${d.activities.map(actHtml)}
-      <div class="lesson-nav">${d.prev ? html`<a class="btn" href="#/learn/${d.course.slug}/${d.prev.slug}">← ${d.prev.title}</a>` : html`<span></span>`}
-      ${signedIn ? (d.progress?.status === "completed" ? html`<span class="badge badge-ok" style="align-self:center">Lesson completed</span>` : html`<button class="btn-primary" data-act="complete">Mark lesson complete</button>`) : ""}
-      ${d.next ? html`<a class="btn" href="#/learn/${d.course.slug}/${d.next.slug}">${d.next.locked ? "🔒 " : ""}${d.next.title} →</a>` : html`<span></span>`}</div></div>
-    ${signedIn ? html`<aside class="side card" aria-label="Lesson tools"><div class="tabs" role="tablist">${sideTabs.map((t, i) => html`<button class="btn-small" role="tab" id="tab-${t}" aria-controls="panel-${t}" aria-selected="${i === 0}" data-tab="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`)}</div>
-      <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes"><form id="noteForm"><label for="nb" class="sr">New note</label><textarea id="nb" name="body" placeholder="Write a private note…" maxlength="5000" required></textarea>
-        <input type="hidden" name="video_ts"><p class="small muted" id="noteTs"></p><button class="btn-small btn-primary">Save note</button></form><div id="noteList"></div></div>
-      <div id="panel-bookmarks" role="tabpanel" aria-labelledby="tab-bookmarks" hidden><button class="btn-small" data-act="bm-lesson">Bookmark this lesson</button><div id="bmList"></div></div>
-      <div id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>${d.resources.length ? html`<ul class="lesson-list">${d.resources.map((r) => html`<li><span>${r.title}</span><a class="btn-small btn" href="/api/resources/${r.id}/download">Download</a></li>`)}</ul>` : html`<p class="muted small">No downloads for this lesson.</p>`}</div>
-    </aside>` : ""}</div>`);
-  wireLesson(d, done);
+  const resumeIdx = Math.max(0, parts.findIndex((a) => a.id === d.progress?.media_activity_id));
+  const mod = outline?.modules.find((m) => m.lessons.some((l) => l.slug === L.slug));
+  const noMain = !parts.length && !readings.length;
+  const tabs = [
+    ["overview", "Overview", true],
+    ["practice", "Practice", practice.length, practice.length],
+    ["takeaways", "Key takeaways", takeaways.length],
+    ["transcript", "Transcript", transcripts.length],
+    ["resources", "Resources", d.resources.length || files.length, d.resources.length + files.length],
+    ["notes", "My notes", signedIn, (d.notes || []).length],
+  ].filter((t) => t[2]);
+  const firstTab = noMain && practice.length ? "practice" : noMain && takeaways.length ? "takeaways" : "overview";
+  const isDone = d.progress?.status === "completed";
+  view(L.title, html`<div class="player-shell" id="pshell">
+    ${outline ? html`<aside class="curr card" aria-label="Course curriculum"><div class="spread" style="padding:0 0 0 8px"><h2>Curriculum</h2><button class="icon-btn btn-ghost btn-small" data-act="curr" data-tip="Hide curriculum" aria-label="Hide curriculum">${icon("collapse", "ico-sm")}</button></div>
+      ${outline.modules.map((m, i) => html`<details ${m === mod ? raw("open") : ""}><summary><span>${m.title}</span>${icon("down", "ico-sm chev")}</summary><ul>${m.lessons.map((l) => l.locked
+        ? html`<li><span>${stateDot(null, true)}${l.title}${l.est_minutes ? html`<span class="mins">${mins(l.est_minutes)}</span>` : ""}</span></li>`
+        : html`<li><a href="#/learn/${outline.course.slug}/${l.slug}" ${l.slug === L.slug ? raw('aria-current="page"') : ""}>${stateDot(l.slug === L.slug && isDone ? "completed" : l.progress, false)}<span>${l.title}</span>${l.est_minutes ? html`<span class="mins">${mins(l.est_minutes)}</span>` : ""}</a></li>`)}</ul></details>`)}</aside>` : ""}
+    <div class="lesson-main">
+      <p class="crumb"><a href="#/course/${d.course.slug}">${d.course.title}</a>${mod ? html`${icon("right", "ico-sm")}<span>${mod.title}</span>` : ""}</p>
+      <div class="lesson-top"><div><h1>${L.title}</h1><div class="meta">${L.est_minutes ? html`<span>${icon("clock", "ico-sm")} About ${mins(L.est_minutes)}</span>` : ""}${L.is_preview ? html`<span class="badge badge-ok">Free preview</span>` : ""}
+        ${isDone ? html`<span class="badge badge-ok">${icon("check", "ico-sm")} Completed</span>` : ""}${L.status !== "published" ? html`<span class="badge badge-warn">${L.status}</span>` : ""}</div></div>
+        <div class="lesson-tools">${outline ? html`<button class="btn-small" data-act="curr" id="currBtn" aria-pressed="true">${icon("panel", "ico-sm")} Curriculum</button>` : ""}<button class="btn-small" data-act="focus" id="focusBtn" aria-pressed="false">${icon("focus", "ico-sm")} Focus mode</button></div></div>
+      ${!signedIn ? html`<div class="alert" style="margin-bottom:16px"><p><a href="#/register">Create a free account</a> to save your progress, notes and answers.</p></div>` : ""}
+      ${parts.length ? html`<section class="stage" aria-label="Lesson video and slides">${parts.length > 1 ? html`<div class="parts" role="group" aria-label="Parts of this lesson">${parts.map((a, i) => html`<button class="part-btn ${done.has(a.id) ? "done" : ""}" data-act="part" data-i="${i}" aria-pressed="${i === resumeIdx}"><span class="num">${done.has(a.id) ? icon("check", "ico-sm") : i + 1}</span><span><small>Part ${i + 1} of ${parts.length}</small>${ROLE_LABEL[a.data.role] || a.title || "Part " + (i + 1)}</span></button>`)}</div>` : ""}
+        ${parts.map((a, i) => mediaHtml(a, signedIn, i !== resumeIdx))}</section>` : ""}
+      ${readings.map((a) => otherActHtml(a, d))}
+      ${noMain ? takeaways.map((a) => otherActHtml(a, d)) : ""}
+      <nav class="lesson-nav" aria-label="Lesson navigation">${d.prev ? html`<a class="btn" href="#/learn/${d.course.slug}/${d.prev.slug}">${icon("left", "ico-sm")}<span>${d.prev.title}</span></a>` : html`<span></span>`}
+        <span class="done-slot">${signedIn ? (isDone ? html`<span class="badge badge-ok">${icon("check", "ico-sm")} Lesson completed</span>` : html`<button class="btn-primary" data-act="complete">${icon("check", "ico-sm")} Mark lesson complete</button>`) : ""}</span>
+        ${d.next ? html`<a class="btn" href="#/learn/${d.course.slug}/${d.next.slug}"><span>${d.next.locked ? "Locked: " : ""}${d.next.title}</span>${icon(d.next.locked ? "lock" : "right", "ico-sm")}</a>` : html`<span></span>`}</nav>
+      <div class="tabs" role="tablist" aria-label="Lesson sections">${tabs.map(([k, t, , n]) => html`<button role="tab" id="tab-${k}" aria-controls="panel-${k}" aria-selected="${k === firstTab}" tabindex="${k === firstTab ? 0 : -1}" data-tab="${k}">${t}${n ? html`<span class="tab-count">${n}</span>` : ""}</button>`)}</div>
+      <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" ${firstTab !== "overview" ? raw("hidden") : ""}>
+        ${L.summary ? html`<p class="lede" style="font-size:1.05rem">${L.summary}</p>` : ""}
+        <h3 class="small muted" style="margin-top:14px">In this lesson</h3><ul class="mini-list">${d.activities.map((a) => html`<li><span>${a.title || a.type}${a.required ? html` <span class="badge badge-line">Required</span>` : ""}</span><span class="xs muted">${done.has(a.id) ? "Done" : ""}</span></li>`)}</ul>
+        ${extra.map((a) => otherActHtml(a, d))}
+        ${signedIn ? html`<p class="small" style="margin-top:16px"><a href="#/help?course=${encodeURIComponent(d.course.slug)}&lesson=${encodeURIComponent(L.slug)}#report">${icon("flag", "ico-sm")} Report a problem with this lesson</a></p>` : ""}</div>
+      ${practice.length ? html`<div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" ${firstTab !== "practice" ? raw("hidden") : ""}>${practice.map((a) => otherActHtml(a, d))}</div>` : ""}
+      ${takeaways.length ? html`<div id="panel-takeaways" role="tabpanel" aria-labelledby="tab-takeaways" ${firstTab !== "takeaways" ? raw("hidden") : ""}>${noMain ? html`<p class="muted small">The lesson text is shown above.</p>` : takeaways.map((a) => otherActHtml(a, d))}</div>` : ""}
+      ${transcripts.length ? html`<div id="panel-transcript" role="tabpanel" aria-labelledby="tab-transcript" hidden>${transcripts.map((a) => html`<section class="activity prose"><h3>${ROLE_LABEL[a.data.role] || a.title}</h3>${md(a.data.transcript)}</section>`)}</div>` : ""}
+      ${d.resources.length || files.length ? html`<div id="panel-resources" role="tabpanel" aria-labelledby="tab-resources" hidden>${d.resources.length ? html`<ul class="lesson-list card" style="padding:4px 8px">${d.resources.map((r) => html`<li><span class="lrow">${icon("file")}<span><strong>${r.title}</strong>${r.description ? html`<br><span class="small muted">${r.description}</span>` : ""}</span></span><a class="btn-small btn" href="/api/resources/${r.id}/download">Download</a></li>`)}</ul>` : ""}${files.map((a) => otherActHtml(a, d))}</div>` : ""}
+      ${signedIn ? html`<div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <div class="card"><h3>Notes</h3><form id="noteForm"><label for="nb" class="sr">New note</label><textarea id="nb" name="body" placeholder="Write a private note…" maxlength="5000" required></textarea>
+          <input type="hidden" name="video_ts"><p class="small muted" id="noteTs"></p><button class="btn-small btn-primary">Save note</button></form><div id="noteList"></div></div>
+        <div class="stack"><div class="card"><div class="card-head"><h3>Bookmarks</h3><button class="btn-small" data-act="bm-lesson">${icon("bookmark", "ico-sm")} Bookmark lesson</button></div><div id="bmList"></div></div>
+          <div class="card"><h3>Save a word or phrase</h3><form id="vocabForm"><label for="vt">Word or phrase</label><input id="vt" name="term" required maxlength="120"><label for="vm">Meaning <span class="hint">(optional)</span></label><input id="vm" name="meaning" maxlength="500">
+            <div class="form-msg"></div><p style="margin-top:12px"><button class="btn-small btn-primary">Save to my vocabulary</button></p></form></div></div></div></div>` : ""}
+    </div></div>`);
+  wireLesson(d, done, parts);
 }
 
-function wireLesson(d, done) {
+function wireLesson(d, done, parts) {
   const L = d.lesson, signedIn = !!state.user;
   let notes = d.notes || [], bms = d.bookmarks || [], hls = d.highlights || [];
-  const renderNotes = () => { const el = $("#noteList"); if (!el) return; el.innerHTML = val(notes.length ? notes.map((n) => html`<div class="note"><p>${n.body}</p><div class="row small muted">${n.video_ts != null ? html`<button class="link" data-act="seek" data-ts="${n.video_ts}">at ${fmtTime(n.video_ts)}</button>` : ""}${fmtDate(n.updated_at)}
-    <button class="link" data-act="note-edit" data-id="${n.id}">Edit</button><button class="link" data-act="note-del" data-id="${n.id}">Delete</button></div></div>`) : html`<p class="muted small">Your notes are private to you.</p>`); };
-  const renderBms = () => { const el = $("#bmList"); if (!el) return; el.innerHTML = val(bms.length ? html`<ul class="lesson-list">${bms.map((b) => html`<li><span>${b.label || (b.video_ts >= 0 ? `Moment at ${fmtTime(b.video_ts)}` : "This lesson")}</span><span class="row">${b.video_ts >= 0 ? html`<button class="btn-small" data-act="seek" data-ts="${b.video_ts}" data-id="${b.activity_id}">Go</button>` : ""}<button class="btn-small" data-act="bm-del" data-id="${b.id}" aria-label="Remove bookmark">Remove</button></span></li>`)}</ul>` : html`<p class="muted small" style="margin-top:8px">No bookmarks yet.</p>`); };
+  const renderNotes = () => { const el = $("#noteList"); if (!el) return; el.innerHTML = val(notes.length ? notes.map((n) => html`<div class="note"><p style="white-space:pre-wrap">${n.body}</p><div class="row small muted">${n.video_ts != null ? html`<button class="link" data-act="seek" data-ts="${n.video_ts}" data-id="${n.activity_id || ""}">at ${fmtTime(n.video_ts)}</button>` : ""}${fmtDate(n.updated_at)}
+    <button class="link" data-act="note-edit" data-id="${n.id}">Edit</button><button class="link" data-act="note-del" data-id="${n.id}">Delete</button></div></div>`) : html`<p class="muted small" style="margin-top:10px">Your notes are private to you.</p>`); };
+  const renderBms = () => { const el = $("#bmList"); if (!el) return; el.innerHTML = val(bms.length ? html`<ul class="mini-list">${bms.map((b) => html`<li><span class="small">${b.label || (b.video_ts >= 0 ? `Moment at ${fmtTime(b.video_ts)}` : "This lesson")}</span><span class="row" style="gap:6px">${b.video_ts >= 0 ? html`<button class="btn-small" data-act="seek" data-ts="${b.video_ts}" data-id="${b.activity_id}">Go</button>` : ""}<button class="btn-small" data-act="bm-del" data-id="${b.id}" aria-label="Remove bookmark">Remove</button></span></li>`)}</ul>` : html`<p class="muted small">No bookmarks yet.</p>`); };
   const reloadSide = async () => { const r = await api(`/api/lessons/${d.course.slug}/${L.slug}`); notes = r.notes; bms = r.bookmarks; renderNotes(); renderBms(); };
   renderNotes(); renderBms();
+
+  // Parts (introduction, main lesson, summary) behave like one lesson: one shown at a time, the next starts when one ends.
+  const partEls = [...main.querySelectorAll("[data-part]")];
+  const showPart = (i, { focus } = {}) => {
+    if (!partEls[i]) return;
+    partEls.forEach((el, k) => { el.hidden = k !== i; if (k !== i) el.querySelector("[data-media]")?.pause(); });
+    main.querySelectorAll("[data-act=part]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i)));
+    if (focus) partEls[i].querySelector("[data-media], img")?.focus?.();
+  };
+  const curPart = () => partEls.findIndex((el) => !el.hidden);
+  const markPartDone = (id) => { const b = main.querySelector(`[data-act=part][data-i="${parts.findIndex((p) => p.id === id)}"]`); if (b) { b.classList.add("done"); b.querySelector(".num").innerHTML = val(icon("check", "ico-sm")); } };
 
   // media: resume, speed, heartbeats (one write about every 20 s while playing, plus on pause/leave)
   let lastMedia = null;
@@ -351,17 +653,19 @@ function wireLesson(d, done) {
     const flush = (beacon) => { if (!signedIn) return; const sec = Math.round(engaged); engaged = 0;
       api(`/api/lessons/${L.id}/progress`, { method: "POST", body: { activity_id: actId, position_sec: m.currentTime, engaged_sec: sec }, beacon }).catch(() => {}); };
     const tick = () => { const t = performance.now(); if (lastTick) engaged += Math.min((t - lastTick) / 1000, 30); lastTick = t; };
-    m.addEventListener("play", () => { lastMedia = m; lastTick = performance.now(); timer = setInterval(() => { tick(); flush(); }, 20000); });
+    m.addEventListener("play", () => { lastMedia = m; lastTick = performance.now(); clearInterval(timer); timer = setInterval(() => { tick(); flush(); }, 20000); });
     m.addEventListener("pause", () => { tick(); lastTick = null; clearInterval(timer); flush(); });
-    m.addEventListener("ended", () => { if (signedIn) api(`/api/activities/${actId}/done`, { method: "POST" }).catch(() => {}); });
+    m.addEventListener("ended", () => { markPartDone(actId); if (signedIn) api(`/api/activities/${actId}/done`, { method: "POST" }).catch(() => {}); });
     const leave = () => { if (!m.paused) { tick(); flush(true); } };
     document.addEventListener("visibilitychange", leave); playerCleanup.push(() => { document.removeEventListener("visibilitychange", leave); clearInterval(timer); leave(); });
+    // captions follow the learner's preference
+    if (state.prefs?.captions_default === false && m.textTracks?.[0]) m.textTracks[0].mode = "hidden";
   });
-  // One speed for the whole lesson (intro, main, outro), remembered on this device.
+  // One speed for the whole lesson (intro, main, outro), remembered on this device and in the account.
   const savedRate = Number(localStorage.getItem("dna_rate")) || 1;
   const setRate = (r) => { main.querySelectorAll("[data-media]").forEach((m) => { m.playbackRate = r; m.defaultPlaybackRate = r; }); main.querySelectorAll("[data-speed]").forEach((x) => (x.value = String(r))); };
   setRate(savedRate);
-  main.querySelectorAll("[data-speed]").forEach((s) => s.addEventListener("change", () => { const r = Number(s.value); localStorage.setItem("dna_rate", String(r)); setRate(r); }));
+  main.querySelectorAll("[data-speed]").forEach((s) => s.addEventListener("change", () => { const r = Number(s.value); localStorage.setItem("dna_rate", String(r)); setRate(r); if (signedIn) savePrefs({ playback_rate: r }); }));
   // Slides follow the narration when the package gives each slide a start time (slides/timing.txt).
   main.querySelectorAll("[data-slide-sync]").forEach((au) => {
     const box = main.querySelector(`[data-slides="${au.dataset.slideSync}"]`); if (!box) return;
@@ -370,29 +674,46 @@ function wireLesson(d, done) {
       if (String(i) === box.dataset.i) return; box.dataset.i = i; box.querySelectorAll("figure").forEach((f, k) => (f.hidden = k !== i));
       const c = main.querySelector(`[data-slide-count="${au.dataset.slideSync}"]`); if (c) c.textContent = `${i + 1} / ${times.length}`; });
   });
-  // When one part ends (introduction, main lesson, summary), move to the next part and start it.
-  const parts = [...main.querySelectorAll("[data-media]")];
-  parts.forEach((m, i) => m.addEventListener("ended", () => { const nx = parts[i + 1]; if (!nx) return;
-    nx.closest(".activity")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    nx.play().catch(() => {}); }));
-  const currentMedia = (id) => (id && main.querySelector(`[data-media="${id}"]`)) || lastMedia || main.querySelector("[data-media]");
+  // When one part ends, show the next part and start it, so the three recordings play as one lesson.
+  partEls.forEach((el, i) => el.querySelector("[data-media]")?.addEventListener("ended", () => { const nx = partEls[i + 1]; if (!nx) return;
+    showPart(i + 1); nx.closest(".stage")?.scrollIntoView?.({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion ? "auto" : "smooth", block: "start" });
+    nx.querySelector("[data-media]")?.play().catch(() => {}); }));
+  const currentMedia = (id) => (id && main.querySelector(`[data-media="${id}"]`)) || lastMedia || partEls[Math.max(0, curPart())]?.querySelector("[data-media]") || main.querySelector("[data-media]");
 
   wireReading(d, hls);
   wireQuestions(d);
 
+  // Tabs: arrow keys move between tabs (WAI-ARIA tabs pattern).
+  const tabBtns = [...main.querySelectorAll("[data-tab]")];
+  const selectTab = (b, focus) => { tabBtns.forEach((t) => { const on = t === b; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; const p = $("#panel-" + t.dataset.tab); if (p) p.hidden = !on; }); if (focus) b.focus(); };
+  tabBtns.forEach((b, i) => b.addEventListener("keydown", (e) => { const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (n) { e.preventDefault(); selectTab(tabBtns[(i + n + tabBtns.length) % tabBtns.length], true); } }));
+  const setFocus = (on) => { document.body.classList.toggle("focus-mode", on); $("#focusBtn")?.setAttribute("aria-pressed", on); const fb = $("#focusBtn"); if (fb) fb.lastChild.textContent = on ? " Exit focus mode" : " Focus mode"; };
+  const keys = (e) => {
+    if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (e.key === "Escape" && document.body.classList.contains("focus-mode")) setFocus(false);
+    if (e.key === "]" && partEls.length > 1) showPart(Math.min(partEls.length - 1, curPart() + 1), { focus: true });
+    if (e.key === "[" && partEls.length > 1) showPart(Math.max(0, curPart() - 1), { focus: true });
+  };
+  document.addEventListener("keydown", keys); playerCleanup.push(() => document.removeEventListener("keydown", keys));
+
   main.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-act],[data-tab]"); if (!b || !main.contains(b)) return;
     try {
-      if (b.dataset.tab) { main.querySelectorAll("[role=tab]").forEach((t) => { const on = t === b; t.setAttribute("aria-selected", on); $("#panel-" + t.dataset.tab).hidden = !on; }); return; }
+      if (b.dataset.tab) return selectTab(b);
       const act = b.dataset.act;
+      if (act === "part") showPart(Number(b.dataset.i), { focus: false });
+      if (act === "curr") { const sh = $("#pshell"); const closed = sh.classList.toggle("curr-closed"); $("#currBtn")?.setAttribute("aria-pressed", String(!closed)); }
+      if (act === "focus") setFocus(!document.body.classList.contains("focus-mode"));
+      if (act === "cc") { const m = main.querySelector(`[data-media="${b.dataset.id}"]`); const tr = m?.textTracks?.[0]; if (tr) { const on = tr.mode !== "showing"; tr.mode = on ? "showing" : "hidden"; b.setAttribute("aria-pressed", on); if (signedIn) savePrefs({ captions_default: on }); } }
+      if (act === "fs") { const el = main.querySelector(`[data-part="${b.dataset.id}"] video`) || main.querySelector(`[data-part="${b.dataset.id}"] .slides`); (el?.requestFullscreen || el?.webkitRequestFullscreen)?.call(el); }
       if (act === "slide") { const box = main.querySelector(`[data-slides="${b.dataset.id}"]`); const figs = box.querySelectorAll("figure"); let i = Number(box.dataset.i) + Number(b.dataset.dir); i = Math.max(0, Math.min(figs.length - 1, i)); box.dataset.i = i; figs.forEach((f, k) => (f.hidden = k !== i)); main.querySelector(`[data-slide-count="${b.dataset.id}"]`).textContent = `${i + 1} / ${figs.length}`; }
-      if (act === "seek") { const m = currentMedia(b.dataset.id); if (m) { m.currentTime = Number(b.dataset.ts); m.scrollIntoView({ block: "center" }); m.focus(); } }
-      if (act === "complete") { await api(`/api/lessons/${L.id}/complete`, { method: "POST" }); toast("Lesson completed. Well done!"); b.outerHTML = '<span class="badge badge-ok" style="align-self:center">Lesson completed</span>'; }
+      if (act === "seek") { const m = currentMedia(b.dataset.id); if (m) { const pi = partEls.findIndex((el) => el.contains(m)); if (pi >= 0) showPart(pi); m.currentTime = Number(b.dataset.ts); m.scrollIntoView?.({ block: "center" }); m.focus(); } }
+      if (act === "complete") { await api(`/api/lessons/${L.id}/complete`, { method: "POST" }); toast("Lesson completed. Well done!"); b.outerHTML = val(html`<span class="badge badge-ok">${icon("check", "ico-sm")} Lesson completed</span>`); }
       if (act === "bm-lesson") { await api("/api/bookmarks", { method: "POST", body: { lesson_id: L.id } }); toast("Lesson bookmarked"); await reloadSide(); }
       if (act === "bm-time") { const m = currentMedia(b.dataset.id); await api("/api/bookmarks", { method: "POST", body: { lesson_id: L.id, activity_id: b.dataset.id, video_ts: m.currentTime } }); toast(`Bookmarked ${fmtTime(m.currentTime)}`); await reloadSide(); }
       if (act === "bm-del") { await api(`/api/bookmarks/${b.dataset.id}`, { method: "DELETE" }); await reloadSide(); }
-      if (act === "note-time") { const m = currentMedia(b.dataset.id); const f = $("#noteForm"); f.video_ts.value = m.currentTime; $("#noteTs").textContent = `This note will be linked to ${fmtTime(m.currentTime)}.`; $("#tab-notes").click(); f.body.focus(); }
-      if (act === "note-del") { if (!confirm("Delete this note?")) return; await api(`/api/notes/${b.dataset.id}`, { method: "DELETE" }); await reloadSide(); }
+      if (act === "note-time") { const m = currentMedia(b.dataset.id); const f = $("#noteForm"); f.video_ts.value = m.currentTime; $("#noteTs").textContent = `This note will be linked to ${fmtTime(m.currentTime)}.`; selectTab($("#tab-notes")); f.body.focus(); }
+      if (act === "note-del") { if (!(await confirmBox("Delete this note?", "This can't be undone.", "Delete note", true))) return; await api(`/api/notes/${b.dataset.id}`, { method: "DELETE" }); await reloadSide(); }
       if (act === "note-edit") { const n = notes.find((x) => x.id === b.dataset.id); const body = prompt("Edit note", n.body); if (body && body.trim()) { await api(`/api/notes/${n.id}`, { method: "PATCH", body: { body } }); await reloadSide(); } }
     } catch (err) { toast(err.message); }
   });
@@ -401,9 +722,11 @@ function wireLesson(d, done) {
     try { await api("/api/notes", { method: "POST", body: { lesson_id: L.id, body: f.body.value, video_ts: f.video_ts.value === "" ? null : Number(f.video_ts.value) } });
       f.reset(); f.video_ts.value = ""; $("#noteTs").textContent = ""; await reloadSide(); toast("Note saved"); } catch (err) { toast(err.message); }
   });
+  bindForm("#vocabForm", async (v, f) => { await api("/api/vocab", { method: "POST", body: { ...v, lesson_id: L.id } }); f.reset(); toast("Saved to your vocabulary"); });
 }
 
 // ---------- questions ----------
+const qResult = (x) => html`<div class="q-result ${x.correct ? "q-ok" : "q-bad"}" role="note"><strong>${x.correct ? "Correct." : "Not quite."}</strong> ${!x.correct && x.answer ? html`Answer: <strong>${x.answer}</strong>. ` : ""}${x.detail ? Object.values(x.detail).filter((v) => !v.correct).map((v) => `Correct match: ${v.answer}. `).join("") : ""}${x.explanation}</div>`;
 function questionsHtml(a, d) {
   const saved = d.saved_answers?.[a.id] || {}, last = d.last_attempts?.[a.id];
   const res = last?.results ? Object.fromEntries(last.results.map((r) => [r.id, r])) : {};
@@ -411,18 +734,19 @@ function questionsHtml(a, d) {
   if (!qs.length) return "";
   const signedIn = !!state.user;
   const one = (q, n) => {
-    const name = `${a.id}__${q.id}`, r = res[q.id];
+    const name = `${a.id}__${q.id}`, r = res[q.id], num = q.number || n;
     const opts = q.options || [];
     let field;
-    if (q.type === "matching") field = html`${(q.items || []).map((it) => html`<div class="match-row"><label for="${name}__${it.id}" style="margin:0;font-weight:400">${it.text}</label>
+    if (q.type === "matching") field = html`${(q.items || []).map((it) => html`<div class="match-row"><label for="${name}__${it.id}" style="margin:0;font-weight:450;font-size:1rem">${it.text}</label>
       <select id="${name}__${it.id}" data-q="${q.id}" data-item="${it.id}"><option value="">Choose…</option>${opts.map((o) => html`<option ${saved[q.id]?.[it.id] === o ? raw("selected") : ""}>${o}</option>`)}</select></div>`)}`;
-    else if (q.type === "gap" || q.type === "short") field = html`<input data-q="${q.id}" id="${name}" value="${saved[q.id] || ""}" autocomplete="off" aria-label="Answer for question ${n}">${q.max_words ? html`<p class="hint">No more than ${q.max_words} word${q.max_words > 1 ? "s" : ""}.</p>` : ""}`;
-    else field = html`${opts.map((o, i) => html`<label class="opt"><input type="radio" name="${name}" value="${o}" data-q="${q.id}" ${saved[q.id] === o ? raw("checked") : ""}> ${o}</label>`)}`;
-    const result = r ? html`<div class="q-result ${r.correct ? "q-ok" : "q-bad"}" role="note"><strong>${r.correct ? "Correct." : "Not quite."}</strong> ${!r.correct && r.answer ? html`Answer: <strong>${r.answer}</strong>. ` : ""}${r.explanation}</div>` : "";
-    return html`<fieldset data-qbox="${q.id}"><legend>${n}. ${q.prompt}</legend>${field}${result}</fieldset>`;
+    else if (q.type === "gap" || q.type === "short") field = html`<input data-q="${q.id}" id="${name}" value="${saved[q.id] || ""}" autocomplete="off" aria-label="Answer for question ${num}">${q.max_words ? html`<p class="hint" style="margin:6px 0 0">No more than ${q.max_words} word${q.max_words > 1 ? "s" : ""}.</p>` : ""}`;
+    else field = html`${opts.map((o) => html`<label class="opt"><input type="radio" name="${name}" value="${o}" data-q="${q.id}" ${saved[q.id] === o ? raw("checked") : ""}> ${o}</label>`)}`;
+    return html`<fieldset data-qbox="${q.id}" id="q-${a.id}-${q.id}"><legend><span class="qnum">${num}</span><span>${q.prompt}</span></legend>${field}${r ? qResult(r) : ""}</fieldset>`;
   };
   return html`<form data-quiz="${a.id}" novalidate>${qs.map((q, i) => one(q, i + 1))}
-    <div class="row">${signedIn ? html`<button class="btn-primary">Check answers</button>` : html`<a class="btn" href="#/login">Sign in to check your answers</a>`}<span class="small muted" data-quiz-msg="${a.id}" aria-live="polite">${last ? `Last score: ${last.score} / ${last.max}${last.stale ? " (on an earlier version of this activity)" : ""}` : ""}</span></div></form>`;
+    <div class="quiz-foot">${signedIn ? html`<button class="btn-primary">Check my answers</button>` : html`<a class="btn" href="#/login">Sign in to check your answers</a>`}
+      <span class="save-state" data-save="${a.id}" aria-live="polite">${signedIn && Object.keys(saved).length ? "Answers saved" : ""}</span>
+      <span class="small muted" data-quiz-msg="${a.id}" aria-live="polite" tabindex="-1">${last ? `Last score: ${last.score} / ${last.max}${last.stale ? " (on an earlier version of this activity)" : ""}` : ""}</span></div></form>`;
 }
 function collectAnswers(form) {
   const ans = {};
@@ -434,18 +758,41 @@ function collectAnswers(form) {
   });
   return ans;
 }
+// Question navigator: answered, right and wrong states (right/wrong only after the server has marked them).
+function updateQnav(form, results) {
+  const nav = main.querySelector(`[data-qnav="${form.dataset.quiz}"]`); if (!nav) return;
+  const ans = collectAnswers(form); let n = 0;
+  nav.querySelectorAll("a").forEach((a) => {
+    const id = a.dataset.q, given = ans[id];
+    const answered = given && (typeof given === "string" || Object.keys(given).length);
+    if (answered) n++;
+    if (results) { const r = results.find((x) => x.id === id); a.className = r ? (r.correct ? "right" : "wrong") : ""; a.title = r ? (r.correct ? "Correct" : "Not quite") : ""; }
+    else if (!a.classList.contains("right") && !a.classList.contains("wrong")) a.className = answered ? "answered" : "";
+  });
+  const c = main.querySelector(`[data-qcount="${form.dataset.quiz}"]`); if (c) c.textContent = `${n} of ${nav.querySelectorAll("a").length} answered`;
+}
 function wireQuestions(d) {
   main.querySelectorAll("[data-quiz]").forEach((form) => {
-    const id = form.dataset.quiz;
+    const id = form.dataset.quiz, saveEl = form.querySelector(`[data-save="${CSS.escape(id)}"]`);
+    const last = d.last_attempts?.[id];
+    updateQnav(form, last?.results);
     let t;
-    form.addEventListener("input", () => { if (!state.user) return; clearTimeout(t); t = setTimeout(() => api(`/api/activities/${id}/answers`, { method: "PUT", body: { answers: collectAnswers(form) } }).catch(() => {}), 1200); });
+    form.addEventListener("input", () => {
+      main.querySelector(`[data-qnav="${id}"]`)?.querySelectorAll("a").forEach((a) => a.classList.remove("right", "wrong"));
+      updateQnav(form);
+      if (!state.user) return; clearTimeout(t);
+      if (saveEl) { saveEl.className = "save-state"; saveEl.textContent = "Saving…"; }
+      t = setTimeout(() => api(`/api/activities/${id}/answers`, { method: "PUT", body: { answers: collectAnswers(form) } })
+        .then(() => { if (saveEl) { saveEl.className = "save-state saved"; saveEl.textContent = "Answers saved"; } })
+        .catch(() => { if (saveEl) saveEl.textContent = "Not saved. Check your connection."; }), 1000);
+    });
     form.addEventListener("submit", async (e) => {
       e.preventDefault(); clearTimeout(t);
       try {
         const r = await api(`/api/activities/${id}/attempts`, { method: "POST", body: { answers: collectAnswers(form) } });
-        r.results.forEach((x) => { const box = form.querySelector(`[data-qbox="${CSS.escape(x.id)}"]`); box.querySelector(".q-result")?.remove();
-          box.insertAdjacentHTML("beforeend", val(html`<div class="q-result ${x.correct ? "q-ok" : "q-bad"}" role="note"><strong>${x.correct ? "Correct." : "Not quite."}</strong> ${!x.correct && x.answer ? html`Answer: <strong>${x.answer}</strong>. ` : ""}${x.detail ? Object.values(x.detail).filter((v) => !v.correct).map((v) => `Correct match: ${v.answer}. `).join("") : ""}${x.explanation}</div>`)); });
-        const msg = form.querySelector(`[data-quiz-msg="${CSS.escape(id)}"]`); msg.textContent = `You scored ${r.score} out of ${r.max}.`; msg.focus?.();
+        r.results.forEach((x) => { const box = form.querySelector(`[data-qbox="${CSS.escape(x.id)}"]`); box.querySelector(".q-result")?.remove(); box.insertAdjacentHTML("beforeend", val(qResult(x))); });
+        updateQnav(form, r.results);
+        const msg = form.querySelector(`[data-quiz-msg="${CSS.escape(id)}"]`); msg.textContent = `You scored ${r.score} out of ${r.max}.${r.score < r.max ? " Wrong answers are saved in Mistake review." : ""}`; msg.focus?.();
         toast(`You scored ${r.score} out of ${r.max}`);
       } catch (err) { toast(err.message); }
     });
@@ -471,7 +818,7 @@ function passageHtml(a, hls) {
       const [x, y] = [pts[i], pts[i + 1]];
       const cover = mine.filter((h) => h.start_offset <= x && h.end_offset >= y);
       const seg = esc(text.slice(x, y));
-      inner += cover.length ? `<mark class="hl" data-hl="${esc(cover.map((h) => h.id).join(","))}" tabindex="0" title="Highlighted. Press to remove.">${seg}</mark>` : seg;
+      inner += cover.length ? `<mark class="hl" data-hl="${esc(cover.map((h) => h.id).join(","))}" tabindex="0" title="Highlighted. Press to remove." aria-label="Highlighted text: ${seg.slice(0, 60)}. Press Enter to remove.">${seg}</mark>` : seg;
     }
     return `<p data-start="${s}">${inner}</p>`;
   }).join(""));
@@ -479,107 +826,306 @@ function passageHtml(a, hls) {
 function readingHtml(a, d) {
   const D = a.data, hls = d.highlights || [];
   const stale = hls.filter((h) => h.activity_id === a.id && h.passage_hash !== D.passage_hash);
-  return html`<section class="activity" data-type="reading" data-reading="${a.id}"><h2>${a.title || "Reading"}</h2>${D.instructions ? html`<p class="muted">${D.instructions}</p>` : ""}
-    <div class="reading-tabs" role="tablist"><button role="tab" aria-selected="true" data-rtab="passage">Passage</button><button role="tab" aria-selected="false" data-rtab="questions">Questions</button></div>
-    <div class="reading" style="--split:52%">
-      <div class="pane passage" data-pane="passage" aria-label="Reading passage" tabindex="0">
-        ${state.user ? html`<div class="hl-tools row"><button class="btn-small" data-hl-add="${a.id}">Highlight selected text</button><span class="small muted">Select words, then press the button. Press a highlight to remove it.</span></div>` : ""}
-        ${D.passage_title ? html`<h3>${D.passage_title}</h3>` : ""}<div data-passage="${a.id}">${passageHtml(a, hls)}</div>
-        ${stale.length ? html`<p class="small muted">${stale.length} highlight(s) were made on an earlier version of this passage and are no longer shown.</p>` : ""}</div>
-      <button class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize passage and questions" aria-valuemin="25" aria-valuemax="75" aria-valuenow="52" data-split="${a.id}"></button>
-      <div class="pane" data-pane="questions">${D.questions?.length ? questionsHtml(a, d) : html`<div class="prose">${md(D.teaching || "")}</div>`}</div>
-    </div></section>`;
+  const qs = D.questions || [];
+  const size = document.documentElement.dataset.size || "m";
+  return html`<section class="activity" data-type="reading" data-reading="${a.id}">
+    <div class="reading-wrap" data-rwrap="${a.id}">
+      <div class="reading-bar"><strong class="small grow">${a.title || "Reading"}</strong>
+        <span class="size-ctl" role="group" aria-label="Reading text size"><button type="button" data-size="-1" aria-label="Smaller text">A−</button><button type="button" data-size="1" aria-label="Larger text">A+</button></span>
+        ${state.user ? html`<button type="button" class="btn-small" data-hl-add="${a.id}">${icon("pen", "ico-sm")} Highlight</button>` : ""}
+        <button type="button" class="btn-small" data-rfocus="${a.id}" aria-pressed="false">${icon("focus", "ico-sm")} <span>Focus</span></button><span class="sr" aria-live="polite" data-size-say></span></div>
+      ${D.instructions ? html`<p class="small muted" style="margin:0;padding:10px 16px;border-bottom:1px solid var(--border)">${D.instructions}</p>` : ""}
+      <div class="reading-tabs" role="tablist" aria-label="Passage or questions"><button role="tab" aria-selected="true" data-rtab="passage">Passage</button><button role="tab" aria-selected="false" data-rtab="questions">${qs.length ? `Questions (${qs.length})` : "Notes"}</button></div>
+      <div class="reading" style="--split:52%">
+        <div class="pane passage" data-pane="passage" aria-label="Reading passage" tabindex="0">
+          ${state.user ? html`<p class="xs muted" style="margin:0 0 10px">Select words to highlight them in yellow. Select a highlight to remove it.</p>` : ""}
+          ${D.passage_title ? html`<h3>${D.passage_title}</h3>` : ""}<div data-passage="${a.id}">${passageHtml(a, hls)}</div>
+          ${stale.length ? html`<p class="small muted">${stale.length} highlight(s) were made on an earlier version of this passage and are no longer shown.</p>` : ""}</div>
+        <button class="splitter" role="separator" aria-orientation="vertical" aria-label="Resize passage and questions" aria-valuemin="25" aria-valuemax="75" aria-valuenow="52" data-split="${a.id}"></button>
+        <div class="pane" data-pane="questions">${qs.length ? html`<div class="qnav"><div class="spread"><strong class="small">Questions</strong><span class="xs muted" data-qcount="${a.id}"></span></div>
+          <div class="qnav-list" data-qnav="${a.id}" aria-label="Go to question">${qs.map((q, i) => html`<a href="#q-${a.id}-${q.id}" data-q="${q.id}" data-jump="q-${a.id}-${q.id}">${q.number || i + 1}</a>`)}</div></div>${questionsHtml(a, d)}`
+          : html`<div class="prose">${md(D.teaching || "")}</div>`}</div>
+      </div></div></section>`;
 }
 function offsetIn(pEl, node, off) {
   const w = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
   let total = 0, n;
   while ((n = w.nextNode())) { if (n === node) return total + off; total += n.length; }
-  // the boundary is an element (e.g. the paragraph itself): count text before child index `off`
   if (node.nodeType === 1) { let t = 0; for (let i = 0; i < off && i < node.childNodes.length; i++) t += node.childNodes[i].textContent.length; return t; }
   return total;
 }
+const SIZES = ["s", "m", "l", "xl"];
 function wireReading(d, hls) {
   main.querySelectorAll("[data-reading]").forEach((sec) => {
-    const aid = sec.dataset.reading, a = d.activities.find((x) => x.id === aid), grid = sec.querySelector(".reading");
-    // mobile tabs
+    const aid = sec.dataset.reading, a = d.activities.find((x) => x.id === aid), grid = sec.querySelector(".reading"), wrap = sec.querySelector(".reading-wrap");
+    const narrow = () => window.matchMedia("(max-width:820px)").matches;
+    // phone tabs: answers stay in the page when switching, so nothing is lost
     sec.querySelectorAll("[data-rtab]").forEach((t) => t.addEventListener("click", () => {
       sec.querySelectorAll("[data-rtab]").forEach((x) => x.setAttribute("aria-selected", x === t));
-      sec.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = window.matchMedia("(max-width:820px)").matches && p.dataset.pane !== t.dataset.rtab));
+      sec.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = narrow() && p.dataset.pane !== t.dataset.rtab));
     }));
-    if (window.matchMedia("(max-width:820px)").matches) sec.querySelector('[data-pane="questions"]').hidden = true;
+    if (narrow()) sec.querySelector('[data-pane="questions"]').hidden = true;
+    const onResize = () => { if (!narrow()) sec.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = false)); };
+    window.addEventListener("resize", onResize); playerCleanup.push(() => window.removeEventListener("resize", onResize));
+    // question navigator: jump inside the questions pane
+    sec.querySelectorAll("[data-jump]").forEach((j) => j.addEventListener("click", (e) => { e.preventDefault(); const el = document.getElementById(j.dataset.jump); el?.scrollIntoView?.({ block: "start" }); el?.querySelector("input, select")?.focus({ preventScroll: true }); }));
     // resizable split: pointer and keyboard
     const sp = sec.querySelector("[data-split]");
     const set = (pct) => { pct = Math.max(25, Math.min(75, Math.round(pct))); grid.style.setProperty("--split", pct + "%"); sp.setAttribute("aria-valuenow", pct); };
-    sp.addEventListener("keydown", (e) => { const v = Number(sp.getAttribute("aria-valuenow")); if (e.key === "ArrowLeft") { set(v - 5); e.preventDefault(); } if (e.key === "ArrowRight") { set(v + 5); e.preventDefault(); } });
+    sp.addEventListener("keydown", (e) => { const v = Number(sp.getAttribute("aria-valuenow")); if (e.key === "ArrowLeft") { set(v - 5); e.preventDefault(); } if (e.key === "ArrowRight") { set(v + 5); e.preventDefault(); } if (e.key === "Home") { set(25); e.preventDefault(); } if (e.key === "End") { set(75); e.preventDefault(); } });
     sp.addEventListener("pointerdown", (e) => { sp.setPointerCapture(e.pointerId); const move = (ev) => { const r = grid.getBoundingClientRect(); set(((ev.clientX - r.left) / r.width) * 100); };
       sp.addEventListener("pointermove", move); sp.addEventListener("pointerup", () => sp.removeEventListener("pointermove", move), { once: true }); });
+    // text size
+    sec.querySelectorAll("[data-size]").forEach((b) => b.addEventListener("click", () => {
+      const cur = SIZES.indexOf(document.documentElement.dataset.size || "m"); const nx = SIZES[Math.max(0, Math.min(SIZES.length - 1, cur + Number(b.dataset.size)))];
+      document.documentElement.dataset.size = nx; try { localStorage.setItem("dna_size", nx); } catch {}
+      sec.querySelector("[data-size-say]").textContent = `Text size ${["small", "medium", "large", "extra large"][SIZES.indexOf(nx)]}`;
+      if (state.user) savePrefs({ reading_size: nx });
+    }));
+    // focus: the reading set fills the screen
+    const fb = sec.querySelector("[data-rfocus]");
+    const setF = (on) => { wrap.classList.toggle("reading-focus", on); fb.setAttribute("aria-pressed", on); fb.querySelector("span").textContent = on ? "Exit focus" : "Focus"; document.body.style.overflow = on ? "hidden" : ""; };
+    fb.addEventListener("click", () => setF(!wrap.classList.contains("reading-focus")));
+    const esck = (e) => { if (e.key === "Escape" && wrap.classList.contains("reading-focus")) setF(false); };
+    document.addEventListener("keydown", esck); playerCleanup.push(() => { document.removeEventListener("keydown", esck); document.body.style.overflow = ""; });
     // highlights
     const box = sec.querySelector(`[data-passage="${aid}"]`);
     const rerender = () => { box.innerHTML = val(passageHtml(a, hls)); };
-    sec.querySelector(`[data-hl-add]`)?.addEventListener("click", async () => {
+    const selRange = () => {
       const sel = window.getSelection();
-      if (!sel.rangeCount || sel.isCollapsed) return toast("Select some words in the passage first.");
+      if (!sel.rangeCount || sel.isCollapsed) return null;
       const r = sel.getRangeAt(0);
       const pS = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement).closest("[data-start]");
       const pE = (r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement).closest("[data-start]");
-      if (!pS || !pE || !box.contains(pS) || !box.contains(pE)) return toast("Select words inside the passage.");
-      const start = Number(pS.dataset.start) + offsetIn(pS, r.startContainer, r.startOffset);
-      const end = Number(pE.dataset.start) + offsetIn(pE, r.endContainer, r.endOffset);
-      if (end <= start) return;
-      try { const res = await api("/api/highlights", { method: "POST", body: { activity_id: aid, start, end } });
-        hls.push({ id: res.id, activity_id: aid, passage_hash: res.passage_hash, start_offset: start, end_offset: end, quote: res.quote }); sel.removeAllRanges(); rerender(); toast("Highlighted"); }
+      if (!pS || !pE || !box.contains(pS) || !box.contains(pE)) return null;
+      const start = Number(pS.dataset.start) + offsetIn(pS, r.startContainer, r.startOffset), end = Number(pE.dataset.start) + offsetIn(pE, r.endContainer, r.endOffset);
+      return end > start ? { start, end, text: sel.toString(), rect: r.getBoundingClientRect() } : null;
+    };
+    const addHl = async (rg) => {
+      rg = rg || selRange();
+      if (!rg) return toast("Select some words in the passage first.");
+      try { const res = await api("/api/highlights", { method: "POST", body: { activity_id: aid, start: rg.start, end: rg.end } });
+        hls.push({ id: res.id, activity_id: aid, passage_hash: res.passage_hash, start_offset: rg.start, end_offset: rg.end, quote: res.quote }); window.getSelection().removeAllRanges(); rerender(); toast("Highlighted"); }
       catch (err) { toast(err.message); }
-    });
-    const removeHl = async (m) => { const ids = m.dataset.hl.split(","); if (!confirm("Remove this highlight?")) return;
+    };
+    sec.querySelector("[data-hl-add]")?.addEventListener("click", () => addHl());
+    // A small bar appears next to the selection: Highlight or Save word.
+    let pop = null;
+    const closePop = () => { pop?.remove(); pop = null; };
+    const showPop = () => {
+      closePop(); if (!state.user) return;
+      const rg = selRange(); if (!rg) return;
+      const wr = wrap.getBoundingClientRect();
+      pop = document.createElement("div"); pop.className = "hl-pop";
+      pop.innerHTML = val(html`<button type="button" data-p="hl">${icon("pen", "ico-sm")} Highlight</button>${rg.text.trim().split(/\s+/).length <= 6 ? html`<button type="button" data-p="word">${icon("cards", "ico-sm")} Save word</button>` : ""}`);
+      pop.style.left = Math.max(8, Math.min(wr.width - 220, rg.rect.left - wr.left)) + "px"; pop.style.top = Math.max(8, rg.rect.bottom - wr.top + 8) + "px";
+      wrap.append(pop);
+      pop.addEventListener("mousedown", (e) => e.preventDefault());
+      pop.addEventListener("click", async (e) => { const b = e.target.closest("[data-p]"); if (!b) return;
+        if (b.dataset.p === "hl") await addHl(rg);
+        else { try { await api("/api/vocab", { method: "POST", body: { term: rg.text.trim().slice(0, 120), example: "", lesson_id: d.lesson.id } }); toast("Saved to your vocabulary"); window.getSelection().removeAllRanges(); } catch (err) { toast(err.message); } }
+        closePop(); });
+    };
+    box.addEventListener("mouseup", () => setTimeout(showPop, 10));
+    box.addEventListener("touchend", () => setTimeout(showPop, 250));
+    document.addEventListener("selectionchange", () => { if (pop && window.getSelection().isCollapsed) closePop(); });
+    const removeHl = async (m) => { const ids = m.dataset.hl.split(","); if (!(await confirmBox("Remove this highlight?", `"${m.textContent.slice(0, 80)}"`, "Remove highlight"))) return;
       for (const id of ids) { await api(`/api/highlights/${id}`, { method: "DELETE" }); const i = hls.findIndex((h) => h.id === id); if (i >= 0) hls.splice(i, 1); } rerender(); toast("Highlight removed"); };
     box.addEventListener("click", (e) => { const m = e.target.closest("mark.hl"); if (m && window.getSelection().isCollapsed) removeHl(m).catch((err) => toast(err.message)); });
     box.addEventListener("keydown", (e) => { const m = e.target.closest("mark.hl"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); removeHl(m).catch((err) => toast(err.message)); } });
   });
 }
 
-// ---------- notes, bookmarks, progress, resources ----------
+// ---------- library: notes, bookmarks, resources ----------
 async function pageNotes() {
   const p = qs();
   const d = await api(`/api/notes?${new URLSearchParams({ ...(p.get("course") ? { course: p.get("course") } : {}), ...(p.get("q") ? { q: p.get("q") } : {}) })}`);
   const courses = [...new Map(d.notes.map((n) => [n.course_slug, n.course_title])).entries()];
-  view("My notes", html`<h1>My notes</h1><form id="nf" class="inline-form" role="search"><div><label for="nq">Search</label><input id="nq" name="q" value="${p.get("q") || ""}"></div>
-    <div><label for="nc">Course</label><select id="nc" name="course"><option value="">All courses</option>${courses.map(([s, t]) => html`<option value="${s}" ${p.get("course") === s ? raw("selected") : ""}>${t}</option>`)}</select></div><button>Filter</button></form>
-    <div class="stack" style="margin-top:16px">${d.notes.length ? d.notes.map((n) => html`<article class="card"><p class="small muted"><a href="#/learn/${n.course_slug}/${n.lesson_slug}">${n.course_title} · ${n.lesson_title}</a>${n.video_ts != null ? ` · at ${fmtTime(n.video_ts)}` : ""}</p><p style="white-space:pre-wrap">${n.body}</p><p class="small muted">${fmtDate(n.updated_at)}</p></article>`) : html`<div class="empty">No notes yet. Add notes from the side panel in any lesson.</div>`}</div>`);
+  view("My notes", html`<div>${pageHead("Notes", "Private notes from your lessons. Only you can see them.")}
+    <form id="nf" class="filters" role="search"><div class="search">${icon("search")}<label class="sr" for="nq">Search notes</label><input id="nq" name="q" type="search" placeholder="Search notes" value="${p.get("q") || ""}"></div>
+      ${courses.length > 1 ? html`<label class="sr" for="nc">Course</label><select id="nc" name="course" style="width:auto;border-radius:999px"><option value="">All courses</option>${courses.map(([s, t]) => html`<option value="${s}" ${p.get("course") === s ? raw("selected") : ""}>${t}</option>`)}</select>` : ""}<button class="btn-small">Search</button></form>
+    <div class="grid">${d.notes.length ? d.notes.map((n) => html`<article class="card"><p class="small" style="margin-bottom:8px"><a class="strong" href="#/learn/${n.course_slug}/${n.lesson_slug}">${n.lesson_title}</a><br><span class="muted">${n.course_title}${n.video_ts != null ? ` · at ${fmtTime(n.video_ts)}` : ""}</span></p><p style="white-space:pre-wrap">${n.body}</p><p class="xs muted" style="margin:0">${fmtDate(n.updated_at)}</p></article>`)
+      : html`<div style="grid-column:1/-1">${empty("note", p.get("q") ? "No notes match" : "No notes yet", "Add notes from the My notes tab in any lesson. They can link to a moment in the video.")}</div>`}</div></div>`);
   $("#nf").addEventListener("submit", (e) => { e.preventDefault(); const f = new FormData(e.target); location.hash = `#/notes?${new URLSearchParams([...f].filter(([, v]) => v))}`; });
 }
 async function pageBookmarks() {
   const d = await api("/api/bookmarks");
-  view("Bookmarks", html`<h1>Bookmarks</h1>${d.bookmarks.length ? html`<ul class="lesson-list card">${d.bookmarks.map((b) => html`<li><span><a href="#/learn/${b.course_slug}/${b.lesson_slug}">${b.lesson_title}</a> <span class="small muted">${b.course_title}${b.video_ts >= 0 ? ` · ${fmtTime(b.video_ts)}` : ""}</span></span>
-    <button class="btn-small" data-del="${b.id}">Remove</button></li>`)}</ul>` : html`<div class="empty">No bookmarks yet.</div>`}`);
+  view("Bookmarks", html`<div>${pageHead("Bookmarks", "Lessons and moments you've saved to come back to.")}
+    ${d.bookmarks.length ? html`<ul class="lesson-list card" style="padding:4px 8px">${d.bookmarks.map((b) => html`<li><span class="lrow">${icon("bookmark")}<span><a class="strong" href="#/learn/${b.course_slug}/${b.lesson_slug}">${b.lesson_title}</a><br><span class="small muted">${b.course_title}${b.video_ts >= 0 ? ` · moment at ${fmtTime(b.video_ts)}` : ""}</span></span></span>
+      <button class="btn-small" data-del="${b.id}">Remove</button></li>`)}</ul>` : empty("bookmark", "No bookmarks yet", "Use Bookmark this moment under a lesson video, or Bookmark lesson in the My notes tab.")}</div>`);
   main.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", async () => { await api(`/api/bookmarks/${b.dataset.del}`, { method: "DELETE" }); pageBookmarks(); }));
-}
-async function pageProgress() {
-  const d = await api("/api/progress");
-  view("My progress", html`<h1>My progress</h1>${d.courses.length ? d.courses.map((c) => html`<section class="card" style="margin-bottom:16px"><h2>${c.title}</h2>${bar(c.progress.percent)}
-    <p class="small muted" style="margin-top:6px">${c.progress.completed} of ${c.progress.total} lessons · ${fmtDur(c.progress.engaged_sec)} recorded</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Lesson</th><th scope="col">Status</th><th scope="col">Recorded time</th></tr></thead><tbody>${c.lessons.map((l) => html`<tr><td><a href="#/learn/${c.slug}/${l.slug}">${l.title}</a></td><td>${l.status === "completed" ? "Completed" : l.status ? "In progress" : "Not started"}</td><td>${l.engaged_sec ? fmtDur(l.engaged_sec) : "–"}</td></tr>`)}</tbody></table></div></section>`) : html`<div class="empty">Open a lesson to start tracking your progress.</div>`}
-    <h2>Practice results</h2>${d.attempts.length ? html`<div class="table-wrap card"><table><thead><tr><th scope="col">Activity</th><th scope="col">Score</th><th scope="col">Date</th></tr></thead><tbody>${d.attempts.map((a) => html`<tr><td><a href="#/learn/${a.course_slug}/${a.lesson_slug}">${a.lesson_title}</a>: ${a.activity_title}</td><td>${a.score} / ${a.max_score}</td><td>${fmtDate(a.submitted_at)}</td></tr>`)}</tbody></table></div>` : html`<p class="muted">No practice submitted yet.</p>`}
-    <p class="small muted">Scores show answers you got right in practice activities. They are not IELTS band scores.</p>`);
 }
 async function pageResources() {
   const d = await api("/api/resources");
-  view("Resources", html`<h1>Resources</h1>${d.resources.length ? html`<ul class="lesson-list card">${d.resources.map((r) => html`<li><span><strong>${r.title}</strong><br><span class="small muted">${r.course_title || "General"}${r.lesson_title ? ` · ${r.lesson_title}` : ""} · ${r.access === "free" ? "Free" : r.access === "registered" ? "Free with account" : "Premium"}</span></span>
-    ${r.can_download ? html`<a class="btn btn-small" href="/api/resources/${r.id}/download">Download</a>` : html`<span class="badge">🔒 ${state.user ? "Premium" : "Sign in"}</span>`}</li>`)}</ul>` : html`<div class="empty">No resources yet.</div>`}`);
+  view("Resources", html`<div>${pageHead("Resources", "Worksheets and study guides from your courses.")}
+    ${d.resources.length ? html`<ul class="lesson-list card" style="padding:4px 8px">${d.resources.map((r) => html`<li><span class="lrow">${icon("file")}<span><strong>${r.title}</strong><br><span class="small muted">${r.course_title || "General"}${r.lesson_title ? ` · ${r.lesson_title}` : ""} · ${r.access === "free" ? "Free" : r.access === "registered" ? "Free with an account" : "Included with the course"}</span></span></span>
+      ${r.can_download ? html`<a class="btn btn-small" href="/api/resources/${r.id}/download">Download</a>` : html`<span class="badge">${icon("lock", "ico-sm")} ${state.user ? "Course access needed" : "Sign in"}</span>`}</li>`)}</ul>` : empty("file", "No resources yet", "Downloads from your courses will appear here.")}
+    <p class="small muted" style="margin-top:14px">Some PDFs are personalised with your account details when you download them.</p></div>`);
 }
 
-// ---------- billing & account ----------
+// ---------- progress & practice ----------
+async function pageProgress() {
+  const d = await api("/api/progress");
+  view("My progress", html`<div>${pageHead("My progress", "Lessons completed and time recorded in each course.", html`<a class="btn btn-small" href="#/practice">${icon("history", "ico-sm")} Practice history</a>`)}
+    ${d.courses.length ? html`<div class="stack">${d.courses.map((c) => html`<section class="card"><div class="progress-card" style="margin-bottom:12px"><div><span class="eyebrow">${skillOf(c).label}</span><h2 style="margin:0 0 4px">${c.title}</h2>
+      <p class="small muted" style="margin:0">${c.progress.completed} of ${c.progress.total} lessons · ${fmtDur(c.progress.engaged_sec)} recorded</p></div>${ring(c.progress.percent, { size: 104, stroke: 10, label: "done" })}</div>
+      <details class="faq"><summary>Lesson by lesson ${icon("down", "chev")}</summary><div class="table-wrap"><table><thead><tr><th scope="col">Lesson</th><th scope="col">Status</th><th scope="col">Recorded time</th></tr></thead><tbody>${c.lessons.map((l) => html`<tr><td><span class="lrow">${stateDot(l.status, false)}<a href="#/learn/${c.slug}/${l.slug}">${l.title}</a></span></td><td>${l.status === "completed" ? "Completed" : l.status ? "In progress" : "Not started"}</td><td>${l.engaged_sec ? fmtDur(l.engaged_sec) : "–"}</td></tr>`)}</tbody></table></div></details></section>`)}</div>`
+      : empty("chart", "Nothing to show yet", "Open a lesson to start tracking your progress.", html`<a class="btn btn-primary" href="#/catalogue">Explore courses</a>`)}
+    <p class="small muted" style="margin-top:16px">Recorded time counts minutes with a lesson video or audio playing. It is not a full measure of study time.</p></div>`);
+}
+const LEVEL_TEXT = { strong: "Strong", developing: "Developing", focus: "Needs more practice", insufficient: "Not enough practice yet" };
+async function pagePractice() {
+  const [p, g] = await Promise.all([api("/api/practice"), api("/api/progress")]);
+  const tried = p.performance.filter((x) => x.answers);
+  view("Practice history", html`<div>${pageHead("Practice history", "How you're doing with each IELTS question type, from the practice you've submitted.", html`<a class="btn btn-small" href="#/mistakes">${icon("target", "ico-sm")} Mistake review</a>`)}
+    <section class="card" aria-labelledby="qt"><div class="card-head"><h2 id="qt">Question types</h2><span class="small muted">Based on your latest attempt at each activity</span></div>
+      ${tried.length ? html`<div class="perf">${p.performance.map((x) => html`<div class="perf-row"><div class="spread"><strong>${x.label}</strong><span class="perf-score lvl-${x.level}">${x.answers ? `${x.got} / ${x.answers}` : "Not tried"}</span></div>
+        <div class="bar ${x.level === "strong" ? "bar-ok" : x.level === "developing" ? "bar-warn" : x.level === "focus" ? "bar-bad" : "bar-none"}" role="img" aria-label="${x.label}: ${x.answers ? `${x.percent}% correct from ${x.answers} answers` : "not tried yet"}"><span style="width:${x.percent || 0}%"></span></div>
+        <div class="spread xs muted" style="margin:6px 0 0"><span>${x.answers ? `${x.percent}% correct · ${plural(x.answers, "answer")} marked` : "No answers yet"}</span><span>${LEVEL_TEXT[x.level]}</span></div>
+        ${x.lessons.length && x.level !== "strong" ? html`<p class="xs" style="margin:6px 0 0">Practise again: ${x.lessons.map((l, i) => html`${i ? ", " : ""}<a href="#/learn/${l.path}">${l.title}</a>`)}</p>` : ""}</div>`)}</div>
+        <p class="small muted" style="margin-top:12px">"Not enough practice yet" means fewer than ${p.min_answers} answers have been marked, so it's too early to judge. These figures come from practice activities only. They are not IELTS band scores.</p>`
+      : empty("history", "No practice submitted yet", "When you check your answers in a lesson, your results by question type will appear here.")}</section>
+    <section class="card" style="margin-top:16px"><h2>Recent practice</h2>${g.attempts.length ? html`<div class="table-wrap"><table><thead><tr><th scope="col">Activity</th><th scope="col">Score</th><th scope="col">Date</th></tr></thead><tbody>${g.attempts.map((a) => html`<tr><td><a href="#/learn/${a.course_slug}/${a.lesson_slug}">${a.lesson_title}</a><br><span class="small muted">${a.activity_title}</span></td><td>${a.score} / ${a.max_score}</td><td>${fmtDate(a.submitted_at)}</td></tr>`)}</tbody></table></div>` : html`<p class="muted">No practice submitted yet.</p>`}</section></div>`);
+}
+async function pageMistakes() {
+  const d = await api("/api/practice");
+  const p = qs(), f = { course: p.get("course") || "", module: p.get("module") || "", type: p.get("type") || "", status: p.get("status") || "open" };
+  navCounts.mistakes = d.mistakes.filter((m) => m.status !== "mastered").length; renderNav();
+  const courses = [...new Map(d.mistakes.map((m) => [m.course.slug, m.course.title])).entries()];
+  const modules = [...new Map(d.mistakes.filter((m) => !f.course || m.course.slug === f.course).map((m) => [m.module.id, m.module.title])).entries()];
+  const types = [...new Set(d.mistakes.map((m) => m.category))];
+  const list = d.mistakes.filter((m) => (!f.course || m.course.slug === f.course) && (!f.module || m.module.id === f.module) && (!f.type || m.category === f.type)
+    && (f.status === "all" || (f.status === "mastered" ? m.status === "mastered" : m.status !== "mastered")));
+  const sel = (name, label, opts, cur) => html`<label class="sr" for="mf-${name}">${label}</label><select id="mf-${name}" data-f="${name}" style="width:auto;border-radius:999px"><option value="">${label}</option>${opts.map(([v, t]) => html`<option value="${v}" ${cur === v ? raw("selected") : ""}>${t}</option>`)}</select>`;
+  const ansRow = (text, cls, tag) => html`<div class="ans ${cls}"><span>${text || html`<em class="muted">No answer</em>`}</span>${tag ? html`<small>${tag}</small>` : ""}</div>`;
+  const card = (m) => html`<article class="card" data-key="${m.key}"><div class="spread" style="margin-bottom:6px"><span class="meta"><span class="skill">${d.categories[m.category]}</span><span class="dot"></span><span>${m.course.title}</span></span>
+      <span class="badge ${m.status === "mastered" ? "badge-ok" : m.status === "reviewed" ? "badge-ink" : "badge-warn"}">${{ open: "To review", reviewed: "Reviewed", mastered: "Mastered" }[m.status]}</span></div>
+    <h3 style="display:flex;gap:10px;font-size:1.02rem"><span class="qnum">${m.number}</span><span>${m.prompt}</span></h3>
+    <div class="review">${m.items ? m.items.map((it) => html`<div><p class="small strong" style="margin:4px 0">${it.text}</p>${it.correct ? ansRow(it.answer, "right", "Your answer · correct") : html`${ansRow(it.given, "wrong", "Your answer")}${ansRow(it.answer, "right", "Correct answer")}`}</div>`)
+      : m.options ? m.options.map((o) => o === m.answer ? ansRow(o, "right", m.given === o ? "Your answer · correct" : "Correct answer") : o === m.given ? ansRow(o, "wrong", "Your answer") : ansRow(o, "", ""))
+      : html`${ansRow(m.given, "wrong", "Your answer")}${ansRow(m.answer, "right", "Correct answer")}`}</div>
+    ${m.explanation ? html`<div class="explain"><strong>Why:</strong> ${m.explanation}</div>` : ""}
+    <div class="spread" style="margin-top:12px"><span class="small muted">From <a href="#/learn/${m.course.slug}/${m.lesson.slug}">${m.lesson.title}</a> · ${fmtDate(m.submitted_at)}</span>
+      <span class="row"><a class="btn btn-small" href="#/learn/${m.course.slug}/${m.lesson.slug}">${icon("history", "ico-sm")} Try again</a>
+      ${m.status !== "reviewed" && m.status !== "mastered" ? html`<button class="btn-small" data-mark="reviewed" data-a="${m.activity_id}" data-q="${m.question_id}">Mark as reviewed</button>` : ""}
+      ${m.status !== "mastered" ? html`<button class="btn-small btn-primary" data-mark="mastered" data-a="${m.activity_id}" data-q="${m.question_id}">${icon("check", "ico-sm")} I've got it</button>` : html`<button class="btn-small" data-mark="open" data-a="${m.activity_id}" data-q="${m.question_id}">Review again</button>`}</span></div></article>`;
+  view("Mistake review", html`<div>${pageHead("Mistake review", "Questions you answered incorrectly in your latest attempt, with the correct answer and why.")}
+    ${d.mistakes.length ? html`<div class="filters"><div class="chips" aria-label="Show">${[["open", "To review"], ["mastered", "Mastered"], ["all", "All"]].map(([v, t]) => html`<button class="chip" data-status="${v}" aria-pressed="${f.status === v}">${t}</button>`)}</div>
+      ${courses.length > 1 ? sel("course", "All courses", courses, f.course) : ""}${modules.length > 1 ? sel("module", "All modules", modules, f.module) : ""}${types.length > 1 ? sel("type", "All question types", types.map((t) => [t, d.categories[t]]), f.type) : ""}</div>
+      ${list.length ? html`<div class="stack">${list.map(card)}</div>` : empty("check", f.status === "open" ? "Nothing to review here" : "No questions match", f.status === "open" ? "Every mistake that matches these filters is marked as mastered." : "Try another filter.")}`
+    : empty("target", d.attempts ? "No mistakes to review" : "No practice submitted yet", d.attempts ? "You answered every question correctly in your latest attempts. Well done." : "When you check your answers in a lesson, any questions you get wrong will appear here with the correct answer and an explanation.")}
+    ${d.skipped ? html`<p class="small muted" style="margin-top:14px">${plural(d.skipped, "older attempt")} on activities that have changed since, or that you can no longer open, ${d.skipped === 1 ? "is" : "are"} not shown.</p>` : ""}</div>`);
+  const go = (k, v) => { const n = new URLSearchParams({ ...f, [k]: v }); if (k === "course") n.delete("module"); [...n.keys()].forEach((x) => !n.get(x) && n.delete(x)); location.hash = `#/mistakes?${n}`; };
+  main.querySelectorAll("[data-f]").forEach((s) => s.addEventListener("change", () => go(s.dataset.f, s.value)));
+  main.querySelectorAll("[data-status]").forEach((b) => b.addEventListener("click", () => go("status", b.dataset.status)));
+  main.querySelectorAll("[data-mark]").forEach((b) => b.addEventListener("click", async () => {
+    try { await api("/api/mistakes/status", { method: "POST", body: { activity_id: b.dataset.a, question_id: b.dataset.q, status: b.dataset.mark } });
+      toast(b.dataset.mark === "mastered" ? "Marked as mastered" : b.dataset.mark === "reviewed" ? "Marked as reviewed" : "Back in your review list"); pageMistakes(); } catch (err) { toast(err.message); }
+  }));
+}
+
+// ---------- study planner ----------
+const DAYS = [["mon", "Mon"], ["tue", "Tue"], ["wed", "Wed"], ["thu", "Thu"], ["fri", "Fri"], ["sat", "Sat"], ["sun", "Sun"]];
+async function pagePlanner() {
+  const d = await api("/api/plan");
+  const s = d.settings, todayIso = new Date().toISOString().slice(0, 10);
+  const weekDays = (w) => { const start = new Date(w.start + "T00:00:00Z"); return DAYS.map(([k, l], i) => { const iso = new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10); return { k, l, iso, day: w.days.find((x) => x.date === iso) }; }); };
+  const block = (l) => html`<a class="block" href="#/learn/${l.course_slug}/${l.slug}">${l.title}<small>${mins(l.minutes)}${l.estimated ? " (estimate)" : ""}</small></a>`;
+  const first = d.weeks[0];
+  view("Study planner", html`<div>${pageHead("Study planner", "Choose when you can study, and we'll spread your remaining lessons across the weeks.")}
+    <div class="dash" style="grid-template-columns:minmax(0,1fr) minmax(280px,360px)">
+      <div class="stack">
+        <section class="card"><div class="card-head"><h2>${first ? (first.start <= todayIso ? "This week" : "Your first study week") : "Your plan"}</h2>${first ? html`<span class="small muted">${plural(first.lessons, "lesson")} · ${mins(first.minutes)}</span>` : ""}</div>
+          ${first ? html`<div class="weekgrid">${weekDays(first).map((x) => html`<div class="day ${x.iso === todayIso ? "today" : ""} ${s.days.includes(x.k) ? "" : "off"}"><h4><span>${x.l}</span><span>${Number(x.iso.slice(8))}</span></h4>${x.day ? x.day.lessons.map(block) : html`<span class="xs muted">${s.days.includes(x.k) ? (x.iso < todayIso ? "" : "Free") : "Rest day"}</span>`}</div>`)}</div>`
+            : empty("calendar", "Nothing left to schedule", "Every lesson you can open is complete, or you haven't started a course yet.", html`<a class="btn" href="#/catalogue">Explore courses</a>`)}</section>
+        ${d.weeks.length > 1 ? html`<section class="card"><h2>Coming weeks</h2><div class="curriculum">${d.weeks.slice(1, 13).map((w) => html`<details><summary><span>Week of ${new Date(w.start + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long" })}</span><span class="row" style="gap:10px"><span class="xs muted">${plural(w.lessons, "lesson")} · ${mins(w.minutes)}</span>${icon("down", "chev")}</span></summary>
+          <ul class="mini-list" style="padding:0 4px 12px">${w.days.map((dy) => html`<li><span class="small strong">${new Date(dy.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" })}</span><span class="small" style="flex:1">${dy.lessons.map((l) => l.title).join(", ")}</span></li>`)}</ul></details>`)}</div>
+          ${d.weeks.length > 13 ? html`<p class="small muted">and ${plural(d.weeks.length - 13, "more week")}.</p>` : ""}</section>` : ""}
+      </div>
+      <aside class="stack">
+        <section class="card">${d.exam_days_left != null && d.exam_days_left >= 0 ? html`<div style="text-align:center;margin-bottom:12px"><div class="stat" style="font-size:2.4rem">${d.exam_days_left}</div><div class="small muted">${d.exam_days_left === 1 ? "day" : "days"} until your exam</div></div>` : ""}
+          <dl class="kv"><dt>Lessons left</dt><dd>${d.weeks.reduce((t, w) => t + w.lessons, 0)}</dd><dt>Time needed</dt><dd>${mins(d.total_minutes) || "–"}</dd><dt>Finish date</dt><dd>${d.finish_date ? fmtDate(d.finish_date) : "–"}</dd>${s.target_band ? html`<dt>Target band</dt><dd>${s.target_band}</dd>` : ""}</dl>
+          ${d.fits_before_exam === false ? html`<div class="alert" style="margin-top:12px"><p class="small">At this pace you'd finish after your exam date. Add a study day or more weekly time to finish sooner.</p></div>` : d.fits_before_exam ? html`<div class="alert alert-ok" style="margin-top:12px"><p class="small">At this pace you'll finish your lessons before your exam.</p></div>` : ""}</section>
+        <section class="card"><h2>Plan settings</h2><form id="pf">
+          <fieldset style="border:0;padding:0;margin:0;background:none"><legend class="small" style="font-size:.875rem">Study days</legend><div class="daypick">${DAYS.map(([k, l]) => html`<label><input type="checkbox" name="days" value="${k}" data-multi="1" ${s.days.includes(k) ? raw("checked") : ""}><span>${l}</span></label>`)}</div></fieldset>
+          <label for="wm">Study time per week</label><select id="wm" name="weekly_minutes">${[60, 90, 120, 150, 180, 240, 300, 420, 600].map((m) => html`<option value="${m}" ${s.weekly_minutes === m ? raw("selected") : ""}>${mins(m)}</option>`)}</select>
+          <div class="field-row"><div><label for="ed">Exam date <span class="hint">(optional)</span></label><input id="ed" type="date" name="exam_date" value="${s.exam_date || ""}"></div>
+          <div><label for="tb">Target band <span class="hint">(optional)</span></label><select id="tb" name="target_band"><option value="">Not set</option>${[5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9].map((b) => html`<option ${s.target_band === b ? raw("selected") : ""}>${b}</option>`)}</select></div></div>
+          <label for="gl">Your own goals <span class="hint">(optional, one per line)</span></label><textarea id="gl" name="goals" rows="3" placeholder="For example: write one Task 2 essay">${(s.goals || []).join("\n")}</textarea>
+          <div class="form-msg"></div><p style="margin-top:14px"><button class="btn-primary">Save plan</button></p></form></section>
+        <p class="small muted">The plan is a guide based on lesson times. Following it doesn't guarantee a particular IELTS band.</p>
+      </aside></div></div>`);
+  bindForm("#pf", async (v, f) => {
+    const fd = new FormData(f);
+    await api("/api/plan", { method: "PUT", body: { days: fd.getAll("days"), weekly_minutes: Number(v.weekly_minutes), exam_date: v.exam_date || null, target_band: v.target_band || null, goals: String(v.goals || "").split("\n") } });
+    toast("Plan saved"); pagePlanner();
+  });
+}
+
+// ---------- vocabulary notebook ----------
+async function pageVocab() {
+  const p = qs(), q = p.get("q") || "", st = p.get("status") || "";
+  const d = await api(`/api/vocab${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+  const words = d.words.filter((w) => !st || w.status === st);
+  const counts = { new: 0, learning: 0, known: 0 }; d.words.forEach((w) => counts[w.status]++);
+  view("Vocabulary", html`<div>${pageHead("Vocabulary", "Your personal notebook of words and phrases.")}
+    <div class="dash" style="grid-template-columns:minmax(0,1fr) minmax(280px,360px)"><div>
+      <div class="filters"><form class="search" id="vs" role="search">${icon("search")}<label class="sr" for="vq">Search your words</label><input id="vq" type="search" placeholder="Search your words" value="${q}"></form>
+        <div class="chips" aria-label="Filter by status">${[["", `All ${d.words.length}`], ["new", `New ${counts.new}`], ["learning", `Learning ${counts.learning}`], ["known", `Known ${counts.known}`]].map(([v, t]) => html`<button class="chip" data-st="${v}" aria-pressed="${st === v}">${t}</button>`)}</div></div>
+      ${words.length ? html`<div class="stack">${words.map((w) => html`<article class="card vocab-item"><div><h3>${w.term}</h3>${w.meaning ? html`<p style="margin:4px 0 0">${w.meaning}</p>` : ""}${w.example ? html`<p class="small muted" style="margin:6px 0 0"><em>${w.example}</em></p>` : ""}${w.note ? html`<p class="small" style="margin:6px 0 0">${icon("note", "ico-sm")} ${w.note}</p>` : ""}
+        ${w.lesson_title ? html`<p class="xs muted" style="margin:8px 0 0">From <a href="#/learn/${w.course_slug}/${w.lesson_slug}">${w.lesson_title}</a></p>` : ""}</div>
+        <div class="row" style="flex-direction:column;align-items:flex-end"><label class="sr" for="vs-${w.id}">Status of ${w.term}</label><select id="vs-${w.id}" data-vstatus="${w.id}" style="width:auto;min-height:36px;border-radius:999px;font-size:.875rem">${[["new", "New"], ["learning", "Learning"], ["known", "Known"]].map(([v, t]) => html`<option value="${v}" ${w.status === v ? raw("selected") : ""}>${t}</option>`)}</select>
+          <span class="row" style="gap:4px"><button class="icon-btn btn-small btn-ghost" data-vedit="${w.id}" data-tip="Edit" aria-label="Edit ${w.term}">${icon("pen", "ico-sm")}</button><button class="icon-btn btn-small btn-ghost" data-vdel="${w.id}" data-tip="Delete" aria-label="Delete ${w.term}">${icon("trash", "ico-sm")}</button></span></div></article>`)}</div>`
+        : empty("cards", d.words.length || q ? "No words match" : "Your notebook is empty", d.words.length || q ? "Try another search or filter." : "Add a word on the right, or select words in a reading passage and choose Save word.")}</div>
+      <aside><section class="card"><h2 id="vf-title">Add a word or phrase</h2><form id="vf"><input type="hidden" name="id"><label for="vt">Word or phrase</label><input id="vt" name="term" required maxlength="120">
+        <label for="vm">Meaning</label><textarea id="vm" name="meaning" rows="2" maxlength="500"></textarea><label for="ve">Example sentence</label><textarea id="ve" name="example" rows="2" maxlength="500"></textarea>
+        <label for="vn">Personal note</label><input id="vn" name="note" maxlength="1000"><div class="form-msg"></div><p class="row" style="margin-top:14px"><button class="btn-primary">Save word</button><button type="button" id="vcancel" hidden>Cancel</button></p></form></section></aside></div></div>`);
+  $("#vs").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#vq").value.trim(); location.hash = `#/vocab${v ? `?q=${encodeURIComponent(v)}` : ""}`; });
+  main.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const n = new URLSearchParams(p); b.dataset.st ? n.set("status", b.dataset.st) : n.delete("status"); location.hash = `#/vocab${n.toString() ? "?" + n : ""}`; }));
+  main.querySelectorAll("[data-vstatus]").forEach((s) => s.addEventListener("change", async () => { try { await api(`/api/vocab/${s.dataset.vstatus}`, { method: "PATCH", body: { status: s.value } }); toast("Status saved"); } catch (err) { toast(err.message); } }));
+  main.querySelectorAll("[data-vdel]").forEach((b) => b.addEventListener("click", async () => { const w = d.words.find((x) => x.id === b.dataset.vdel); if (!(await confirmBox(`Delete "${w.term}"?`, "This removes it from your notebook.", "Delete", true))) return; await api(`/api/vocab/${w.id}`, { method: "DELETE" }); pageVocab(); }));
+  const f = $("#vf");
+  main.querySelectorAll("[data-vedit]").forEach((b) => b.addEventListener("click", () => { const w = d.words.find((x) => x.id === b.dataset.vedit); ["id", "term", "meaning", "example", "note"].forEach((k) => (f[k].value = w[k] || "")); $("#vf-title").textContent = "Edit word"; $("#vcancel").hidden = false; f.term.focus(); }));
+  $("#vcancel").addEventListener("click", () => { f.reset(); f.id.value = ""; $("#vf-title").textContent = "Add a word or phrase"; $("#vcancel").hidden = true; });
+  bindForm(f, async (v) => { const { id, ...body } = v; if (id) await api(`/api/vocab/${id}`, { method: "PATCH", body }); else await api("/api/vocab", { method: "POST", body }); toast(id ? "Word updated" : "Word saved"); pageVocab(); });
+}
+
+// ---------- search ----------
+async function pageSearch() {
+  const q = qs().get("q") || "";
+  const d = q.length >= 2 ? await api(`/api/search?q=${encodeURIComponent(q)}`) : { results: {} };
+  const R = d.results, groups = [
+    ["Courses", "book", (R.courses || []).map((c) => html`<li><span><a class="strong" href="#/course/${c.slug}">${c.title}</a><br><span class="small muted">${c.subtitle || ""}</span></span></li>`)],
+    ["Lessons", "play", (R.lessons || []).map((l) => html`<li><span class="lrow">${l.locked ? stateDot(null, true) : ""}<span>${l.locked ? html`<span>${l.title}</span>` : html`<a class="strong" href="#/learn/${l.course_slug}/${l.slug}">${l.title}</a>`}<br><span class="small muted">${l.course_title} · ${l.module_title}${l.locked ? " · included with the full course" : ""}</span></span></span></li>`)],
+    ["Your notes", "note", (R.notes || []).map((n) => html`<li><span><a class="strong" href="#/learn/${n.course_slug}/${n.lesson_slug}">${n.lesson_title}</a><br><span class="small muted clamp">${n.body}</span></span></li>`)],
+    ["Your bookmarks", "bookmark", (R.bookmarks || []).map((b) => html`<li><span><a class="strong" href="#/learn/${b.course_slug}/${b.lesson_slug}">${b.lesson_title}</a><br><span class="small muted">${b.label || (b.video_ts >= 0 ? `Moment at ${fmtTime(b.video_ts)}` : "Lesson bookmark")}</span></span></li>`)],
+    ["Your vocabulary", "cards", (R.vocab || []).map((v) => html`<li><span><a class="strong" href="#/vocab?q=${encodeURIComponent(v.term)}">${v.term}</a><br><span class="small muted">${v.meaning}</span></span></li>`)],
+    ["Resources", "file", (R.resources || []).map((r) => html`<li><span><a class="strong" href="#/resources">${r.title}</a><br><span class="small muted">${r.course_title || "General"}</span></span></li>`)],
+  ].filter((g) => g[2].length);
+  view("Search", html`<div>${pageHead(q ? `Results for "${q}"` : "Search", "Search courses, lessons, your notes, bookmarks, vocabulary and resources.")}
+    <form class="filters" id="sf" role="search"><div class="search">${icon("search")}<label class="sr" for="sq">Search</label><input id="sq" type="search" value="${q}" placeholder="Search"></div><button class="btn-small">Search</button></form>
+    ${q.length < 2 ? html`<p class="muted">Type at least two letters.</p>` : groups.length ? html`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${groups.map(([t, ic, items]) => html`<section class="card result-group"><h2>${icon(ic)} ${t} <span class="tab-count">${items.length}</span></h2><ul class="mini-list">${items}</ul></section>`)}</div>`
+      : empty("search", "No results", "Try a shorter or different word.")}</div>`);
+  $("#sf").addEventListener("submit", (e) => { e.preventDefault(); location.hash = `#/search?q=${encodeURIComponent($("#sq").value.trim())}`; });
+  if ($("#tsq")) $("#tsq").value = q;
+}
+
+// ---------- subscription & account ----------
+const activeAccess = (d) => d.access.filter((a) => a.status === "active" && (!a.ends_at || a.ends_at > d.now));
 async function pageBilling() {
   const d = await api("/api/billing");
-  const p = qs();
-  view("Subscription and billing", html`<div class="stack"><h1>Subscription and billing</h1>
-    ${p.get("checkout") === "success" ? html`<p class="notice">Thanks! Your payment is being confirmed. Access appears here within a minute.</p>` : ""}
-    ${!d.enabled ? html`<p class="notice">Online payments are not switched on yet${d.mode === "test" ? " (test mode)" : ""}.</p>` : d.mode === "test" ? html`<p class="notice">Test mode: no real money is taken. Use Stripe's test cards.</p>` : ""}
-    <section class="card"><h2>Your access</h2>${d.access.length ? html`<div class="table-wrap"><table><thead><tr><th scope="col">Course or plan</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Until</th></tr></thead><tbody>${d.access.map((a) => html`<tr><td>${a.scope === "academy" ? "Whole academy" : a.course_title || a.product_title}</td><td>${a.source}</td><td>${a.status === "active" && (!a.ends_at || a.ends_at > d.now) ? html`<span class="badge badge-ok">Active</span>` : html`<span class="badge">${a.status === "active" ? "expired" : a.status}</span>`}</td><td>${a.ends_at ? fmtDate(a.ends_at) : "No end date"}</td></tr>`)}</tbody></table></div>`
-      : html`<p class="muted">You're on a free account. Free courses and preview lessons are open to you.</p>`}
-      <p class="small muted">If your access ends, your progress, notes and highlights stay saved for when you come back.</p></section>
-    <section class="card"><h2>Subscriptions</h2>${d.subscriptions.length ? html`<ul>${d.subscriptions.map((s) => html`<li>${s.product_title || "Subscription"}: ${s.status}${s.current_period_end ? `, ${s.cancel_at_period_end ? "ends" : "renews"} ${fmtDate(s.current_period_end)}` : ""}</li>`)}</ul>${d.enabled ? html`<button data-act="portal">Manage payment method or cancel</button>` : ""}` : html`<p class="muted">No subscriptions.</p>`}
-      ${d.products.length && d.enabled ? html`<h3>Options</h3><div class="row">${d.products.map((x) => html`<button class="btn-primary" data-act="buy" data-p="${x.slug}">${x.title}</button>`)}</div>` : ""}</section>
-    <section class="card"><h2>Billing history</h2>${d.payments.length ? html`<div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>${d.payments.map((x) => html`<tr><td>${fmtDate(x.created_at)}</td><td>${x.description}</td><td>${money(x.amount, x.currency)}</td><td>${x.status}</td></tr>`)}</tbody></table></div>` : html`<p class="muted">No payments yet.</p>`}</section></div>`);
+  const p = qs(), act = activeAccess(d), sub = d.subscriptions[0];
+  const headline = act.some((a) => a.scope === "academy") ? "Full academy access" : act.length ? `Access to ${plural(act.length, "course")}` : "Free account";
+  view("Subscription", html`<div class="stack">${pageHead("Subscription", "Your access, your plan and your payments.")}
+    ${p.get("checkout") === "success" ? html`<div class="alert alert-ok"><p>Thanks! Your payment is being confirmed. Your access appears here within a minute.</p></div>` : ""}
+    ${!d.enabled ? html`<div class="alert alert-info"><p>Online payments are not switched on yet${d.mode === "test" ? " (test mode)" : ""}. Nothing can be bought or charged here.</p></div>` : d.mode === "test" ? html`<div class="alert"><p>Test mode: no real money is taken.</p></div>` : ""}
+    <section class="card"><div class="status-hero"><span class="avatar avatar-lg" aria-hidden="true">${icon(act.length ? "check" : "user")}</span><div><div class="big">${headline}</div>
+      <p class="muted" style="margin:2px 0 0">${sub ? `${sub.product_title || "Subscription"}: ${sub.status}${sub.current_period_end ? `, ${sub.cancel_at_period_end ? "ends on" : "renews on"} ${fmtDate(sub.current_period_end)}` : ""}` : act.length ? "Your access is shown below." : "Free courses and preview lessons are open to you."}</p></div></div>
+      ${d.enabled && d.subscriptions.length ? html`<p style="margin:14px 0 0"><button data-act="portal">${icon("card", "ico-sm")} Manage payment method or cancel</button></p><p class="small muted" style="margin:8px 0 0">You can cancel at any time. You keep access until the end of the period you've paid for.</p>` : ""}</section>
+    <section class="card"><h2>Your access</h2>${d.access.length ? html`<div class="table-wrap"><table><thead><tr><th scope="col">Course or plan</th><th scope="col">How you got it</th><th scope="col">Status</th><th scope="col">Until</th></tr></thead><tbody>${d.access.map((a) => html`<tr><td>${a.scope === "academy" ? "Whole academy" : a.course_title || a.product_title}</td><td>${{ purchase: "Purchase", subscription: "Subscription", manual: "Added by the academy", complimentary: "Complimentary", promotional: "Promotion" }[a.source] || a.source}</td><td>${a.status === "active" && (!a.ends_at || a.ends_at > d.now) ? html`<span class="badge badge-ok">Active</span>` : html`<span class="badge">${a.status === "active" ? "Ended" : a.status}</span>`}</td><td>${a.ends_at ? fmtDate(a.ends_at) : "No end date"}</td></tr>`)}</tbody></table></div>`
+      : html`<p class="muted">No paid access yet.</p>`}<p class="small muted" style="margin:10px 0 0">If your access ends, your progress, notes and highlights stay saved for when you come back.</p></section>
+    ${d.products.length && d.enabled ? html`<section class="card"><h2>Plans</h2><div class="row">${d.products.map((x) => html`<button class="btn-primary" data-act="buy" data-p="${x.slug}">${x.title}</button>`)}</div></section>` : ""}
+    <section class="card"><h2>Payment history</h2>${d.payments.length ? html`<div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>${d.payments.map((x) => html`<tr><td>${fmtDate(x.created_at)}</td><td>${x.description}</td><td>${money(x.amount, x.currency)}</td><td>${x.status}</td></tr>`)}</tbody></table></div>` : html`<p class="muted">No payments yet.</p>`}</section></div>`);
   main.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-act]"); if (!b) return;
     try { const r = b.dataset.act === "buy" ? await api("/api/billing/checkout", { method: "POST", body: { product: b.dataset.p } }) : await api("/api/billing/portal", { method: "POST" });
@@ -588,40 +1134,103 @@ async function pageBilling() {
 }
 async function pageAccount() {
   const u = state.user;
-  view("Account settings", html`<div class="stack" style="max-width:640px"><h1>Account settings</h1>
-    ${u.staff_needs_two_factor ? html`<div class="notice" role="status"><strong>Admin tools are locked.</strong> Staff accounts must sign in with two-step sign-in. Turn it on below, then the Admin menu appears.</div>` : ""}
-    <section class="card"><h2>Profile</h2><form id="pf"><label for="nm">Name</label><input id="nm" name="name" value="${u.name}" required maxlength="80"><p class="small muted">Email: ${u.email}</p>
-      <h3>Communication</h3><label class="check"><input type="checkbox" name="progress_emails" ${u.prefs.progress_emails !== false ? raw("checked") : ""}> Course and account emails (recommended)</label>
-      <label class="check"><input type="checkbox" name="marketing_emails" ${u.prefs.marketing_emails ? raw("checked") : ""}> News about new courses</label><div class="form-msg"></div><button class="btn-primary">Save</button></form></section>
-    <section class="card"><h2>Change email</h2><form id="ef"><label for="ne">New email</label><input id="ne" name="new_email" type="email" required autocomplete="email"><label for="cp1">Current password</label><input id="cp1" name="current_password" type="password" required autocomplete="current-password"><div class="form-msg"></div><button>Send confirmation</button></form></section>
-    <section class="card"><h2>Change password</h2><form id="wf"><label for="cp2">Current password</label><input id="cp2" name="current_password" type="password" required autocomplete="current-password"><label for="np">New password <span class="hint">(at least 10 characters)</span></label><input id="np" name="new_password" type="password" required autocomplete="new-password"><div class="form-msg"></div><button>Change password</button></form></section>
-    <section class="card" id="tfa"><h2>Two-step sign-in</h2>${u.two_factor
-      ? html`<p>On. Each sign-in asks for a code from your authenticator app.</p><form id="tff"><label for="cp4">Current password</label><input id="cp4" name="current_password" type="password" required autocomplete="current-password"><label for="tc4">Current 6-digit code</label><input id="tc4" name="code" inputmode="numeric" autocomplete="one-time-code" required><div class="form-msg"></div><button>Turn off</button></form>`
-      : html`<p>Add a second step to your sign-in with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password). Required for staff.</p><form id="tfs"><label for="cp5">Current password</label><input id="cp5" name="current_password" type="password" required autocomplete="current-password"><div class="form-msg"></div><button class="btn-primary">Set up</button></form><div id="tfstep"></div>`}</section>
-    <section class="card"><h2>Your data</h2><p>Download everything we keep about you, as a JSON file.</p><a class="btn" href="/api/me/export">Download my data</a>
-      <h3 style="margin-top:18px">Close account</h3><p class="muted small">This signs you out everywhere and asks us to delete your account and learning history.</p>
-      <form id="df"><label for="cp3">Current password</label><input id="cp3" name="current_password" type="password" required autocomplete="current-password"><div class="form-msg"></div><button class="btn-danger">Close my account</button></form></section></div>`);
-  bindForm("#pf", async (d) => { await api("/api/me", { method: "PATCH", body: { name: d.name, prefs: { progress_emails: d.progress_emails, marketing_emails: d.marketing_emails } } }); await loadMe(); toast("Saved"); });
+  const [prefsR, bill] = await Promise.all([api("/api/study/prefs").catch(() => ({ prefs: {} })), api("/api/billing").catch(() => null)]);
+  const pr = prefsR.prefs || {}, act = bill ? activeAccess(bill) : [];
+  const rate = Number(localStorage.getItem("dna_rate")) || pr.playback_rate || 1;
+  const sec = (id, title, body) => html`<section class="card" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${title}</h2>${body}</section>`;
+  view("Profile and settings", html`<div>${pageHead("Profile and settings")}
+    ${u.staff_needs_two_factor ? html`<div class="alert" role="status" style="margin-bottom:16px"><p><strong>Admin tools are locked.</strong> Staff accounts must sign in with two-step sign-in. Turn it on below, then the Admin menu appears.</p></div>` : ""}
+    <div class="settings"><nav class="settings-nav" aria-label="Settings sections">${[["profile", "Profile"], ["learning", "Learning preferences"], ["security", "Sign-in and security"], ["subscription", "Subscription"], ["privacy", "Privacy"], ["data", "Your data"]].map(([k, t]) => html`<a href="#/account" data-jump="${k}">${t}</a>`)}</nav>
+    <div class="stack">
+      ${sec("profile", "Profile", html`<div class="row" style="margin-bottom:6px"><span class="avatar avatar-xl" aria-hidden="true">${initials(u.name)}</span><div><strong>${u.name}</strong><p class="small muted" style="margin:0">${u.email}</p><p class="xs muted" style="margin:2px 0 0">Your initials are shown as your profile picture.</p></div></div>
+        <form id="pf"><label for="nm">Name</label><input id="nm" name="name" value="${u.name}" required maxlength="80" autocomplete="name"><input type="hidden" name="progress_emails" value=""><div class="form-msg"></div><p style="margin-top:14px"><button class="btn-primary">Save name</button></p></form>`)}
+      ${sec("learning", "Learning preferences", html`<form id="lpf"><div class="field-row">
+        <div><label for="lp-size">Reading text size</label><select id="lp-size" name="reading_size">${[["s", "Small"], ["m", "Medium"], ["l", "Large"], ["xl", "Extra large"]].map(([v, t]) => html`<option value="${v}" ${(pr.reading_size || document.documentElement.dataset.size || "m") === v ? raw("selected") : ""}>${t}</option>`)}</select></div>
+        <div><label for="lp-rate">Video and audio speed</label><select id="lp-rate" name="playback_rate">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => html`<option value="${r}" ${rate === r ? raw("selected") : ""}>${r}×</option>`)}</select></div>
+        <div><label for="lp-week">Weekly study target</label><select id="lp-week" name="weekly_minutes">${[60, 90, 120, 150, 180, 240, 300, 420, 600].map((m) => html`<option value="${m}" ${(pr.weekly_minutes || 150) === m ? raw("selected") : ""}>${mins(m)}</option>`)}</select></div>
+        <div><label for="lp-rem">Study reminders</label><select id="lp-rem" name="reminders">${[["off", "Off"], ["weekly", "Weekly summary"], ["study_days", "On my study days"]].map(([v, t]) => html`<option value="${v}" ${(pr.reminders || "off") === v ? raw("selected") : ""}>${t}</option>`)}</select></div></div>
+        <p class="hint" style="margin-top:6px">Reminder emails are not switched on yet. We'll save your choice for when they are.</p>
+        <label class="check" style="margin-top:10px"><input type="checkbox" name="captions_default" ${pr.captions_default !== false ? raw("checked") : ""}> Show captions on videos by default</label>
+        <label class="check"><input type="checkbox" name="reduce_motion" ${pr.reduce_motion ? raw("checked") : ""}> Reduce movement and animation</label>
+        <div class="form-msg"></div><p style="margin-top:14px"><button class="btn-primary">Save preferences</button></p></form>
+        <p class="small muted" style="margin:10px 0 0">Your weekly study target is also used by the <a href="#/planner">study planner</a>.</p>`)}
+      ${sec("security", "Sign-in and security", html`<h3>Change password</h3><form id="wf"><div class="field-row"><div><label for="cp2">Current password</label><input id="cp2" name="current_password" type="password" required autocomplete="current-password"></div><div><label for="np">New password <span class="hint">(at least 10 characters)</span></label><input id="np" name="new_password" type="password" required autocomplete="new-password"></div></div><div class="form-msg"></div><p style="margin-top:12px"><button>Change password</button></p></form>
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0"><h3>Change email</h3><form id="ef"><div class="field-row"><div><label for="ne">New email</label><input id="ne" name="new_email" type="email" required autocomplete="email"></div><div><label for="cp1">Current password</label><input id="cp1" name="current_password" type="password" required autocomplete="current-password"></div></div><div class="form-msg"></div><p style="margin-top:12px"><button>Send confirmation</button></p></form>
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0"><div id="tfa"><h3>Two-step sign-in ${u.two_factor ? html`<span class="badge badge-ok">On</span>` : html`<span class="badge">Off</span>`}</h3>${u.two_factor
+          ? html`<p class="small muted">Each sign-in asks for a code from your authenticator app.</p><form id="tff"><div class="field-row"><div><label for="cp4">Current password</label><input id="cp4" name="current_password" type="password" required autocomplete="current-password"></div><div><label for="tc4">Current 6-digit code</label><input id="tc4" name="code" inputmode="numeric" autocomplete="one-time-code" required></div></div><div class="form-msg"></div><p style="margin-top:12px"><button>Turn off</button></p></form>`
+          : html`<p class="small muted">Add a second step to your sign-in with an authenticator app (for example Google Authenticator, Microsoft Authenticator or 1Password). Required for staff.</p><form id="tfs"><label for="cp5">Current password</label><input id="cp5" name="current_password" type="password" required autocomplete="current-password" style="max-width:360px"><div class="form-msg"></div><p style="margin-top:12px"><button class="btn-primary">Set up two-step sign-in</button></p></form><div id="tfstep"></div>`}</div>`)}
+      ${sec("subscription", "Subscription", html`<p>${act.some((a) => a.scope === "academy") ? "You have full academy access." : act.length ? `You have access to ${plural(act.length, "course")}.` : "You're on a free account."}</p><a class="btn" href="#/billing">${icon("card", "ico-sm")} View subscription and payments</a>`)}
+      ${sec("privacy", "Privacy", html`<form id="prf"><label class="check"><input type="checkbox" name="progress_emails" ${u.prefs.progress_emails !== false ? raw("checked") : ""}> Course and account emails (recommended)</label>
+        <label class="check"><input type="checkbox" name="marketing_emails" ${u.prefs.marketing_emails ? raw("checked") : ""}> News about new courses</label><div class="form-msg"></div><p style="margin-top:12px"><button class="btn-primary">Save privacy choices</button></p></form>
+        <p class="small muted" style="margin:10px 0 0">Your notes, bookmarks, highlights and vocabulary are private to you. Staff can't read them.</p>`)}
+      ${sec("data", "Your data", html`<p>Download everything we keep about you, as a file you can open.</p><a class="btn" href="/api/me/export">${icon("file", "ico-sm")} Download my data</a>
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0"><h3>Close account</h3><p class="small muted">This signs you out everywhere and asks us to delete your account and learning history.</p>
+        <form id="df"><label for="cp3">Current password</label><input id="cp3" name="current_password" type="password" required autocomplete="current-password" style="max-width:360px"><div class="form-msg"></div><p style="margin-top:12px"><button class="btn-danger">Close my account</button></p></form>`)}
+    </div></div></div>`);
+  main.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const el = document.getElementById(a.dataset.jump); el?.scrollIntoView?.({ block: "start" }); el?.querySelector("input,select,button,a")?.focus({ preventScroll: true }); }));
+  bindForm("#pf", async (d) => { await api("/api/me", { method: "PATCH", body: { name: d.name } }); await loadMe(); toast("Saved"); });
+  bindForm("#prf", async (d) => { await api("/api/me", { method: "PATCH", body: { prefs: { progress_emails: d.progress_emails, marketing_emails: d.marketing_emails } } }); await loadMe(); toast("Privacy choices saved"); });
+  bindForm("#lpf", async (d) => { await savePrefs({ reading_size: d.reading_size, playback_rate: Number(d.playback_rate), weekly_minutes: Number(d.weekly_minutes), reminders: d.reminders, captions_default: d.captions_default, reduce_motion: d.reduce_motion });
+    try { localStorage.setItem("dna_rate", d.playback_rate); } catch {}
+    const pl = await api("/api/plan").catch(() => null); if (pl?.saved) await api("/api/plan", { method: "PUT", body: { ...pl.settings, weekly_minutes: Number(d.weekly_minutes) } }).catch(() => {});
+    toast("Preferences saved"); });
   bindForm("#ef", async (d, f) => { const r = await api("/api/me/email", { method: "POST", body: d }); f.reset(); toast(r.message); });
   bindForm("#tfs", async (d) => {
     const r = await api("/api/me/2fa/setup", { method: "POST", body: d });
     $("#tfstep").innerHTML = val(html`<ol class="small"><li>In your authenticator app, add an account and choose "enter a setup key".</li><li>Type this key: <code style="user-select:all;word-break:break-all">${r.secret.match(/.{1,4}/g).join(" ")}</code> (time-based).</li><li>Type the 6-digit code it shows.</li></ol>
-      <form id="tfe"><label for="tc6">6-digit code</label><input id="tc6" name="code" inputmode="numeric" autocomplete="one-time-code" required><div class="form-msg"></div><button class="btn-primary">Turn on</button></form>`);
+      <form id="tfe"><label for="tc6">6-digit code</label><input id="tc6" name="code" inputmode="numeric" autocomplete="one-time-code" required style="max-width:200px"><div class="form-msg"></div><p style="margin-top:12px"><button class="btn-primary">Turn on</button></p></form>`);
     bindForm("#tfe", async (d2) => { const e = await api("/api/me/2fa/enable", { method: "POST", body: d2 }); await loadMe();
-      $("#tfa").innerHTML = val(html`<h2>Two-step sign-in is on</h2><p><strong>Save these recovery codes now.</strong> Each works once if you lose your phone. They won't be shown again.</p><pre style="user-select:all">${e.recovery_codes.join("\n")}</pre><p><a class="btn" href="#/">Continue</a></p>`); renderNav(); });
+      $("#tfa").innerHTML = val(html`<h3>Two-step sign-in is on</h3><p><strong>Save these recovery codes now.</strong> Each works once if you lose your phone. They won't be shown again.</p><pre style="user-select:all">${e.recovery_codes.join("\n")}</pre><p><a class="btn" href="#/">Continue</a></p>`); renderNav(); });
   });
   bindForm("#tff", async (d) => { await api("/api/me/2fa/disable", { method: "POST", body: d }); await loadMe(); toast("Two-step sign-in is off."); pageAccount(); });
   bindForm("#wf", async (d, f) => { await api("/api/me/password", { method: "POST", body: d }); f.reset(); toast("Password changed. Other devices were signed out."); });
-  bindForm("#df", async (d) => { if (!confirm("Close your account? This can't be undone once processed.")) return; await api("/api/me/delete", { method: "POST", body: d }); state.user = null; renderNav(); view("Account closed", html`<h1>Account closed</h1><p>Your account is closed and queued for deletion.</p>`); });
+  bindForm("#df", async (d) => { if (!(await confirmBox("Close your account?", "This can't be undone once it's processed. Your progress, notes and vocabulary will be deleted.", "Close my account", true))) return; await api("/api/me/delete", { method: "POST", body: d }); state.user = null; renderNav(); view("Account closed", html`<div class="form card"><h1>Account closed</h1><p>Your account is closed and queued for deletion.</p></div>`); });
 }
+
+// ---------- help ----------
 function pageHelp() {
-  view("Help and support", html`<div class="stack prose" style="max-width:720px"><h1>Help and support</h1>
-    <h2>Getting started</h2><p>Open <a href="#/catalogue">the catalogue</a>, choose a course, and start with a free preview lesson. Your progress saves automatically when you're signed in.</p>
-    <h2>Lessons</h2><p>Each lesson can have a short introduction video, the main lesson, practice and a summary. Use the speed menu and captions on videos. Notes and bookmarks are in the panel next to the lesson.</p>
-    <h2>Reading practice</h2><p>On a computer the passage is on the left and the questions on the right. Drag the bar in the middle, or focus it and use the arrow keys, to change the sizes. On a phone, switch between Passage and Questions with the tabs. To highlight, select words and press "Highlight selected text".</p>
-    <h2>Privacy</h2><p>Your notes, bookmarks and highlights are private to you. You can download all your data or close your account in <a href="#/account">Account settings</a>.</p>
-    <h2>Terms and privacy policy</h2><p class="notice">The terms of use and privacy policy are drafts and must be reviewed before the academy opens to paying students.</p>
-    <h2>Contact</h2><p>Email <a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a>.</p></div>`);
+  const p = qs(), course = p.get("course"), lesson = p.get("lesson");
+  const faq = (q, a) => html`<details class="faq"><summary>${q} ${icon("down", "chev")}</summary><div>${a}</div></details>`;
+  view("Help and support", html`<div>${pageHead("Help and support", "Answers to common questions, and a way to tell us about a problem.")}
+    <div class="dash" style="grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr)"><div class="stack">
+      <section class="card"><h2>Getting started</h2><ol style="margin:0;padding-left:20px"><li>Open <a href="#/catalogue">Explore courses</a> and choose a course.</li><li>Start with a free preview lesson. Your progress saves automatically when you're signed in.</li><li>Use the <a href="#/planner">study planner</a> to choose your study days, and check <a href="#/mistakes">Mistake review</a> after each practice.</li></ol></section>
+      <section class="card"><h2>Frequently asked questions</h2>
+        ${faq("How do lessons work?", "Most lessons have three parts: a short introduction, the main lesson with slides or demonstrations, and a summary. When one part finishes, the next one starts. Practice, key takeaways, the transcript and downloads are in the tabs under the video.")}
+        ${faq("How do I highlight in a reading passage?", "Select words in the passage and choose Highlight, or press the Highlight button above the passage. Highlights stay when you come back. To remove one, select the highlighted words and confirm. On a phone, switch between Passage and Questions with the tabs: your answers stay when you switch.")}
+        ${faq("Can I make the reading text bigger?", "Yes. Use A− and A+ above any reading passage, or choose a size in Profile and settings, under Learning preferences.")}
+        ${faq("Are my scores IELTS band scores?", "No. Practice scores show how many answers you got right. They are not official IELTS band scores, and we don't estimate bands from them.")}
+        ${faq("Who can see my notes?", "Only you. Notes, bookmarks, highlights and vocabulary are private. Staff can't read them.")}
+        ${faq("Keyboard shortcuts", html`In a lesson, press <code>[</code> or <code>]</code> to move between the parts of the lesson, and <code>Esc</code> to leave focus mode. In a reading passage, focus the bar between the passage and the questions and use the arrow keys to resize them.`)}</section>
+      <section class="card"><h2>Video and audio problems</h2><ul style="margin:0;padding-left:20px"><li>Reload the page, then press play again. Your place is saved.</li><li>Check that your browser is up to date. Chrome, Edge, Firefox and Safari all work.</li><li>On a slow connection, wait a few seconds after pressing play, or lower the speed.</li><li>If captions don't appear, use the Captions button under the video.</li><li>Still not working? Report the lesson below and say which device and browser you use.</li></ul></section>
+      <section class="card"><h2>Account and subscription</h2><ul style="margin:0;padding-left:20px"><li>Change your name, password, email or two-step sign-in in <a href="#/account">Profile and settings</a>.</li><li>See your access and payments in <a href="#/billing">Subscription</a>. You can cancel at any time and keep access until the end of the paid period.</li><li>Download your data or close your account under Your data.</li><li>The terms of use and privacy policy are drafts and will be reviewed before the academy opens to paying students.</li></ul></section>
+    </div><aside class="stack">
+      ${state.user ? html`<section class="card" id="report"><h2>${icon("flag")} Report a problem</h2>${course && lesson ? html`<p class="small"><span class="badge badge-ink">Lesson: ${lesson}</span> This report will be linked to the lesson.</p>` : ""}
+        <form id="rf"><label for="rk">What is it about?</label><select id="rk" name="kind"><option value="lesson" ${course ? raw("selected") : ""}>A lesson (video, text or questions)</option><option value="account">My account or subscription</option><option value="other">Something else</option></select>
+        <label for="rm">What happened?</label><textarea id="rm" name="message" required minlength="5" maxlength="3000" placeholder="For example: the video stops at 2:10 on my phone"></textarea><div class="form-msg"></div><p style="margin-top:12px"><button class="btn-primary">Send report</button></p></form>
+        <p class="xs muted" style="margin:8px 0 0">Reports go to the academy team. You won't get an automatic email.</p></section>` : ""}
+      <section class="card"><h2>${icon("mail")} Contact</h2><p>Email <a href="mailto:dave.naserbakht@gmail.com">dave.naserbakht@gmail.com</a>. We usually reply within two working days.</p></section></aside></div></div>`);
+  bindForm("#rf", async (d, f) => { const r = await api("/api/support/report", { method: "POST", body: { ...d, course, lesson } }); f.reset(); toast(r.linked ? "Report sent and linked to the lesson. Thank you." : "Report sent. Thank you."); });
+  if (location.hash.includes("#report") || (course && lesson)) setTimeout(() => $("#report")?.scrollIntoView?.({ block: "start" }), 50);
+}
+
+// ---------- design system reference (development and staging only) ----------
+function pageDesign() {
+  if (isProd()) return view("Not found", html`<h1>Page not found</h1>`);
+  const sw = (n) => html`<div class="swatch"><i style="background:var(${n})"></i><span>${n}</span></div>`;
+  view("Design system", html`<div class="stack">${pageHead("Design system", "Tokens and components used across the academy. Development and staging only.")}
+    <section class="card"><h2>Colour</h2><div class="swatches">${["--bg", "--bg-2", "--surface", "--surface-2", "--text", "--muted", "--border", "--ink", "--accent", "--accent-fill", "--ok", "--bad", "--sun"].map(sw)}</div></section>
+    <section class="card"><h2>Type</h2><h1>Page title <span class="serif">accent</span></h1><h2>Section title</h2><h3>Card title</h3><p>Body text at 16 px with a 1.6 line height.</p><p class="small muted">Small muted text for supporting details.</p><span class="eyebrow">Eyebrow label</span></section>
+    <section class="card"><h2>Buttons, chips and badges</h2><div class="row"><button class="btn-primary">Primary</button><button>Secondary</button><button class="btn-ghost">Ghost</button><button class="btn-danger">Danger</button><button class="btn-small">Small</button><button class="icon-btn" data-tip="Tooltip" aria-label="Icon button">${icon("bookmark")}</button></div>
+      <div class="row" style="margin-top:12px"><span class="chip" aria-pressed="true">Selected chip</span><span class="chip">Chip</span><span class="badge badge-ok">Success</span><span class="badge badge-warn">Warning</span><span class="badge badge-bad">Error</span><span class="badge badge-ink">Info</span><span class="badge">Neutral</span></div></section>
+    <section class="card"><h2>Progress</h2><div class="row" style="gap:28px">${ring(38, { size: 130 })}<div style="flex:1;min-width:220px">${bar(62)}<p class="small muted">Bar</p>${seg(0.6)}<p class="small muted">Segmented</p></div></div></section>
+    <section class="card"><h2>Alerts and states</h2><div class="stack"><div class="alert"><p>Notice.</p></div><div class="alert alert-info"><p>Information.</p></div><div class="alert alert-ok"><p>Success.</p></div><div class="error">Error message.</div>${empty("cards", "Empty state", "What to do next.")}<span class="skel" style="height:60px"></span></div></section>
+    <section class="card"><h2>Course covers</h2><p class="small muted">One cover per skill. These are placeholders until real artwork is supplied (set the course's cover_url).</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${[["ielts-reading", "IELTS Reading"], ["ielts-writing", "IELTS Writing"], ["ielts-listening", "IELTS Listening"], ["ielts-speaking", "IELTS Speaking"], ["general-english", "General English"], ["academic-english", "Academic English"], ["grammar", "Grammar"], ["vocabulary", "Vocabulary"]].map(([slug, title]) => html`<div>${coverEl({ slug, title }, { tag: false })}<p class="small strong" style="margin:6px 0 0">${title}</p></div>`)}</div></section></div>`);
+}
+async function pageAdminReports() {
+  const d = await api("/api/admin/reports");
+  view("Lesson reports", html`<div>${pageHead("Lesson reports", "Problems students reported. Students aren't emailed automatically.")}
+    ${d.reports.length ? html`<div class="table-wrap card"><table><thead><tr><th scope="col">When</th><th scope="col">About</th><th scope="col">Message</th><th scope="col">Student</th></tr></thead><tbody>${d.reports.map((r) => html`<tr><td class="small">${fmtDate(r.created_at)}</td><td>${r.kind}${r.lesson_title ? html`<br><a class="small" href="#/learn/${r.course_slug}/${r.lesson_slug}">${r.lesson_title}</a>` : ""}</td><td style="white-space:pre-wrap">${r.message}</td><td class="small">${r.student_name || "(deleted)"}</td></tr>`)}</tbody></table></div>` : empty("flag", "No reports", "")}</div>`);
 }
 
 // ---------- admin ----------
@@ -703,7 +1312,7 @@ async function pageAdminCourse(id) {
     const l = d.modules.flatMap((m) => m.lessons).find((x) => x.id === b.dataset.editAct);
     const a = l.activities.find((x) => x.slug === b.dataset.slug);
     aef.lesson.value = l.id; aef.json.value = JSON.stringify(a ? { slug: a.slug, type: a.type, title: a.title, required: !!a.required, data: a.data } : { slug: "new-activity", type: "text", title: "", data: { body: "" } }, null, 2);
-    ed.hidden = false; ed.scrollIntoView(); aef.json.focus();
+    ed.hidden = false; ed.scrollIntoView?.(); aef.json.focus();
   }));
   $("[data-close-editor]").addEventListener("click", () => (ed.hidden = true));
   bindForm("#aef", async (f) => { let obj; try { obj = JSON.parse(f.json); } catch { throw new Error("That isn't valid JSON."); } await api(`/api/admin/lessons/${f.lesson}/activities`, { method: "PUT", body: obj }); toast("Activity saved"); reload(); });
@@ -740,7 +1349,9 @@ async function pageAdminRequests() {
 // ---------- router ----------
 async function loadMe() {
   const [r, c] = await Promise.all([api("/api/me"), state.config ? state.config : api("/api/config").catch(() => ({}))]);
-  state.user = r.user; state.env = r.env; state.config = c; renderNav();
+  state.user = r.user; state.env = r.env; state.config = c;
+  if (state.user && !state.prefs) { try { state.prefs = (await api("/api/study/prefs")).prefs || {}; applyPrefs(state.prefs); } catch { state.prefs = {}; } }
+  renderNav();
 }
 const PUBLIC = ["login", "register", "verify", "forgot", "reset", "confirm-email", "catalogue", "course", "learn", "help"];
 async function route() {
@@ -751,7 +1362,7 @@ async function route() {
   if (!state.user && !PUBLIC.includes(p0 || "")) { if (p0 !== "logout") { try { sessionStorage.setItem("dna_next", location.hash); } catch {} location.hash = "#/login"; return; } }
   // Replace the main element's listeners by cloning it, so pages don't stack click handlers.
   const fresh = main.cloneNode(false); main.replaceWith(fresh); main = fresh;
-  main.innerHTML = '<p class="loading" role="status">Loading…</p>';
+  main.innerHTML = val(html`<div aria-busy="true"><p class="sr" role="status">Loading…</p><span class="skel" style="height:34px;max-width:320px;margin-bottom:18px"></span><span class="skel" style="height:180px;margin-bottom:16px"></span><span class="skel" style="height:120px"></span></div>`);
   try {
     switch (p0 || "") {
       case "": return await pageDashboard();
@@ -761,7 +1372,7 @@ async function route() {
       case "confirm-email": return await pageToken("confirm-email");
       case "forgot": return pageForgot();
       case "reset": return pageReset();
-      case "logout": await api("/api/auth/logout", { method: "POST" }).catch(() => {}); state.user = null; location.hash = "#/login"; return;
+      case "logout": await api("/api/auth/logout", { method: "POST" }).catch(() => {}); state.user = null; state.prefs = null; location.hash = "#/login"; return;
       case "welcome": return pageWelcome();
       case "courses": return await pageMyCourses();
       case "catalogue": return await pageCatalogue();
@@ -770,10 +1381,16 @@ async function route() {
       case "notes": return await pageNotes();
       case "bookmarks": return await pageBookmarks();
       case "progress": return await pageProgress();
+      case "practice": return await pagePractice();
+      case "mistakes": return await pageMistakes();
+      case "planner": return await pagePlanner();
+      case "vocab": return await pageVocab();
+      case "search": return await pageSearch();
       case "resources": return await pageResources();
       case "billing": return await pageBilling();
-      case "account": return pageAccount();
+      case "account": return await pageAccount();
       case "help": return pageHelp();
+      case "design": return pageDesign();
       case "admin":
         if (!isAdmin()) throw Object.assign(new Error("You don't have permission for that."), { status: 403 });
         if (!p1) return await pageAdmin();
@@ -783,17 +1400,18 @@ async function route() {
         if (p1 === "log") return await pageAdminLog();
         if (p1 === "outbox") return await pageAdminOutbox();
         if (p1 === "requests") return await pageAdminRequests();
+        if (p1 === "reports") return await pageAdminReports();
         break;
     }
-    view("Not found", html`<h1>Page not found</h1><p><a href="#/">Go to your dashboard</a></p>`);
+    view("Not found", html`<div class="form card"><h1>Page not found</h1><p><a href="#/">Go to your overview</a></p></div>`);
   } catch (e) {
     if (e.status === 401) { state.user = null; location.hash = "#/login"; return; }
-    view("Problem", html`<h1>Something went wrong</h1>${errorBox(e)}<p><a href="#/">Back to the dashboard</a></p>`);
+    view("Problem", html`<div class="form card"><h1>Something went wrong</h1>${errorBox(e)}<p style="margin-top:12px"><a href="#/">Back to your overview</a></p></div>`);
   }
 }
 window.addEventListener("hashchange", route);
 (async () => {
-  try { await loadMe(); } catch { state.user = null; }
+  try { await loadMe(); } catch { state.user = null; renderNav(); }
   if (state.env && state.env !== "production") { $("#env").hidden = false; $("#env").textContent = state.env === "staging" ? "Staging: sample data" : "Development"; }
   route();
 })();

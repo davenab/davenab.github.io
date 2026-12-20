@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f3ec">
 <title>DaveNab Academy</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
@@ -12,16 +13,21 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-  <a class="brand" href="#/" aria-label="DaveNab Academy home"><img src="/logo.svg" alt="" width="34" height="34"><span>DaveNab <b>Academy</b></span></a>
-  <div class="env" id="env" hidden></div>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidenav">Menu</button>
-</header>
-<div class="shell">
+<div class="app" id="app">
   <nav class="sidenav" id="sidenav" aria-label="Academy"></nav>
-  <main id="main" tabindex="-1"><p class="loading" role="status">Loading…</p></main>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <header class="topbar" id="topbar">
+      <button class="menu-btn icon-btn btn-ghost" id="menuBtn" aria-expanded="false" aria-controls="sidenav" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <form class="top-search" id="topSearch" role="search" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><label class="sr" for="tsq">Search courses, lessons, notes and words</label><input id="tsq" name="q" type="search" placeholder="Search courses, lessons, notes, words" autocomplete="off"></form>
+      <div class="env" id="env" hidden></div>
+      <a class="avatar" id="avatar" href="#/account" hidden aria-label="Profile and settings"></a>
+    </header>
+    <main id="main" tabindex="-1"><p class="loading" role="status">Loading…</p></main>
+  </div>
 </div>
+<nav class="bottomnav" id="bottomnav" aria-label="Quick links" hidden></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<noscript><p class="wrap">DaveNab Academy needs JavaScript switched on.</p></noscript>
+<noscript><p style="padding:20px">DaveNab Academy needs JavaScript switched on.</p></noscript>
 </body>
 </html>

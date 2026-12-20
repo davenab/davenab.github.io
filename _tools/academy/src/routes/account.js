@@ -352,6 +352,10 @@ export async function exportData(req, env, url, user) {
     notes: await q("SELECT lesson_id, video_ts, body, created_at, updated_at FROM notes WHERE user_id = ?"),
     bookmarks: await q("SELECT lesson_id, activity_id, video_ts, label, created_at FROM bookmarks WHERE user_id = ?"),
     highlights: await q("SELECT activity_id, quote, created_at FROM highlights WHERE user_id = ?"),
+    vocabulary: await q("SELECT term, meaning, example, note, lesson_id, status, created_at, updated_at FROM vocab WHERE user_id = ?"),
+    mistake_review: await q("SELECT activity_id, question_id, status, updated_at FROM mistake_status WHERE user_id = ?"),
+    study_settings: await q("SELECT plan, prefs, updated_at FROM study_settings WHERE user_id = ?"),
+    support_reports: await q("SELECT kind, course_id, lesson_id, message, status, created_at FROM support_reports WHERE user_id = ?"),
   };
   await audit(env, user.id, "account.export", "user", user.id);
   return new Response(JSON.stringify(data, null, 2), { headers: { "Content-Type": "application/json", "Cache-Control": "no-store",

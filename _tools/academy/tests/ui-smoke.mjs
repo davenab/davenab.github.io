@@ -46,8 +46,9 @@ async function session(persona, routes) {
 const C = "demo-reading-sample";
 await session(null, ["#/catalogue", `#/course/${C}`, `#/learn/${C}/welcome-sample`, "#/login", "#/register", "#/forgot", "#/help"]);
 await session("subscribed.student@demo.davenab.invalid", ["#/", "#/courses", "#/catalogue", `#/course/${C}`, `#/learn/${C}/welcome-sample`, `#/learn/${C}/question-types-sample`,
-  `#/learn/${C}/rooftop-gardens-sample`, "#/progress", "#/notes", "#/bookmarks", "#/resources", "#/billing", "#/account", "#/welcome", "#/help"]);
-await session("free.student@demo.davenab.invalid", ["#/", `#/learn/${C}/rooftop-gardens-sample`, "#/billing"]);
-await session("admin@demo.davenab.invalid", ["#/admin", "#/admin/students", "#/admin/courses", "#/admin/import", "#/admin/log", "#/admin/outbox", "#/admin/requests", `#/learn/${C}/draft-lesson-sample`]);
+  `#/learn/${C}/rooftop-gardens-sample`, "#/progress", "#/notes", "#/bookmarks", "#/resources", "#/billing", "#/account", "#/welcome", "#/help",
+  "#/practice", "#/mistakes", "#/mistakes?status=all", "#/planner", "#/vocab", "#/search?q=sample", "#/search?q=a", "#/design", "#/catalogue?skill=reading", `#/help?course=${C}&lesson=welcome-sample`]);
+await session("free.student@demo.davenab.invalid", ["#/", `#/learn/${C}/rooftop-gardens-sample`, "#/billing", "#/mistakes", "#/planner", "#/vocab", "#/practice"]);
+await session("admin@demo.davenab.invalid", ["#/admin", "#/admin/students", "#/admin/courses", "#/admin/import", "#/admin/log", "#/admin/outbox", "#/admin/requests", "#/admin/reports", `#/learn/${C}/draft-lesson-sample`]);
 if (failures.length) { console.error("\nFAILURES:\n" + failures.join("\n")); process.exit(1); }
 console.log("\nUI smoke test passed.");

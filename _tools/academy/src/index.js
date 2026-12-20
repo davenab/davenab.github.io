@@ -6,6 +6,7 @@ import * as learn from "./routes/learn.js";
 import * as billing from "./routes/billing.js";
 import * as admin from "./routes/admin.js";
 import * as dev from "./routes/dev.js";
+import * as study from "./routes/study.js";
 import { ASSETS } from "./assets.generated.js";
 import { verifyAccessJwt } from "./lib/access-jwt.js";
 
@@ -66,6 +67,21 @@ r("GET", "/api/billing", billing.billingSummary);
 r("POST", "/api/billing/checkout", billing.checkout);
 r("POST", "/api/billing/portal", billing.portal);
 r("POST", "/api/stripe/webhook", billing.stripeWebhook);
+// study tools (premium student experience, Dec 2026)
+r("GET", "/api/home", study.home);
+r("GET", "/api/practice", study.practice);
+r("POST", "/api/mistakes/status", study.setMistakeStatus);
+r("GET", "/api/vocab", study.listVocab);
+r("POST", "/api/vocab", study.createVocab);
+r("PATCH", "/api/vocab/:id", study.updateVocab);
+r("DELETE", "/api/vocab/:id", study.deleteVocab);
+r("GET", "/api/plan", study.getPlan);
+r("PUT", "/api/plan", study.savePlan);
+r("GET", "/api/study/prefs", study.getPrefs);
+r("PUT", "/api/study/prefs", study.savePrefs);
+r("GET", "/api/search", study.search);
+r("POST", "/api/support/report", study.reportIssue);
+r("GET", "/api/admin/reports", study.adminReports);
 // admin
 r("GET", "/api/admin/stats", admin.stats);
 r("GET", "/api/admin/students", admin.listStudents);
