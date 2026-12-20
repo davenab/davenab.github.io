@@ -107,3 +107,22 @@ test("staging tester entry: wrong key refused; right key gives a signed cookie t
   assert.equal((await call(env, "/api/auth/demo", { headers: { Cookie: `${name}=${Number(exp) + 1}.${sig}` } })).status, 401, "tampered expiry refused");
   assert.equal((await call({ ...env, STAGING_ACCESS: "another-long-password" }, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 401, "cookie dies when the password changes");
 });
+
+test("staging accepts a valid Cloudflare Access token and refuses forged, expired or wrong-audience ones", async () => {
+  const { verifyAccessJwt } = await import("../src/lib/access-jwt.js");
+  const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1" };
+  const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const sign = async (claims, kid = "k1") => { const h = enc({ alg: "RS256", kid }), p = enc(claims);
+    const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(`${h}.${p}`)); return `${h}.${p}.${Buffer.from(sig).toString("base64url")}`; };
+  const env = { ACCESS_AUD: "aud123", ACCESS_TEAM_DOMAIN: "team.cloudflareaccess.com" };
+  const now = 1_800_000_000, good = { aud: ["aud123"], iss: "https://team.cloudflareaccess.com", exp: now + 600, email: "x@example.test" };
+  assert.ok(await verifyAccessJwt(await sign(good), env, now, [jwk]));
+  assert.equal(await verifyAccessJwt(await sign({ ...good, aud: ["other"] }), env, now, [jwk]), null, "wrong audience");
+  assert.equal(await verifyAccessJwt(await sign({ ...good, exp: now - 1 }), env, now, [jwk]), null, "expired");
+  assert.equal(await verifyAccessJwt(await sign({ ...good, iss: "https://evil.cloudflareaccess.com" }), env, now, [jwk]), null, "wrong issuer");
+  assert.equal(await verifyAccessJwt(await sign(good, "k2"), env, now, [jwk]), null, "unknown key");
+  const t = await sign(good), parts = t.split(".");
+  assert.equal(await verifyAccessJwt(`${parts[0]}.${enc({ ...good, email: "attacker@example.test" })}.${parts[2]}`, env, now, [jwk]), null, "tampered claims");
+  assert.equal(await verifyAccessJwt(t, { ...env, ACCESS_AUD: undefined }, now, [jwk]), null, "off without ACCESS_AUD");
+});

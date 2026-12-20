@@ -7,6 +7,7 @@ import * as billing from "./routes/billing.js";
 import * as admin from "./routes/admin.js";
 import * as dev from "./routes/dev.js";
 import { ASSETS } from "./assets.generated.js";
+import { verifyAccessJwt } from "./lib/access-jwt.js";
 
 const routes = [];
 const r = (method, pattern, handler) => {
@@ -128,6 +129,8 @@ async function envGuard(req, env, url) {
   if (e === "staging") {
     if (!env.STAGING_ACCESS || env.STAGING_ACCESS.length < 12) return new Response("Staging is locked until the STAGING_ACCESS secret is set.", { status: 503 });
     if (url.pathname === "/api/stripe/webhook") return null; // checked by Stripe signature
+    // Cloudflare Access (email one-time PIN) in front of staging: accept its signed token, checked here too.
+    if (await verifyAccessJwt(req.headers.get("Cf-Access-Jwt-Assertion"), env)) return null;
     // Optional tester entry (STAGING_TEST_KEY secret, removed after a test round): /__staging?key=… sets an
     // 8-hour HttpOnly cookie signed with STAGING_ACCESS, for browsers that can't send the password box.
     if (url.pathname === "/__staging" && env.STAGING_TEST_KEY && env.STAGING_TEST_KEY.length >= 24) {
