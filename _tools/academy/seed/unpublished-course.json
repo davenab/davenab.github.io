@@ -1,0 +1,3 @@
+{ "manifest_version": 1,
+  "course": { "slug": "demo-unpublished-sample", "title": "Unpublished sample course", "subtitle": "SAMPLE: stays a draft to test that students can't see it." },
+  "modules": [ { "slug": "m1", "title": "Sample module", "lessons": [ { "slug": "l1", "title": "Sample lesson", "activities": [ { "slug": "t", "type": "text", "data": { "body": "Sample." } } ] } ] } ] }

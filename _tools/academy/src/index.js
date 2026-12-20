@@ -1,0 +1,127 @@
+// DaveNab Academy Worker: serves the student portal (static assets) and its JSON API on one origin.
+import { json, HttpError, withSecurity } from "./lib/core.js";
+import { loadUser, checkCsrf } from "./lib/auth.js";
+import * as account from "./routes/account.js";
+import * as learn from "./routes/learn.js";
+import * as billing from "./routes/billing.js";
+import * as admin from "./routes/admin.js";
+import * as dev from "./routes/dev.js";
+import { ASSETS } from "./assets.generated.js";
+
+const routes = [];
+const r = (method, pattern, handler) => {
+  const keys = [];
+  const re = new RegExp("^" + pattern.replace(/:(\w+)/g, (_, k) => (keys.push(k), "([^/]+)")) + "$");
+  routes.push({ method, re, keys, handler });
+};
+// account
+r("POST", "/api/auth/register", account.register);
+r("POST", "/api/auth/resend-verification", account.resendVerification);
+r("POST", "/api/auth/verify", account.verifyEmail);
+r("POST", "/api/auth/login", account.login);
+r("POST", "/api/auth/logout", account.logout);
+r("POST", "/api/auth/forgot", account.forgot);
+r("POST", "/api/auth/reset", account.resetPassword);
+r("POST", "/api/auth/confirm-email", account.confirmEmailChange);
+r("POST", "/api/auth/demo", account.demoLogin);
+r("GET", "/api/auth/demo", account.demoList);
+r("GET", "/api/me", account.me);
+r("PATCH", "/api/me", account.updateProfile);
+r("POST", "/api/me/onboarding", account.saveOnboarding);
+r("POST", "/api/me/password", account.changePassword);
+r("POST", "/api/me/email", account.changeEmail);
+r("POST", "/api/me/delete", account.requestDeletion);
+r("GET", "/api/me/export", account.exportData);
+// learning
+r("GET", "/api/catalogue", learn.catalogue);
+r("GET", "/api/courses/:slug", learn.course);
+r("GET", "/api/lessons/:course/:lesson", learn.lesson);
+r("POST", "/api/lessons/:id/progress", learn.saveProgress);
+r("POST", "/api/lessons/:id/complete", learn.completeLesson);
+r("POST", "/api/activities/:id/done", learn.markActivityDone);
+r("PUT", "/api/activities/:id/answers", learn.saveAnswers);
+r("POST", "/api/activities/:id/attempts", learn.submitAttempt);
+r("GET", "/api/notes", learn.listNotes);
+r("POST", "/api/notes", learn.createNote);
+r("PATCH", "/api/notes/:id", learn.updateNote);
+r("DELETE", "/api/notes/:id", learn.deleteNote);
+r("GET", "/api/bookmarks", learn.listBookmarks);
+r("POST", "/api/bookmarks", learn.createBookmark);
+r("DELETE", "/api/bookmarks/:id", learn.deleteBookmark);
+r("POST", "/api/highlights", learn.createHighlight);
+r("DELETE", "/api/highlights/:id", learn.deleteHighlight);
+r("GET", "/api/dashboard", learn.dashboard);
+r("GET", "/api/progress", learn.progressOverview);
+r("GET", "/api/resources", learn.listResources);
+r("GET", "/api/resources/:id/download", learn.downloadResource);
+r("GET", "/api/media/:id", learn.media);
+// billing
+r("GET", "/api/billing", billing.billingSummary);
+r("POST", "/api/billing/checkout", billing.checkout);
+r("POST", "/api/billing/portal", billing.portal);
+r("POST", "/api/stripe/webhook", billing.stripeWebhook);
+// admin
+r("GET", "/api/admin/stats", admin.stats);
+r("GET", "/api/admin/students", admin.listStudents);
+r("GET", "/api/admin/students/:id", admin.getStudent);
+r("POST", "/api/admin/students/:id/access", admin.grantAccess);
+r("POST", "/api/admin/students/:id/status", admin.setStudentStatus);
+r("POST", "/api/admin/entitlements/:id/revoke", admin.revokeAccess);
+r("GET", "/api/admin/courses", admin.listCoursesAdmin);
+r("POST", "/api/admin/courses", admin.createCourse);
+r("GET", "/api/admin/courses/:id", admin.getCourseAdmin);
+r("PATCH", "/api/admin/courses/:id", admin.updateCourse);
+r("POST", "/api/admin/courses/:id/modules", admin.createModule);
+r("PATCH", "/api/admin/modules/:id", admin.updateModule);
+r("POST", "/api/admin/modules/:id/lessons", admin.createLesson);
+r("PATCH", "/api/admin/lessons/:id", admin.updateLesson);
+r("PUT", "/api/admin/lessons/:id/activities", admin.upsertActivity);
+r("DELETE", "/api/admin/activities/:id", admin.deleteActivity);
+r("POST", "/api/admin/reorder", admin.reorder);
+r("POST", "/api/admin/import", admin.importContent);
+r("POST", "/api/admin/files", admin.uploadFile);
+r("PATCH", "/api/admin/resources/:id", admin.updateResource);
+r("GET", "/api/admin/products", admin.products);
+r("GET", "/api/admin/outbox", admin.outbox);
+r("GET", "/api/admin/audit", admin.auditLog);
+r("GET", "/api/admin/data-requests", admin.dataRequests);
+r("POST", "/api/admin/data-requests/:id/complete", admin.completeDeletion);
+r("POST", "/api/dev/seed", dev.seed);
+
+const CSP = "default-src 'self'; img-src 'self' data: https:; media-src 'self' https:; script-src 'self' https://challenges.cloudflare.com; " +
+  "style-src 'self' 'unsafe-inline'; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self'; font-src 'self'; " +
+  "frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
+
+function serveAsset(path) {
+  const a = ASSETS[path === "/" ? "/index.html" : path];
+  if (!a) return null;
+  const headers = { "Content-Type": a.type, "Cache-Control": path === "/" || path.endsWith(".html") ? "no-cache" : "public, max-age=300" };
+  if (a.type.startsWith("text/html")) headers["Content-Security-Policy"] = CSP;
+  return new Response(a.body, { headers });
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    try {
+      if (!url.pathname.startsWith("/api/")) {
+        if (req.method !== "GET" && req.method !== "HEAD") return withSecurity(json({ error: "method" }, 405), env);
+        return withSecurity(serveAsset(url.pathname) || serveAsset("/"), env);
+      }
+      checkCsrf(req, url);
+      for (const rt of routes) {
+        if (rt.method !== req.method) continue;
+        const m = rt.re.exec(url.pathname);
+        if (!m) continue;
+        const params = Object.fromEntries(rt.keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
+        const user = await loadUser(req, env);
+        return withSecurity(await rt.handler(req, env, url, user, params), env);
+      }
+      return withSecurity(json({ error: "not_found" }, 404), env);
+    } catch (e) {
+      if (e instanceof HttpError) return withSecurity(json({ error: e.code, message: e.message !== e.code ? e.message : undefined }, e.status), env);
+      console.error(e && e.stack ? e.stack : e);
+      return withSecurity(json({ error: "server", message: "Something went wrong. Please try again." }, 500), env);
+    }
+  },
+};

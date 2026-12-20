@@ -1,0 +1,48 @@
+# DaveNab Academy Worker. Default = local development. Staging is [env.staging].
+# No production environment is defined on purpose: production needs the owner's approval (docs/DEPLOY.md).
+name = "davenab-academy-dev"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+ENVIRONMENT = "development"
+DEMO_LOGIN = "on"
+EMAIL_PROVIDER = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "davenab-academy-dev"
+database_id = "00000000-0000-0000-0000-000000000000"   # local only
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "davenab-academy-dev-files"
+
+[observability]
+enabled = false
+
+# ---------- staging (free tier, workers.dev address) ----------
+[env.staging]
+name = "davenab-academy-staging"
+workers_dev = true
+[env.staging.vars]
+ENVIRONMENT = "staging"
+DEMO_LOGIN = "on"
+EMAIL_PROVIDER = "none"
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "davenab-academy-staging"
+database_id = "SET-AFTER-CREATE"
+migrations_dir = "migrations"
+[[env.staging.r2_buckets]]
+binding = "FILES"
+bucket_name = "davenab-academy-staging-files"
+# Secrets (set with `wrangler secret put NAME --env staging`, never in this file):
+#   DEV_SEED_KEY            required to run the demo seed on staging
+#   STRIPE_SECRET_KEY       sk_test_... only (live keys are refused unless BILLING_LIVE=approved)
+#   STRIPE_WEBHOOK_SECRET   whsec_... from the Stripe test-mode webhook endpoint
+#   RESEND_API_KEY          optional, with EMAIL_PROVIDER=resend and EMAIL_FROM
+#   TURNSTILE_SECRET        optional bot check on sign-up and password reset

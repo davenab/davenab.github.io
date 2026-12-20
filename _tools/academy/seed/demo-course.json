@@ -1,0 +1,90 @@
+{
+  "manifest_version": 1,
+  "course": {
+    "slug": "demo-reading-sample",
+    "title": "Sample Course: Reading Skills (demonstration)",
+    "subtitle": "SAMPLE MATERIAL for testing the academy. Not a real course.",
+    "description": "This is **sample content** made to test the DaveNab Academy platform.\n\nIt shows each kind of activity: videos with captions, slides, a reading passage with highlighting, and several question types. The real IELTS Reading course will replace it.",
+    "category": "ielts",
+    "level": "B2 (sample)",
+    "is_free": false
+  },
+  "keep_draft": ["draft-lesson-sample"],
+  "modules": [
+    {
+      "slug": "getting-started",
+      "title": "Module 1 (sample): Getting started",
+      "summary": "Sample module showing the lesson player.",
+      "lessons": [
+        {
+          "slug": "welcome-sample",
+          "title": "Welcome to the sample course",
+          "summary": "Sample lesson: introduction video, main video, summary video.",
+          "preview": true,
+          "est_minutes": 5,
+          "activities": [
+            { "slug": "intro", "type": "video", "title": "Introduction (sample video)", "data": { "role": "intro", "media": "@video", "captions": "@captions", "transcript": "[Sample transcript] Hello and welcome. This placeholder shows where the teacher's introduction video will go." } },
+            { "slug": "main", "type": "video", "title": "Main lesson (sample video)", "data": { "role": "main", "media": "@video", "captions": "@captions" } },
+            { "slug": "key-points", "type": "text", "title": "Key points (sample)", "data": { "body": "## Three habits for reading tasks\n\n- Read the questions before the passage.\n- Underline **key words**.\n- Watch the time: about 20 minutes per passage.\n\nThis text is sample material." } },
+            { "slug": "outro", "type": "video", "title": "Summary (sample video)", "data": { "role": "outro", "media": "@video", "captions": "@captions" } }
+          ]
+        },
+        {
+          "slug": "question-types-sample",
+          "title": "How the question types work (sample)",
+          "summary": "Sample slides with a short quiz.",
+          "est_minutes": 8,
+          "activities": [
+            { "slug": "slides", "type": "slides", "title": "Skimming and scanning (sample slides)", "data": { "slides": [ { "image": "@slide1", "alt": "Sample slide 1: Skimming. Read the title and first lines." }, { "image": "@slide2", "alt": "Sample slide 2: Scanning. Look for names, numbers and dates." }, { "image": "@slide3", "alt": "Sample slide 3: Check the question type before reading." } ] } },
+            { "slug": "check", "type": "questions", "title": "Quick check (sample)", "required": true, "data": { "instructions": "Choose the best answer.", "questions": [
+              { "id": "q1", "type": "mcq", "prompt": "What should you read first?", "options": ["The whole passage", "The questions", "The last paragraph"], "answer": "The questions", "explanation": "Reading the questions first tells you what to look for." },
+              { "id": "q2", "type": "mcq", "prompt": "Scanning means…", "options": ["reading every word slowly", "looking quickly for a specific detail", "guessing the meaning of words"], "answer": "looking quickly for a specific detail", "explanation": "You scan for names, numbers and dates." }
+            ] } }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "practice",
+      "title": "Module 2 (sample): Practice",
+      "summary": "Sample reading practice with highlighting.",
+      "lessons": [
+        {
+          "slug": "rooftop-gardens-sample",
+          "title": "Sample reading: Rooftop gardens",
+          "summary": "Sample passage with five question types.",
+          "est_minutes": 20,
+          "activities": [
+            { "slug": "reading", "type": "reading", "title": "Reading passage (sample)", "required": true, "data": {
+              "passage_title": "Gardens in the sky (sample passage)",
+              "instructions": "Read the sample passage and answer the questions. Highlight key words as you read.",
+              "passage": "In many large cities, flat roofs were once empty spaces covered in gravel or tar. Over the last twenty years, a growing number of building owners have turned these spaces into gardens. Supporters say rooftop gardens cool buildings in summer, reduce the amount of rainwater that rushes into drains, and give city residents a place to grow food.\n\nThe cooling effect is the most studied benefit. A layer of soil and plants absorbs sunlight that would otherwise heat the roof. Researchers in one sample study measured roof surfaces that were up to 30 degrees cooler under plants than under bare tar. Inside the building, the difference was smaller but still noticeable on hot afternoons.\n\nCost remains the main obstacle. A roof must be strong enough to carry wet soil, and many older buildings need extra support before a garden can be added. Maintenance also matters: without regular watering and weeding, a rooftop garden can quickly become dry and patchy.\n\nSome cities now offer grants to owners who install green roofs on new buildings. Whether these programmes will change the skyline of older neighbourhoods is still an open question.",
+              "questions": [
+                { "id": "r1", "type": "tfng", "prompt": "Rooftop gardens have become more common in the last two decades.", "answer": "TRUE", "explanation": "Paragraph 1: 'Over the last twenty years, a growing number of building owners have turned these spaces into gardens.'" },
+                { "id": "r2", "type": "tfng", "prompt": "Rooftop gardens make the inside of buildings 30 degrees cooler.", "answer": "FALSE", "explanation": "Paragraph 2: the 30-degree difference was on the roof surface. Inside, 'the difference was smaller'." },
+                { "id": "r3", "type": "tfng", "prompt": "Most rooftop gardens are owned by local councils.", "answer": "NOT GIVEN", "explanation": "The passage doesn't say who owns most rooftop gardens." },
+                { "id": "r4", "type": "mcq", "prompt": "According to the passage, the main obstacle is", "options": ["the weather", "cost", "a lack of plants", "city rules"], "answer": "cost", "explanation": "Paragraph 3 begins: 'Cost remains the main obstacle.'" },
+                { "id": "r5", "type": "matching", "prompt": "Match each paragraph with its main idea.", "options": ["A: Why gardens are hard to add", "B: Government support", "C: The effect on temperature", "D: The growth of rooftop gardens"], "items": [
+                  { "id": "p1", "text": "Paragraph 1", "answer": "D: The growth of rooftop gardens" },
+                  { "id": "p2", "text": "Paragraph 2", "answer": "C: The effect on temperature" },
+                  { "id": "p3", "text": "Paragraph 3", "answer": "A: Why gardens are hard to add" },
+                  { "id": "p4", "text": "Paragraph 4", "answer": "B: Government support" } ], "explanation": "Look at the first sentence of each paragraph." },
+                { "id": "r6", "type": "gap", "prompt": "Complete the sentence with ONE WORD from the passage: Without regular watering and weeding, a garden can become dry and ______.", "answer": "patchy", "max_words": 1, "explanation": "Paragraph 3: 'dry and patchy'." },
+                { "id": "r7", "type": "short", "prompt": "What do some cities give to owners of new buildings with green roofs? (NO MORE THAN TWO WORDS)", "answer": "grants", "accept": ["grant"], "max_words": 2, "explanation": "Paragraph 4: 'Some cities now offer grants…'" }
+              ] } }
+          ]
+        },
+        {
+          "slug": "draft-lesson-sample",
+          "title": "Unpublished lesson (sample)",
+          "summary": "This sample lesson stays a draft, to test that students can't open unpublished content.",
+          "activities": [ { "slug": "note", "type": "text", "title": "Draft", "data": { "body": "Draft content (sample)." } } ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    { "slug": "sample-worksheet", "title": "Sample worksheet (premium, watermarked)", "description": "Demonstration PDF for testing access control.", "lesson": "rooftop-gardens-sample", "access": "entitled", "watermark": true, "kind": "worksheet" },
+    { "slug": "sample-study-guide", "title": "Sample study guide (free)", "description": "Demonstration PDF anyone can download.", "access": "free", "kind": "guide" }
+  ]
+}

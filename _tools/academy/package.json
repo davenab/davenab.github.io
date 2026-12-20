@@ -1,0 +1,14 @@
+{
+  "name": "davenab-academy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "db:local": "wrangler d1 migrations apply davenab-academy-dev --local",
+    "dev": "npm run build:assets && wrangler dev --local --port 8787",
+    "seed": "node scripts/seed.mjs http://127.0.0.1:8787",
+    "test": "./scripts/test-local.sh"
+  },
+  "dependencies": { "pdf-lib": "1.17.1" },
+  "devDependencies": { "wrangler": "^3.114.0" }
+}
