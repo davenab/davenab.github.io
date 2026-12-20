@@ -35,7 +35,7 @@ EMAIL_PROVIDER = "none"
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "davenab-academy-staging"
-database_id = "SET-AFTER-CREATE"
+database_id = "9c7205d1-3f4b-4187-9bd2-51ef9560acec"   # created 20 Dec 2026 (Oceania), empty, free tier
 migrations_dir = "migrations"
 [[env.staging.r2_buckets]]
 binding = "FILES"

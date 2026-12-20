@@ -92,10 +92,19 @@ const CSP = "default-src 'self'; img-src 'self' data: https:; media-src 'self' h
   "style-src 'self' 'unsafe-inline'; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self'; font-src 'self'; " +
   "frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 
-function serveAsset(path) {
-  const a = ASSETS[path === "/" ? "/index.html" : path];
+const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", svg: "image/svg+xml" };
+const ASSET_NAMES = ["/index.html", "/app.js", "/app.css", "/logo.svg"];
+// Assets are bundled into the Worker. Staging can instead read them from a pinned commit (ASSET_BASE),
+// which keeps the uploaded script small; production always bundles them.
+async function serveAsset(path, env) {
+  const p = path === "/" ? "/index.html" : path;
+  let a = ASSETS[p];
+  if (!a && env.ASSET_BASE && env.ENVIRONMENT !== "production" && ASSET_NAMES.includes(p)) {
+    const r = await fetch(env.ASSET_BASE + p, { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (r.ok) a = { type: TYPES[p.split(".").pop()], body: await r.text() };
+  }
   if (!a) return null;
-  const headers = { "Content-Type": a.type, "Cache-Control": path === "/" || path.endsWith(".html") ? "no-cache" : "public, max-age=300" };
+  const headers = { "Content-Type": a.type, "Cache-Control": p.endsWith(".html") ? "no-cache" : "public, max-age=300" };
   if (a.type.startsWith("text/html")) headers["Content-Security-Policy"] = CSP;
   return new Response(a.body, { headers });
 }
@@ -106,7 +115,7 @@ export default {
     try {
       if (!url.pathname.startsWith("/api/")) {
         if (req.method !== "GET" && req.method !== "HEAD") return withSecurity(json({ error: "method" }, 405), env);
-        return withSecurity(serveAsset(url.pathname) || serveAsset("/"), env);
+        return withSecurity((await serveAsset(url.pathname, env)) || (await serveAsset("/", env)) || json({ error: "not_found" }, 404), env);
       }
       checkCsrf(req, url);
       for (const rt of routes) {
