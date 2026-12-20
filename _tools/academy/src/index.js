@@ -116,6 +116,17 @@ async function serveAsset(path, env) {
 }
 
 
+// Tester entry page (staging only, shown only while STAGING_TEST_KEY is set). Holds no secret.
+const STAGING_ENTRY_HTML = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Staging tester entry</title>' +
+  '<p id="m">Checking…</p><script src="/__staging.js"></script>';
+const STAGING_ENTRY_JS = `(async () => {
+  const m = document.getElementById("m"), k = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+  history.replaceState(null, "", "/__staging");
+  if (!k) { m.textContent = "No tester key in this link."; return; }
+  const r = await fetch("/__staging", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: k }), credentials: "same-origin" });
+  if (r.status === 204) location.replace("/"); else m.textContent = "Tester key refused.";
+})();`;
+
 // Environment guard (fails closed):
 // - development only answers on localhost, so an accidental `wrangler deploy` without --env serves nothing;
 // - staging needs the STAGING_ACCESS secret and asks every visitor for it (HTTP Basic), except Stripe's webhook;
@@ -131,16 +142,29 @@ async function envGuard(req, env, url) {
     if (url.pathname === "/api/stripe/webhook") return null; // checked by Stripe signature
     // Cloudflare Access (email one-time PIN) in front of staging: accept its signed token, checked here too.
     if (await verifyAccessJwt(req.headers.get("Cf-Access-Jwt-Assertion"), env)) return null;
-    // Optional tester entry (STAGING_TEST_KEY secret, removed after a test round): /__staging?key=… sets an
-    // 8-hour HttpOnly cookie signed with STAGING_ACCESS, for browsers that can't send the password box.
-    if (url.pathname === "/__staging" && env.STAGING_TEST_KEY && env.STAGING_TEST_KEY.length >= 24) {
-      if (timingSafeEqual(await sha256(url.searchParams.get("key") || ""), await sha256(env.STAGING_TEST_KEY))) {
-        const exp = Date.now() + 8 * 3600_000, sig = await hmacHex(env.STAGING_ACCESS, "stg:" + exp);
-        return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `__Host-dna_stg=${exp}.${sig}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800`, "Cache-Control": "no-store" } });
+    // Optional tester entry (STAGING_TEST_KEY secret, removed after a test round). The key never travels in a URL
+    // that the server sees, so it stays out of request logs: the tester opens /__staging#k=<key>; the page's script
+    // reads the fragment (browsers don't send it), POSTs the key in the request body, then wipes the fragment.
+    // The 8-hour HttpOnly cookie is signed with STAGING_ACCESS and tied to a fingerprint of the current key, so
+    // deleting or changing STAGING_TEST_KEY ends every tester session at once.
+    const testKey = env.STAGING_TEST_KEY && env.STAGING_TEST_KEY.length >= 24 ? env.STAGING_TEST_KEY : null;
+    if (url.pathname === "/__staging" || url.pathname === "/__staging.js") {
+      const nh = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" };
+      if (!testKey) return new Response("Not found", { status: 404, headers: nh });
+      if (req.method === "GET" && url.pathname === "/__staging.js") return new Response(STAGING_ENTRY_JS, { headers: { ...nh, "Content-Type": "text/javascript; charset=utf-8" } });
+      if (req.method === "GET") return new Response(STAGING_ENTRY_HTML, { headers: { ...nh, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" } });
+      if (req.method === "POST" && url.pathname === "/__staging") {
+        if (req.headers.get("Origin") !== url.origin) return new Response("Forbidden", { status: 403, headers: nh });
+        let key = ""; try { key = String((await req.json()).key || ""); } catch {}
+        if (!timingSafeEqual(await sha256(key), await sha256(testKey))) return new Response("Refused", { status: 401, headers: nh });
+        const exp = Date.now() + 8 * 3600_000, kid = (await sha256(testKey)).slice(0, 16), sig = await hmacHex(env.STAGING_ACCESS, `stg:${exp}:${kid}`);
+        return new Response(null, { status: 204, headers: { ...nh, "Set-Cookie": `__Host-dna_stg=${exp}.${kid}.${sig}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800` } });
       }
+      return new Response("Method not allowed", { status: 405, headers: nh });
     }
-    const m = /(?:^|;\s*)__Host-dna_stg=(\d+)\.([0-9a-f]{64})/.exec(req.headers.get("Cookie") || "");
-    if (m && Number(m[1]) > Date.now() && timingSafeEqual(m[2], await hmacHex(env.STAGING_ACCESS, "stg:" + m[1]))) return null;
+    const m = /(?:^|;\s*)__Host-dna_stg=(\d+)\.([0-9a-f]{16})\.([0-9a-f]{64})/.exec(req.headers.get("Cookie") || "");
+    if (m && testKey && Number(m[1]) > Date.now() && m[2] === (await sha256(testKey)).slice(0, 16)
+      && timingSafeEqual(m[3], await hmacHex(env.STAGING_ACCESS, `stg:${m[1]}:${m[2]}`))) return null;
     const h = req.headers.get("Authorization") || "";
     let pass = "";
     if (h.startsWith("Basic ")) { try { pass = atob(h.slice(6)).split(":").slice(1).join(":"); } catch {} }

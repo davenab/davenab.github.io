@@ -94,18 +94,29 @@ test("TOTP matches RFC 6238 test vector and accepts one step of drift only", asy
   assert.ok(!(await verifyTotp(s, "12345", t)));
 });
 
-test("staging tester entry: wrong key refused; right key gives a signed cookie that opens staging; expired or forged cookies refused", async () => {
-  const env = { ENVIRONMENT: "staging", STAGING_ACCESS: "a-long-staging-password", STAGING_TEST_KEY: "k".repeat(30), DB: noDb };
-  assert.equal((await call(env, "/__staging?key=wrong")).status, 401);
-  assert.equal((await call({ ...env, STAGING_TEST_KEY: undefined }, "/__staging?key=" + "k".repeat(30))).status, 401, "off without the secret");
-  const r = await call(env, "/__staging?key=" + "k".repeat(30));
-  assert.equal(r.status, 303);
+test("staging tester entry: key only in the POST body, never a URL; signed cookie tied to the key; deleting the key ends sessions", async () => {
+  const K = "k".repeat(30), env = { ENVIRONMENT: "staging", STAGING_ACCESS: "a-long-staging-password", STAGING_TEST_KEY: K, DB: noDb };
+  const O = "https://davenab-academy-staging.example.workers.dev";
+  const post = (e, key, origin = O) => call(e, "/__staging", { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: JSON.stringify({ key }) });
+  assert.equal((await call(env, "/__staging?key=" + K)).headers.get("set-cookie"), null, "a key in the URL is ignored");
+  const page = await call(env, "/__staging");
+  assert.equal(page.status, 200);
+  assert.ok(!(await page.text()).includes(K), "entry page holds no key");
+  assert.equal((await call({ ...env, STAGING_TEST_KEY: undefined }, "/__staging")).status, 404, "off without the secret");
+  assert.equal((await post(env, "wrong")).status, 401);
+  assert.equal((await post(env, K, "https://evil.example")).status, 403, "cross-site post refused");
+  assert.equal((await post({ ...env, STAGING_TEST_KEY: undefined }, K)).status, 404, "off without the secret");
+  const r = await post(env, K);
+  assert.equal(r.status, 204);
   const cookie = r.headers.get("set-cookie").split(";")[0];
-  assert.match(cookie, /^__Host-dna_stg=\d+\.[0-9a-f]{64}$/);
+  assert.match(cookie, /^__Host-dna_stg=\d+\.[0-9a-f]{16}\.[0-9a-f]{64}$/);
+  assert.match(r.headers.get("set-cookie"), /HttpOnly; Secure; SameSite=Strict; Max-Age=28800/);
   assert.equal((await call(env, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 200, "cookie lets the request past the gate");
-  const [name, v] = cookie.split("="), [exp, sig] = v.split(".");
-  assert.equal((await call(env, "/api/auth/demo", { headers: { Cookie: `${name}=${Number(exp) + 1}.${sig}` } })).status, 401, "tampered expiry refused");
+  const [name, v] = cookie.split("="), [exp, kid, sig] = v.split(".");
+  assert.equal((await call(env, "/api/auth/demo", { headers: { Cookie: `${name}=${Number(exp) + 1}.${kid}.${sig}` } })).status, 401, "tampered expiry refused");
   assert.equal((await call({ ...env, STAGING_ACCESS: "another-long-password" }, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 401, "cookie dies when the password changes");
+  assert.equal((await call({ ...env, STAGING_TEST_KEY: undefined }, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 401, "cookie dies when the key is deleted");
+  assert.equal((await call({ ...env, STAGING_TEST_KEY: "z".repeat(30) }, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 401, "cookie dies when the key changes");
 });
 
 test("staging accepts a valid Cloudflare Access token and refuses forged, expired or wrong-audience ones", async () => {
@@ -125,4 +136,49 @@ test("staging accepts a valid Cloudflare Access token and refuses forged, expire
   const t = await sign(good), parts = t.split(".");
   assert.equal(await verifyAccessJwt(`${parts[0]}.${enc({ ...good, email: "attacker@example.test" })}.${parts[2]}`, env, now, [jwk]), null, "tampered claims");
   assert.equal(await verifyAccessJwt(t, { ...env, ACCESS_AUD: undefined }, now, [jwk]), null, "off without ACCESS_AUD");
+});
+
+test("premium PDF watermark fails closed: a broken file gives a clear 503, never the unmarked original; the mark names the student", async () => {
+  const { downloadResource, watermarkText, watermarkPdf } = await import("../src/routes/learn.js");
+  const { PDFDocument } = await import("pdf-lib");
+  const res = { id: "res_1", slug: "worksheet", status: "published", access: "registered", watermark: 1, mime: "application/pdf", file_key: "k" };
+  const audits = [];
+  const mkEnv = (bytes) => ({ ENVIRONMENT: "development",
+    DB: { prepare: (sql) => ({ bind: (...a) => ({ first: async () => res, run: async () => { if (sql.startsWith("INSERT INTO audit_log")) audits.push(a[2]); } }) }) },
+    FILES: { get: async () => ({ body: new Blob([bytes]).stream(), arrayBuffer: async () => bytes }) } });
+  const user = { id: "usr_abc123", email: "sam@example.test", roles: ["student"] };
+  const broken = new TextEncoder().encode("%PDF-1.4 not really a pdf").buffer;
+  await assert.rejects(downloadResource(new Request("https://x/"), mkEnv(broken), new URL("https://x/"), user, { id: "res_1" }),
+    (e) => e.status === 503 && e.code === "watermark_failed");
+  assert.deepEqual(audits, ["resource.watermark_failed"], "failure is recorded");
+  const doc = await PDFDocument.create(); doc.addPage(); const good = (await doc.save()).buffer;
+  const ok = await downloadResource(new Request("https://x/"), mkEnv(good), new URL("https://x/"), user, { id: "res_1" });
+  assert.equal(ok.status, 200);
+  assert.notEqual((await ok.arrayBuffer()).byteLength, good.byteLength, "served copy is not the original");
+  const t = watermarkText(user, "2026-12-20");
+  assert.equal(t, "Licensed to sam@example.test (account usr_abc123) - DaveNab Academy - 2026-12-20");
+  assert.match(watermarkText({ id: "usr_1", email: "名前@例え.jp" }), /^Licensed to \?\?@\?\?\.jp \(account usr_1\)/, "non-Latin email still makes a mark");
+  await watermarkPdf(good, watermarkText({ id: "usr_1", email: "名前@例え.jp" }));
+});
+
+test("sessions end at the 60-day absolute limit however active they are, and an idle session ends at its expiry", async () => {
+  const day = 86400_000, nowMs = Date.now();
+  const dbFor = (row) => { const runs = [];
+    return { runs, db: { prepare: (sql) => ({ bind: () => ({ first: async () => (sql.includes("FROM sessions") ? row : null),
+      all: async () => ({ results: [{ role: "student" }] }), run: async () => { runs.push(sql); return {}; } }) }) } }; };
+  const base = { id_hash: "h", session_mfa: 0, id: "usr_1", email: "a@b.c", status: "active", password_hash: "x" };
+  const active = (createdDaysAgo) => ({ ...base, expires_at: new Date(nowMs + 13 * day).toISOString(), last_seen_at: new Date(nowMs - 60_000).toISOString(),
+    session_created_at: new Date(nowMs - createdDaysAgo * day).toISOString() });
+  const young = dbFor(active(59));
+  assert.ok(await loadUser(req, { ENVIRONMENT: "staging", DB: young.db }), "59 days old and in use: still signed in");
+  const old = dbFor(active(60.01));
+  assert.equal(await loadUser(req, { ENVIRONMENT: "staging", DB: old.db }), null, "past 60 days: signed out even though it was used a minute ago");
+  assert.ok(old.runs.some((s) => s.startsWith("DELETE FROM sessions")), "the expired session row is deleted");
+  const idle = dbFor({ ...active(3), expires_at: new Date(nowMs - 1000).toISOString() });
+  assert.equal(await loadUser(req, { ENVIRONMENT: "staging", DB: idle.db }), null, "idle past its 14-day expiry: signed out");
+  // Renewal slides the idle expiry but never touches created_at, so the 60-day cap can't be pushed back.
+  const stale = dbFor({ ...active(10), last_seen_at: new Date(nowMs - 2 * 3600_000).toISOString() });
+  await loadUser(req, { ENVIRONMENT: "staging", DB: stale.db });
+  const upd = stale.runs.find((s) => s.startsWith("UPDATE sessions"));
+  assert.ok(upd && !upd.includes("created_at"), "renewal leaves created_at alone");
 });

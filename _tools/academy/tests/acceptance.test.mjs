@@ -260,6 +260,43 @@ test("17. premium resources can't be downloaded without access", async () => {
   assert.equal(vid.data.length, 100);
 });
 
+test("security: media used only by a draft lesson, or by nothing, stays locked for entitled students", async () => {
+  const tree = (await admin.get(`/api/admin/courses/${course.course.id}`)).data;
+  const mod = tree.modules.find((m) => m.status === "published");
+  const up = async () => { const fd = new FormData(); fd.set("file", new Blob([new Uint8Array([137, 80, 78, 71])], { type: "image/png" }), "x.png");
+    fd.set("kind", "media"); fd.set("course_id", course.course.id); const r = await admin.post("/api/admin/files", fd); assert.equal(r.status, 200); return r.data.media_id; };
+  const orphan = await up(), drafted = await up();
+  const sub = await as("sub");
+  assert.equal((await sub.get(`/api/media/${orphan}`)).status, 403, "file used by no lesson is locked");
+  const l = await admin.post(`/api/admin/modules/${mod.id}/lessons`, { slug: `draft-media-${uniq}`, title: "Draft with media" });
+  assert.equal(l.status, 200);
+  assert.equal((await admin.put(`/api/admin/lessons/${l.data.id}/activities`, { slug: "img", type: "image", title: "Image", data: { media: drafted, alt: "x" } })).status, 200);
+  assert.equal((await sub.get(`/api/media/${drafted}`)).status, 403, "file used only by a draft lesson is locked");
+  assert.equal((await admin.get(`/api/media/${drafted}`)).status, 200, "staff can still preview it");
+  assert.equal((await admin.patch(`/api/admin/lessons/${l.data.id}`, { status: "published" })).status, 200);
+  assert.equal((await sub.get(`/api/media/${drafted}`)).status, 200, "opens once the lesson is published");
+  assert.equal((await (await as("free")).get(`/api/media/${drafted}`)).status, 403, "still locked for a free student (not a preview lesson)");
+  assert.equal((await admin.patch(`/api/admin/lessons/${l.data.id}`, { status: "draft" })).status, 200);
+});
+
+test("security: changing the sign-in email signs the account out everywhere and cancels older links", async () => {
+  const email = `move-${uniq}@example.test`, newEmail = `moved-${uniq}@example.test`, pw = "correct-horse-battery";
+  const a = await registerAndVerify(email, pw);
+  const b = client(BASE);
+  assert.equal((await b.post("/api/auth/login", { email, password: pw })).status, 200);
+  assert.equal((await client(BASE).post("/api/auth/forgot", { email })).status, 200);
+  const oldReset = await lastLink(email, "reset");
+  assert.equal((await a.post("/api/me/email", { current_password: pw, new_email: newEmail })).status, 200);
+  assert.ok((await b.get("/api/me")).data.user, "still signed in until the change is confirmed");
+  const token = await lastLink(newEmail, "confirm-email");
+  assert.equal((await client(BASE).post("/api/auth/confirm-email", { token })).status, 200);
+  assert.equal((await a.get("/api/me")).data.user, null, "session A signed out");
+  assert.equal((await b.get("/api/me")).data.user, null, "session B signed out");
+  assert.equal((await client(BASE).post("/api/auth/reset", { token: oldReset, password: "another-new-password-1" })).status, 400, "reset link sent to the old address no longer works");
+  assert.equal((await client(BASE).post("/api/auth/login", { email, password: pw })).status, 401, "old address no longer signs in");
+  assert.equal((await client(BASE).post("/api/auth/login", { email: newEmail, password: pw })).status, 200, "new address signs in");
+});
+
 test("19. Stripe webhooks are verified and processed once (test mode)", async () => {
   const email = `pay-${uniq}@example.test`;
   const s = await registerAndVerify(email);

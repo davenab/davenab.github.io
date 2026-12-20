@@ -311,7 +311,13 @@ export async function confirmEmailChange(req, env) {
   const u = await env.DB.prepare("SELECT email FROM users WHERE id = ?").bind(row.user_id).first();
   const taken = await env.DB.prepare("SELECT id FROM users WHERE email = ?").bind(row.data).first();
   if (taken) fail(409, "email_taken", "That email can't be used.");
-  await env.DB.prepare("UPDATE users SET email = ?, updated_at = ? WHERE id = ?").bind(row.data, now(), row.user_id).run();
+  // The sign-in address changed: sign the account out everywhere and cancel any other open links (password reset,
+  // verification, a second pending email change), since they were issued for the old address.
+  await env.DB.batch([
+    env.DB.prepare("UPDATE users SET email = ?, updated_at = ? WHERE id = ?").bind(row.data, now(), row.user_id),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id),
+    env.DB.prepare("UPDATE tokens SET used_at = ? WHERE user_id = ? AND used_at IS NULL AND kind IN ('reset_password', 'verify_email', 'change_email')").bind(now(), row.user_id),
+  ]);
   await sendEmail(env, u.email, ...templates.emailChanged(row.data));
   await audit(env, row.user_id, "account.change_email", "user", row.user_id);
   return json({ ok: true });

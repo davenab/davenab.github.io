@@ -78,12 +78,12 @@ export async function course(req, env, url, user, p) {
   });
 }
 
-async function loadLessonCtx(env, user, courseSlug, lessonSlug) {
+async function loadLessonCtx(env, user, courseSlug, lessonSlug, entitled) {
   const c = await courseBySlug(env, courseSlug);
   if (!c || !courseVisible(user, c)) fail(404, "not_found");
   const l = await env.DB.prepare("SELECT * FROM lessons WHERE course_id = ? AND slug = ?").bind(c.id, lessonSlug).first();
   if (!l) fail(404, "not_found");
-  if (!(await lessonAccess(env, user, c, l))) fail(user ? 403 : 401, "locked", user ? "This lesson is part of a premium course." : "Please sign in.");
+  if (!(await lessonAccess(env, user, c, l, entitled))) fail(user ? 403 : 401, "locked", user ? "This lesson is part of a premium course." : "Please sign in.");
   return { c, l };
 }
 async function lessonById(env, user, lessonId) {
@@ -101,11 +101,20 @@ async function activityCtx(env, user, activityId) {
 }
 
 export async function lesson(req, env, url, user, p) {
-  const { c, l } = await loadLessonCtx(env, user, p.course, p.lesson);
-  const acts = (await env.DB.prepare("SELECT * FROM activities WHERE lesson_id = ? ORDER BY sort").bind(l.id).all()).results;
-  const all = (await courseLessons(env, c.id, isAdmin(user))).filter((x) => isAdmin(user) || x.status === "published");
+  const ent = user ? await entitledCourseIds(env, user.id) : new Set(); // looked up once, used for every access check below
+  const { c, l } = await loadLessonCtx(env, user, p.course, p.lesson, ent);
+  const admin = isAdmin(user);
+  // Independent reads go to D1 as one batch (one round trip instead of three).
+  const st = admin ? "" : "AND l.status = 'published' AND m.status = 'published'";
+  const [actsR, allR, resR] = await env.DB.batch([
+    env.DB.prepare("SELECT * FROM activities WHERE lesson_id = ? ORDER BY sort").bind(l.id),
+    env.DB.prepare(`SELECT l.id, l.slug, l.title, l.is_preview, l.status FROM lessons l JOIN modules m ON m.id = l.module_id
+      WHERE l.course_id = ? ${st} ORDER BY m.sort, l.sort`).bind(c.id),
+    env.DB.prepare("SELECT id, slug, title, description, kind, access FROM resources WHERE lesson_id = ? AND status = 'published'").bind(l.id),
+  ]);
+  const acts = actsR.results;
+  const all = allR.results.filter((x) => admin || x.status === "published");
   const i = all.findIndex((x) => x.id === l.id);
-  const ent = user ? await entitledCourseIds(env, user.id) : new Set();
   const access = await courseAccess(env, user, c, ent);
   const nav = (x) => (x ? { slug: x.slug, title: x.title, locked: !(access === "full" || (access === "preview" && x.is_preview)) } : null);
   const out = {
@@ -113,34 +122,42 @@ export async function lesson(req, env, url, user, p) {
     lesson: { id: l.id, slug: l.slug, title: l.title, summary: l.summary, est_minutes: l.est_minutes, is_preview: !!l.is_preview, status: l.status, content_version: l.content_version },
     activities: acts.map(publicActivity),
     prev: nav(all[i - 1]), next: nav(all[i + 1]),
-    resources: (await env.DB.prepare("SELECT id, slug, title, description, kind, access FROM resources WHERE lesson_id = ? AND status = 'published'").bind(l.id).all()).results,
+    resources: resR.results,
   };
   if (user) {
     const t = now();
-    // Record the visit (one row per day per lesson) and remember the last lesson for "Continue learning".
-    await env.DB.batch([
+    const ids = acts.map((a) => a.id);
+    const inList = ids.map(() => "?").join(",") || "''";
+    // Record the visit (one row per day per lesson), remember the last lesson for "Continue learning", then read the
+    // student's own data for this lesson, all in one batch (D1 runs it in order, so the reads see the writes).
+    const r = await env.DB.batch([
       env.DB.prepare(`INSERT INTO enrolments (user_id, course_id, enrolled_at, last_lesson_id, last_accessed_at) VALUES (?,?,?,?,?)
         ON CONFLICT(user_id, course_id) DO UPDATE SET last_lesson_id = excluded.last_lesson_id, last_accessed_at = excluded.last_accessed_at`).bind(user.id, c.id, t, l.id, t),
       env.DB.prepare(`INSERT INTO lesson_progress (user_id, lesson_id, course_id, status, started_at, updated_at) VALUES (?,?,?, 'started', ?, ?)
         ON CONFLICT(user_id, lesson_id) DO NOTHING`).bind(user.id, l.id, c.id, t, t),
       env.DB.prepare("INSERT OR IGNORE INTO learning_events (user_id, day, course_id, lesson_id, kind) VALUES (?,?,?,?, 'opened')").bind(user.id, today(), c.id, l.id),
+      env.DB.prepare("SELECT status, media_activity_id, position_sec, engaged_sec, completed_at FROM lesson_progress WHERE user_id = ? AND lesson_id = ?").bind(user.id, l.id),
+      env.DB.prepare(`SELECT activity_id, answers FROM saved_answers WHERE user_id = ? AND activity_id IN (${inList})`).bind(user.id, ...ids),
+      env.DB.prepare(`SELECT * FROM quiz_attempts WHERE user_id = ? AND activity_id IN (${inList}) ORDER BY submitted_at DESC`).bind(user.id, ...ids),
+      env.DB.prepare(`SELECT activity_id FROM activity_progress WHERE user_id = ? AND activity_id IN (${inList})`).bind(user.id, ...ids),
+      env.DB.prepare("SELECT id, activity_id, video_ts, body, created_at, updated_at FROM notes WHERE user_id = ? AND lesson_id = ? ORDER BY created_at").bind(user.id, l.id),
+      env.DB.prepare("SELECT id, activity_id, video_ts, label FROM bookmarks WHERE user_id = ? AND lesson_id = ?").bind(user.id, l.id),
+      env.DB.prepare(`SELECT id, activity_id, passage_hash, start_offset, end_offset, quote FROM highlights WHERE user_id = ? AND activity_id IN (${inList})`).bind(user.id, ...ids),
     ]);
-    const ids = acts.map((a) => a.id);
-    const inList = ids.map(() => "?").join(",") || "''";
-    out.progress = await env.DB.prepare("SELECT status, media_activity_id, position_sec, engaged_sec, completed_at FROM lesson_progress WHERE user_id = ? AND lesson_id = ?").bind(user.id, l.id).first();
-    out.saved_answers = Object.fromEntries((await env.DB.prepare(`SELECT activity_id, answers FROM saved_answers WHERE user_id = ? AND activity_id IN (${inList})`).bind(user.id, ...ids).all()).results.map((r) => [r.activity_id, parseJson(r.answers, {})]));
-    const attempts = (await env.DB.prepare(`SELECT * FROM quiz_attempts WHERE user_id = ? AND activity_id IN (${inList}) ORDER BY submitted_at DESC`).bind(user.id, ...ids).all()).results;
+    const [, , , progR, savedR, attR, doneR, notesR, bmR, hlR] = r;
+    out.progress = progR.results[0] || null;
+    out.saved_answers = Object.fromEntries(savedR.results.map((x) => [x.activity_id, parseJson(x.answers, {})]));
     out.last_attempts = {};
-    for (const at of attempts) {
+    for (const at of attR.results) {
       if (out.last_attempts[at.activity_id]) continue;
       const act = acts.find((a) => a.id === at.activity_id);
       out.last_attempts[at.activity_id] = { score: at.score, max: at.max_score, submitted_at: at.submitted_at, stale: act && act.version !== at.activity_version,
         ...(act && act.version === at.activity_version ? { results: grade(act, parseJson(at.answers, {})).results } : {}) };
     }
-    out.done_activities = (await env.DB.prepare(`SELECT activity_id FROM activity_progress WHERE user_id = ? AND activity_id IN (${inList})`).bind(user.id, ...ids).all()).results.map((r) => r.activity_id);
-    out.notes = (await env.DB.prepare("SELECT id, activity_id, video_ts, body, created_at, updated_at FROM notes WHERE user_id = ? AND lesson_id = ? ORDER BY created_at").bind(user.id, l.id).all()).results;
-    out.bookmarks = (await env.DB.prepare("SELECT id, activity_id, video_ts, label FROM bookmarks WHERE user_id = ? AND lesson_id = ?").bind(user.id, l.id).all()).results;
-    out.highlights = (await env.DB.prepare(`SELECT id, activity_id, passage_hash, start_offset, end_offset, quote FROM highlights WHERE user_id = ? AND activity_id IN (${inList})`).bind(user.id, ...ids).all()).results;
+    out.done_activities = doneR.results.map((x) => x.activity_id);
+    out.notes = notesR.results;
+    out.bookmarks = bmR.results;
+    out.highlights = hlR.results;
   }
   return json(out);
 }
@@ -404,20 +421,37 @@ export async function downloadResource(req, env, url, user, p) {
   if (!obj) fail(404, "no_file", "This file has not been uploaded yet.");
   let body = obj.body;
   if (r.watermark && user && (r.mime === "application/pdf")) {
-    try { body = await watermarkPdf(await obj.arrayBuffer(), `Licensed to ${user.email} · DaveNab Academy · ${today()}`); }
-    catch { body = (await env.FILES.get(r.file_key)).body; await audit(env, user.id, "resource.watermark_failed", "resource", r.id); }
+    // Fails closed: if the watermark can't be added, the student gets a clear, retryable error, never the unmarked original.
+    try {
+      const src = await obj.arrayBuffer(), t0 = Date.now();
+      body = await watermarkPdf(src, watermarkText(user));
+      // One log line per watermarked copy (account id only, no email) so staging and production logs show it worked.
+      console.log(JSON.stringify({ event: "resource.watermarked", resource: r.id, account: user.id, original_bytes: src.byteLength, served_bytes: body.byteLength, ms: Date.now() - t0 }));
+    }
+    catch {
+      await audit(env, user.id, "resource.watermark_failed", "resource", r.id);
+      fail(503, "watermark_failed", "We couldn't prepare your personal copy of this file just now. Please try again in a minute. If it keeps happening, contact us.");
+    }
   }
   const filename = `${r.slug}${r.mime === "application/pdf" ? ".pdf" : ""}`;
   return new Response(body, { headers: { "Content-Type": r.mime || "application/octet-stream", "Content-Disposition": `attachment; filename="${filename}"`,
     "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
 }
 
-async function watermarkPdf(bytes, text) {
+// The standard PDF font only covers Latin-1, so other characters become "?" (a non-Latin email must not break the mark).
+// The account id is added so the copy identifies the student even if they later change their email address.
+export function watermarkText(user, day = today()) {
+  const safe = (t) => String(t).replace(/[^\x20-\x7E]/g, "?");
+  return `Licensed to ${safe(user.email)} (account ${safe(user.id)}) - DaveNab Academy - ${day}`;
+}
+
+export async function watermarkPdf(bytes, text) {
   const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
   const doc = await PDFDocument.load(bytes);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   for (const pg of doc.getPages()) pg.drawText(text, { x: 24, y: 14, size: 8, font, color: rgb(0.45, 0.45, 0.45) });
-  return doc.save();
+  // Skipping object-stream repacking roughly halves the CPU for short files (measured 19 -> 11 ms for 2 pages).
+  return doc.save({ useObjectStreams: false, updateFieldAppearances: false });
 }
 
 // Private media (video, audio, captions, slide images) streamed from R2 with byte-range support.
@@ -425,12 +459,17 @@ export async function media(req, env, url, user, p) {
   const m = await env.DB.prepare("SELECT * FROM media WHERE id = ?").bind(p.id).first();
   if (!m) fail(404, "not_found");
   const c = await env.DB.prepare("SELECT * FROM courses WHERE id = ?").bind(m.course_id).first();
-  let ok = (await courseAccess(env, user, c)) === "full";
-  if (!ok && c) {
-    // Allowed when the file is used by a published free-preview lesson of a visible course.
-    const prev = await env.DB.prepare(`SELECT 1 FROM activities a JOIN lessons l ON l.id = a.lesson_id WHERE l.course_id = ? AND l.is_preview = 1 AND l.status = 'published'
-      AND instr(a.data, ?) > 0 LIMIT 1`).bind(c.id, `"${m.id}"`).first();
-    ok = !!prev && courseVisible(user, c);
+  // Authorisation never relies on the media id being hard to guess. Staff with full course access can preview any
+  // file; a student only gets a file that a lesson they can open actually uses: a published lesson in a published
+  // module (any such lesson with full access, free-preview lessons otherwise). Files used only by draft lessons,
+  // draft modules or nothing at all stay locked.
+  const level = await courseAccess(env, user, c);
+  let ok = level === "full" && isAdmin(user);
+  if (!ok && level !== "none") {
+    const used = await env.DB.prepare(`SELECT MAX(l.is_preview) AS preview FROM activities a JOIN lessons l ON l.id = a.lesson_id
+      JOIN modules mo ON mo.id = l.module_id WHERE l.course_id = ? AND l.status = 'published' AND mo.status = 'published'
+      AND instr(a.data, ?) > 0`).bind(c.id, `"${m.id}"`).first();
+    ok = !!used && used.preview !== null && (level === "full" || Number(used.preview) === 1);
   }
   if (!ok) fail(user ? 403 : 401, "locked");
   if (!env.FILES) fail(404, "no_file");

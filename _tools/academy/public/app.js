@@ -166,7 +166,8 @@ async function pageToken(kind) {
   const token = qs().get("token");
   const ep = { verify: "/api/auth/verify", "confirm-email": "/api/auth/confirm-email" }[kind];
   try { await api(ep, { method: "POST", body: { token } });
-    view("Done", html`<div class="form"><h1>${kind === "verify" ? "Email confirmed" : "Email changed"}</h1><p>You can now <a href="#/login">sign in</a>.</p></div>`); }
+    if (kind === "confirm-email") { state.user = null; renderNav(); }
+    view("Done", html`<div class="form"><h1>${kind === "verify" ? "Email confirmed" : "Email changed"}</h1><p>${kind === "verify" ? "You can now" : "For your security we've signed you out on every device. Please"} <a href="#/login">sign in</a>${kind === "verify" ? "" : " with your new email"}.</p></div>`); }
   catch (e) { view("Link problem", html`<div class="form"><h1>That link didn't work</h1>${errorBox(e)}<p><a href="#/login">Go to sign in</a></p></div>`); }
 }
 function pageForgot() {
