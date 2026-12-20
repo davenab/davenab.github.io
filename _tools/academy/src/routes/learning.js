@@ -117,7 +117,7 @@ async function planFacts(env, user, fromDay, nowMs, withMistakes) {
   return { completed: new Set(done.results.map((r) => `${r.course_slug}/${r.lesson_slug}`)), reviews: Object.fromEntries(rev.results.map((r) => [r.d, r.n])),
     mistake_marks: Object.fromEntries(marks.results.map((r) => [r.d, r.n])), attempts, due_now: v.due_now, mistakes_open: mistakesOpen };
 }
-const planOut = (r) => r && { id: r.id, status: r.status, reason: r.reason, created_at: r.created_at, decided_at: r.decided_at, plan: parseJson(r.plan, {}), inputs: parseJson(r.inputs, {}) };
+const planOut = (r) => !r ? null : { id: r.id, status: r.status, reason: r.reason, created_at: r.created_at, decided_at: r.decided_at, plan: parseJson(r.plan, {}), inputs: parseJson(r.inputs, {}) };
 
 export async function roadmapState(env, user, req, url) {
   const nowMs = clock(env, req), day = studentDay(env, req, url, nowMs);
