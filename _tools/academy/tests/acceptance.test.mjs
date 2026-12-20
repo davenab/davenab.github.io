@@ -3,6 +3,7 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { client } from "../scripts/client.mjs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:8787";
@@ -244,6 +245,12 @@ test("17. premium resources can't be downloaded without access", async () => {
   assert.equal(ok.status, 200);
   assert.equal(ok.headers.get("cache-control"), "private, no-store");
   assert.equal(new TextDecoder().decode(ok.data.slice(0, 5)), "%PDF-");
+  // Premium PDFs carry the student's watermark: the file served differs from the uploaded original, while a free
+  // resource comes back byte for byte (a silent fail-open would serve the untouched original).
+  const orig = readFileSync(new URL("../seed/media/sample-worksheet.pdf", import.meta.url));
+  assert.ok(!Buffer.from(ok.data).equals(orig), "premium PDF is watermarked, not the untouched original");
+  const freeDl = await client(BASE).get(`/api/resources/${free.id}/download`);
+  assert.ok(Buffer.from(freeDl.data).equals(readFileSync(new URL("../seed/media/sample-study-guide.pdf", import.meta.url))), "free resource is served unchanged");
   assert.equal((await client(BASE).get(`/api/resources/${free.id}/download`)).status, 200, "free resource is open");
   // Private media: premium video blocked for visitors unless it is used by a free preview lesson.
   const L = (await (await as("sub")).get(lessonPath("welcome-sample"))).data;
