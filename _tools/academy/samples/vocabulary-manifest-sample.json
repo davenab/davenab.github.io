@@ -1,0 +1,43 @@
+{
+  "manifest_version": 1,
+  "course": {
+    "slug": "sample-vocabulary-extension",
+    "title": "Sample: vocabulary extension (synthetic)",
+    "subtitle": "Format example only. Not real course content.",
+    "category": "ielts-reading",
+    "is_free": true
+  },
+  "modules": [
+    {
+      "slug": "m1",
+      "title": "Sample module",
+      "lessons": [
+        {
+          "slug": "city-trees",
+          "title": "Sample reading: city trees",
+          "est_minutes": 20,
+          "activities": [
+            {
+              "slug": "passage",
+              "type": "reading",
+              "title": "City trees (synthetic passage)",
+              "data": {
+                "passage_title": "City trees",
+                "passage": "Street trees are often planted to mitigate summer heat. A mature canopy can lower the temperature of the pavement beneath it.\n\nHowever, trees in dense streets face scarce water and compacted soil, so councils now choose resilient species.",
+                "vocabulary": [
+                  { "term": "mitigate", "definition": "to make something bad less harmful or serious", "part_of_speech": "verb", "example": "Shade can mitigate the effects of a heatwave." },
+                  { "term": "canopy", "definition": "the layer of branches and leaves formed by the tops of trees", "part_of_speech": "noun" },
+                  { "term": "scarce", "definition": "available only in small amounts", "part_of_speech": "adjective", "example": "Fresh water is scarce in some dry regions." },
+                  { "term": "resilient", "definition": "able to recover quickly from difficult conditions", "part_of_speech": "adjective" }
+                ],
+                "questions": [
+                  { "id": "q1", "type": "tfng", "prompt": "Trees can make pavements cooler.", "answer": "TRUE", "explanation": "Paragraph 1: a canopy can lower the temperature of the pavement." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

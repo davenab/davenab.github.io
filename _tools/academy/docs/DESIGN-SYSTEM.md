@@ -47,3 +47,22 @@ artwork needs no code change.
 - Focus: 3px amber outline everywhere. Skip link. Every icon has `aria-hidden`; icon-only buttons have labels.
 - Touch targets: 44px buttons and inputs (36px for small secondary buttons on desktop), 54px bottom-bar items.
 - `[hidden]{display:none!important}` so CSS can't reveal hidden panels.
+
+## Personalised learning components (Dec 2026)
+
+Same tokens, typography and colours as the rest of the portal; highlights stay exactly `#FFFF00`.
+
+- **Step indicator** (`.steps`): segmented bar for the 5-step learning profile; current step amber, finished steps green.
+  On phones only the current step's name shows. `aria-current="step"` marks the current step.
+- **Workload bar** (`.wl`, `.wl-row`, `.wl-legend`): one row per week, segments by kind. Colours: lessons navy
+  (`--ink`), targeted practice `--ink-2`, mistake review `--bad`, vocabulary amber (`--accent-fill`), revision
+  `--ok`. The bar has a text alternative listing each kind with minutes; the legend repeats it visually.
+- **Task list** (`.tasks .task`): reused from the dashboard. Missed tasks get a dashed red circle, done tasks a green tick.
+- **Flashcard** (`.flashcard`): a single large button, so it works with a tap, a click, Space or Enter. The answer
+  appears below a dashed rule. Rating buttons (`.rate`) show the key (1, 2, 3) and the next interval. Respects reduced motion.
+- **Choice** (`.choice`): full-width answer buttons for multiple choice, green and red after answering, with a text result.
+- **Cloze blank** (`.blank`) and **sentence quote** (`blockquote.ctx`, amber left rule) for original sentences.
+- **Stat tiles** (`.vs-stats`): saved, due, learning, mastered.
+
+Checked in light and dark token sets for contrast (text tokens unchanged from stage 1). Not checked in a real browser:
+see the report.

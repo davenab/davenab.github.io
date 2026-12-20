@@ -299,3 +299,15 @@ test("practice modes: multiple choice asks for more words when there aren't enou
   const before = (await a.get("/api/vocab")).data.words.map((x) => x.reps).join();
   assert.equal(before, "0,0,0,0", "practice doesn't change the schedule");
 });
+test("Studio compatibility: the synthetic vocabulary manifest passes a dry-run import unchanged", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const m = JSON.parse(await readFile(new URL("../samples/vocabulary-manifest-sample.json", import.meta.url), "utf8"));
+  const r = await admin.post("/api/admin/import?dry_run=1", m);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.ok(!(r.data.errors || []).length, JSON.stringify(r.data.errors));
+});
+test("teacher vocabulary is not sent to the lesson page (only applied when a student saves that word)", async () => {
+  const a = await student("teach-a");
+  const l = (await a.get(`/api/lessons/${course.course.slug}/l1`)).data;
+  assert.ok(!JSON.stringify(l).includes("less harmful"), "the vocabulary list stays on the server");
+});

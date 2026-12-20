@@ -58,3 +58,13 @@ One origin for portal and API: first-party cookies, no CORS, simple CSRF defence
   their summaries are withheld.
 - Weekly tasks and the study plan are deterministic rules on the student's own activity (no AI). Practice figures
   are never turned into IELTS band estimates; fewer than 5 marked answers shows "Not enough practice yet".
+
+## Personalised learning (Dec 2026)
+
+- `src/lib/roadmap.js`: learning profile validation, deterministic plan builder, plan tracking (STUDY-PLAN-ALGORITHM.md).
+- `src/lib/srs.js`: spaced-repetition ladder, card status, cloze and answer normalising (SPACED-REPETITION-ALGORITHM.md).
+- `src/routes/learning.js`: `/api/profile`, `/api/roadmap*`, Vocabulary Studio (`/api/vocab*`, capture, due, review,
+  history, practice) and the dashboard summary merged into `/api/home`. Vocabulary handlers moved here from `study.js`.
+- Frontend (`public/app.js`): `pageWelcome(edit)` (5-step profile, `#/welcome` and `#/profile`), `pagePlanner`
+  (My IELTS Roadmap), `pageVocab` (Vocabulary Studio), `pageReview` (`#/vocab/review`), `pageVocabPractice`
+  (`#/vocab/practice`). Reading passages save words through `saveWord({activity_id, start, end})`.
