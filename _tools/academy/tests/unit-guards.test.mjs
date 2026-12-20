@@ -93,3 +93,17 @@ test("TOTP matches RFC 6238 test vector and accepts one step of drift only", asy
   assert.ok(!(await verifyTotp(s, await totpAt(s, t - 90_000), t)));
   assert.ok(!(await verifyTotp(s, "12345", t)));
 });
+
+test("staging tester entry: wrong key refused; right key gives a signed cookie that opens staging; expired or forged cookies refused", async () => {
+  const env = { ENVIRONMENT: "staging", STAGING_ACCESS: "a-long-staging-password", STAGING_TEST_KEY: "k".repeat(30), DB: noDb };
+  assert.equal((await call(env, "/__staging?key=wrong")).status, 401);
+  assert.equal((await call({ ...env, STAGING_TEST_KEY: undefined }, "/__staging?key=" + "k".repeat(30))).status, 401, "off without the secret");
+  const r = await call(env, "/__staging?key=" + "k".repeat(30));
+  assert.equal(r.status, 303);
+  const cookie = r.headers.get("set-cookie").split(";")[0];
+  assert.match(cookie, /^__Host-dna_stg=\d+\.[0-9a-f]{64}$/);
+  assert.equal((await call(env, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 200, "cookie lets the request past the gate");
+  const [name, v] = cookie.split("="), [exp, sig] = v.split(".");
+  assert.equal((await call(env, "/api/auth/demo", { headers: { Cookie: `${name}=${Number(exp) + 1}.${sig}` } })).status, 401, "tampered expiry refused");
+  assert.equal((await call({ ...env, STAGING_ACCESS: "another-long-password" }, "/api/auth/demo", { headers: { Cookie: cookie } })).status, 401, "cookie dies when the password changes");
+});

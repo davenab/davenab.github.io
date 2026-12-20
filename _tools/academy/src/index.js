@@ -1,5 +1,5 @@
 // DaveNab Academy Worker: serves the student portal (static assets) and its JSON API on one origin.
-import { json, HttpError, withSecurity, sha256, timingSafeEqual } from "./lib/core.js";
+import { json, HttpError, withSecurity, sha256, timingSafeEqual, hmacHex } from "./lib/core.js";
 import { loadUser, checkCsrf } from "./lib/auth.js";
 import * as account from "./routes/account.js";
 import * as learn from "./routes/learn.js";
@@ -128,6 +128,16 @@ async function envGuard(req, env, url) {
   if (e === "staging") {
     if (!env.STAGING_ACCESS || env.STAGING_ACCESS.length < 12) return new Response("Staging is locked until the STAGING_ACCESS secret is set.", { status: 503 });
     if (url.pathname === "/api/stripe/webhook") return null; // checked by Stripe signature
+    // Optional tester entry (STAGING_TEST_KEY secret, removed after a test round): /__staging?key=… sets an
+    // 8-hour HttpOnly cookie signed with STAGING_ACCESS, for browsers that can't send the password box.
+    if (url.pathname === "/__staging" && env.STAGING_TEST_KEY && env.STAGING_TEST_KEY.length >= 24) {
+      if (timingSafeEqual(await sha256(url.searchParams.get("key") || ""), await sha256(env.STAGING_TEST_KEY))) {
+        const exp = Date.now() + 8 * 3600_000, sig = await hmacHex(env.STAGING_ACCESS, "stg:" + exp);
+        return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `__Host-dna_stg=${exp}.${sig}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800`, "Cache-Control": "no-store" } });
+      }
+    }
+    const m = /(?:^|;\s*)__Host-dna_stg=(\d+)\.([0-9a-f]{64})/.exec(req.headers.get("Cookie") || "");
+    if (m && Number(m[1]) > Date.now() && timingSafeEqual(m[2], await hmacHex(env.STAGING_ACCESS, "stg:" + m[1]))) return null;
     const h = req.headers.get("Authorization") || "";
     let pass = "";
     if (h.startsWith("Basic ")) { try { pass = atob(h.slice(6)).split(":").slice(1).join(":"); } catch {} }

@@ -11,7 +11,7 @@ npx wrangler d1 migrations apply davenab-academy-dev --local >/dev/null
 setsid npx wrangler dev --local --port 8787 > /tmp/academy-dev.log 2>&1 &
 PID=$!
 # Stop the whole process group (wrangler starts workerd as a child that a plain kill leaves running on :8787).
-cleanup() { kill -- -"$PID" 2>/dev/null; kill "$PID" 2>/dev/null; pkill -f "node_modules/@cloudflare/workerd-linux-64/bin/workerd serve" 2>/dev/null; return 0; }
+cleanup() { set +e; kill -- -"$PID" 2>/dev/null; kill "$PID" 2>/dev/null; pkill -f "node_modules/@cloudflare/workerd-linux-64/bin/workerd serve" 2>/dev/null; return 0; }
 trap cleanup EXIT
 for i in $(seq 1 40); do curl -sf http://127.0.0.1:8787/api/me >/dev/null && break; sleep 0.5; done
 node scripts/seed.mjs http://127.0.0.1:8787 >/dev/null

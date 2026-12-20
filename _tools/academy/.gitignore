@@ -4,3 +4,4 @@ node_modules/
 *.log
 src/assets.generated.js.bak
 seed/media/sample-video.mp4
+dist/
