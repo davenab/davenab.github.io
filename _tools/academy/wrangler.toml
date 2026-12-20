@@ -32,6 +32,7 @@ workers_dev = true
 ENVIRONMENT = "staging"
 DEMO_LOGIN = "on"
 EMAIL_PROVIDER = "none"
+TURNSTILE_SITE_KEY = ""
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "davenab-academy-staging"
@@ -41,8 +42,12 @@ migrations_dir = "migrations"
 binding = "FILES"
 bucket_name = "davenab-academy-staging-files"
 # Secrets (set with `wrangler secret put NAME --env staging`, never in this file):
+#   STAGING_ACCESS          REQUIRED. Staging password (12+ characters). Without it the staging Worker answers 503;
+#                           with it every page and API call asks for it (browser sign-in box), except Stripe's webhook.
 #   DEV_SEED_KEY            required to run the demo seed on staging
 #   STRIPE_SECRET_KEY       sk_test_... only (live keys are refused unless BILLING_LIVE=approved)
 #   STRIPE_WEBHOOK_SECRET   whsec_... from the Stripe test-mode webhook endpoint
 #   RESEND_API_KEY          optional, with EMAIL_PROVIDER=resend and EMAIL_FROM
-#   TURNSTILE_SECRET        optional bot check on sign-up and password reset
+#   TURNSTILE_SECRET        optional bot check on sign-up and password reset (also set TURNSTILE_SITE_KEY below)
+# Staff (admin/editor/teacher) must use two-step sign-in on staging and production (REQUIRE_ADMIN_2FA="off" relaxes
+# it on staging only; production ignores it). Demo sign-in sessions count as two-step and exist only behind STAGING_ACCESS.

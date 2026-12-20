@@ -46,7 +46,12 @@ export async function courseAccess(env, user, course, entitled) {
 
 export async function lessonAccess(env, user, course, lesson, entitled) {
   if (!lesson) return false;
-  if (!isAdmin(user) && lesson.status !== "published") return false;
+  if (!isAdmin(user)) {
+    if (lesson.status !== "published") return false;
+    // A published lesson inside a draft or archived module stays hidden, as it is in the course outline.
+    const mod = await env.DB.prepare("SELECT status FROM modules WHERE id = ?").bind(lesson.module_id).first();
+    if (!mod || mod.status !== "published") return false;
+  }
   const level = await courseAccess(env, user, course, entitled);
   if (level === "full") return true;
   if (level === "preview" && lesson.is_preview) return true;

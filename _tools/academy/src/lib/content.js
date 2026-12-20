@@ -5,19 +5,24 @@ export const ACTIVITY_TYPES = ["video", "slides", "audio", "text", "reading", "q
 export const QUESTION_TYPES = ["mcq", "tfng", "ynng", "matching", "gap", "short"];
 const CHOICES = { tfng: ["TRUE", "FALSE", "NOT GIVEN"], ynng: ["YES", "NO", "NOT GIVEN"] };
 
-// Remove answer keys and explanations before an activity goes to a student.
+// What a student may see of an activity. This is an allow-list: any field not named here (answer keys,
+// accepted answers, explanations, evidence, teacher notes, or anything a future manifest adds) stays on the server.
+const PUBLIC_DATA = ["alt", "body", "captions", "description", "instructions", "label", "media", "narration", "passage", "passage_title",
+  "poster", "resource_id", "role", "slides", "src", "teaching", "transcript", "url", "chapters"];
+const PUBLIC_Q = ["id", "type", "prompt", "options", "max_words", "number", "group", "heading", "instructions"];
 export function publicActivity(a) {
   const data = parseJson(a.data, {});
-  const out = { id: a.id, slug: a.slug, type: a.type, title: a.title, version: a.version, required: !!a.required, data: { ...data } };
-  if (data.questions) out.data.questions = data.questions.map(stripQuestion);
-  if (data.passage) out.data.passage_hash = a.content_hash;
-  delete out.data.answers;
+  const out = { id: a.id, slug: a.slug, type: a.type, title: a.title, version: a.version, required: !!a.required, data: {} };
+  for (const k of PUBLIC_DATA) if (data[k] !== undefined) out.data[k] = data[k];
+  if (Array.isArray(data.questions)) out.data.questions = data.questions.map(stripQuestion);
+  if (typeof data.passage === "string") out.data.passage_hash = a.content_hash;
   return out;
 }
 function stripQuestion(q) {
-  const { answer, accept, explanation, ...rest } = q;
+  const rest = {};
+  for (const k of PUBLIC_Q) if (q[k] !== undefined) rest[k] = q[k];
   if (CHOICES[q.type]) rest.options = CHOICES[q.type];
-  if (Array.isArray(q.items)) rest.items = q.items.map(({ answer: _a, ...it }) => it); // matching keys stay on the server
+  if (Array.isArray(q.items)) rest.items = q.items.map((it) => ({ id: it.id, text: it.text })); // matching keys stay on the server
   return rest;
 }
 
@@ -198,6 +203,8 @@ export async function importManifest(env, m, { dryRun, actorId }) {
 
   for (const r of m.resources || []) {
     const er = await db.prepare("SELECT * FROM resources WHERE slug = ?").bind(r.slug).first();
+    // Resource slugs are unique across the academy: never move another course's file into this one.
+    if (er && er.course_id !== course.id) return { ok: false, errors: [`resource "${r.slug}" already belongs to another course; choose another slug`] };
     const lessonId = r.lesson ? lessonIdBySlug[r.lesson] : null;
     // An uploaded file stays attached when the manifest doesn't name one.
     const vals = [r.title || r.slug, r.description || "", course.id, lessonId, r.kind || "worksheet", r.file_key || er?.file_key || null, r.mime || er?.mime || null, r.access || "entitled", r.watermark ? 1 : 0];

@@ -83,7 +83,7 @@ export async function handleStripeEvent(env, event) {
         await recordPayment(env, userId, o.payment_intent || o.id, o.amount_total, o.currency, "paid", p ? p.title : "Purchase");
       }
     } else if (event.type.startsWith("customer.subscription.")) {
-      await syncSubscription(env, o, event.type === "customer.subscription.deleted");
+      await syncSubscription(env, o, event.type === "customer.subscription.deleted", Number(event.created) || 0);
     } else if (event.type === "invoice.paid" || event.type === "invoice.payment_failed") {
       const userId = await userForCustomer(env, o.customer);
       await recordPayment(env, userId, o.id, o.amount_paid ?? o.amount_due, o.currency, event.type === "invoice.paid" ? "paid" : "failed", o.lines?.data?.[0]?.description || "Subscription");
@@ -119,18 +119,26 @@ async function grantProduct(env, userId, product, source, endsAt, subId) {
   }
 }
 
-export async function syncSubscription(env, sub, deleted) {
+export async function syncSubscription(env, sub, deleted, eventCreated = 0) {
   const userId = sub.metadata?.user_id || (await userForCustomer(env, sub.customer));
   if (!userId) return;
+  // Stripe does not promise delivery order. Ignore an event older than the last one applied, and never let a
+  // late "updated" event bring a cancelled subscription back (Stripe can't reactivate a cancelled one).
+  const prev = await env.DB.prepare("SELECT status, last_event_created FROM subscriptions WHERE stripe_subscription_id = ?").bind(sub.id).first();
+  if (prev && (eventCreated && eventCreated < (prev.last_event_created || 0) || (prev.status === "canceled" && !deleted))) {
+    await audit(env, null, "billing.event_ignored_out_of_order", "subscription", sub.id, { status: sub.status, event_created: eventCreated });
+    return;
+  }
   if (sub.customer) await env.DB.prepare("INSERT OR IGNORE INTO billing_customers (user_id, stripe_customer_id) VALUES (?,?)").bind(userId, sub.customer).run();
   const productId = sub.metadata?.product_id || null;
   const periodEnd = sub.current_period_end || sub.items?.data?.[0]?.current_period_end;
   const periodEndIso = periodEnd ? new Date(periodEnd * 1000).toISOString() : null;
   const status = deleted ? "canceled" : sub.status;
-  await env.DB.prepare(`INSERT INTO subscriptions (stripe_subscription_id, user_id, product_id, status, current_period_end, cancel_at_period_end, updated_at)
-    VALUES (?,?,?,?,?,?,?) ON CONFLICT(stripe_subscription_id) DO UPDATE SET status=excluded.status, current_period_end=excluded.current_period_end,
-    cancel_at_period_end=excluded.cancel_at_period_end, product_id=COALESCE(excluded.product_id, subscriptions.product_id), updated_at=excluded.updated_at`)
-    .bind(sub.id, userId, productId, status, periodEndIso, sub.cancel_at_period_end ? 1 : 0, now()).run();
+  await env.DB.prepare(`INSERT INTO subscriptions (stripe_subscription_id, user_id, product_id, status, current_period_end, cancel_at_period_end, updated_at, last_event_created)
+    VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(stripe_subscription_id) DO UPDATE SET status=excluded.status, current_period_end=excluded.current_period_end,
+    cancel_at_period_end=excluded.cancel_at_period_end, product_id=COALESCE(excluded.product_id, subscriptions.product_id), updated_at=excluded.updated_at,
+    last_event_created=MAX(subscriptions.last_event_created, excluded.last_event_created)`)
+    .bind(sub.id, userId, productId, status, periodEndIso, sub.cancel_at_period_end ? 1 : 0, now(), eventCreated).run();
   const product = productId ? await env.DB.prepare("SELECT * FROM products WHERE id = ?").bind(productId).first() : null;
   if (ACTIVE.includes(status) && product) {
     await grantProduct(env, userId, product, "subscription", periodEndIso ? addDays(periodEndIso, GRACE_DAYS) : null, sub.id);

@@ -1,5 +1,5 @@
 // DaveNab Academy Worker: serves the student portal (static assets) and its JSON API on one origin.
-import { json, HttpError, withSecurity } from "./lib/core.js";
+import { json, HttpError, withSecurity, sha256, timingSafeEqual } from "./lib/core.js";
 import { loadUser, checkCsrf } from "./lib/auth.js";
 import * as account from "./routes/account.js";
 import * as learn from "./routes/learn.js";
@@ -23,9 +23,14 @@ r("POST", "/api/auth/logout", account.logout);
 r("POST", "/api/auth/forgot", account.forgot);
 r("POST", "/api/auth/reset", account.resetPassword);
 r("POST", "/api/auth/confirm-email", account.confirmEmailChange);
+r("POST", "/api/auth/2fa", account.verifySecondStep);
+r("POST", "/api/me/2fa/setup", account.setupTwoFactor);
+r("POST", "/api/me/2fa/enable", account.enableTwoFactor);
+r("POST", "/api/me/2fa/disable", account.disableTwoFactor);
 r("POST", "/api/auth/demo", account.demoLogin);
 r("GET", "/api/auth/demo", account.demoList);
 r("GET", "/api/me", account.me);
+r("GET", "/api/config", account.config);
 r("PATCH", "/api/me", account.updateProfile);
 r("POST", "/api/me/onboarding", account.saveOnboarding);
 r("POST", "/api/me/password", account.changePassword);
@@ -109,9 +114,35 @@ async function serveAsset(path, env) {
   return new Response(a.body, { headers });
 }
 
+
+// Environment guard (fails closed):
+// - development only answers on localhost, so an accidental `wrangler deploy` without --env serves nothing;
+// - staging needs the STAGING_ACCESS secret and asks every visitor for it (HTTP Basic), except Stripe's webhook;
+// - any other ENVIRONMENT value than development/staging/production is refused.
+async function envGuard(req, env, url) {
+  const e = env.ENVIRONMENT;
+  if (e === "production") return null;
+  if (e === "development") {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ? null : new Response("Not found", { status: 404 });
+  }
+  if (e === "staging") {
+    if (!env.STAGING_ACCESS || env.STAGING_ACCESS.length < 12) return new Response("Staging is locked until the STAGING_ACCESS secret is set.", { status: 503 });
+    if (url.pathname === "/api/stripe/webhook") return null; // checked by Stripe signature
+    const h = req.headers.get("Authorization") || "";
+    let pass = "";
+    if (h.startsWith("Basic ")) { try { pass = atob(h.slice(6)).split(":").slice(1).join(":"); } catch {} }
+    if (pass && timingSafeEqual(await sha256(pass), await sha256(env.STAGING_ACCESS))) return null;
+    return new Response("DaveNab Academy staging: sign in with the staging password.", {
+      status: 401, headers: { "WWW-Authenticate": 'Basic realm="DaveNab Academy staging", charset="UTF-8"', "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
+  }
+  return new Response("Unknown environment", { status: 503 });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    const blocked = await envGuard(req, env, url);
+    if (blocked) return withSecurity(blocked, env);
     try {
       if (!url.pathname.startsWith("/api/")) {
         if (req.method !== "GET" && req.method !== "HEAD") return withSecurity(json({ error: "method" }, 405), env);

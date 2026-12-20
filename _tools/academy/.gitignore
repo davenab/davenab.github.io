@@ -1,6 +1,5 @@
-node_modules
+node_modules/
 .wrangler/
-dist/
 .dev.vars
-seed/media/*.mp4
-content-private/
+*.log
+src/assets.generated.js.bak

@@ -106,8 +106,10 @@ async function pageLogin() {
     ${demo.length ? html`<div class="card"><h2>Demo accounts (development and staging only)</h2><p class="small muted">These accounts hold sample data only and can't be used in production.</p>
       <div class="row">${demo.map((d) => html`<button class="btn-small" data-act="demo" data-email="${d.email}">${d.name}</button>`)}</div></div>` : ""}</div>`);
   bindForm("#f", async (d) => {
-    try { await api("/api/auth/login", { method: "POST", body: d }); }
+    let r;
+    try { r = await api("/api/auth/login", { method: "POST", body: d }); }
     catch (e) { if (e.code === "unverified") { $("#resend").hidden = false; $("#resend").dataset.email = d.email; } throw e; }
+    if (r.two_factor) return pageSecondStep(r.challenge);
     await afterLogin();
   });
   main.addEventListener("click", async (e) => {
@@ -116,7 +118,28 @@ async function pageLogin() {
     if (b.dataset.act === "resend") { await api("/api/auth/resend-verification", { method: "POST", body: { email: $("#resend").dataset.email } }); toast("If needed, a new link is on its way."); }
   }, { once: false });
 }
-async function afterLogin() { await loadMe(); location.hash = state.user && !state.user.onboarding?.completed_at && !isAdmin() ? "#/welcome" : "#/"; }
+function pageSecondStep(challenge) {
+  view("Two-step sign-in", html`<div class="form stack"><h1>Enter your sign-in code</h1>
+    <p>Open your authenticator app and type the 6-digit code for DaveNab Academy.</p>
+    <form id="tf" novalidate><label for="tc">6-digit code</label><input id="tc" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" required>
+    <details><summary>Lost your phone? Use a recovery code</summary><label for="rc">Recovery code</label><input id="rc" name="recovery_code" autocomplete="off" maxlength="20"></details>
+    <div class="form-msg"></div><p style="margin-top:16px"><button class="btn-primary">Continue</button></p></form>
+    <p class="small muted">The code changes every 30 seconds. After 5 wrong tries, sign in again with your password.</p></div>`);
+  $("#tc")?.focus();
+  bindForm("#tf", async (d) => { await api("/api/auth/2fa", { method: "POST", body: { challenge, code: d.code, recovery_code: d.recovery_code } }); await afterLogin(); });
+}
+
+// Cloudflare Turnstile bot check, shown only when the server has a site key (TURNSTILE_SITE_KEY + TURNSTILE_SECRET).
+let tsLoad;
+async function turnstileInto(form) {
+  const key = state.config?.turnstile_site_key; if (!key || !form) return;
+  const box = document.createElement("div"); box.className = "ts-box"; form.querySelector(".form-msg")?.before(box);
+  tsLoad = tsLoad || new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+  try { await tsLoad; window.turnstile.render(box, { sitekey: key, callback: (t) => { form.dataset.ts = t; }, "expired-callback": () => { form.dataset.ts = ""; } }); } catch { /* the server will say if the check is missing */ }
+}
+const withTs = (form, d) => ({ ...d, turnstile: form.dataset.ts || "" });
+
+async function afterLogin() { await loadMe(); location.hash = state.user?.staff_needs_two_factor ? "#/account" : state.user && !state.user.onboarding?.completed_at && !isAdmin() ? "#/welcome" : "#/"; }
 
 function pageRegister() {
   view("Create account", html`<div class="form"><h1>Create your account</h1>
@@ -127,8 +150,9 @@ function pageRegister() {
     <label class="check"><input type="checkbox" name="marketing_emails"> <span>Email me about new courses (optional).</span></label>
     <div class="form-msg"></div><p style="margin-top:16px"><button class="btn-primary">Create account</button></p></form>
     <p>Already have an account? <a href="#/login">Sign in</a></p></div>`);
-  bindForm("#f", async (d) => {
-    const r = await api("/api/auth/register", { method: "POST", body: d });
+  turnstileInto($("#f"));
+  bindForm("#f", async (d, f) => {
+    const r = await api("/api/auth/register", { method: "POST", body: withTs(f, d) });
     view("Check your email", html`<div class="form"><h1>Check your email</h1><p>${r.message}</p><p class="muted">The link works for 24 hours. Then come back and <a href="#/login">sign in</a>.</p></div>`);
   });
 }
@@ -142,7 +166,8 @@ async function pageToken(kind) {
 function pageForgot() {
   view("Forgot password", html`<div class="form"><h1>Reset your password</h1><form id="f" novalidate><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required>
     <div class="form-msg"></div><p style="margin-top:16px"><button class="btn-primary">Send reset link</button></p></form></div>`);
-  bindForm("#f", async (d) => { const r = await api("/api/auth/forgot", { method: "POST", body: d }); view("Check your email", html`<div class="form"><h1>Check your email</h1><p>${r.message}</p></div>`); });
+  turnstileInto($("#f"));
+  bindForm("#f", async (d, f) => { const r = await api("/api/auth/forgot", { method: "POST", body: withTs(f, d) }); view("Check your email", html`<div class="form"><h1>Check your email</h1><p>${r.message}</p></div>`); });
 }
 function pageReset() {
   view("New password", html`<div class="form"><h1>Choose a new password</h1><form id="f" novalidate><label for="pw">New password <span class="hint">(at least 10 characters)</span></label>
@@ -536,16 +561,28 @@ async function pageBilling() {
 async function pageAccount() {
   const u = state.user;
   view("Account settings", html`<div class="stack" style="max-width:640px"><h1>Account settings</h1>
+    ${u.staff_needs_two_factor ? html`<div class="notice" role="status"><strong>Admin tools are locked.</strong> Staff accounts must sign in with two-step sign-in. Turn it on below, then the Admin menu appears.</div>` : ""}
     <section class="card"><h2>Profile</h2><form id="pf"><label for="nm">Name</label><input id="nm" name="name" value="${u.name}" required maxlength="80"><p class="small muted">Email: ${u.email}</p>
       <h3>Communication</h3><label class="check"><input type="checkbox" name="progress_emails" ${u.prefs.progress_emails !== false ? raw("checked") : ""}> Course and account emails (recommended)</label>
       <label class="check"><input type="checkbox" name="marketing_emails" ${u.prefs.marketing_emails ? raw("checked") : ""}> News about new courses</label><div class="form-msg"></div><button class="btn-primary">Save</button></form></section>
     <section class="card"><h2>Change email</h2><form id="ef"><label for="ne">New email</label><input id="ne" name="new_email" type="email" required autocomplete="email"><label for="cp1">Current password</label><input id="cp1" name="current_password" type="password" required autocomplete="current-password"><div class="form-msg"></div><button>Send confirmation</button></form></section>
     <section class="card"><h2>Change password</h2><form id="wf"><label for="cp2">Current password</label><input id="cp2" name="current_password" type="password" required autocomplete="current-password"><label for="np">New password <span class="hint">(at least 10 characters)</span></label><input id="np" name="new_password" type="password" required autocomplete="new-password"><div class="form-msg"></div><button>Change password</button></form></section>
+    <section class="card" id="tfa"><h2>Two-step sign-in</h2>${u.two_factor
+      ? html`<p>On. Each sign-in asks for a code from your authenticator app.</p><form id="tff"><label for="cp4">Current password</label><input id="cp4" name="current_password" type="password" required autocomplete="current-password"><label for="tc4">Current 6-digit code</label><input id="tc4" name="code" inputmode="numeric" autocomplete="one-time-code" required><div class="form-msg"></div><button>Turn off</button></form>`
+      : html`<p>Add a second step to your sign-in with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password). Required for staff.</p><form id="tfs"><label for="cp5">Current password</label><input id="cp5" name="current_password" type="password" required autocomplete="current-password"><div class="form-msg"></div><button class="btn-primary">Set up</button></form><div id="tfstep"></div>`}</section>
     <section class="card"><h2>Your data</h2><p>Download everything we keep about you, as a JSON file.</p><a class="btn" href="/api/me/export">Download my data</a>
       <h3 style="margin-top:18px">Close account</h3><p class="muted small">This signs you out everywhere and asks us to delete your account and learning history.</p>
       <form id="df"><label for="cp3">Current password</label><input id="cp3" name="current_password" type="password" required autocomplete="current-password"><div class="form-msg"></div><button class="btn-danger">Close my account</button></form></section></div>`);
   bindForm("#pf", async (d) => { await api("/api/me", { method: "PATCH", body: { name: d.name, prefs: { progress_emails: d.progress_emails, marketing_emails: d.marketing_emails } } }); await loadMe(); toast("Saved"); });
   bindForm("#ef", async (d, f) => { const r = await api("/api/me/email", { method: "POST", body: d }); f.reset(); toast(r.message); });
+  bindForm("#tfs", async (d) => {
+    const r = await api("/api/me/2fa/setup", { method: "POST", body: d });
+    $("#tfstep").innerHTML = val(html`<ol class="small"><li>In your authenticator app, add an account and choose "enter a setup key".</li><li>Type this key: <code style="user-select:all;word-break:break-all">${r.secret.match(/.{1,4}/g).join(" ")}</code> (time-based).</li><li>Type the 6-digit code it shows.</li></ol>
+      <form id="tfe"><label for="tc6">6-digit code</label><input id="tc6" name="code" inputmode="numeric" autocomplete="one-time-code" required><div class="form-msg"></div><button class="btn-primary">Turn on</button></form>`);
+    bindForm("#tfe", async (d2) => { const e = await api("/api/me/2fa/enable", { method: "POST", body: d2 }); await loadMe();
+      $("#tfa").innerHTML = val(html`<h2>Two-step sign-in is on</h2><p><strong>Save these recovery codes now.</strong> Each works once if you lose your phone. They won't be shown again.</p><pre style="user-select:all">${e.recovery_codes.join("\n")}</pre><p><a class="btn" href="#/">Continue</a></p>`); renderNav(); });
+  });
+  bindForm("#tff", async (d) => { await api("/api/me/2fa/disable", { method: "POST", body: d }); await loadMe(); toast("Two-step sign-in is off."); pageAccount(); });
   bindForm("#wf", async (d, f) => { await api("/api/me/password", { method: "POST", body: d }); f.reset(); toast("Password changed. Other devices were signed out."); });
   bindForm("#df", async (d) => { if (!confirm("Close your account? This can't be undone once processed.")) return; await api("/api/me/delete", { method: "POST", body: d }); state.user = null; renderNav(); view("Account closed", html`<h1>Account closed</h1><p>Your account is closed and queued for deletion.</p>`); });
 }
@@ -673,7 +710,10 @@ async function pageAdminRequests() {
 }
 
 // ---------- router ----------
-async function loadMe() { const r = await api("/api/me"); state.user = r.user; state.env = r.env; renderNav(); }
+async function loadMe() {
+  const [r, c] = await Promise.all([api("/api/me"), state.config ? state.config : api("/api/config").catch(() => ({}))]);
+  state.user = r.user; state.env = r.env; state.config = c; renderNav();
+}
 const PUBLIC = ["login", "register", "verify", "forgot", "reset", "confirm-email", "catalogue", "course", "learn", "help"];
 async function route() {
   cleanupPlayer();

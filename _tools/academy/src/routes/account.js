@@ -3,6 +3,7 @@ import { json, fail, now, addDays, newId, randomToken, sha256, readJson, str, em
 import { hashPassword, verifyPassword, checkPassword, DUMMY_HASH, createSession, clearCookie, requireUser } from "../lib/auth.js";
 import { sendEmail, templates } from "../lib/email.js";
 import { activeEntitlements } from "../lib/access.js";
+import { newSecret, verifyTotp, otpauthUri } from "../lib/totp.js";
 
 export const TERMS_VERSION = "2026-12-draft";
 const GENERIC_REGISTER = { ok: true, message: "Check your email to confirm your account." };
@@ -96,10 +97,98 @@ export async function login(req, env) {
   const ok = await verifyPassword(pw, u ? u.password_hash : DUMMY_HASH);
   if (!u || !ok || u.status !== "active") fail(401, "bad_login", "That email and password don't match.");
   if (!u.email_verified_at) fail(403, "unverified", "Please confirm your email first. We can send a new link.");
+  if (u.totp_enabled_at) {
+    // Password accepted; the second step finishes the sign-in. The challenge lives 5 minutes and allows 5 tries.
+    const challenge = randomToken(32);
+    await env.DB.prepare("INSERT INTO login_challenges (id_hash, user_id, expires_at) VALUES (?,?,?)")
+      .bind(await sha256(challenge), u.id, new Date(Date.now() + 300_000).toISOString()).run();
+    return json({ ok: true, two_factor: true, challenge });
+  }
   await env.DB.prepare("UPDATE users SET last_login_at = ? WHERE id = ?").bind(now(), u.id).run();
   const cookie = await createSession(env, u.id, req);
   await audit(env, u.id, "account.login", "user", u.id);
   return json({ ok: true }, 200, { "Set-Cookie": cookie });
+}
+
+// Second sign-in step: a 6-digit code from the authenticator app, or one unused recovery code.
+export async function verifySecondStep(req, env) {
+  const ck = await clientKey(req);
+  await rateLimit(env, `2fa-ip:${ck}`, 20, 900);
+  const b = await readJson(req);
+  const h = await sha256(String(b.challenge || "").slice(0, 100));
+  const ch = await env.DB.prepare("SELECT * FROM login_challenges WHERE id_hash = ?").bind(h).first();
+  if (!ch || ch.expires_at < now() || ch.attempts >= 5) {
+    if (ch) await env.DB.prepare("DELETE FROM login_challenges WHERE id_hash = ?").bind(h).run();
+    fail(401, "challenge_expired", "Please sign in again.");
+  }
+  await env.DB.prepare("UPDATE login_challenges SET attempts = attempts + 1 WHERE id_hash = ?").bind(h).run();
+  const u = await env.DB.prepare("SELECT id, status, totp_secret FROM users WHERE id = ?").bind(ch.user_id).first();
+  if (!u || u.status !== "active") fail(401, "bad_code", "That code is not right.");
+  let ok = await verifyTotp(u.totp_secret, b.code);
+  let used = "totp";
+  if (!ok && typeof b.recovery_code === "string" && b.recovery_code.trim()) {
+    const rc = await env.DB.prepare("UPDATE recovery_codes SET used_at = ? WHERE code_hash = ? AND user_id = ? AND used_at IS NULL")
+      .bind(now(), await sha256(b.recovery_code.trim().toUpperCase()), u.id).run();
+    ok = !!rc.meta.changes; used = "recovery_code";
+  }
+  if (!ok) fail(401, "bad_code", "That code is not right.");
+  await env.DB.prepare("DELETE FROM login_challenges WHERE id_hash = ?").bind(h).run();
+  await env.DB.prepare("UPDATE users SET last_login_at = ? WHERE id = ?").bind(now(), u.id).run();
+  const cookie = await createSession(env, u.id, req, 1);
+  await audit(env, u.id, "account.login", "user", u.id, { second_step: used });
+  return json({ ok: true }, 200, { "Set-Cookie": cookie });
+}
+
+// Two-factor setup: (1) setup gives a new secret after the password, (2) enable checks a code, turns it on,
+// marks this session as two-factor and returns 10 one-time recovery codes (shown once, stored hashed).
+export async function setupTwoFactor(req, env, url, user) {
+  requireUser(user);
+  const b = await readJson(req);
+  await checkCurrentPassword(env, user, b.current_password);
+  if (user.totp_enabled_at && !(await verifyTotp((await env.DB.prepare("SELECT totp_secret FROM users WHERE id = ?").bind(user.id).first())?.totp_secret, b.code)))
+    fail(400, "bad_code", "Two-factor sign-in is already on. Enter a current code to set up a new phone.");
+  const secret = newSecret();
+  await env.DB.prepare("UPDATE users SET totp_secret = ?, totp_enabled_at = NULL, updated_at = ? WHERE id = ?").bind(secret, now(), user.id).run();
+  await audit(env, user.id, "account.2fa_setup_started", "user", user.id);
+  return json({ ok: true, secret, otpauth: otpauthUri(secret, user.email) });
+}
+export async function enableTwoFactor(req, env, url, user) {
+  requireUser(user);
+  await rateLimit(env, `2fa-enable:${user.id}`, 10, 900);
+  const b = await readJson(req);
+  const row = await env.DB.prepare("SELECT totp_secret FROM users WHERE id = ?").bind(user.id).first();
+  if (!row?.totp_secret || !(await verifyTotp(row.totp_secret, b.code))) fail(400, "bad_code", "That code is not right. Check the time on your phone and try again.");
+  const codes = Array.from({ length: 10 }, () => randomToken(8).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10));
+  await env.DB.batch([
+    env.DB.prepare("UPDATE users SET totp_enabled_at = ?, updated_at = ? WHERE id = ?").bind(now(), now(), user.id),
+    env.DB.prepare("DELETE FROM recovery_codes WHERE user_id = ?").bind(user.id),
+    ...(await Promise.all(codes.map(async (c) => env.DB.prepare("INSERT INTO recovery_codes (code_hash, user_id) VALUES (?,?)").bind(await sha256(c), user.id)))),
+    env.DB.prepare("UPDATE sessions SET mfa = 1 WHERE id_hash = ?").bind(user.sessionHash),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id = ? AND id_hash != ?").bind(user.id, user.sessionHash),
+  ]);
+  await audit(env, user.id, "account.2fa_enabled", "user", user.id);
+  await sendEmail(env, user.email, ...templates.security("Two-factor sign-in was turned on"));
+  return json({ ok: true, recovery_codes: codes });
+}
+export async function disableTwoFactor(req, env, url, user) {
+  requireUser(user);
+  const b = await readJson(req);
+  await checkCurrentPassword(env, user, b.current_password);
+  const row = await env.DB.prepare("SELECT totp_secret FROM users WHERE id = ?").bind(user.id).first();
+  if (!(await verifyTotp(row?.totp_secret, b.code))) fail(400, "bad_code", "That code is not right.");
+  await env.DB.batch([
+    env.DB.prepare("UPDATE users SET totp_secret = NULL, totp_enabled_at = NULL, updated_at = ? WHERE id = ?").bind(now(), user.id),
+    env.DB.prepare("DELETE FROM recovery_codes WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("UPDATE sessions SET mfa = 0 WHERE user_id = ?").bind(user.id),
+  ]);
+  await audit(env, user.id, "account.2fa_disabled", "user", user.id);
+  await sendEmail(env, user.email, ...templates.security("Two-factor sign-in was turned off"));
+  return json({ ok: true });
+}
+
+// Public settings the page needs before sign-in (no secrets).
+export async function config(req, env) {
+  return json({ env: env.ENVIRONMENT, turnstile_site_key: env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY ? env.TURNSTILE_SITE_KEY : null });
 }
 
 export async function logout(req, env, url, user) {
@@ -135,12 +224,14 @@ export async function resetPassword(req, env) {
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id), // sign out everywhere
   ]);
   await audit(env, row.user_id, "account.reset_password", "user", row.user_id);
+  if (u0?.email) await sendEmail(env, u0.email, ...templates.security("Your password was reset"));
   return json({ ok: true });
 }
 
 export function publicUser(u) {
   return { id: u.id, email: u.email, name: u.name, roles: u.roles, email_verified: !!u.email_verified_at,
-    prefs: parseJson(u.prefs, {}), onboarding: parseJson(u.onboarding, {}), is_demo: !!u.is_demo, created_at: u.created_at };
+    prefs: parseJson(u.prefs, {}), onboarding: parseJson(u.onboarding, {}), is_demo: !!u.is_demo, created_at: u.created_at,
+    two_factor: !!u.totp_enabled_at, staff_needs_two_factor: !!u.staffLocked };
 }
 
 export async function me(req, env, url, user) {
@@ -195,6 +286,7 @@ export async function changePassword(req, env, url, user) {
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ? AND id_hash != ?").bind(user.id, user.sessionHash), // other devices signed out
   ]);
   await audit(env, user.id, "account.change_password", "user", user.id);
+  await sendEmail(env, user.email, ...templates.security("Your password was changed"));
   return json({ ok: true });
 }
 
@@ -267,7 +359,8 @@ export async function demoLogin(req, env) {
   const b = await readJson(req);
   const u = await env.DB.prepare("SELECT id FROM users WHERE email = ? AND is_demo = 1 AND status = 'active'").bind(String(b.email || "")).first();
   if (!u) fail(404, "not_found");
-  const cookie = await createSession(env, u.id, req);
+  const cookie = await createSession(env, u.id, req, 1);
+  await audit(env, u.id, "account.demo_login", "user", u.id);
   return json({ ok: true }, 200, { "Set-Cookie": cookie });
 }
 export async function demoList(req, env) {

@@ -36,13 +36,14 @@ export function checkPassword(pw, emailAddr) {
 
 // ---------- sessions ----------
 const SESSION_DAYS = 14;
+const SESSION_MAX_DAYS = 60; // absolute cap: a session is never extended past this, however active it is
 export const cookieName = (env) => (isHttps(env) ? "__Host-dna_s" : "dna_s");
 
-export async function createSession(env, userId, req) {
+export async function createSession(env, userId, req, mfa = 0) {
   const token = randomToken(32);
   const t = now();
-  await env.DB.prepare("INSERT INTO sessions (id_hash, user_id, created_at, expires_at, last_seen_at, ua) VALUES (?,?,?,?,?,?)")
-    .bind(await sha256(token), userId, t, addDays(t, SESSION_DAYS), t, (req.headers.get("User-Agent") || "").slice(0, 200)).run();
+  await env.DB.prepare("INSERT INTO sessions (id_hash, user_id, created_at, expires_at, last_seen_at, ua, mfa) VALUES (?,?,?,?,?,?,?)")
+    .bind(await sha256(token), userId, t, addDays(t, SESSION_DAYS), t, (req.headers.get("User-Agent") || "").slice(0, 200), mfa ? 1 : 0).run();
   return sessionCookie(env, token, SESSION_DAYS * 86400);
 }
 export function sessionCookie(env, token, maxAge) {
@@ -62,10 +63,10 @@ export async function loadUser(req, env) {
   if (!token || token.length > 100) return null;
   const idHash = await sha256(token);
   const row = await env.DB.prepare(
-    `SELECT s.id_hash, s.expires_at, s.last_seen_at, u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id_hash = ?`
+    `SELECT s.id_hash, s.expires_at, s.last_seen_at, s.created_at AS session_created_at, s.mfa AS session_mfa, u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id_hash = ?`
   ).bind(idHash).first();
   if (!row) return null;
-  if (row.expires_at < now() || row.status !== "active") {
+  if (row.expires_at < now() || row.status !== "active" || Date.now() - Date.parse(row.session_created_at) > SESSION_MAX_DAYS * 86400000) {
     await env.DB.prepare("DELETE FROM sessions WHERE id_hash = ?").bind(idHash).run();
     return null;
   }
@@ -75,8 +76,13 @@ export async function loadUser(req, env) {
     await env.DB.prepare("UPDATE sessions SET last_seen_at = ?, expires_at = ? WHERE id_hash = ?").bind(t, addDays(t, SESSION_DAYS), idHash).run();
   }
   const roles = (await env.DB.prepare("SELECT role FROM user_roles WHERE user_id = ?").bind(row.id).all()).results.map((r) => r.role);
-  const { password_hash, id_hash, expires_at, last_seen_at, ...user } = row;
-  return { ...user, roles, sessionHash: idHash };
+  const { password_hash, id_hash, expires_at, last_seen_at, session_created_at, session_mfa, totp_secret, ...user } = row;
+  // Staff roles (admin, editor, teacher) work only in a session signed in with the second step, except in local
+  // development or where REQUIRE_ADMIN_2FA is "off" (never in production). Until then the account acts as a student.
+  const staff = roles.some((r) => r !== "student");
+  const mfaRequired = env.ENVIRONMENT === "production" || (env.ENVIRONMENT !== "development" && env.REQUIRE_ADMIN_2FA !== "off");
+  const staffLocked = staff && mfaRequired && !session_mfa;
+  return { ...user, roles: staffLocked ? ["student"] : roles, staffLocked, mfa: !!session_mfa, sessionHash: idHash };
 }
 
 // ---------- CSRF ----------

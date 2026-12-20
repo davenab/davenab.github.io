@@ -24,6 +24,8 @@ export async function sendEmail(env, to, subject, body) {
 }
 
 export const templates = {
+  security: (what) => [`DaveNab Academy: ${what}`,
+    `${what} on your DaveNab Academy account.\n\nIf this was you, there is nothing to do. If it wasn't, reset your password straight away with "Forgot password" on the sign-in page and contact academy support.`],
   verify: (link) => ["Confirm your DaveNab Academy email",
     `Welcome to DaveNab Academy.\n\nConfirm your email address with this link (valid for 24 hours):\n${link}\n\nIf you didn't create an account, you can ignore this email.`],
   existing: (link) => ["Someone tried to sign up with your email",
