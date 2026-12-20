@@ -4,11 +4,11 @@
 :root{
   /* colour */
   --bg:#f7f3ec; --bg-2:#efe8dc; --surface:#fff; --surface-2:#f8f4ed; --surface-3:#efe8dc;
-  --text:#1b2330; --muted:#5a616d; --faint:#737a85; --border:#e7ded0; --border-strong:#d5c8b3;
+  --text:#1b2330; --muted:#5a616d; --faint:#5f6570; --border:#e7ded0; --border-strong:#d5c8b3;
   --ink:#1f3a5f; --ink-2:#2e5583; --ink-soft:#e7edf5; --ink-contrast:#fff;
-  --accent:#a65e14; --accent-fill:#d9822b; --accent-soft:#fbeedd;
+  --accent:#93520f; --accent-fill:#d9822b; --accent-soft:#fbeedd;
   --sun:#FFFF00; --on-sun:#14181f;
-  --ok:#2e7d5b; --ok-bg:#e3f2ea; --ok-line:#9fd0b6; --bad:#b4553a; --bad-bg:#f9e6df; --bad-line:#e8b4a3; --warn:#8a6800; --warn-bg:#fbf1d4;
+  --ok:#26704f; --ok-bg:#e3f2ea; --ok-line:#9fd0b6; --bad:#9e452d; --bad-bg:#f9e6df; --bad-line:#e8b4a3; --warn:#8a6800; --warn-bg:#fbf1d4;
   /* type */
   --f-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --f-serif:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;

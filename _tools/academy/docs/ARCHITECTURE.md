@@ -18,8 +18,9 @@ One origin for portal and API: first-party cookies, no CORS, simple CSRF defence
 | `src/lib/content.js` | Activity types, answer-key stripping, grading, manifest validation and import |
 | `src/lib/billing.js` | Stripe Checkout/Portal, webhook signature check, idempotent event handling |
 | `src/lib/email.js` | Outbox + optional Resend delivery, templates |
-| `src/routes/*.js` | account, learn, billing, admin, dev (seed) |
-| `public/` | `index.html`, `app.css` (davenab.com tokens), `app.js` (portal) → bundled by `scripts/build-assets.mjs` |
+| `src/lib/practice.js` | Pure study rules: question-type categories, mistakes from a graded attempt, deterministic study planner |
+| `src/routes/*.js` | account, learn, study (dashboard extras, mistake review, vocabulary, planner, preferences, search, lesson reports), billing, admin, dev (seed) |
+| `public/` | `index.html`, `app.css` (design system, docs/DESIGN-SYSTEM.md), `app.js` (portal) → bundled by `scripts/build-assets.mjs` |
 | `migrations/` | D1 schema |
 | `seed/` | Sample course manifests and sample media (clearly marked as sample) |
 | `tests/` | API acceptance tests (node:test) and jsdom UI smoke test |
@@ -45,3 +46,15 @@ One origin for portal and API: first-party cookies, no CORS, simple CSRF defence
 - **Quiz attempts** store the activity version; results of attempts on an older version are not re-graded against new keys.
 - **Billing ≠ learning.** Entitlements expire or are revoked; progress tables are never touched by billing code.
 - **No band scores.** Practice shows "correct answers", never IELTS bands.
+
+## Study tools (Dec 2026)
+- `GET /api/home` dashboard extras in one request; `GET /api/practice` mistakes + question-type performance from the
+  latest attempt per activity; `POST /api/mistakes/status`; `/api/vocab` CRUD; `GET|PUT /api/plan`;
+  `GET|PUT /api/study/prefs`; `GET /api/search`; `POST /api/support/report`; staff `GET /api/admin/reports`.
+- Answer keys: mistakes are computed only from attempts the student already submitted, on the current activity
+  version, in lessons the student can still open (published + entitled). Nothing is revealed that the lesson page
+  doesn't already show after submitting. Older or inaccessible attempts are counted as `skipped`, not shown.
+- Search lists only published content; premium lesson titles (already public in outlines) are marked locked and
+  their summaries are withheld.
+- Weekly tasks and the study plan are deterministic rules on the student's own activity (no AI). Practice figures
+  are never turned into IELTS band estimates; fewer than 5 marked answers shows "Not enough practice yet".
