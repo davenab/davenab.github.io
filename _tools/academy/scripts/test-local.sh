@@ -6,6 +6,8 @@ export WRANGLER_SEND_METRICS=false
 rm -rf .wrangler/state
 # The webhook test needs the local test secret inside the Worker too (a clean checkout has no .dev.vars).
 [ -f .dev.vars ] || printf 'STRIPE_WEBHOOK_SECRET=whsec_local_test_only\n' > .dev.vars
+# The spaced-repetition tests move the clock with a request header, which only local development honours.
+grep -q '^TEST_CLOCK=' .dev.vars || printf 'TEST_CLOCK=on\n' >> .dev.vars
 node scripts/build-assets.mjs
 npx wrangler d1 migrations apply davenab-academy-dev --local >/dev/null
 setsid npx wrangler dev --local --port 8787 > /tmp/academy-dev.log 2>&1 &

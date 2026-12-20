@@ -5,6 +5,7 @@
 import { json, fail, now, today, newId, readJson, str, parseJson, rateLimit } from "../lib/core.js";
 import { requireUser, requirePerm, isAdmin } from "../lib/auth.js";
 import { entitledCourseIds, courseAccess, lessonAccess } from "../lib/access.js";
+import { personalSummary } from "./learning.js";
 import { CATEGORIES, MIN_ANSWERS, performanceLevel, mistakesFromAttempt, categoryPoints, buildPlan, cleanPlanSettings } from "../lib/practice.js";
 
 const hideDemo = (env, c) => env.ENVIRONMENT === "production" && c.is_demo;
@@ -37,7 +38,7 @@ async function latestAttempts(env, user) {
   return { attempts: out, skipped };
 }
 
-async function collectMistakes(env, user) {
+export async function collectMistakes(env, user) {
   const { attempts, skipped } = await latestAttempts(env, user);
   const marks = Object.fromEntries((await env.DB.prepare("SELECT activity_id, question_id, status FROM mistake_status WHERE user_id = ?").bind(user.id).all())
     .results.map((m) => [`${m.activity_id}:${m.question_id}`, m.status]));
@@ -83,60 +84,7 @@ export async function setMistakeStatus(req, env, url, user) {
   return json({ ok: true });
 }
 
-// ---------- vocabulary ----------
-const VSTATUS = ["new", "learning", "known"];
-export async function listVocab(req, env, url, user) {
-  requireUser(user);
-  const q = url.searchParams.get("q");
-  const args = [user.id]; let cond = "";
-  if (q) { cond = " AND (v.term LIKE ? ESCAPE '\\' OR v.meaning LIKE ? ESCAPE '\\' OR v.note LIKE ? ESCAPE '\\')"; const like = `%${q.slice(0, 80).replace(/[\\%_]/g, (m) => "\\" + m)}%`; args.push(like, like, like); }
-  const rows = (await env.DB.prepare(`SELECT v.id, v.term, v.meaning, v.example, v.note, v.status, v.created_at, v.updated_at, l.slug AS lesson_slug, l.title AS lesson_title, c.slug AS course_slug
-    FROM vocab v LEFT JOIN lessons l ON l.id = v.lesson_id LEFT JOIN courses c ON c.id = v.course_id WHERE v.user_id = ?${cond} ORDER BY v.updated_at DESC LIMIT 1000`).bind(...args).all()).results;
-  return json({ words: rows });
-}
-async function lessonForVocab(env, user, lessonId) {
-  if (!lessonId) return { c: null, l: null };
-  const l = await env.DB.prepare("SELECT * FROM lessons WHERE id = ?").bind(String(lessonId).slice(0, 40)).first();
-  if (!l) fail(404, "not_found");
-  const c = await env.DB.prepare("SELECT * FROM courses WHERE id = ?").bind(l.course_id).first();
-  if (!(await lessonAccess(env, user, c, l))) fail(403, "locked");
-  return { c, l };
-}
-const vocabFields = (b) => ({
-  term: str(b.term, { min: 1, max: 120, field: "Word or phrase" }), meaning: str(b.meaning, { max: 500, field: "Meaning" }),
-  example: str(b.example, { max: 500, field: "Example" }), note: str(b.note, { max: 1000, field: "Note" }),
-});
-export async function createVocab(req, env, url, user) {
-  requireUser(user);
-  await rateLimit(env, `voc:${user.id}`, 120, 600);
-  const b = await readJson(req, 10_000);
-  const f = vocabFields(b);
-  const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM vocab WHERE user_id = ?").bind(user.id).first();
-  if ((count?.n || 0) >= 3000) fail(400, "limit", "Your notebook is full (3,000 entries). Remove some words first.");
-  const { c, l } = await lessonForVocab(env, user, b.lesson_id);
-  const id = newId("voc"), t = now();
-  await env.DB.prepare("INSERT INTO vocab (id, user_id, term, meaning, example, note, course_id, lesson_id, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,'new',?,?)")
-    .bind(id, user.id, f.term, f.meaning, f.example, f.note, c?.id || null, l?.id || null, t, t).run();
-  return json({ ok: true, id });
-}
-export async function updateVocab(req, env, url, user, p) {
-  requireUser(user);
-  const b = await readJson(req, 10_000);
-  const row = await env.DB.prepare("SELECT * FROM vocab WHERE id = ? AND user_id = ?").bind(p.id, user.id).first();
-  if (!row) fail(404, "not_found"); // another student's word looks exactly like a missing one
-  const f = { term: row.term, meaning: row.meaning, example: row.example, note: row.note };
-  for (const k of Object.keys(f)) if (b[k] !== undefined) f[k] = vocabFields({ ...f, [k]: b[k] })[k];
-  const status = b.status === undefined ? row.status : VSTATUS.includes(b.status) ? b.status : fail(400, "invalid", "Status must be new, learning or known.");
-  await env.DB.prepare("UPDATE vocab SET term = ?, meaning = ?, example = ?, note = ?, status = ?, updated_at = ? WHERE id = ? AND user_id = ?")
-    .bind(f.term, f.meaning, f.example, f.note, status, now(), p.id, user.id).run();
-  return json({ ok: true });
-}
-export async function deleteVocab(req, env, url, user, p) {
-  requireUser(user);
-  const r = await env.DB.prepare("DELETE FROM vocab WHERE id = ? AND user_id = ?").bind(p.id, user.id).run();
-  if (!r.meta.changes) fail(404, "not_found");
-  return json({ ok: true });
-}
+// Vocabulary routes live in learning.js (Vocabulary Studio).
 
 // ---------- study plan & preferences ----------
 async function settingsRow(env, user) {
@@ -144,7 +92,7 @@ async function settingsRow(env, user) {
   return { plan: parseJson(r?.plan, null), prefs: parseJson(r?.prefs, {}) };
 }
 // Remaining lessons the student can open, in course order (most recently used course first).
-async function remainingLessons(env, user) {
+export async function remainingLessons(env, user) {
   const ent = await entitledCourseIds(env, user.id);
   const courses = (await env.DB.prepare(`SELECT c.* FROM enrolments e JOIN courses c ON c.id = e.course_id WHERE e.user_id = ? AND c.status = 'published'
     ORDER BY e.last_accessed_at DESC`).bind(user.id).all()).results.filter((c) => !hideDemo(env, c));
@@ -237,6 +185,7 @@ export async function home(req, env, url, user) {
     week: { since: monday, engaged_sec: weekSec.results[0]?.sec || 0, lessons_completed: weekDone.results[0]?.n || 0, target_minutes: built.settings.weekly_minutes },
     plan: { saved: !!plan, settings: built.settings, this_week: built.weeks[0] || null, exam_days_left: built.exam_days_left, fits_before_exam: built.fits_before_exam, finish_date: built.finish_date },
     recent_notes: notes.results, recent_bookmarks: bms.results,
+    ...(await personalSummary(env, user, req, url)),
   });
 }
 
