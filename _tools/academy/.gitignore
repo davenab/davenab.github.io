@@ -3,3 +3,4 @@ node_modules/
 .dev.vars
 *.log
 src/assets.generated.js.bak
+seed/media/sample-video.mp4
