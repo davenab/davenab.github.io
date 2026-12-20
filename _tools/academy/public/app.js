@@ -139,7 +139,13 @@ async function turnstileInto(form) {
 }
 const withTs = (form, d) => ({ ...d, turnstile: form.dataset.ts || "" });
 
-async function afterLogin() { await loadMe(); location.hash = state.user?.staff_needs_two_factor ? "#/account" : state.user && !state.user.onboarding?.completed_at && !isAdmin() ? "#/welcome" : "#/"; }
+async function afterLogin() {
+  await loadMe();
+  let next = null; try { next = sessionStorage.getItem("dna_next"); sessionStorage.removeItem("dna_next"); } catch {}
+  // Go back to the page the student asked for (internal hash routes only); onboarding stays optional.
+  const safeNext = next && /^#\/[\w\-/%.?=&]*$/.test(next) && !/^#\/(login|logout|register|forgot|reset)/.test(next) ? next : null;
+  location.hash = state.user?.staff_needs_two_factor ? "#/account" : safeNext || (state.user && !state.user.onboarding?.completed_at && !isAdmin() ? "#/welcome" : "#/");
+}
 
 function pageRegister() {
   view("Create account", html`<div class="form"><h1>Create your account</h1>
@@ -741,9 +747,10 @@ async function route() {
   const parts = location.hash.slice(2).split("?")[0].split("/").filter(Boolean).map(decodeURIComponent);
   const [p0, p1, p2] = parts;
   renderNav();
-  if (!state.user && !PUBLIC.includes(p0 || "")) { if (p0 !== "logout") { location.hash = "#/login"; return; } }
+  if (!state.user && !PUBLIC.includes(p0 || "")) { if (p0 !== "logout") { try { sessionStorage.setItem("dna_next", location.hash); } catch {} location.hash = "#/login"; return; } }
   // Replace the main element's listeners by cloning it, so pages don't stack click handlers.
   const fresh = main.cloneNode(false); main.replaceWith(fresh); main = fresh;
+  main.innerHTML = '<p class="loading" role="status">Loading…</p>';
   try {
     switch (p0 || "") {
       case "": return await pageDashboard();
