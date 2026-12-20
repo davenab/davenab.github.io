@@ -166,8 +166,8 @@ const INSTRUCTOR = { name: "Dave Nab", role: "Academic English teacher and speak
 
 // ---------- navigation ----------
 const NAV = [
-  ["Learning", [["#/", "Overview", "home"], ["#/courses", "My courses", "book"], ["#/catalogue", "Explore courses", "compass"], ["#/progress", "My progress", "chart"], ["#/planner", "Study planner", "calendar"]]],
-  ["Practice and revision", [["#/practice", "Practice history", "history"], ["#/mistakes", "Mistake review", "target", "mistakes"], ["#/vocab", "Vocabulary", "cards"]]],
+  ["Learning", [["#/", "Overview", "home"], ["#/courses", "My courses", "book"], ["#/catalogue", "Explore courses", "compass"], ["#/progress", "My progress", "chart"], ["#/planner", "My IELTS Roadmap", "calendar"]]],
+  ["Practice and revision", [["#/practice", "Practice history", "history"], ["#/mistakes", "Mistake review", "target", "mistakes"], ["#/vocab", "Vocabulary Studio", "cards", "vocab"]]],
   ["My library", [["#/notes", "Notes", "note"], ["#/bookmarks", "Bookmarks", "bookmark"], ["#/resources", "Resources", "file"]]],
   ["Account", [["#/account", "Profile and settings", "user"], ["#/billing", "Subscription", "card"], ["#/help", "Help and support", "help"]]],
 ];
@@ -179,7 +179,7 @@ const curHash = () => "#" + (location.hash.slice(1).split("?")[0] || "/");
 const isActive = (href) => { const cur = curHash(); return href === cur || (href !== "#/" && href !== "#/admin" && cur.startsWith(href + "/")) || (href === "#/catalogue" && cur.startsWith("#/course/")); };
 function renderNav() {
   const groups = state.user ? [...NAV, ...(isAdmin() ? [ADMIN_NAV] : [])] : GUEST_NAV;
-  const link = ([h, t, ic, count]) => html`<li><a class="nav-link" href="${h}" data-tip="${t}" ${isActive(h) ? raw('aria-current="page"') : ""}>${icon(ic)}<span class="nav-label">${t}</span>${count && navCounts[count] ? html`<span class="nav-count" aria-label="${navCounts[count]} to review">${navCounts[count]}</span>` : ""}</a></li>`;
+  const link = ([h, t, ic, count]) => html`<li><a class="nav-link" href="${h}" data-tip="${t}" ${isActive(h) ? raw('aria-current="page"') : ""}>${icon(ic)}<span class="nav-label">${t}</span>${count && navCounts[count] ? html`<span class="nav-count" aria-label="${navCounts[count]} ${count === "vocab" ? "cards due" : "to review"}">${navCounts[count]}</span>` : ""}</a></li>`;
   nav.innerHTML = val(html`<a class="brand" href="${state.user ? "#/" : "#/catalogue"}" aria-label="DaveNab Academy home"><img src="/logo.svg" alt="" width="34" height="34"><span>DaveNab <b>Academy</b></span></a>
     ${groups.map(([g, items]) => html`${g ? html`<div class="nav-group">${g}</div>` : ""}<ul>${items.map(link)}</ul>`)}
     <div class="nav-foot">${state.user ? html`${state.planLabel ? html`<a class="plan-chip" href="#/billing"><small>Your plan</small><strong>${state.planLabel}</strong></a>` : ""}
@@ -348,25 +348,6 @@ function pageReset() {
 }
 
 // ---------- onboarding ----------
-function pageWelcome() {
-  const o = state.user.onboarding || {};
-  const opt = (name, value, label, type = "radio", checked) => html`<label class="opt"><input type="${type}" name="${name}" value="${value}" ${checked ? raw("checked") : ""}> ${label}</label>`;
-  view("Welcome", html`<div class="form stack" style="max-width:620px"><h1>Welcome, ${state.user.name}</h1><p class="muted">A few optional questions help us show what's useful to you. Skip any of them.</p>
-    <form id="f"><fieldset><legend>What are you studying English for?</legend>${[["ielts", "IELTS"], ["university", "University study"], ["work", "Work"], ["migration", "Migration"], ["general", "General improvement"]].map(([v, l]) => opt("purpose", v, l, "radio", o.purpose === v))}</fieldset>
-    <fieldset><legend>Which exam are you preparing for?</legend>${[["ielts-academic", "IELTS Academic"], ["ielts-general", "IELTS General Training"], ["pte", "PTE"], ["toefl", "TOEFL"], ["none", "No exam"]].map(([v, l]) => opt("exam", v, l, "radio", o.exam === v))}</fieldset>
-    <label for="tb">Target IELTS band <span class="hint">(optional)</span></label><select id="tb" name="target_band"><option value="">Not sure</option>${[5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9].map((b) => html`<option ${o.target_band === b ? raw("selected") : ""}>${b}</option>`)}</select>
-    <label for="ed">Planned exam date <span class="hint">(optional)</span></label><input id="ed" type="date" name="exam_date" value="${o.exam_date || ""}">
-    <fieldset><legend>Skills you'd like to improve</legend>${["reading", "writing", "listening", "speaking", "grammar", "vocabulary"].map((s) => opt("skills", s, s[0].toUpperCase() + s.slice(1), "checkbox", (o.skills || []).includes(s)))}</fieldset>
-    <div class="row"><button class="btn-primary">Save</button><button type="button" data-act="skip">Skip for now</button></div></form></div>`);
-  $("#f").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    await api("/api/me/onboarding", { method: "POST", body: { purpose: fd.get("purpose"), exam: fd.get("exam"), target_band: fd.get("target_band"), exam_date: fd.get("exam_date"), skills: fd.getAll("skills") } });
-    await loadMe(); location.hash = "#/";
-  });
-  $("[data-act=skip]").addEventListener("click", async () => { await api("/api/me/onboarding", { method: "POST", body: {} }); await loadMe(); location.hash = "#/"; });
-}
-
 // ---------- dashboard ----------
 // Weekly study tasks: deterministic rules on the student's real activity (no AI, no invented numbers).
 function weeklyTasks(d, h) {
@@ -374,12 +355,13 @@ function weeklyTasks(d, h) {
   if (c) t.push({ label: "Continue your current lesson", why: c.last_lesson.title, href: `#/learn/${c.slug}/${c.last_lesson.slug}`, done: c.last_lesson.status === "completed" });
   else if (d.courses[0]?.next) t.push({ label: "Start your first lesson", why: d.courses[0].next.title, href: `#/learn/${d.courses[0].slug}/${d.courses[0].next.slug}`, done: false });
   const target = Math.max(1, h.plan?.this_week?.lessons || 2);
-  t.push({ label: `Finish ${plural(target, "lesson")} this week`, why: "From your study plan", href: "#/planner", frac: h.week.lessons_completed / target, val: `${Math.min(h.week.lessons_completed, target)} of ${target}`, done: h.week.lessons_completed >= target });
+  t.push({ label: `Finish ${plural(target, "lesson")} this week`, why: h.roadmap?.active ? "From your roadmap" : "A starting goal until you confirm a plan", href: "#/planner", frac: h.week.lessons_completed / target, val: `${Math.min(h.week.lessons_completed, target)} of ${target}`, done: h.week.lessons_completed >= target });
   if (h.mistakes_open) t.push({ label: "Review your incorrect answers", why: `${plural(h.mistakes_open, "question")} to look at again`, href: "#/mistakes", done: false });
   else if (d.stats.quiz_attempts) t.push({ label: "Review your incorrect answers", why: "Nothing to review right now", href: "#/mistakes", done: true });
   else t.push({ label: "Try a practice activity", why: "Check your answers to see what to review", href: c ? `#/learn/${c.slug}/${(c.next || c.last_lesson).slug}` : "#/catalogue", done: false });
-  if (h.vocab.total < 3) t.push({ label: "Save 3 useful words or phrases", why: "Build your vocabulary notebook", href: "#/vocab", frac: h.vocab.total / 3, val: `${h.vocab.total} of 3`, done: false });
-  else t.push({ label: "Revise your saved vocabulary", why: h.vocab.to_review ? `${plural(h.vocab.to_review, "word")} still to learn` : "All words marked as known", href: "#/vocab", done: !h.vocab.to_review });
+  const v = h.vocab_studio || { total: h.vocab.total, due_now: 0, reviews_today: 0 };
+  if (v.total < 3) t.push({ label: "Save 3 useful words or phrases", why: "Select words in a reading passage and choose Save word", href: "#/vocab", frac: v.total / 3, val: `${v.total} of 3`, done: false });
+  else t.push({ label: "Review your vocabulary cards", why: v.due_now ? `${plural(v.due_now, "card")} due now` : v.reviews_today ? `${plural(v.reviews_today, "card")} reviewed today` : "Nothing due right now", href: v.due_now ? "#/vocab/review" : "#/vocab", done: !v.due_now });
   const m = Math.round(h.week.engaged_sec / 60), tm = h.week.target_minutes;
   t.push({ label: "Reach your weekly study time", why: "Recorded while a lesson is playing or in use", href: "#/planner", frac: m / tm, val: `${m} of ${tm} min`, done: m >= tm });
   return t;
@@ -387,13 +369,14 @@ function weeklyTasks(d, h) {
 async function pageDashboard() {
   const [d, h] = await Promise.all([api("/api/dashboard"), api("/api/home").catch(() => null)]);
   const H = h || { week: { engaged_sec: 0, lessons_completed: 0, target_minutes: 150 }, vocab: { total: 0, to_review: 0 }, mistakes_open: 0, plan: null, recent_notes: [], recent_bookmarks: [] };
-  navCounts.mistakes = H.mistakes_open || 0; renderNav();
+  navCounts.mistakes = H.mistakes_open || 0; navCounts.vocab = H.vocab_studio?.due_now || 0; renderNav();
+  const R = H.roadmap, V = H.vocab_studio;
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const c = d.continue, ob = d.onboarding || {};
   const tot = d.courses.reduce((a, x) => ({ done: a.done + (x.progress?.completed || 0), all: a.all + (x.progress?.total || 0) }), { done: 0, all: 0 });
   const pct = tot.all ? Math.round((tot.done / tot.all) * 100) : 0;
-  const examDays = H.plan?.exam_days_left;
+  const examDays = R ? R.exam_days_left : H.plan?.exam_days_left;
   const lead = c ? `You're ${c.progress.percent}% of the way through ${c.title}. Pick up where you left off.` : d.courses.length ? "Your courses are ready when you are." : "Start with a free preview lesson to see how the academy works.";
   const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(Date.now() - (6 - i) * 86400000); const k = dt.toISOString().slice(0, 10); return { k, label: dt.toLocaleDateString("en-AU", { weekday: "short" }), row: d.week.find((w) => w.day === k), today: i === 6 }; });
   const maxSec = Math.max(60, ...days.map((x) => x.row?.sec || 0));
@@ -403,7 +386,8 @@ async function pageDashboard() {
   const week = H.plan?.this_week;
   view("Overview", html`<div>
     <div class="welcome"><span class="avatar avatar-lg" aria-hidden="true">${initials(state.user.name)}</span><div><h1>${greet}, <span class="serif">${firstName(state.user.name)}</span></h1><p>${lead}</p></div></div>
-    ${!ob.completed_at ? html`<div class="alert" style="margin-bottom:16px"><p><strong>Tell us your goal.</strong> Five quick questions help us suggest the right lessons. <a href="#/welcome">Answer the questions</a></p></div>` : ""}
+    ${R && !R.profile_completed ? html`<div class="alert" style="margin-bottom:16px"><p><strong>Get a study plan made for you.</strong> Tell us your goal, your exam date and your study time, and we'll recommend a plan you can confirm or change. <a href="#/profile">Set up my learning profile</a></p></div>`
+      : !R && !ob.completed_at ? html`<div class="alert" style="margin-bottom:16px"><p><strong>Tell us your goal.</strong> <a href="#/welcome">Answer the questions</a></p></div>` : ""}
     <div class="dash">
       <section class="card span-2" aria-labelledby="cl">${c ? html`<div class="continue">${coverEl(c)}
         <div><span class="eyebrow">Continue learning</span><h2 id="cl">${c.title}</h2>
@@ -431,11 +415,18 @@ async function pageDashboard() {
       <section class="span-2" aria-labelledby="mc"><div class="section-title"><h2 id="mc">My courses</h2>${d.courses.length > 1 ? html`<a class="small" href="#/courses">See all ${d.courses.length}</a>` : html`<a class="small" href="#/catalogue">Explore courses</a>`}</div>
         ${d.courses.length ? html`<div class="grid">${d.courses.slice(0, 3).map((x) => courseCard(x))}</div>` : empty("book", "No courses yet", "Courses you open or join will appear here.", html`<a class="btn btn-primary" href="#/catalogue">Explore courses</a>`)}</section>
 
-      <section class="card" aria-labelledby="ug"><div class="card-head"><h2 id="ug">This week's study goals</h2><a class="small" href="#/planner">${H.plan?.saved ? "Edit plan" : "Make a plan"}</a></div>
-        ${examDays != null && examDays >= 0 ? html`<p class="small" style="margin-bottom:10px"><span class="badge badge-ink">${icon("calendar", "ico-sm")} Exam in ${plural(examDays, "day")}</span>${H.plan.settings.target_band ? html` <span class="badge badge-line">Target band ${H.plan.settings.target_band}</span>` : ""}</p>` : ""}
-        ${week ? html`<ul class="mini-list">${week.days.map((dy) => html`<li><span><strong class="small">${new Date(dy.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "short" })}</strong><br><span class="small muted">${dy.lessons.map((l) => l.title).join(", ")}</span></span><span class="xs muted">${mins(dy.minutes)}</span></li>`)}</ul>`
-          : html`<p class="muted small">${H.plan?.saved ? "Nothing left to schedule. Well done." : "Choose your study days and weekly time, and we'll spread your remaining lessons across the weeks."}</p>`}
-        ${(H.plan?.settings?.goals || []).length ? html`<h3 class="small" style="margin:14px 0 6px">Your own goals</h3><ul class="small" style="margin:0;padding-left:18px">${H.plan.settings.goals.map((g) => html`<li>${g}</li>`)}</ul>` : ""}</section>
+      <section class="card" aria-labelledby="ug"><div class="card-head"><h2 id="ug">My IELTS Roadmap</h2><a class="small" href="#/planner">${R?.active ? "Open roadmap" : R?.draft ? "Review your plan" : "Make a plan"}</a></div>
+        ${examDays != null && examDays >= 0 || R?.target_overall ? html`<p class="small" style="margin-bottom:10px">${examDays != null && examDays >= 0 ? html`<span class="badge badge-ink">${icon("calendar", "ico-sm")} Exam in ${plural(examDays, "day")}</span> ` : ""}${R?.target_overall ? html`<span class="badge badge-line">Target band ${R.target_overall}</span>` : ""}</p>` : ""}
+        ${R?.active ? html`${R.suggestion?.reason === "missed" ? html`<div class="alert" style="margin-bottom:10px"><p class="small">You missed ${plural(R.suggestion.count, "planned lesson")}. <a href="#/planner">Reschedule</a></p></div>` : ""}
+          <p class="small muted" style="margin:0 0 6px">${R.today ? "Today" : R.next ? `Next study day: ${dayName(R.next.date)}` : "Plan complete"} · ${R.lessons_done} of ${plural(R.lessons_total, "lesson")} done</p>
+          ${(R.today || R.next) ? html`<ul class="tasks">${(R.today || R.next).tasks.map((x) => taskLine(x, R.today ? V : null))}</ul>` : html`<p class="small"><a href="#/planner">Make a new plan</a></p>`}`
+          : html`<p class="muted small">${R?.draft ? "Your recommended plan is ready. It starts only when you confirm it." : "We'll recommend a plan from your goal, your study time and the lessons you can open. Nothing is scheduled until you confirm it."}</p>
+          <p><a class="btn btn-small ${R?.draft ? "btn-primary" : ""}" href="#/planner${R?.draft ? "" : "?make=1"}">${R?.draft ? "Review my plan" : "Recommend a plan"}</a></p>`}</section>
+
+      <section class="card" aria-labelledby="vsd"><div class="card-head"><h2 id="vsd">Vocabulary Studio</h2><a class="small" href="#/vocab">All words</a></div>
+        ${V?.total ? html`<div class="vs-stats compact">${[["Saved", V.total], ["Due now", V.due_now], ["Mastered", V.mastered]].map(([k, n]) => html`<div><div class="stat">${n}</div><div class="xs muted">${k}</div></div>`)}</div>
+          <p class="row" style="margin-top:12px">${V.due_now ? html`<a class="btn btn-primary btn-small" href="#/vocab/review">${icon("cards", "ico-sm")} Start review</a>` : html`<span class="small muted">Nothing due right now.</span> <a class="btn btn-small" href="#/vocab/practice?mode=${V.total >= 4 ? "mcq" : "context"}">Practise</a>`}</p>`
+          : html`<p class="muted small">Select a word in any reading passage and choose Save word. It's saved with its sentence and comes back as a flashcard.</p>`}</section>
 
       <section class="card" aria-labelledby="rn"><div class="card-head"><h2 id="rn">Recent notes and bookmarks</h2><a class="small" href="#/notes">All notes</a></div>
         ${H.recent_notes.length || H.recent_bookmarks.length ? html`<ul class="mini-list">${H.recent_notes.map((n) => html`<li><span>${icon("note", "ico-sm")}</span><span style="flex:1"><a class="small strong" href="#/learn/${n.course_slug}/${n.lesson_slug}">${n.lesson_title}</a><span class="small muted clamp">${n.body}</span></span></li>`)}
@@ -722,7 +713,7 @@ function wireLesson(d, done, parts) {
     try { await api("/api/notes", { method: "POST", body: { lesson_id: L.id, body: f.body.value, video_ts: f.video_ts.value === "" ? null : Number(f.video_ts.value) } });
       f.reset(); f.video_ts.value = ""; $("#noteTs").textContent = ""; await reloadSide(); toast("Note saved"); } catch (err) { toast(err.message); }
   });
-  bindForm("#vocabForm", async (v, f) => { await api("/api/vocab", { method: "POST", body: { ...v, lesson_id: L.id } }); f.reset(); toast("Saved to your vocabulary"); });
+  bindForm("#vocabForm", async (v, f) => { const r = await saveWord({ ...v, lesson_id: L.id }); if (!r) return; f.reset(); toast("Saved to Vocabulary Studio"); });
 }
 
 // ---------- questions ----------
@@ -923,7 +914,7 @@ function wireReading(d, hls) {
       pop.addEventListener("mousedown", (e) => e.preventDefault());
       pop.addEventListener("click", async (e) => { const b = e.target.closest("[data-p]"); if (!b) return;
         if (b.dataset.p === "hl") await addHl(rg);
-        else { try { await api("/api/vocab", { method: "POST", body: { term: rg.text.trim().slice(0, 120), example: "", lesson_id: d.lesson.id } }); toast("Saved to your vocabulary"); window.getSelection().removeAllRanges(); } catch (err) { toast(err.message); } }
+        else { try { const r = await saveWord({ activity_id: aid, start: rg.start, end: rg.end }); if (r) toast(r.needs_definition ? `Saved "${r.term}" to Vocabulary Studio. Add a definition there to use it in flashcards.` : `Saved "${r.term}" with its sentence`); window.getSelection().removeAllRanges(); } catch (err) { toast(err.message); } }
         closePop(); });
     };
     box.addEventListener("mouseup", () => setTimeout(showPop, 10));
@@ -1026,68 +1017,311 @@ async function pageMistakes() {
 
 // ---------- study planner ----------
 const DAYS = [["mon", "Mon"], ["tue", "Tue"], ["wed", "Wed"], ["thu", "Thu"], ["fri", "Fri"], ["sat", "Sat"], ["sun", "Sun"]];
-async function pagePlanner() {
-  const d = await api("/api/plan");
-  const s = d.settings, todayIso = new Date().toISOString().slice(0, 10);
-  const weekDays = (w) => { const start = new Date(w.start + "T00:00:00Z"); return DAYS.map(([k, l], i) => { const iso = new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10); return { k, l, iso, day: w.days.find((x) => x.date === iso) }; }); };
-  const block = (l) => html`<a class="block" href="#/learn/${l.course_slug}/${l.slug}">${l.title}<small>${mins(l.minutes)}${l.estimated ? " (estimate)" : ""}</small></a>`;
-  const first = d.weeks[0];
-  view("Study planner", html`<div>${pageHead("Study planner", "Choose when you can study, and we'll spread your remaining lessons across the weeks.")}
-    <div class="dash" style="grid-template-columns:minmax(0,1fr) minmax(280px,360px)">
-      <div class="stack">
-        <section class="card"><div class="card-head"><h2>${first ? (first.start <= todayIso ? "This week" : "Your first study week") : "Your plan"}</h2>${first ? html`<span class="small muted">${plural(first.lessons, "lesson")} · ${mins(first.minutes)}</span>` : ""}</div>
-          ${first ? html`<div class="weekgrid">${weekDays(first).map((x) => html`<div class="day ${x.iso === todayIso ? "today" : ""} ${s.days.includes(x.k) ? "" : "off"}"><h4><span>${x.l}</span><span>${Number(x.iso.slice(8))}</span></h4>${x.day ? x.day.lessons.map(block) : html`<span class="xs muted">${s.days.includes(x.k) ? (x.iso < todayIso ? "" : "Free") : "Rest day"}</span>`}</div>`)}</div>`
-            : empty("calendar", "Nothing left to schedule", "Every lesson you can open is complete, or you haven't started a course yet.", html`<a class="btn" href="#/catalogue">Explore courses</a>`)}</section>
-        ${d.weeks.length > 1 ? html`<section class="card"><h2>Coming weeks</h2><div class="curriculum">${d.weeks.slice(1, 13).map((w) => html`<details><summary><span>Week of ${new Date(w.start + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "long" })}</span><span class="row" style="gap:10px"><span class="xs muted">${plural(w.lessons, "lesson")} · ${mins(w.minutes)}</span>${icon("down", "chev")}</span></summary>
-          <ul class="mini-list" style="padding:0 4px 12px">${w.days.map((dy) => html`<li><span class="small strong">${new Date(dy.date + "T00:00:00").toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" })}</span><span class="small" style="flex:1">${dy.lessons.map((l) => l.title).join(", ")}</span></li>`)}</ul></details>`)}</div>
-          ${d.weeks.length > 13 ? html`<p class="small muted">and ${plural(d.weeks.length - 13, "more week")}.</p>` : ""}</section>` : ""}
-      </div>
-      <aside class="stack">
-        <section class="card">${d.exam_days_left != null && d.exam_days_left >= 0 ? html`<div style="text-align:center;margin-bottom:12px"><div class="stat" style="font-size:2.4rem">${d.exam_days_left}</div><div class="small muted">${d.exam_days_left === 1 ? "day" : "days"} until your exam</div></div>` : ""}
-          <dl class="kv"><dt>Lessons left</dt><dd>${d.weeks.reduce((t, w) => t + w.lessons, 0)}</dd><dt>Time needed</dt><dd>${mins(d.total_minutes) || "–"}</dd><dt>Finish date</dt><dd>${d.finish_date ? fmtDate(d.finish_date) : "–"}</dd>${s.target_band ? html`<dt>Target band</dt><dd>${s.target_band}</dd>` : ""}</dl>
-          ${d.fits_before_exam === false ? html`<div class="alert" style="margin-top:12px"><p class="small">At this pace you'd finish after your exam date. Add a study day or more weekly time to finish sooner.</p></div>` : d.fits_before_exam ? html`<div class="alert alert-ok" style="margin-top:12px"><p class="small">At this pace you'll finish your lessons before your exam.</p></div>` : ""}</section>
-        <section class="card"><h2>Plan settings</h2><form id="pf">
-          <fieldset style="border:0;padding:0;margin:0;background:none"><legend class="small" style="font-size:.875rem">Study days</legend><div class="daypick">${DAYS.map(([k, l]) => html`<label><input type="checkbox" name="days" value="${k}" data-multi="1" ${s.days.includes(k) ? raw("checked") : ""}><span>${l}</span></label>`)}</div></fieldset>
-          <label for="wm">Study time per week</label><select id="wm" name="weekly_minutes">${[60, 90, 120, 150, 180, 240, 300, 420, 600].map((m) => html`<option value="${m}" ${s.weekly_minutes === m ? raw("selected") : ""}>${mins(m)}</option>`)}</select>
-          <div class="field-row"><div><label for="ed">Exam date <span class="hint">(optional)</span></label><input id="ed" type="date" name="exam_date" value="${s.exam_date || ""}"></div>
-          <div><label for="tb">Target band <span class="hint">(optional)</span></label><select id="tb" name="target_band"><option value="">Not set</option>${[5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9].map((b) => html`<option ${s.target_band === b ? raw("selected") : ""}>${b}</option>`)}</select></div></div>
-          <label for="gl">Your own goals <span class="hint">(optional, one per line)</span></label><textarea id="gl" name="goals" rows="3" placeholder="For example: write one Task 2 essay">${(s.goals || []).join("\n")}</textarea>
-          <div class="form-msg"></div><p style="margin-top:14px"><button class="btn-primary">Save plan</button></p></form></section>
-        <p class="small muted">The plan is a guide based on lesson times. Following it doesn't guarantee a particular IELTS band.</p>
-      </aside></div></div>`);
-  bindForm("#pf", async (v, f) => {
-    const fd = new FormData(f);
-    await api("/api/plan", { method: "PUT", body: { days: fd.getAll("days"), weekly_minutes: Number(v.weekly_minutes), exam_date: v.exam_date || null, target_band: v.target_band || null, goals: String(v.goals || "").split("\n") } });
-    toast("Plan saved"); pagePlanner();
-  });
+// ---------- learning profile and onboarding ----------
+const localDay = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const BANDS = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
+const SKILL4 = [["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"]];
+const WEAK = [["tfng", "True / False / Not Given"], ["ynng", "Yes / No / Not Given"], ["matching-headings", "Matching headings"], ["matching-information", "Matching information"],
+  ["mcq", "Multiple choice"], ["sentence", "Sentence completion"], ["summary", "Summary completion"], ["short", "Short answers"], ["timing", "Finishing on time"], ["vocabulary", "Vocabulary"], ["spelling", "Spelling"], ["grammar", "Grammar"]];
+const TASK_TEXT = { lesson: "Guided lesson", vocab: "Vocabulary review", mistakes: "Mistake review", practice: "Targeted practice", revision: "Revision" };
+const bandSel = (name, value, label, unknown) => html`<div><label for="b-${name}">${label}</label><select id="b-${name}" name="${name}"><option value="">${unknown ? "I don't know" : "Not set"}</option>${unknown ? html`<option value="unknown" ${value === "unknown" ? raw("selected") : ""}>I don't know yet</option>` : ""}${BANDS.map((b) => html`<option value="${b}" ${value === b ? raw("selected") : ""}>${b}</option>`)}</select></div>`;
+async function pageWelcome(edit = false) {
+  const d = await api("/api/profile");
+  const p = d.profile;
+  let step = 0;
+  const steps = [
+    ["Your exam", () => html`<fieldset><legend>Which IELTS test are you taking?</legend>${[["academic", "IELTS Academic"], ["general", "IELTS General Training"], ["", "I'm not sure yet"]].map(([v, l]) => html`<label class="opt"><input type="radio" name="module" value="${v}" ${(p.module || "") === v ? raw("checked") : ""}> ${l}</label>`)}</fieldset>
+      ${d.scope.reading_only ? html`<p class="small muted">The academy has Reading courses for now, so your first plan will be a Reading plan.</p>` : ""}`],
+    ["Where you are now", () => html`<div class="field-row">${bandSel("current_overall", p.current_overall, "Current overall band", true)}<div><label for="ss">These scores are</label><select id="ss" name="score_source">${[["unknown", "Not sure"], ["test", "From a real IELTS test"], ["self", "My own estimate"]].map(([v, l]) => html`<option value="${v}" ${p.score_source === v ? raw("selected") : ""}>${l}</option>`)}</select></div></div>
+      <p class="small muted" style="margin:10px 0 4px">Skill bands (optional)</p><div class="field-row four">${SKILL4.map(([k, l]) => bandSel("cs_" + k, p.current_skills[k], l))}</div>
+      <div class="alert alert-info" style="margin-top:14px"><p class="small">Not sure of your level? That's fine. A diagnostic test isn't available in the academy yet, so we won't guess a band for you. Your plan will use your target, your time and your real progress.</p></div>`],
+    ["Your goal", () => html`<div class="field-row">${bandSel("target_overall", p.target_overall, "Target overall band")}<div><label for="ed">Exam date <span class="hint">(optional)</span></label><input id="ed" type="date" name="exam_date" value="${p.exam_date || ""}" min="${localDay()}"></div></div>
+      <p class="small muted" style="margin:10px 0 4px">Target skill bands (optional)</p><div class="field-row four">${SKILL4.map(([k, l]) => bandSel("ts_" + k, p.target_skills[k], l))}</div>`],
+    ["Your study time", () => html`<label for="mpd">Time you can study on a study day</label><select id="mpd" name="minutes_per_day">${[15, 20, 30, 45, 60, 90, 120].map((m) => html`<option value="${m}" ${p.minutes_per_day === m ? raw("selected") : ""}>${mins(m)}</option>`)}</select>
+      <fieldset style="border:0;padding:0;margin:14px 0 0;background:none"><legend class="small" style="font-size:.875rem">Study days</legend><div class="daypick">${DAYS.map(([k, l]) => html`<label><input type="checkbox" name="days" value="${k}" data-multi="1" ${p.days.includes(k) ? raw("checked") : ""}><span>${l}</span></label>`)}</div></fieldset>
+      <label for="pt">Preferred study time <span class="hint">(optional)</span></label><select id="pt" name="preferred_time"><option value="">No preference</option>${[["morning", "Morning"], ["afternoon", "Afternoon"], ["evening", "Evening"]].map(([v, l]) => html`<option value="${v}" ${p.preferred_time === v ? raw("selected") : ""}>${l}</option>`)}</select>`],
+    ["What to focus on", () => html`<fieldset><legend>Skills that matter most to you</legend><div class="chip-checks">${SKILL4.map(([k, l]) => html`<label class="opt"><input type="checkbox" name="priority_skills" value="${k}" data-multi="1" ${p.priority_skills.includes(k) ? raw("checked") : ""}> ${l}</label>`)}</div></fieldset>
+      <fieldset><legend>Things you find hard <span class="hint">(optional)</span></legend><div class="chip-checks">${WEAK.map(([k, l]) => html`<label class="opt"><input type="checkbox" name="weaknesses" value="${k}" data-multi="1" ${p.weaknesses.includes(k) ? raw("checked") : ""}> ${l}</label>`)}</div></fieldset>`],
+  ];
+  const collect = (f) => {
+    const fd = new FormData(f), o = {};
+    for (const k of ["module", "current_overall", "score_source", "target_overall", "exam_date", "minutes_per_day", "preferred_time"]) if (fd.has(k)) o[k] = fd.get(k) || null;
+    if (f.querySelector("[name=days]")) o.days = fd.getAll("days");
+    if (f.querySelector("[name=priority_skills]")) { o.priority_skills = fd.getAll("priority_skills"); o.weaknesses = fd.getAll("weaknesses"); }
+    if (f.querySelector("[name=cs_reading]")) o.current_skills = Object.fromEntries(SKILL4.map(([k]) => [k, fd.get("cs_" + k) || null]));
+    if (f.querySelector("[name=ts_reading]")) o.target_skills = Object.fromEntries(SKILL4.map(([k]) => [k, fd.get("ts_" + k) || null]));
+    if (o.minutes_per_day) o.minutes_per_day = Number(o.minutes_per_day);
+    return o;
+  };
+  const draw = () => {
+    view(edit ? "Learning profile" : "Welcome", html`<div class="form stack wizard" style="max-width:680px">
+      <div><span class="eyebrow">${edit ? "Learning profile" : `Welcome, ${firstName(state.user.name)}`}</span><h1>${steps[step][0]}</h1>
+      <p class="muted">${edit ? "Change anything here. If it affects your study plan, we'll ask before changing your schedule." : "A few questions so we can recommend a study plan. Every question is optional, and you can finish later."}</p></div>
+      <ol class="steps" aria-label="Steps">${steps.map(([t], i) => html`<li class="${i === step ? "on" : i < step ? "done" : ""}" ${i === step ? raw('aria-current="step"') : ""}><span>${i + 1}</span><em>${t}</em></li>`)}</ol>
+      <form id="wz">${steps[step][1]()}<div class="form-msg"></div>
+        <div class="spread" style="margin-top:18px"><div class="row">${step ? html`<button type="button" data-act="back">Back</button>` : ""}${!edit ? html`<button type="button" class="btn-ghost" data-act="skip">Finish later</button>` : html`<a class="btn btn-ghost" href="#/planner">Cancel</a>`}</div>
+        <button class="btn-primary">${step < steps.length - 1 ? "Next" : edit ? "Save profile" : "Save and see my plan"}</button></div></form></div>`);
+    const f = $("#wz");
+    const keep = () => Object.assign(p, collect(f), { current_skills: { ...p.current_skills, ...(collect(f).current_skills || {}) } });
+    f.querySelector("[data-act=back]")?.addEventListener("click", () => { keep(); step--; draw(); });
+    f.querySelector("[data-act=skip]")?.addEventListener("click", async () => { await api("/api/profile", { method: "PUT", body: { skip: true } }); await loadMe(); location.hash = "#/"; });
+    bindForm(f, async () => {
+      keep();
+      if (step < steps.length - 1) { step++; return draw(); }
+      const r = await api("/api/profile", { method: "PUT", body: { profile: p, complete: true } });
+      await loadMe();
+      toast("Learning profile saved");
+      location.hash = edit && !r.plan_update_suggested ? "#/planner" : "#/planner?make=1";
+    });
+    f.querySelector("input, select")?.focus({ preventScroll: true });
+  };
+  draw();
 }
 
-// ---------- vocabulary notebook ----------
+// ---------- My IELTS Roadmap ----------
+const dayName = (iso, long) => new Date(iso + "T00:00:00").toLocaleDateString("en-AU", long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" });
+function taskLine(t, vocab) {
+  const st = t.status ? html`<span class="tick">${t.status === "done" ? icon("check", "ico-sm") : ""}<span class="sr">${{ done: "Done", missed: "Missed", today: "To do today", upcoming: "Coming up" }[t.status]}</span></span>` : html`<span class="tick kind-${t.kind}"></span>`;
+  let label, why, href;
+  if (t.kind === "lesson") { label = t.title; why = `${t.course_title}${t.module_title ? " · " + t.module_title : ""}`; href = `#/learn/${t.course_slug}/${t.slug}`; }
+  else if (t.kind === "vocab") { label = "Review vocabulary"; why = vocab && t.status && t.status !== "done" ? (vocab.due_now ? `${plural(vocab.due_now, "card")} due now` : "No cards due. Practise in context or add new words.") : `Up to ${plural(t.cards, "card")}${t.new_cards ? `, including ${t.new_cards} new` : ""}`; href = vocab && !vocab.due_now && t.status !== "done" ? "#/vocab/practice?mode=context" : "#/vocab/review"; }
+  else if (t.kind === "mistakes") { label = "Review your incorrect answers"; why = `About ${plural(t.count, "question")}`; href = "#/mistakes"; }
+  else if (t.kind === "practice") { label = `Practise ${t.label}`; why = `Redo ${t.lesson.title}`; href = `#/learn/${t.lesson.path}`; }
+  else { label = "Revision"; why = t.label; href = "#/mistakes?status=all"; }
+  return html`<li class="task ${t.status === "done" ? "done" : ""} ${t.status === "missed" ? "missed" : ""}">${st}<span><a href="${href}">${label}</a><span class="why">${TASK_TEXT[t.kind]} · ${why}</span></span><span class="xs muted">${mins(t.minutes)}</span></li>`;
+}
+function workloadBars(w) {
+  const kinds = ["lesson", "practice", "mistakes", "vocab", "revision"];
+  return html`<div class="wl" role="img" aria-label="${kinds.filter((k) => w.by_kind[k]).map((k) => `${TASK_TEXT[k]} ${mins(w.by_kind[k])}`).join(", ")}">${kinds.filter((k) => w.by_kind[k]).map((k) => html`<i class="kind-${k}" style="flex:${w.by_kind[k]}" title="${TASK_TEXT[k]} ${mins(w.by_kind[k])}"></i>`)}</div>`;
+}
+const legend = html`<p class="wl-legend xs muted">${["lesson", "practice", "mistakes", "vocab", "revision"].map((k) => html`<span><i class="kind-${k}"></i>${TASK_TEXT[k]}</span>`)}</p>`;
+function planPreview(plan, overrides) {
+  const pr = plan.profile;
+  const lessonsN = plan.days.flatMap((d) => d.tasks).filter((t) => t.kind === "lesson").length;
+  return html`<section class="card"><div class="card-head"><div><span class="eyebrow">Recommended plan · not active yet</span><h2>${plan.title}</h2></div></div>
+    ${plan.warnings.map((w) => html`<div class="alert" style="margin-bottom:10px"><p class="small">${w.text}</p></div>`)}
+    <div class="facts">${[["Each study day", mins(pr.minutes_per_day)], ["Study days", `${pr.days.length} a week`], ["Lessons planned", String(lessonsN)],
+      ["Finish lessons by", plan.finish_date ? fmtDate(plan.finish_date) : plan.unscheduled ? "After your exam" : "–"], ...(plan.exam_days_left > 0 ? [["Exam in", plural(plan.exam_days_left, "day")]] : [])]
+      .map(([k, v]) => html`<div class="fact"><strong>${v}</strong><span>${k}</span></div>`)}</div>
+    <h3 style="margin:18px 0 8px">Weekly workload</h3>${legend}
+    <div class="stack" style="gap:8px">${plan.weeks.slice(0, 6).map((w) => html`<div class="wl-row"><span class="small">${new Date(w.start + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}</span>${workloadBars(w)}<span class="xs muted">${mins(w.minutes)}</span></div>`)}
+      ${plan.weeks.length > 6 ? html`<p class="xs muted">and ${plural(plan.weeks.length - 6, "more week")}.</p>` : ""}</div>
+    <h3 style="margin:18px 0 8px">First study days</h3>
+    <div class="stack" style="gap:10px">${plan.days.slice(0, 4).map((d) => html`<div><p class="small strong" style="margin:0 0 4px">${dayName(d.date, true)} · ${mins(d.minutes)}</p><ul class="tasks">${d.tasks.map((t) => taskLine(t))}</ul></div>`)}</div>
+    ${plan.recommendations.length ? html`<h3 style="margin:18px 0 8px">Notes on this plan</h3><ul class="small" style="margin:0;padding-left:18px">${plan.recommendations.map((r) => html`<li>${r.text}</li>`)}</ul>` : ""}
+    <p class="xs muted" style="margin-top:14px">The plan is a guide built from lesson times and your own activity. It can't promise a particular IELTS band.</p>
+    <div class="row" style="margin-top:16px"><button class="btn-primary" data-rm="confirm">${icon("check")} Confirm this plan</button><button data-rm="edit" aria-expanded="false" aria-controls="rmEdit">Edit</button><button data-rm="regen">Make it again</button><button class="btn-ghost" data-rm="reject">Reject</button></div>
+    <form id="rmEdit" class="sub-card" hidden><h3>Change this plan</h3><div class="field-row">
+      <div><label for="e-mpd">Each study day</label><select id="e-mpd" name="minutes_per_day">${[15, 20, 30, 45, 60, 90, 120].map((m) => html`<option value="${m}" ${pr.minutes_per_day === m ? raw("selected") : ""}>${mins(m)}</option>`)}</select></div>
+      <div><label for="e-ed">Exam date</label><input id="e-ed" type="date" name="exam_date" value="${pr.exam_date || ""}"></div></div>
+      <fieldset style="border:0;padding:0;margin:12px 0 0;background:none"><legend class="small" style="font-size:.875rem">Study days</legend><div class="daypick">${DAYS.map(([k, l]) => html`<label><input type="checkbox" name="days" value="${k}" data-multi="1" ${pr.days.includes(k) ? raw("checked") : ""}><span>${l}</span></label>`)}</div></fieldset>
+      <div class="field-row"><div><label for="e-vs">Time for vocabulary</label><select id="e-vs" name="vocab_share">${[0.1, 0.15, 0.2, 0.25, 0.3].map((v) => html`<option value="${v}" ${pr.vocab_share === v ? raw("selected") : ""}>${Math.round(v * 100)}% of each day</option>`)}</select></div>
+      <div><label for="e-nc">New cards a day</label><select id="e-nc" name="new_cards_per_day">${[0, 5, 10, 15, 20].map((v) => html`<option value="${v}" ${pr.new_cards_per_day === v ? raw("selected") : ""}>${v}</option>`)}</select></div></div>
+      <div class="form-msg"></div><p class="row" style="margin-top:12px"><button class="btn-primary">Update preview</button></p>
+      <p class="xs muted">These changes are saved to your learning profile when you confirm the plan.</p></form></section>`;
+}
+async function pagePlanner() {
+  const p = qs();
+  let d = await api(`/api/roadmap?today=${localDay()}`);
+  if (p.get("make") && !d.draft) { await api(`/api/roadmap/draft?today=${localDay()}`, { method: "POST", body: { reason: d.active ? "profile_change" : "new" } }); history.replaceState(null, "", "#/planner"); d = await api(`/api/roadmap?today=${localDay()}`); }
+  const pr = d.profile, t = d.tracking;
+  const vocab = (await api("/api/home").catch(() => null))?.vocab_studio;
+  const examLeft = pr.exam_date ? Math.ceil((Date.parse(pr.exam_date) - Date.parse(d.day)) / 86400000) : null;
+  const suggestion = d.suggestion && !d.draft ? { missed: [`You missed ${plural(d.suggestion.count, "planned lesson")}.`, "Reschedule what's left", "missed"],
+    profile_change: ["Your learning profile changed since you confirmed this plan.", "See an updated plan", "profile_change"], finished: ["You've reached the end of this plan.", "Make a new plan", "regenerate"] }[d.suggestion.reason] : null;
+  const side = html`<aside class="stack">
+    <section class="card">${examLeft != null && examLeft >= 0 ? html`<div style="text-align:center;margin-bottom:12px"><div class="stat" style="font-size:2.4rem">${examLeft}</div><div class="small muted">${examLeft === 1 ? "day" : "days"} until your exam</div></div>` : ""}
+      <dl class="kv"><dt>Test</dt><dd>${pr.module === "general" ? "General Training" : pr.module === "academic" ? "Academic" : "Not set"}</dd>
+        <dt>Current level</dt><dd>${pr.current_overall === "unknown" || pr.current_overall == null ? "Not known yet" : `${pr.current_overall}${pr.score_source === "test" ? " (real test)" : pr.score_source === "self" ? " (your estimate)" : ""}`}</dd>
+        <dt>Target</dt><dd>${pr.target_overall ? `Band ${pr.target_overall}` : "Not set"}</dd><dt>Study time</dt><dd>${mins(pr.minutes_per_day)} × ${pr.days.length} days</dd></dl>
+      <p style="margin-top:12px"><a class="btn btn-small" href="#/profile">${icon("pen", "ico-sm")} Edit learning profile</a></p></section>
+    ${d.history.length ? html`<section class="card"><h2>Plan history</h2><ul class="mini-list">${d.history.slice(0, 6).map((h) => html`<li><span class="small">${h.title || "Study plan"}<br><span class="xs muted">${{ active: "Active", superseded: "Replaced", rejected: "Rejected" }[h.status] || h.status} · ${fmtDate(h.decided_at || h.created_at)}</span></span></li>`)}</ul></section>` : ""}
+  </aside>`;
+  let body;
+  if (d.draft) body = planPreview(d.draft.plan);
+  else if (d.active) {
+    const upcoming = t.days.filter((x) => x.date > d.day).slice(0, 5);
+    body = html`<div class="stack">${suggestion ? html`<div class="alert"><p>${suggestion[0]} Your history stays as it is. <button class="btn-small" data-new="${suggestion[2]}">${suggestion[1]}</button></p></div>` : ""}
+      <section class="card"><div class="card-head"><div><span class="eyebrow">${d.active.plan.title}</span><h2>Today</h2></div><span class="small muted">${t.lessons_done} of ${plural(t.lessons_total, "lesson")} done</span></div>
+        ${t.today ? html`<ul class="tasks">${t.today.tasks.map((x) => taskLine(x, vocab))}</ul>` : html`<p class="muted">Today isn't a study day in your plan.${t.next ? ` Your next study day is ${dayName(t.next.date, true)}.` : ""}</p>
+          ${vocab?.due_now ? html`<p><a class="btn" href="#/vocab/review">${icon("cards")} Review ${plural(vocab.due_now, "card")} anyway</a></p>` : ""}`}</section>
+      ${upcoming.length ? html`<section class="card"><h2>Coming up</h2><div class="stack" style="gap:10px">${upcoming.map((x) => html`<div><p class="small strong" style="margin:0 0 4px">${dayName(x.date, true)} · ${mins(x.minutes)}</p><ul class="tasks">${x.tasks.map((y) => taskLine(y))}</ul></div>`)}</div></section>` : ""}
+      ${t.missed.length ? html`<section class="card"><h2>Missed lessons</h2><ul class="mini-list">${t.missed.slice(0, 8).map((m) => html`<li><span class="small">${m.title}</span><span class="xs muted">${dayName(m.date)}</span></li>`)}</ul></section>` : ""}
+      <section class="card"><h2>Weekly workload</h2>${legend}<div class="stack" style="gap:8px">${d.active.plan.weeks.slice(0, 8).map((w) => html`<div class="wl-row"><span class="small">${new Date(w.start + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short" })}</span>${workloadBars(w)}<span class="xs muted">${mins(w.minutes)}</span></div>`)}</div>
+        <p class="row" style="margin-top:14px"><button class="btn-small" data-new="regenerate">Make a new plan</button></p></section></div>`;
+  } else body = html`<section class="card">${empty("calendar", "No study plan yet", d.profile_completed ? "We'll recommend a plan from your learning profile. You can change it before you confirm it." : "Answer a few questions about your goal and your time, or start with the usual settings and change them later.",
+    html`<div class="row" style="justify-content:center">${d.profile_completed ? "" : html`<a class="btn btn-primary" href="#/profile">Set up my learning profile</a>`}<button class="${d.profile_completed ? "btn-primary" : ""}" data-new="new">Recommend a plan</button></div>`)}</section>`;
+  view("My IELTS Roadmap", html`<div>${pageHead("My IELTS Roadmap", "Your recommended study plan. Nothing changes in your schedule until you confirm it.")}
+    <div class="dash" style="grid-template-columns:minmax(0,1fr) minmax(260px,340px)">${body}${side}</div></div>`);
+  const draft = async (reason, overrides) => { await api(`/api/roadmap/draft?today=${localDay()}`, { method: "POST", body: { reason, overrides } }); pagePlanner(); };
+  main.querySelectorAll("[data-new]").forEach((b) => b.addEventListener("click", () => draft(b.dataset.new).catch((e) => toast(e.message))));
+  if (d.draft) {
+    const id = d.draft.id, reason = d.draft.reason;
+    main.querySelector("[data-rm=confirm]").addEventListener("click", async () => { await api(`/api/roadmap/${id}/confirm`, { method: "POST", body: {} }); toast("Your plan is active"); pagePlanner(); });
+    main.querySelector("[data-rm=regen]").addEventListener("click", () => draft("regenerate", d.draft.inputs.overrides));
+    main.querySelector("[data-rm=reject]").addEventListener("click", async () => { if (!(await confirmBox("Reject this plan?", d.active ? "Your current plan stays active." : "You can ask for a new recommendation at any time.", "Reject plan"))) return; await api(`/api/roadmap/${id}/reject`, { method: "POST", body: {} }); pagePlanner(); });
+    const eb = main.querySelector("[data-rm=edit]"), ef = $("#rmEdit");
+    eb.addEventListener("click", () => { ef.hidden = !ef.hidden; eb.setAttribute("aria-expanded", !ef.hidden); if (!ef.hidden) ef.querySelector("select")?.focus(); });
+    bindForm(ef, async (v, f) => { const fd = new FormData(f); await draft(reason, { minutes_per_day: Number(v.minutes_per_day), exam_date: v.exam_date || null, days: fd.getAll("days"), vocab_share: Number(v.vocab_share), new_cards_per_day: Number(v.new_cards_per_day) }); });
+  }
+}
+
+// ---------- Vocabulary Studio ----------
+const POS_LIST = ["", "noun", "verb", "adjective", "adverb", "phrase", "phrasal verb", "collocation", "idiom", "preposition", "conjunction", "other"];
+const cardBadge = (w) => w.needs_definition ? html`<span class="badge badge-warn">Needs a definition</span>` : html`<span class="badge ${w.card_status === "mastered" ? "badge-ok" : w.card_status === "learning" ? "badge-ink" : "badge-line"}">${{ new: "New", learning: "Learning", mastered: "Mastered" }[w.card_status]}</span>${w.difficult ? html` <span class="badge badge-bad">Difficult</span>` : ""}`;
+const nextDue = (w) => !w.due_at ? "" : Date.parse(w.due_at) <= Date.now() ? "Due now" : `Next review ${fmtDate(w.due_at)}`;
+async function saveWord(body) {
+  try { return await api("/api/vocab", { method: "POST", body }); }
+  catch (e) {
+    if (e.status !== 409 || !e.data?.matches) throw e;
+    const m = e.data.matches[0];
+    if (!(await confirmBox(`You've already saved "${m.term}"`, `${m.meaning ? `Saved meaning: ${m.meaning}. ` : ""}Save it again only if it has a different meaning or context here.`, "Save as a separate entry"))) return null;
+    return api("/api/vocab", { method: "POST", body: { ...body, allow_duplicate: true } });
+  }
+}
 async function pageVocab() {
-  const p = qs(), q = p.get("q") || "", st = p.get("status") || "";
-  const d = await api(`/api/vocab${q ? `?q=${encodeURIComponent(q)}` : ""}`);
-  const words = d.words.filter((w) => !st || w.status === st);
-  const counts = { new: 0, learning: 0, known: 0 }; d.words.forEach((w) => counts[w.status]++);
-  view("Vocabulary", html`<div>${pageHead("Vocabulary", "Your personal notebook of words and phrases.")}
+  const p = qs(), q = p.get("q") || "", filter = p.get("filter") || "", course = p.get("course") || "", mod = p.get("module") || "";
+  const params = new URLSearchParams(); if (q) params.set("q", q); if (filter) params.set("filter", filter); if (course) params.set("course", course); if (mod) params.set("module", mod);
+  const d = await api(`/api/vocab${params.toString() ? "?" + params : ""}`);
+  const c = d.counts; navCounts.vocab = c.due_now; renderNav();
+  const go = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); if (k === "course") n.delete("module"); location.hash = `#/vocab${n.toString() ? "?" + n : ""}`; };
+  view("Vocabulary Studio", html`<div>${pageHead("Vocabulary Studio", "Words and phrases you've saved, with flashcards that bring each one back just before you'd forget it.")}
+    <div class="vs-stats">${[["Saved", c.total], ["Due now", c.due_now], ["Learning", c.learning], ["Mastered", c.mastered]].map(([k, v]) => html`<div class="card"><div class="stat">${v}</div><div class="small muted">${k}</div></div>`)}</div>
+    <div class="row" style="margin:14px 0 18px">${c.due_now || c.new_available ? html`<a class="btn btn-primary" href="#/vocab/review">${icon("cards")} Start review${c.due_now ? ` (${c.due_now} due)` : ""}</a>` : html`<span class="btn btn-primary" aria-disabled="true">${icon("check")} Nothing due now</span>`}
+      ${c.difficult ? html`<a class="btn" href="#/vocab/review?filter=difficult">Review difficult words (${c.difficult})</a>` : ""}
+      <a class="btn" href="#/vocab/practice?mode=mcq">Multiple choice</a><a class="btn" href="#/vocab/practice?mode=context">Words in context</a></div>
+    ${c.needs_definition ? html`<div class="alert" style="margin-bottom:14px"><p class="small">${plural(c.needs_definition, "word")} ${c.needs_definition === 1 ? "needs" : "need"} a definition before ${c.needs_definition === 1 ? "it can be" : "they can be"} used in definition flashcards. <a href="#/vocab?filter=needs_definition">Show ${c.needs_definition === 1 ? "it" : "them"}</a></p></div>` : ""}
     <div class="dash" style="grid-template-columns:minmax(0,1fr) minmax(280px,360px)"><div>
       <div class="filters"><form class="search" id="vs" role="search">${icon("search")}<label class="sr" for="vq">Search your words</label><input id="vq" type="search" placeholder="Search your words" value="${q}"></form>
-        <div class="chips" aria-label="Filter by status">${[["", `All ${d.words.length}`], ["new", `New ${counts.new}`], ["learning", `Learning ${counts.learning}`], ["known", `Known ${counts.known}`]].map(([v, t]) => html`<button class="chip" data-st="${v}" aria-pressed="${st === v}">${t}</button>`)}</div></div>
-      ${words.length ? html`<div class="stack">${words.map((w) => html`<article class="card vocab-item"><div><h3>${w.term}</h3>${w.meaning ? html`<p style="margin:4px 0 0">${w.meaning}</p>` : ""}${w.example ? html`<p class="small muted" style="margin:6px 0 0"><em>${w.example}</em></p>` : ""}${w.note ? html`<p class="small" style="margin:6px 0 0">${icon("note", "ico-sm")} ${w.note}</p>` : ""}
-        ${w.lesson_title ? html`<p class="xs muted" style="margin:8px 0 0">From <a href="#/learn/${w.course_slug}/${w.lesson_slug}">${w.lesson_title}</a></p>` : ""}</div>
-        <div class="row" style="flex-direction:column;align-items:flex-end"><label class="sr" for="vs-${w.id}">Status of ${w.term}</label><select id="vs-${w.id}" data-vstatus="${w.id}" style="width:auto;min-height:36px;border-radius:999px;font-size:.875rem">${[["new", "New"], ["learning", "Learning"], ["known", "Known"]].map(([v, t]) => html`<option value="${v}" ${w.status === v ? raw("selected") : ""}>${t}</option>`)}</select>
-          <span class="row" style="gap:4px"><button class="icon-btn btn-small btn-ghost" data-vedit="${w.id}" data-tip="Edit" aria-label="Edit ${w.term}">${icon("pen", "ico-sm")}</button><button class="icon-btn btn-small btn-ghost" data-vdel="${w.id}" data-tip="Delete" aria-label="Delete ${w.term}">${icon("trash", "ico-sm")}</button></span></div></article>`)}</div>`
-        : empty("cards", d.words.length || q ? "No words match" : "Your notebook is empty", d.words.length || q ? "Try another search or filter." : "Add a word on the right, or select words in a reading passage and choose Save word.")}</div>
+        <div class="chips" aria-label="Filter by status">${[["", "All"], ["new", "New"], ["learning", "Learning"], ["mastered", "Mastered"], ["difficult", "Difficult"]].map(([v, t]) => html`<button class="chip" data-f="${v}" aria-pressed="${filter === v}">${t}</button>`)}</div>
+        ${d.courses.length ? html`<div class="row" style="gap:8px"><label class="sr" for="vc">Course</label><select id="vc" style="width:auto"><option value="">All courses</option>${d.courses.map((x) => html`<option value="${x.slug}" ${course === x.slug ? raw("selected") : ""}>${x.title}</option>`)}</select>
+          ${course ? html`<label class="sr" for="vmd">Module</label><select id="vmd" style="width:auto"><option value="">All modules</option>${d.modules.filter((m) => m.course_slug === course).map((m) => html`<option value="${m.id}" ${mod === m.id ? raw("selected") : ""}>${m.title}</option>`)}</select>` : ""}</div>` : ""}</div>
+      ${d.words.length ? html`<div class="stack">${d.words.map((w) => html`<article class="card vocab-item"><div><h3>${w.term}${w.part_of_speech ? html` <span class="xs muted" style="font-weight:400">${w.part_of_speech}</span>` : ""}</h3>
+          <p style="margin:4px 0 0">${w.meaning || html`<span class="muted">No definition yet</span>`}${w.translation ? html` <span class="small muted">· ${w.translation}</span>` : ""}</p>
+          ${w.context ? html`<blockquote class="ctx small">${w.context}</blockquote>` : w.context_locked ? html`<p class="xs muted" style="margin:6px 0 0">The original sentence is shown while you have access to its lesson.</p>` : ""}
+          ${w.example ? html`<p class="small muted" style="margin:6px 0 0"><em>${w.example}</em></p>` : ""}${w.note ? html`<p class="small" style="margin:6px 0 0">${icon("note", "ico-sm")} ${w.note}</p>` : ""}
+          <p class="xs muted" style="margin:8px 0 0">${cardBadge(w)} ${nextDue(w)}${w.lesson_title ? html` · From <a href="#/learn/${w.course_slug}/${w.lesson_slug}">${w.lesson_title}</a>` : ""}${w.source === "teacher" ? " · Definition from your teacher" : ""}</p></div>
+        <span class="row" style="gap:4px;align-self:start"><button class="icon-btn btn-small btn-ghost" data-vedit="${w.id}" data-tip="Edit" aria-label="Edit ${w.term}">${icon("pen", "ico-sm")}</button><button class="icon-btn btn-small btn-ghost" data-vdel="${w.id}" data-tip="Delete" aria-label="Delete ${w.term}">${icon("trash", "ico-sm")}</button></span></article>`)}</div>`
+        : empty("cards", c.total ? "No words match" : "Vocabulary Studio is empty", c.total ? "Try another search or filter." : "Select a word in any reading passage and choose Save word, or add one here.")}</div>
       <aside><section class="card"><h2 id="vf-title">Add a word or phrase</h2><form id="vf"><input type="hidden" name="id"><label for="vt">Word or phrase</label><input id="vt" name="term" required maxlength="120">
-        <label for="vm">Meaning</label><textarea id="vm" name="meaning" rows="2" maxlength="500"></textarea><label for="ve">Example sentence</label><textarea id="ve" name="example" rows="2" maxlength="500"></textarea>
-        <label for="vn">Personal note</label><input id="vn" name="note" maxlength="1000"><div class="form-msg"></div><p class="row" style="margin-top:14px"><button class="btn-primary">Save word</button><button type="button" id="vcancel" hidden>Cancel</button></p></form></section></aside></div></div>`);
-  $("#vs").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#vq").value.trim(); location.hash = `#/vocab${v ? `?q=${encodeURIComponent(v)}` : ""}`; });
-  main.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const n = new URLSearchParams(p); b.dataset.st ? n.set("status", b.dataset.st) : n.delete("status"); location.hash = `#/vocab${n.toString() ? "?" + n : ""}`; }));
-  main.querySelectorAll("[data-vstatus]").forEach((s) => s.addEventListener("change", async () => { try { await api(`/api/vocab/${s.dataset.vstatus}`, { method: "PATCH", body: { status: s.value } }); toast("Status saved"); } catch (err) { toast(err.message); } }));
-  main.querySelectorAll("[data-vdel]").forEach((b) => b.addEventListener("click", async () => { const w = d.words.find((x) => x.id === b.dataset.vdel); if (!(await confirmBox(`Delete "${w.term}"?`, "This removes it from your notebook.", "Delete", true))) return; await api(`/api/vocab/${w.id}`, { method: "DELETE" }); pageVocab(); }));
+        <div class="field-row"><div><label for="vp">Part of speech</label><select id="vp" name="part_of_speech">${POS_LIST.map((x) => html`<option value="${x}">${x || "Not set"}</option>`)}</select></div><div><label for="vtr">Translation <span class="hint">(optional)</span></label><input id="vtr" name="translation" maxlength="200"></div></div>
+        <label for="vm">Definition</label><textarea id="vm" name="meaning" rows="2" maxlength="500" placeholder="In your own words"></textarea>
+        <label for="vcx">Original sentence <span class="hint">(optional)</span></label><textarea id="vcx" name="context" rows="2" maxlength="300"></textarea>
+        <label for="ve">Your own example</label><textarea id="ve" name="example" rows="2" maxlength="500"></textarea>
+        <label for="vn">Notes</label><input id="vn" name="note" maxlength="1000"><div class="form-msg"></div><p class="row" style="margin-top:14px"><button class="btn-primary">Save word</button><button type="button" id="vcancel" hidden>Cancel</button></p></form></section></aside></div></div>`);
+  $("#vs").addEventListener("submit", (e) => { e.preventDefault(); go("q", $("#vq").value.trim()); });
+  main.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => go("filter", b.dataset.f)));
+  $("#vc")?.addEventListener("change", (e) => go("course", e.target.value));
+  $("#vmd")?.addEventListener("change", (e) => go("module", e.target.value));
+  main.querySelectorAll("[data-vdel]").forEach((b) => b.addEventListener("click", async () => { const w = d.words.find((x) => x.id === b.dataset.vdel); if (!(await confirmBox(`Delete "${w.term}"?`, "This removes the word and its review history.", "Delete", true))) return; await api(`/api/vocab/${w.id}`, { method: "DELETE" }); pageVocab(); }));
   const f = $("#vf");
-  main.querySelectorAll("[data-vedit]").forEach((b) => b.addEventListener("click", () => { const w = d.words.find((x) => x.id === b.dataset.vedit); ["id", "term", "meaning", "example", "note"].forEach((k) => (f[k].value = w[k] || "")); $("#vf-title").textContent = "Edit word"; $("#vcancel").hidden = false; f.term.focus(); }));
-  $("#vcancel").addEventListener("click", () => { f.reset(); f.id.value = ""; $("#vf-title").textContent = "Add a word or phrase"; $("#vcancel").hidden = true; });
-  bindForm(f, async (v) => { const { id, ...body } = v; if (id) await api(`/api/vocab/${id}`, { method: "PATCH", body }); else await api("/api/vocab", { method: "POST", body }); toast(id ? "Word updated" : "Word saved"); pageVocab(); });
+  main.querySelectorAll("[data-vedit]").forEach((b) => b.addEventListener("click", () => {
+    const w = d.words.find((x) => x.id === b.dataset.vedit);
+    ["id", "term", "meaning", "example", "note", "translation", "part_of_speech", "context"].forEach((k) => (f[k].value = w[k] || ""));
+    f.context.disabled = w.source !== "student"; f.context.title = w.source !== "student" ? "The sentence from the passage stays as you saved it." : "";
+    $("#vf-title").textContent = "Edit word"; $("#vcancel").hidden = false; f.term.focus();
+  }));
+  $("#vcancel").addEventListener("click", () => { f.reset(); f.id.value = ""; f.context.disabled = false; $("#vf-title").textContent = "Add a word or phrase"; $("#vcancel").hidden = true; });
+  bindForm(f, async (v) => { const { id, ...body } = v; if (id) { await api(`/api/vocab/${id}`, { method: "PATCH", body }); toast("Word updated"); } else { const r = await saveWord(body); if (!r) return; toast(r.needs_definition ? "Saved. Add a definition to use it in flashcards." : "Word saved"); } pageVocab(); });
+}
+const tokenId = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^A-Za-z0-9_-]/g, "");
+async function pageReview() {
+  const p = qs(), filter = p.get("filter") || "due", mode = ["w2d", "d2w", "context"].includes(p.get("mode")) ? p.get("mode") : "w2d";
+  const params = new URLSearchParams({ mode, filter }); for (const k of ["course", "module"]) if (p.get(k)) params.set(k, p.get(k));
+  const d = await api(`/api/vocab/due?${params}`);
+  const cards = d.cards, tally = { again: 0, hard: 0, good: 0 };
+  let i = 0, shown = false, busy = false;
+  const modeTabs = html`<div class="chips" aria-label="Card direction">${[["w2d", "Word → definition"], ["d2w", "Definition → word"], ["context", "Sentence → word"]].map(([v, t]) => html`<a class="chip" href="#/vocab/review?${new URLSearchParams({ ...Object.fromEntries(params), mode: v })}" aria-pressed="${mode === v}">${t}</a>`)}</div>`;
+  if (!cards.length) {
+    return view("Review", html`<div>${pageHead("Flashcard review", "")}${modeTabs}<div class="card" style="margin-top:14px">${empty("check", d.counts.total ? "Nothing to review right now" : "No words saved yet",
+      d.counts.total ? (d.unusable ? `${plural(d.unusable, "word")} can't be used in this kind of card yet (no definition or sentence).` : "Your next cards will be ready later. You could practise words in context meanwhile.") : "Save words from reading passages to start reviewing.",
+      html`<div class="row" style="justify-content:center">${d.counts.total >= 1 ? html`<a class="btn btn-primary" href="#/vocab/practice?mode=context">Practise in context</a>` : html`<a class="btn btn-primary" href="#/courses">Go to my courses</a>`}<a class="btn" href="#/vocab">Vocabulary Studio</a></div>`)}</div></div>`);
+  }
+  const front = (c) => mode === "w2d" ? html`<p class="fc-term">${c.term}</p>${c.part_of_speech ? html`<p class="small muted">${c.part_of_speech}</p>` : ""}`
+    : mode === "d2w" ? html`<p class="fc-def">${c.meaning}</p>${c.part_of_speech ? html`<p class="small muted">${c.part_of_speech}</p>` : ""}`
+    : html`<p class="fc-def">${clozeHtml(c)}</p>`;
+  const back = (c) => html`${mode !== "w2d" ? html`<p class="fc-term">${c.term}</p>` : ""}${mode !== "d2w" && c.meaning ? html`<p class="fc-def">${c.meaning}</p>` : ""}${c.translation ? html`<p class="small muted">${c.translation}</p>` : ""}
+    ${c.context && mode !== "context" ? html`<blockquote class="ctx small">${c.context}</blockquote>` : ""}${c.example ? html`<p class="small"><em>${c.example}</em></p>` : ""}
+    ${c.lesson_title ? html`<p class="xs muted">From ${c.lesson_title}</p>` : ""}`;
+  const draw = () => {
+    if (i >= cards.length) {
+      const n = tally.again + tally.hard + tally.good;
+      view("Review complete", html`<div>${pageHead("Review complete", "")}<section class="card" style="max-width:640px">
+        <div class="vs-stats">${[["Reviewed", n], ["Good", tally.good], ["Hard", tally.hard], ["Again", tally.again]].map(([k, v]) => html`<div><div class="stat">${v}</div><div class="small muted">${k}</div></div>`)}</div>
+        <p style="margin-top:14px">${tally.again ? `${plural(tally.again, "card")} will come back in about 10 minutes.` : "Well done. Your next cards are scheduled."}</p>
+        <div class="row"><a class="btn btn-primary" href="#/vocab/review?${params}">Check for more cards</a><a class="btn" href="#/vocab">Vocabulary Studio</a><a class="btn" href="#/planner">My roadmap</a></div></section></div>`);
+      return;
+    }
+    const c = cards[i];
+    view("Review", html`<div>${pageHead("Flashcard review", "")}${modeTabs}
+      <div class="fc-wrap"><div class="spread small muted"><span>Card ${i + 1} of ${cards.length}</span><span>${c.difficult ? "Difficult word" : c.reps ? "Review" : "New word"}</span></div>${bar(Math.round((i / cards.length) * 100))}
+      <button class="flashcard ${shown ? "shown" : ""}" id="fc" aria-live="polite" aria-label="${shown ? "Answer shown" : "Show the answer"}">${front(c)}${shown ? html`<hr>${back(c)}` : html`<span class="xs muted fc-hint">Tap, click or press Space to show the answer</span>`}</button>
+      ${shown ? html`<div class="rate" role="group" aria-label="How well did you know it?"><button data-r="again"><b>Again</b><small>1 · about 10 min</small></button><button data-r="hard"><b>Hard</b><small>2 · tomorrow</small></button><button class="btn-primary" data-r="good"><b>Good</b><small>3 · ${nextGood(c)}</small></button></div>`
+        : html`<p class="row" style="justify-content:center"><button class="btn-primary" id="show">Show answer</button></p>`}</div></div>`);
+    $("#fc").addEventListener("click", () => { if (!shown) { shown = true; draw(); main.querySelector("[data-r=good]")?.focus(); } });
+    $("#show")?.addEventListener("click", () => { shown = true; draw(); main.querySelector("[data-r=good]")?.focus(); });
+    main.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => rate(b.dataset.r)));
+  };
+  const rate = async (r) => {
+    if (busy || !shown) return; busy = true;
+    const c = cards[i];
+    try { await api(`/api/vocab/${c.id}/review`, { method: "POST", body: { rating: r, mode, token: tokenId(), reps: c.reps } }); tally[r]++; }
+    catch (e) { if (e.status !== 409) { busy = false; return toast(e.message); } }
+    i++; shown = false; busy = false; draw();
+  };
+  const onKey = (e) => {
+    if (!location.hash.startsWith("#/vocab/review")) return document.removeEventListener("keydown", onKey);
+    if (e.target.closest("input, textarea, select")) return;
+    if (!shown && (e.key === " " || e.key === "Enter") && !e.target.closest("a, button:not(#fc)")) { e.preventDefault(); shown = true; draw(); main.querySelector("[data-r=good]")?.focus(); }
+    else if (shown && ["1", "2", "3"].includes(e.key)) { e.preventDefault(); rate(["again", "hard", "good"][Number(e.key) - 1]); }
+  };
+  document.addEventListener("keydown", onKey);
+  draw();
+}
+const LADDER = [3, 7, 14, 30];
+const nextGood = (c) => { const days = LADDER[Math.min(LADDER.length, (c.step || 0) + 1) - 1]; return `${days} days`; };
+function clozeHtml(c) {
+  const t = c.term.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\-]+");
+  const m = c.context.match(new RegExp(`(^|[^\\p{L}\\p{N}])(${t})(?=$|[^\\p{L}\\p{N}])`, "iu"));
+  if (!m) return c.context;
+  const at = m.index + m[1].length;
+  return html`${c.context.slice(0, at)}<span class="blank" aria-label="blank">${"_".repeat(Math.min(12, Math.max(4, m[2].length)))}</span>${c.context.slice(at + m[2].length)}`;
+}
+async function pageVocabPractice() {
+  const mode = qs().get("mode") === "context" ? "context" : "mcq";
+  const d = await api(`/api/vocab/practice?mode=${mode}&count=10`);
+  const title = mode === "mcq" ? "Multiple choice" : "Words in context";
+  const tabs = html`<div class="chips">${[["mcq", "Multiple choice"], ["context", "Words in context"]].map(([v, t]) => html`<a class="chip" href="#/vocab/practice?mode=${v}" aria-pressed="${mode === v}">${t}</a>`)}</div>`;
+  if (!d.items.length) return view(title, html`<div>${pageHead(title, "Practice doesn't change your review schedule.")}${tabs}<div class="card" style="margin-top:14px">${empty("cards",
+    mode === "mcq" ? "Save a few more words first" : "No sentences to practise yet",
+    mode === "mcq" ? `Multiple choice needs at least four words with different definitions. Save ${plural(d.needed, "more word")} with a definition to start.` : "Words you save from reading passages keep their original sentence. Save some words from a passage to practise them in context.",
+    html`<a class="btn btn-primary" href="#/vocab">Vocabulary Studio</a>`)}</div></div>`);
+  let i = 0, score = 0, answered = null;
+  const draw = () => {
+    if (i >= d.items.length) return view(title, html`<div>${pageHead(title, "")}<section class="card" style="max-width:600px"><div class="stat">${score} / ${d.items.length}</div><p class="muted">${mode === "context" ? "Including answers you marked as right yourself." : "Correct answers."} Practice doesn't change your review schedule.</p>
+      <div class="row"><a class="btn btn-primary" href="#/vocab/practice?mode=${mode}" data-again>Practise again</a><a class="btn" href="#/vocab">Vocabulary Studio</a></div></section></div>`), main.querySelector("[data-again]").addEventListener("click", (e) => { e.preventDefault(); pageVocabPractice(); });
+    const it = d.items[i];
+    const head = html`<div class="spread small muted"><span>Question ${i + 1} of ${d.items.length}</span><span>Score ${score}</span></div>${bar(Math.round((i / d.items.length) * 100))}`;
+    if (mode === "mcq") {
+      view(title, html`<div>${pageHead(title, "Choose the definition that matches the word.")}${tabs}<div class="fc-wrap">${head}<section class="card"><p class="fc-term">${it.term}</p>${it.part_of_speech ? html`<p class="small muted">${it.part_of_speech}</p>` : ""}
+        <fieldset><legend class="sr">Definitions</legend>${it.options.map((o, k) => html`<button class="choice ${answered ? (o.id === it.answer ? "right" : o.id === answered ? "wrong" : "") : ""}" data-o="${o.id}" ${answered ? raw("disabled") : ""}><span class="qnum">${String.fromCharCode(65 + k)}</span>${o.text}</button>`)}</fieldset>
+        ${answered ? html`<p class="q-result ${answered === it.answer ? "ok" : "bad"}" role="status">${answered === it.answer ? "Correct." : "Not quite. The right answer is highlighted."}</p><p><button class="btn-primary" id="nx">Next</button></p>` : ""}</section></div></div>`);
+      main.querySelectorAll("[data-o]").forEach((b) => b.addEventListener("click", () => { answered = b.dataset.o; if (answered === it.answer) score++; draw(); $("#nx")?.focus(); }));
+    } else {
+      const norm = (s) => String(s || "").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^\p{L}\p{N}'\s-]/gu, " ").replace(/[\s-]+/g, " ").trim();
+      view(title, html`<div>${pageHead(title, "Type the missing word or phrase from your saved sentence.")}${tabs}<div class="fc-wrap">${head}<section class="card">
+        <p class="fc-def">${it.before}<span class="blank">${answered ? it.answer : "_".repeat(Math.min(12, Math.max(4, it.letters)))}</span>${it.after}</p>
+        <p class="small muted">Starts with “${it.hint}” · ${plural(it.letters, "letter")}${it.part_of_speech ? ` · ${it.part_of_speech}` : ""}</p>
+        ${answered ? html`<p class="q-result ${answered === "right" ? "ok" : "bad"}" role="status">${answered === "right" ? "Correct." : html`The answer is <strong>${it.answer}</strong>.${it.meaning ? ` It means: ${it.meaning}` : ""}`}</p>
+          <p class="row">${answered === "wrong" ? html`<button id="mine">My answer was also right</button>` : ""}<button class="btn-primary" id="nx">Next</button></p>`
+        : html`<form id="cf" class="row"><label class="sr" for="ca">Your answer</label><input id="ca" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;min-width:180px"><button class="btn-primary">Check</button></form>`}</section></div></div>`);
+      $("#cf")?.addEventListener("submit", (e) => { e.preventDefault(); const v = norm($("#ca").value); if (!v) return; answered = it.accept.includes(v) ? "right" : "wrong"; if (answered === "right") score++; draw(); $("#nx")?.focus(); });
+      $("#ca")?.focus();
+      $("#mine")?.addEventListener("click", () => { score++; answered = "right"; draw(); $("#nx")?.focus(); });
+    }
+    $("#nx")?.addEventListener("click", () => { i++; answered = null; draw(); });
+  };
+  draw();
 }
 
 // ---------- search ----------
@@ -1373,7 +1607,8 @@ async function route() {
       case "forgot": return pageForgot();
       case "reset": return pageReset();
       case "logout": await api("/api/auth/logout", { method: "POST" }).catch(() => {}); state.user = null; state.prefs = null; location.hash = "#/login"; return;
-      case "welcome": return pageWelcome();
+      case "welcome": return await pageWelcome();
+      case "profile": return await pageWelcome(true);
       case "courses": return await pageMyCourses();
       case "catalogue": return await pageCatalogue();
       case "course": return await pageCourse(p1);
@@ -1384,7 +1619,7 @@ async function route() {
       case "practice": return await pagePractice();
       case "mistakes": return await pageMistakes();
       case "planner": return await pagePlanner();
-      case "vocab": return await pageVocab();
+      case "vocab": return p1 === "review" ? await pageReview() : p1 === "practice" ? await pageVocabPractice() : await pageVocab();
       case "search": return await pageSearch();
       case "resources": return await pageResources();
       case "billing": return await pageBilling();
