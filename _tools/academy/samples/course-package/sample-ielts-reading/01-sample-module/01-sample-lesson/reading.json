@@ -1,0 +1,6 @@
+{ "title": "Practice (sample)", "passage_title": "Sample passage", "instructions": "Placeholder instructions.",
+  "passage": "This is a placeholder paragraph for testing.\n\nThis is a second placeholder paragraph.",
+  "questions": [
+    { "id": "q1", "type": "tfng", "prompt": "The passage has two paragraphs.", "answer": "TRUE", "explanation": "Placeholder explanation." },
+    { "id": "q2", "type": "gap", "prompt": "This is a ____ paragraph.", "answer": "placeholder", "max_words": 1 }
+  ] }

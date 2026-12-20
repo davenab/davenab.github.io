@@ -2,7 +2,7 @@
 export function client(base) {
   let cookie = "";
   async function req(method, path, body, extra = {}) {
-    const headers = { "X-DNA": "1", ...(extra.headers || {}) };
+    const headers = { "X-DNA": "1", ...(process.env.STAGING_ACCESS ? { Authorization: "Basic " + Buffer.from("staging:" + process.env.STAGING_ACCESS).toString("base64") } : {}), ...(extra.headers || {}) };
     if (cookie) headers.Cookie = cookie;
     let payload = body;
     if (body !== undefined && !(body instanceof FormData) && typeof body !== "string") { payload = JSON.stringify(body); headers["Content-Type"] = "application/json"; }

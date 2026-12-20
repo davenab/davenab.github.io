@@ -292,10 +292,14 @@ async function pageLesson(courseSlug, lessonSlug) {
         ${signedIn ? html`<button class="btn-small" data-act="bm-time" data-id="${a.id}">Bookmark this moment</button><button class="btn-small" data-act="note-time" data-id="${a.id}">Note at this time</button>` : ""}</div>
         ${D.transcript ? html`<details style="margin-top:8px"><summary>Transcript</summary><div class="prose">${md(D.transcript)}</div></details>` : ""}</section>`;
     }
-    if (a.type === "slides") return html`<section class="activity" data-type="slides">${head}<div class="slides" data-slides="${a.id}" data-i="0">
+    if (a.type === "slides") return html`<section class="activity" data-type="slides">${head}<div class="slides" data-slides="${a.id}" data-i="0" data-times="${JSON.stringify((D.slides || []).map((x) => (Number.isFinite(x.start) ? x.start : null)))}">
       ${(D.slides || []).map((s, i) => html`<figure ${i ? raw("hidden") : ""} data-slide="${i}"><img src="${s.image && !s.image.startsWith("http") ? `/api/media/${encodeURIComponent(s.image)}` : s.image}" alt="${s.alt || `Slide ${i + 1}`}">${s.caption ? html`<figcaption class="small muted">${s.caption}</figcaption>` : ""}</figure>`)}
       <div class="row" style="justify-content:center;margin-top:8px"><button class="btn-small" data-act="slide" data-dir="-1" data-id="${a.id}">Previous slide</button><span class="small" data-slide-count="${a.id}" aria-live="polite">1 / ${(D.slides || []).length}</span><button class="btn-small" data-act="slide" data-dir="1" data-id="${a.id}">Next slide</button></div>
-      ${D.narration ? html`<audio controls preload="none" src="${D.narration.startsWith("http") ? D.narration : `/api/media/${encodeURIComponent(D.narration)}`}"></audio>` : ""}</div></section>`;
+      ${D.narration ? html`<audio controls preload="metadata" data-media="${a.id}" data-slide-sync="${a.id}" src="${D.narration.startsWith("http") ? D.narration : `/api/media/${encodeURIComponent(D.narration)}`}">
+        ${D.captions ? html`<track kind="captions" srclang="en" label="English" src="${D.captions.startsWith("http") ? D.captions : `/api/media/${encodeURIComponent(D.captions)}`}" default>` : ""}</audio>
+        <div class="media-tools"><label class="small" style="margin:0">Speed <select data-speed="${a.id}" aria-label="Narration speed">${[0.75, 1, 1.25, 1.5, 1.75, 2].map((x) => html`<option value="${x}" ${x === 1 ? raw("selected") : ""}>${x}×</option>`)}</select></label>
+        ${signedIn ? html`<button class="btn-small" data-act="bm-time" data-id="${a.id}">Bookmark this moment</button><button class="btn-small" data-act="note-time" data-id="${a.id}">Note at this time</button>` : ""}</div>
+        ${D.transcript ? html`<details style="margin-top:8px"><summary>Transcript</summary><div class="prose">${md(D.transcript)}</div></details>` : ""}` : ""}</div></section>`;
     if (a.type === "text") return html`<section class="activity prose">${head}${md(D.body)}</section>`;
     if (a.type === "image") return html`<section class="activity">${head}<img src="${D.src}" alt="${D.alt || ""}"></section>`;
     if (a.type === "external") return html`<section class="activity">${head}<p>${D.description || ""}</p>${/^https:\/\//.test(D.url || "") ? html`<a class="btn" href="${D.url}" target="_blank" rel="noopener noreferrer">Open ${D.label || "link"} (new tab)</a>` : ""}</section>`;
@@ -346,7 +350,24 @@ function wireLesson(d, done) {
     const leave = () => { if (!m.paused) { tick(); flush(true); } };
     document.addEventListener("visibilitychange", leave); playerCleanup.push(() => { document.removeEventListener("visibilitychange", leave); clearInterval(timer); leave(); });
   });
-  main.querySelectorAll("[data-speed]").forEach((s) => s.addEventListener("change", () => { const m = main.querySelector(`[data-media="${s.dataset.speed}"]`); if (m) m.playbackRate = Number(s.value); }));
+  // One speed for the whole lesson (intro, main, outro), remembered on this device.
+  const savedRate = Number(localStorage.getItem("dna_rate")) || 1;
+  const setRate = (r) => { main.querySelectorAll("[data-media]").forEach((m) => { m.playbackRate = r; m.defaultPlaybackRate = r; }); main.querySelectorAll("[data-speed]").forEach((x) => (x.value = String(r))); };
+  setRate(savedRate);
+  main.querySelectorAll("[data-speed]").forEach((s) => s.addEventListener("change", () => { const r = Number(s.value); localStorage.setItem("dna_rate", String(r)); setRate(r); }));
+  // Slides follow the narration when the package gives each slide a start time (slides/timing.txt).
+  main.querySelectorAll("[data-slide-sync]").forEach((au) => {
+    const box = main.querySelector(`[data-slides="${au.dataset.slideSync}"]`); if (!box) return;
+    const times = JSON.parse(box.dataset.times || "[]"); if (!times.some((t) => t != null)) return;
+    au.addEventListener("timeupdate", () => { let i = 0; times.forEach((t, k) => { if (t != null && au.currentTime >= t) i = k; });
+      if (String(i) === box.dataset.i) return; box.dataset.i = i; box.querySelectorAll("figure").forEach((f, k) => (f.hidden = k !== i));
+      const c = main.querySelector(`[data-slide-count="${au.dataset.slideSync}"]`); if (c) c.textContent = `${i + 1} / ${times.length}`; });
+  });
+  // When one part ends (introduction, main lesson, summary), move to the next part and start it.
+  const parts = [...main.querySelectorAll("[data-media]")];
+  parts.forEach((m, i) => m.addEventListener("ended", () => { const nx = parts[i + 1]; if (!nx) return;
+    nx.closest(".activity")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    nx.play().catch(() => {}); }));
   const currentMedia = (id) => (id && main.querySelector(`[data-media="${id}"]`)) || lastMedia || main.querySelector("[data-media]");
 
   wireReading(d, hls);
