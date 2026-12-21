@@ -1379,6 +1379,11 @@ def blog_cta(L, p):
         a = f'<a class="btn primary" href="{L("apps/")}">Free practice apps {ARR}</a><a class="btn" href="{L("ai-prompts/")}">AI prompts</a><a class="btn" href="{L("book/")}">Book a class</a>'
     return f'<aside class="notebox post-cta"><h3>{t}</h3><p>{d}</p><div class="cta" style="margin-top:16px">{a}</div></aside>'
 
+def blog_note(p):
+    who = "By Dave Nab. This post was researched and drafted with AI help." if not p["own"] else "Written by Dave Nab with some AI help." if p["aihelp"] else "Written by Dave Nab."
+    exam = " Exam rules change, so check the official IELTS website before you rely on a detail." if not p["own"] or p["pillar"] == "ielts" else ""
+    return who + exam
+
 def blog_post(p):
     def body(L):
         content = BL.render(p["body"], lambda u: L(u.lstrip("/")))
@@ -1395,7 +1400,7 @@ def blog_post(p):
   </article>
   <div class="post-end">
     {blog_cta(L, p)}
-    <p class="note post-note">By Dave Nab. This post was researched and drafted with AI help. Exam rules change, so check the official IELTS website before you rely on a detail. <a class="link" href="{L("blog/")}">More posts</a></p>
+    <p class="note post-note">{blog_note(p)} <a class="link" href="{L("blog/")}">More posts</a></p>
   </div>
 </div></section>
 """
@@ -1413,7 +1418,7 @@ for p in BLOG_POSTS:
     else:
         RELATED[f'blog/{p["slug"]}/index.html'] = ([("ai-prompts/", "AI prompts for students"), ("apps/", "Free practice apps"), ("blog/", "More posts")], ["ielts", "phrase"])
     page(f'blog/{p["slug"]}/index.html', f'{html.escape(p["title"])} · Dave Nab', p["desc"], blog_post(p), cur="blog/",
-         extra_head=BLOG_FEED + f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n<script type="application/ld+json">{ld}</script>\n', extra_foot=BLOG_JS, og_type="article")
+         extra_head=BLOG_FEED + f'<meta name="post-version" content="{p["version"]}">\n<meta property="article:published_time" content="{p["date"].isoformat()}">\n<script type="application/ld+json">{ld}</script>\n', extra_foot=BLOG_JS, og_type="article")
 
 # remove pages of posts that no longer exist, then write the feed and the blog lines of the sitemap
 _slugs = {p["slug"] for p in BLOG_POSTS}
@@ -1422,6 +1427,7 @@ if os.path.isdir(os.path.join(OUT, "blog")):
         if os.path.isdir(os.path.join(OUT, "blog", d)) and d not in _slugs:
             shutil.rmtree(os.path.join(OUT, "blog", d))
 BL.write_feed(OUT, BLOG_POSTS)
+BL.write_index(OUT, BLOG_POSTS)
 BL.update_sitemap(OUT, BLOG_POSTS)
 
 # ------------------------------------------------------------------ 404 (GitHub Pages serves /404.html for any missing address)

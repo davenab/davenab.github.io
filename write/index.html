@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Write · Dave Nab</title>
+<meta name="description" content="Dave Nab's writing desk for the davenab.com blog.">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Write">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="write.css">
+<script src="md.js"></script>
+</head>
+<body class="w">
+<header class="w-top">
+  <a class="brand" href="/" aria-label="Dave Nab, home"><span class="mark">DN</span></a>
+  <nav aria-label="Writing app">
+    <button type="button" data-view="write" aria-current="page">Write</button>
+    <button type="button" data-view="posts">Posts</button>
+    <button type="button" data-view="setup">Setup</button>
+  </nav>
+  <span class="w-saved" id="saved" role="status"></span>
+</header>
+
+<main id="v-write">
+  <div class="w-tabs" role="group" aria-label="Show">
+    <button type="button" data-tab="edit" aria-pressed="true">Edit</button>
+    <button type="button" data-tab="preview" aria-pressed="false">Preview</button>
+  </div>
+  <div class="w-cols" id="cols" data-tab="edit">
+    <section class="w-edit" aria-label="Edit">
+      <p class="w-editing" id="editing" hidden></p>
+      <label class="sr" for="title">Title</label>
+      <textarea id="title" rows="1" placeholder="Post title" maxlength="140"></textarea>
+      <div class="w-tools" role="toolbar" aria-label="Formatting">
+        <button type="button" data-md="h2">Heading</button>
+        <button type="button" data-md="bold" aria-label="Bold"><b>B</b></button>
+        <button type="button" data-md="italic" aria-label="Italic"><i>I</i></button>
+        <button type="button" data-md="link">Link</button>
+        <button type="button" data-md="ul">List</button>
+        <button type="button" data-md="ol">1. 2. 3.</button>
+        <button type="button" data-md="quote">Quote</button>
+        <button type="button" data-md="prompt">AI prompt</button>
+      </div>
+      <label class="sr" for="body">Post text</label>
+      <textarea id="body" placeholder="Start writing, or paste from Word or Google Docs. Headings, lists, bold and links are kept." spellcheck="true"></textarea>
+
+      <div class="w-details">
+        <h2>Details</h2>
+        <fieldset id="cat"><legend>Who is it for?</legend>
+          <label><input type="radio" name="cat" value="For Students"><span>Students</span></label>
+          <label><input type="radio" name="cat" value="For Teachers"><span>Teachers</span></label>
+        </fieldset>
+        <fieldset id="pillar"><legend>Topic</legend>
+          <label><input type="radio" name="pillar" value="ielts"><span>IELTS</span></label>
+          <label><input type="radio" name="pillar" value="general-english"><span>General English</span></label>
+          <label><input type="radio" name="pillar" value="eap"><span>Academic English</span></label>
+          <label><input type="radio" name="pillar" value="academic-literacy"><span>Academic literacy</span></label>
+        </fieldset>
+        <div class="w-field"><label for="desc">Summary</label>
+          <p class="w-hint" id="desc-h">One or two sentences. Shown on the blog page and in Google. <span id="desc-n"></span></p>
+          <textarea id="desc" rows="3" aria-describedby="desc-h"></textarea></div>
+        <div class="w-field"><label for="slug">Web address</label>
+          <div class="w-slug"><span>davenab.com/blog/</span><input id="slug" autocapitalize="none" autocomplete="off" spellcheck="false"></div></div>
+        <div class="w-field"><label for="tags">Tags <small>(optional, separate with commas)</small></label><input id="tags" autocomplete="off"></div>
+        <label class="w-check" id="aihelp-row"><input type="checkbox" id="aihelp"><span>Add “with some AI help” to the note under the post</span></label>
+      </div>
+    </section>
+    <section class="w-prev" aria-label="Preview"><div id="preview"></div></section>
+  </div>
+  <div class="w-bar"><div class="w-bar-in">
+    <button type="button" class="w-count" id="count"></button>
+    <button type="button" class="btn primary sm" id="publish">Publish</button>
+  </div></div>
+</main>
+
+<main id="v-posts" class="w-page" hidden>
+  <div class="w-head"><h1>Posts</h1><button type="button" class="btn primary sm" id="new">New post</button></div>
+  <h2>Drafts on this device</h2>
+  <ul class="w-list" id="drafts"></ul>
+  <h2>On the blog</h2>
+  <ul class="w-list" id="live"><li class="w-empty">Loading…</li></ul>
+</main>
+
+<main id="v-setup" class="w-page" hidden>
+  <h1>Setup</h1>
+  <div id="setup"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div id="dlg-in"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>

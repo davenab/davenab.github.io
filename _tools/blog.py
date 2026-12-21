@@ -11,7 +11,12 @@ Posts are Markdown files in _tools/blog/posts/, named YYYY-MM-DD-slug.md, with a
     pillar: ielts                 (ielts | general-english | eap | academic-literacy)
     ai: true                      (true when the post teaches a practical AI workflow)
     tags: IELTS Writing, AI feedback
+    source: dave                  (only on posts Dave wrote himself in /write/; leave it out for the daily agent)
+    aihelp: true                  (only with source: dave, when he wants the "drafted with AI help" note)
     ---
+
+Posts with "source: dave" follow lighter rules (OWN_* below): the style and link rules exist to keep the
+agent in check, not Dave.
 
 _tools/build.py imports this file and writes /blog/, /blog/<slug>/, /blog/feed.xml and the blog lines of
 /sitemap.xml. A post that breaks the rules makes the build fail, so a broken post can never go live.
@@ -20,7 +25,7 @@ Command line (from the repo root):
     python3 _tools/blog.py audit   # what was posted, which category and pillar come next
     python3 _tools/blog.py check   # validate every post without building
 """
-import os, re, sys, html, datetime, email.utils
+import os, re, sys, html, json, hashlib, datetime, email.utils
 
 POSTS_DIR = os.path.join("_tools", "blog", "posts")
 CATS = {  # exact frontmatter value -> (slug used by the filter, short label)
@@ -35,6 +40,8 @@ PILLARS = {
 }
 # Rules the build enforces (the agent's SKILL.md explains the reasons)
 TITLE_MAX, DESC_MIN, DESC_MAX, WORDS_MIN, WORDS_MAX = 70, 90, 165, 700, 2200
+# Dave's own posts. /write/md.js has the same numbers: change both together.
+OWN_TITLE_MIN, OWN_TITLE_MAX, OWN_DESC_MIN, OWN_DESC_MAX, OWN_WORDS_MIN, OWN_WORDS_MAX = 10, 90, 50, 165, 100, 5000
 BANNED = ["in today's rapidly", "in today’s rapidly", "rapidly evolving", "artificial intelligence is transforming", "delve", "game-changer",
           "game changer", "unlock the power", "ever-evolving", "in conclusion,", "it's important to note", "it’s important to note"]
 
@@ -85,13 +92,22 @@ def inner_links(md):
     return re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", t)
 
 
+def file_version(path):
+    """Git's id for the file. /write/ compares it with the live page to know when a post is really online."""
+    data = open(path, "rb").read()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
 def load_posts(roots=(".",)):
     posts, errs = [], []
     d = POSTS_DIR
     files = sorted(f for f in os.listdir(d) if f.endswith(".md")) if os.path.isdir(d) else []
     for f in files:
         try:
-            posts.append(_validate(*parse_post(os.path.join(d, f))))
+            fp = os.path.join(d, f)
+            p = _validate(*parse_post(fp))
+            p["version"] = file_version(fp)
+            posts.append(p)
         except BlogError as e:
             errs.append(str(e))
     slugs = {}
@@ -154,35 +170,44 @@ def _validate(name, date_s, slug, meta, body):
     if ai not in ("true", "false"):
         raise e("ai must be true or false")
     title, desc = meta["title"], meta["description"]
-    if not 25 <= len(title) <= TITLE_MAX:
+    own = meta.get("source", "").lower() == "dave"
+    if own:
+        if not OWN_TITLE_MIN <= len(title) <= OWN_TITLE_MAX:
+            raise e(f"title is {len(title)} characters; keep it between {OWN_TITLE_MIN} and {OWN_TITLE_MAX}")
+        if not OWN_DESC_MIN <= len(desc) <= OWN_DESC_MAX:
+            raise e(f"description is {len(desc)} characters; keep it between {OWN_DESC_MIN} and {OWN_DESC_MAX}")
+    elif not 25 <= len(title) <= TITLE_MAX:
         raise e(f"title is {len(title)} characters; keep it between 25 and {TITLE_MAX} (aim for 50-60)")
-    if not DESC_MIN <= len(desc) <= DESC_MAX:
+    if not own and not DESC_MIN <= len(desc) <= DESC_MAX:
         raise e(f"description is {len(desc)} characters; keep it between {DESC_MIN} and {DESC_MAX} (aim for 140-155)")
     if re.search(r"^# ", body, re.M):
         raise e("do not use a '# ' heading in the body: the page title comes from the header. Start sections with '## '")
     if "![" in body:
         raise e("images are not supported in posts")
-    if re.search(r"<[a-zA-Z/!]", re.sub(r"```.*?```", "", body, flags=re.S)):
+    if not own and re.search(r"<[a-zA-Z/!]", re.sub(r"```.*?```", "", body, flags=re.S)):
         raise e("raw HTML is not allowed in posts; use Markdown")
     low = (title + " " + desc + " " + body).lower()
-    for b in BANNED:
+    for b in ([] if own else BANNED):
         if b in low:
             raise e(f"avoid the stock phrase {b!r}")
-    if "—" in title + desc + body:
+    if not own and "—" in title + desc + body:
         raise e("no em dashes (—); use a full stop, comma or colon instead")
     n = count_words(body)
-    if not WORDS_MIN <= n <= WORDS_MAX:
+    if own and not OWN_WORDS_MIN <= n <= OWN_WORDS_MAX:
+        raise e(f"body is {n} words; it must be {OWN_WORDS_MIN}-{OWN_WORDS_MAX}")
+    if not own and not WORDS_MIN <= n <= WORDS_MAX:
         raise e(f"body is {n} words; it must be {WORDS_MIN}-{WORDS_MAX} (aim for 900-1500)")
     links = inner_links(body)
-    if sum(1 for u in links if u.startswith("/")) < 2:
+    if not own and sum(1 for u in links if u.startswith("/")) < 2:
         raise e("add at least 2 internal links to pages on this site, written like [text](/apps/)")
-    if not any(u.startswith("https://") for u in links):
+    if not own and not any(u.startswith("https://") for u in links):
         raise e("add at least 1 link to an official or research source (https://...)")
-    if not re.search(r"^## ", body, re.M):
+    if not own and not re.search(r"^## ", body, re.M):
         raise e("use '## ' subheadings so readers can scan the post")
     cs, cl = CATS[meta["category"]]
     return {
         "file": name, "slug": slug, "date": date, "title": title, "desc": desc, "category": meta["category"], "cslug": cs, "clabel": cl,
+        "own": own, "aihelp": not own or meta.get("aihelp", "false").lower() == "true",
         "pillar": meta["pillar"], "plabel": PILLARS[meta["pillar"]], "ai": ai == "true", "body": body, "words": n,
         "minutes": max(1, round(n / 200)), "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
     }
@@ -367,6 +392,12 @@ def write_feed(out, posts):
     open(os.path.join(out, "blog", "feed.xml"), "w", encoding="utf-8").write(feed)
 
 
+def write_index(out, posts):
+    """/blog/posts.json: the list of published posts that the writing app (/write/) shows."""
+    rows = [{"file": p["file"], "slug": p["slug"], "title": p["title"], "date": p["date"].isoformat(), "category": p["category"], "own": p["own"]} for p in posts]
+    open(os.path.join(out, "blog", "posts.json"), "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
+
+
 def update_sitemap(out, posts):
     fp = os.path.join(out, "sitemap.xml")
     if not os.path.isfile(fp):
@@ -385,20 +416,21 @@ def update_sitemap(out, posts):
 def audit(posts):
     today = datetime.date.today()
     print(f"Today (server date): {today.isoformat()}   Posts so far: {len(posts)}")
-    if posts:
-        last = posts[0]
+    auto = [p for p in posts if not p["own"]]  # Dave's own posts do not change the agent's rotation
+    if auto:
+        last = auto[0]
         nxt = "For Students" if last["category"] == "For Teachers" else "For Teachers"
-        print(f"Most recent post: {last['date']} [{last['category']}] {last['slug']}")
-        print(f"==> TODAY'S CATEGORY (opposite of the most recent post): {nxt}")
+        print(f"Most recent automatic post: {last['date']} [{last['category']}] {last['slug']}")
+        print(f"==> TODAY'S CATEGORY (opposite of the most recent automatic post): {nxt}")
     else:
         print("==> TODAY'S CATEGORY: For Students (no posts yet; start here)")
-    recent = posts[:8]
+    recent = auto[:8]
     counts = {k: sum(1 for p in recent if p["pillar"] == k) for k in PILLARS}
     order = list(PILLARS)
     pick = min(order, key=lambda k: (counts[k], order.index(k)))
     print("Pillar use in the last 8 posts: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
     print(f"==> SUGGESTED PILLAR (least used recently): {pick}")
-    last10 = posts[:10]
+    last10 = auto[:10]
     if last10:
         share = sum(1 for p in last10 if p["ai"]) / len(last10)
         print(f"AI-in-education share of the last {len(last10)} posts: {share:.0%} (target 70% or more)" + ("  ==> include an AI workflow today" if share < 0.7 else ""))

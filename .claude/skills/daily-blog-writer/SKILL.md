@@ -13,6 +13,7 @@ You write ONE post per run for Dave Nab's teaching site. The build checks your p
 - **Where posts live:** `_tools/blog/posts/YYYY-MM-DD-url-slug.md` (Markdown). The build turns each into `/blog/<slug>/`, the `/blog/` list (with For Teachers / For Students filters), `/blog/feed.xml` and the sitemap. Never write the HTML yourself.
 - **Build and check command:** `python3 _tools/build.py .` (it fails with a clear message if the post breaks a rule). `python3 _tools/blog.py check` validates only.
 - **Audit command:** `python3 _tools/blog.py audit`. Run it first. It prints today's category, the least-used pillar, whether the AI share is below 70%, every existing title (to avoid repeats) and the site pages you can link to.
+- Posts with `source: dave` were written by Dave. Never edit them, and never add `source` or `aihelp` to your own post.
 - **Do not run git** and **do not edit any other file.** Only the new post (and files the build regenerates) may change. The workflow rejects anything else.
 - The page template already adds the call to action box (free apps, AI prompts, book a class, or teacher resources) and an AI-help note under every post. **Do not write a CTA section or a disclosure line yourself.**
 
