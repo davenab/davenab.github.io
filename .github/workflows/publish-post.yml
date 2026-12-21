@@ -1,0 +1,63 @@
+name: Publish post
+
+# Dave writes or edits a post at https://davenab.com/write/, which saves the Markdown file on main.
+# This builds the blog pages from it and puts them live. The daily agent's own pushes do not start this
+# (GitHub ignores pushes made with GITHUB_TOKEN).
+
+on:
+  push:
+    branches: [main]
+    paths: ['_tools/blog/posts/**']
+  workflow_dispatch:
+
+concurrency:
+  group: publish-post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+env:
+  TZ: Australia/Sydney
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check the posts
+        id: check
+        run: python3 _tools/blog.py check
+
+      # A broken file left on main would also stop the daily agent, so undo that one change.
+      # Nothing is lost: the text is still in the writing app and in the Git history.
+      - name: Undo a post that breaks the rules
+        if: failure() && steps.check.outcome == 'failure' && startsWith(github.event.head_commit.message, 'post(dave)')
+        run: |
+          FILES=$(git diff --name-only --no-renames HEAD~1 HEAD -- _tools/blog/posts)
+          BEFORE=$(git rev-parse HEAD~1)
+          git config user.name "Blog agent"
+          git config user.email "blog-agent@users.noreply.github.com"
+          git fetch --quiet --depth=1 origin main
+          git checkout --quiet -B undo FETCH_HEAD
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            if git cat-file -e "$BEFORE:$f" 2>/dev/null; then git checkout "$BEFORE" -- "$f"; else git rm --quiet --ignore-unmatch -- "$f"; fi
+          done <<< "$FILES"
+          git commit -m "fix(blog): hold back a post that failed the checks"
+          git push origin HEAD:main
+
+      - name: Build and publish
+        run: |
+          bash _tools/publish_posts.sh "feat(blog): build pages for Dave's post"
+
+      - name: Ask GitHub Pages to rebuild
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
