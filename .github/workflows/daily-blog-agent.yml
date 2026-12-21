@@ -44,12 +44,14 @@ jobs:
       - name: Check existing posts are valid
         run: python3 _tools/blog.py check
 
-      - name: Skip if today already has a post (scheduled runs only)
+      - name: Skip if today already has an automatic post (scheduled runs only)
         id: gate
         run: |
           TODAY=$(date +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && ls _tools/blog/posts/"$TODAY"-*.md >/dev/null 2>&1; then
-            echo "A post for $TODAY already exists. Nothing to do."
+          # Posts Dave wrote himself in /write/ have "source: dave": they never replace the automatic post.
+          AUTO=$(grep -L '^source: dave$' _tools/blog/posts/"$TODAY"-*.md 2>/dev/null || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$AUTO" ]; then
+            echo "An automatic post for $TODAY already exists. Nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -96,12 +98,8 @@ jobs:
       - name: Commit and push to main
         if: steps.gate.outputs.skip != 'true'
         run: |
-          git config user.name "Blog agent"
-          git config user.email "blog-agent@users.noreply.github.com"
-          git add -A _tools/blog/posts blog sitemap.xml
-          git commit -m "feat(blog): publish ${{ steps.build.outputs.slug }} [${{ steps.build.outputs.category }}]"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Rebuilds on the newest main first, so a post Dave publishes at the same moment cannot cause a conflict.
+          bash _tools/publish_posts.sh "feat(blog): publish ${{ steps.build.outputs.slug }} [${{ steps.build.outputs.category }}]" "$(git ls-files --others --exclude-standard _tools/blog/posts | head -1)"
 
       - name: Ask GitHub Pages to rebuild
         if: steps.gate.outputs.skip != 'true'
