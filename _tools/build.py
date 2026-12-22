@@ -1380,7 +1380,7 @@ def blog_cta(L, p):
     return f'<aside class="notebox post-cta"><h3>{t}</h3><p>{d}</p><div class="cta" style="margin-top:16px">{a}</div></aside>'
 
 def blog_note(p):
-    who = "By Dave Nab. This post was researched and drafted with AI help." if not p["own"] else "Written by Dave Nab with some AI help." if p["aihelp"] else "Written by Dave Nab."
+    who = "By Dave Nab. This post was researched and drafted with AI help." if not p["own"] else "By Dave Nab, written with AI help." if p["aihelp"] else "Written by Dave Nab."
     exam = " Exam rules change, so check the official IELTS website before you rely on a detail." if not p["own"] or p["pillar"] == "ielts" else ""
     return who + exam
 
@@ -1408,9 +1408,15 @@ def blog_post(p):
 
 for p in BLOG_POSTS:
     url = f'https://davenab.com/blog/{p["slug"]}/'
+    pics = BL.images(p["body"])  # the first picture is also the share image
+    og = ""
+    if pics:
+        size = BL.image_size(pics[0][1])
+        og = (f'<meta property="og:image" content="{SITE}{pics[0][1].lstrip("/")}">\n' + (f'<meta property="og:image:width" content="{size[0]}">\n<meta property="og:image:height" content="{size[1]}">\n' if size else "")
+              + f'<meta property="og:image:alt" content="{html.escape(pics[0][0], quote=True)}">\n<meta property="og:site_name" content="Dave Nab">\n<meta name="twitter:card" content="summary_large_image">\n')
     ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
                      "datePublished": p["date"].isoformat(), "dateModified": p["date"].isoformat(), "mainEntityOfPage": url, "url": url,
-                     "image": OG_IMG, "articleSection": p["category"], "keywords": ", ".join(p["tags"]) or p["plabel"],
+                     "image": SITE + pics[0][1].lstrip("/") if pics else OG_IMG, "articleSection": p["category"], "keywords": ", ".join(p["tags"]) or p["plabel"],
                      "author": {"@type": "Person", "name": "Dave Nab", "url": "https://davenab.com/about/"},
                      "publisher": {"@type": "Person", "name": "Dave Nab"}}, ensure_ascii=False).replace("</", "<\\/")
     if p["cslug"] == "teachers":
@@ -1418,7 +1424,7 @@ for p in BLOG_POSTS:
     else:
         RELATED[f'blog/{p["slug"]}/index.html'] = ([("ai-prompts/", "AI prompts for students"), ("apps/", "Free practice apps"), ("blog/", "More posts")], ["ielts", "phrase"])
     page(f'blog/{p["slug"]}/index.html', f'{html.escape(p["title"])} · Dave Nab', p["desc"], blog_post(p), cur="blog/",
-         extra_head=BLOG_FEED + f'<meta name="post-version" content="{p["version"]}">\n<meta property="article:published_time" content="{p["date"].isoformat()}">\n<script type="application/ld+json">{ld}</script>\n', extra_foot=BLOG_JS, og_type="article")
+         extra_head=BLOG_FEED + og + f'<meta name="post-version" content="{p["version"]}">\n<meta property="article:published_time" content="{p["date"].isoformat()}">\n<script type="application/ld+json">{ld}</script>\n', extra_foot=BLOG_JS, og_type="article")
 
 # remove pages of posts that no longer exist, then write the feed and the blog lines of the sitemap
 _slugs = {p["slug"] for p in BLOG_POSTS}

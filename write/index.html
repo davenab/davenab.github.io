@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.anthropic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Write · Dave Nab</title>
@@ -31,6 +31,20 @@
 </header>
 
 <main id="v-write">
+  <div class="w-grid">
+  <section class="w-ai" aria-label="Ask Claude">
+    <form id="ai">
+      <label for="ask" id="ask-l">Ask Claude to write it</label>
+      <textarea id="ask" rows="2"></textarea>
+      <p class="w-sel" id="sel" hidden><span></span><button type="button" id="sel-x">Whole post</button></p>
+      <div class="w-ai-row">
+        <label class="w-check"><input type="checkbox" id="web" checked><span>Search the web</span></label>
+        <button class="btn primary sm" id="ask-go">Write draft</button>
+        <button type="button" class="btn sm" id="ask-stop" hidden>Stop</button>
+      </div>
+    </form>
+    <div id="ai-out" role="status"></div>
+  </section>
   <div class="w-tabs" role="group" aria-label="Show">
     <button type="button" data-tab="edit" aria-pressed="true">Edit</button>
     <button type="button" data-tab="preview" aria-pressed="false">Preview</button>
@@ -47,6 +61,7 @@
         <button type="button" data-md="link">Link</button>
         <button type="button" data-md="ul">List</button>
         <button type="button" data-md="ol">1. 2. 3.</button>
+        <button type="button" data-md="pic">Picture</button>
         <button type="button" data-md="quote">Quote</button>
         <button type="button" data-md="prompt">AI prompt</button>
       </div>
@@ -71,10 +86,11 @@
         <div class="w-field"><label for="slug">Web address</label>
           <div class="w-slug"><span>davenab.com/blog/</span><input id="slug" autocapitalize="none" autocomplete="off" spellcheck="false"></div></div>
         <div class="w-field"><label for="tags">Tags <small>(optional, separate with commas)</small></label><input id="tags" autocomplete="off"></div>
-        <label class="w-check" id="aihelp-row"><input type="checkbox" id="aihelp"><span>Add “with some AI help” to the note under the post</span></label>
+        <label class="w-check" id="aihelp-row"><input type="checkbox" id="aihelp"><span>Say “written with AI help” in the note under the post</span></label>
       </div>
     </section>
     <section class="w-prev" aria-label="Preview"><div id="preview"></div></section>
+  </div>
   </div>
   <div class="w-bar"><div class="w-bar-in">
     <button type="button" class="w-count" id="count"></button>
@@ -93,9 +109,11 @@
 <main id="v-setup" class="w-page" hidden>
   <h1>Setup</h1>
   <div id="setup"></div>
+  <input type="file" id="file" accept="image/*" hidden>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlg-t"><div id="dlg-in"></div></dialog>
+<script src="claude.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

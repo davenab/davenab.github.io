@@ -1,13 +1,15 @@
 /* Dave's writing app for the davenab.com blog. Drafts stay on this device. Publishing saves one Markdown file
    to the website's GitHub repository; .github/workflows/publish-post.yml then builds the page.
-   The GitHub key is only ever sent to api.github.com, and is stored encrypted with Dave's passcode. */
+   The GitHub key is only ever sent to api.github.com and the Claude key to api.anthropic.com (claude.js).
+   Both are stored encrypted with one passcode. New pictures wait in IndexedDB until the post is published. */
 (function () {
   "use strict";
   var REPO = "davenab/davenab.github.io", API = "https://api.github.com/repos/" + REPO, DIR = "_tools/blog/posts/";
   var GH = "https://github.com/" + REPO, SITE = "https://davenab.com/blog/";
   var KEY_URL = "https://github.com/settings/personal-access-tokens/new?name=davenab.com%20writing%20app&description=Publishes%20blog%20posts%20from%20davenab.com%2Fwrite&target_name=davenab&expires_in=365&contents=write";
+  var AI_KEY_URL = "https://platform.claude.com/settings/keys", IMG_DIR = "/assets/img/blog/";
   var $ = function (id) { return document.getElementById(id); }, esc = MD.esc, attr = MD.attr;
-  var token = null, saveT, prevT, watching = 0;
+  var token = null, aiKey = null, saveT, prevT, watching = 0;
 
   /* ---------- storage ---------- */
   var canSave = true;
@@ -15,7 +17,7 @@
   function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   var S = read("dn-write-v1", { cur: null, drafts: {} });
   function sydney() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
-  function blank() { return { id: "d" + Date.now().toString(36), title: "", desc: "", cat: "", pillar: "", tags: "", body: "", slug: "", own: true, aihelp: false, ai: false, updated: Date.now() }; }
+  function blank() { return { id: "d" + Date.now().toString(36), title: "", desc: "", cat: "", pillar: "", tags: "", body: "", slug: "", own: true, aihelp: false, ai: false, chat: [], updated: Date.now() }; }
   var d = S.drafts[S.cur] || blank();
   function hasText(x) { return !!(x.title.trim() || x.body.trim() || x.desc.trim()); }
   function save() {
@@ -27,7 +29,14 @@
     canSave = store("dn-write-v1", S);
     $("saved").textContent = !canSave ? "Not saved: this browser blocks storage" : hasText(d) ? "Saved" : "";
   }
-  function dropDraft(id) { S.drafts = read("dn-write-v1", S).drafts; delete S.drafts[id]; if (S.cur === id) S.cur = null; store("dn-write-v1", S); }
+  function dropDraft(id) {
+    S.drafts = read("dn-write-v1", S).drafts;
+    var gone = S.drafts[id]; delete S.drafts[id];
+    if (gone) { // forget its waiting pictures, unless another draft uses them
+      var used = JSON.stringify(S.drafts) + (d.id === id ? "" : d.body);
+      MD.images(gone.body).forEach(function (x) { if (!used.includes(x.src)) picDrop(x.src); });
+    }
+    if (S.cur === id) S.cur = null; store("dn-write-v1", S); }
 
   /* ---------- editor ---------- */
   function grow(t) { var y = scrollY; t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; if (scrollY !== y) scrollTo(0, y); }
@@ -46,9 +55,11 @@
     $("editing").hidden = !d.path;
     if (d.path) $("editing").textContent = "You’re editing a post that is already on the blog. Readers see the old version until you publish.";
     $("publish").textContent = d.path ? "Publish changes" : "Publish";
-    grow($("title")); grow($("body")); preview(); count();
+    selText = "";
+    grow($("title")); grow($("body")); preview(); count(); aiShow();
   }
   function changed() {
+    if (!$("ai-out").querySelector(".w-busy")) $("ask-go").textContent = $("title").value.trim() || $("body").value.trim() ? "Change post" : "Write draft";
     d.title = $("title").value.replace(/\n/g, " "); d.body = $("body").value; d.desc = $("desc").value; d.tags = $("tags").value; d.aihelp = $("aihelp").checked;
     ["cat", "pillar"].forEach(function (n) { var r = document.querySelector("input[name=" + n + "]:checked"); d[n] = r ? r.value : ""; });
     if (!d.path && !d.slugSet) $("slug").value = d.slug = autoSlug(d.title);
@@ -64,8 +75,12 @@
     $("preview").innerHTML = '<div class="post-meta">' + (d.cat ? '<span class="tag ' + (t ? "slides" : "listen") + '">' + d.cat + "</span>" : "") +
       (d.pillar ? "<span>" + MD.PILLARS[d.pillar] + "</span>" : "") + "<span>" + fmtDate(d.date || sydney()) + "</span><span>" + Math.max(1, Math.round(n / 200)) + " min read</span></div>" +
       "<h1>" + esc(MD.one(d.title) || "Untitled") + "</h1>" + (MD.one(d.desc) ? '<p class="lead">' + esc(MD.one(d.desc)) + "</p>" : "") +
-      '<article class="post-body">' + MD.render(body) + "</article>";
+      '<article class="post-body">' + MD.render(body).replace(/<img src="([^"]+)"/g, function (m, s) { return pics[s] ? '<img src="' + pics[s] + '"' : m; }) + "</article>";
+    if (marks && marks.id === d.id) parts().forEach(function (x) { if (!marks.old.has(partKey(x))) x.classList.add("w-new"); });
   }
+  // Paragraphs, headings and single list items: what the change marks compare.
+  function parts() { return Array.from($("preview").querySelectorAll(".post-body>:not(ul,ol),.post-body>ul>li,.post-body>ol>li")); }
+  function partKey(x) { return x.tagName + x.textContent + (x.querySelector("img") ? x.innerHTML : ""); }
   function count() {
     var n = MD.countWords(d.body), p = MD.check(d).length;
     $("count").innerHTML = n + (n === 1 ? " word" : " words") + (!hasText(d) ? "" : p ? " · <b>" + p + (p === 1 ? " thing" : " things") + " to finish</b>" : " · Ready to publish");
@@ -118,6 +133,7 @@
       var pre = (s && b.value[s - 1] !== "\n" ? "\n\n" : s > 1 && b.value[s - 2] !== "\n" ? "\n" : "") + "```prompt\n";
       insert(pre + t + "\n```\n\n", s, e, s + pre.length, s + pre.length + t.length);
     },
+    pic: function () { picAt = $("body").selectionStart; $("file").value = ""; $("file").click(); },
     link: function () {
       var b = $("body"), s = b.selectionStart, e = b.selectionEnd, t = b.value.slice(s, e).replace(/\s+/g, " ").trim();
       dialog("Add a link", '<form class="w-form" id="lf"><div class="w-field"><label for="lt">Text to show</label><input id="lt" required value="' + attr(t) + '"></div>' +
@@ -222,6 +238,8 @@
     return blocks(doc.body).join("\n\n");
   }
   $("body").addEventListener("paste", function (e) {
+    var f = e.clipboardData && Array.from(e.clipboardData.files).find(function (x) { return /^image\//.test(x.type); });
+    if (f && !e.clipboardData.getData("text/plain")) { e.preventDefault(); picAt = this.selectionStart; return addPic(f); }
     var html = e.clipboardData && e.clipboardData.getData("text/html");
     if (!html || !/<(p|h[1-6]|li|table|a|b|strong|em|i|blockquote)[\s>]/i.test(html)) return;
     var md = ""; try { md = fromHtml(html); } catch (x) {}
@@ -238,6 +256,167 @@
   document.querySelectorAll("fieldset input,#aihelp").forEach(function (r) { r.addEventListener("change", changed); });
   addEventListener("resize", function () { grow($("title")); grow($("body")); });
   addEventListener("pagehide", function () { if (hasText(d)) save(); });
+
+  /* ---------- pictures ---------- */
+  var pics = {}, picAt = 0, db = null; // pics: address -> preview link, for pictures not on the website yet
+  function idb(mode, fn) {
+    db = db || new Promise(function (ok, no) { var r = indexedDB.open("dn-write", 1); r.onupgradeneeded = function () { r.result.createObjectStore("img"); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; });
+    return db.then(function (x) { return new Promise(function (ok, no) { var t = x.transaction("img", mode), q = fn(t.objectStore("img")); t.oncomplete = function () { ok(q.result); }; t.onerror = t.onabort = function () { no(t.error); }; }); });
+  }
+  // Stored as bytes: some versions of Safari can't keep Blobs.
+  function picGet(src) { return idb("readonly", function (s) { return s.get(src); }).then(function (x) { return x && new Blob([x.b], { type: x.t }); }); }
+  function picDrop(src) { if (pics[src]) { URL.revokeObjectURL(pics[src]); delete pics[src]; } idb("readwrite", function (s) { return s.delete(src); }).catch(function () {}); }
+  function picLoad() {
+    return idb("readonly", function (s) { return s.getAllKeys(); }).then(function (ks) {
+      return Promise.all(ks.map(function (k) { return picGet(k).then(function (b) { if (b && !pics[k]) pics[k] = URL.createObjectURL(b); }); }));
+    }).then(preview, function () {});
+  }
+  function shrink(file) { // at most 1600 px wide. Redrawing also removes the location and camera details phones save in photos.
+    return createImageBitmap(file).then(function (bm) {
+      var k = Math.min(1, 1600 / bm.width, 2000 / bm.height), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(bm.width * k)); c.height = Math.max(1, Math.round(bm.height * k));
+      var g = c.getContext("2d"), out = function (type, q) { return new Promise(function (ok) { c.toBlob(ok, type, q); }); };
+      g.drawImage(bm, 0, 0, c.width, c.height);
+      return out("image/webp", .84).then(function (b) {
+        if (b && b.type === "image/webp") return b;
+        g.globalCompositeOperation = "destination-over"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); // JPEG has no transparency
+        return out("image/jpeg", .85);
+      }).then(function (b) { return { blob: b, w: c.width, h: c.height }; });
+    });
+  }
+  function addPic(file) {
+    dialog("Add a picture", '<p class="w-msg" id="im">Preparing the picture…</p>');
+    shrink(file).then(function (p) {
+      var link = URL.createObjectURL(p.blob);
+      dialog("Add a picture", '<img class="w-pic" alt="" src="' + link + '"><form class="w-form" id="if"><div class="w-field"><label for="ia">What does it show?</label><p class="w-hint" id="ih">For readers who can’t see it, and for Google. For example: Students comparing two essay plans on a whiteboard.</p><input id="ia" required maxlength="200" aria-describedby="ih"></div>' +
+        '<div class="w-field"><label for="ic">Caption <small>(optional, shown under the picture)</small></label><input id="ic" maxlength="250"></div><p class="w-msg" id="im" role="alert"></p><div class="w-row"><button class="btn primary sm">Add picture</button><button type="button" class="btn sm" data-close>Cancel</button></div></form>');
+      $("ia").focus();
+      $("if").onsubmit = function (e) {
+        e.preventDefault();
+        var alt = MD.one($("ia").value).replace(/[\[\]]/g, ""), cap = MD.one($("ic").value).replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
+        if (!alt) return $("ia").focus();
+        p.blob.arrayBuffer().then(function (buf) {
+          return crypto.subtle.digest("SHA-256", buf).then(function (h) {
+            var id = Array.from(new Uint8Array(h)).slice(0, 4).map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
+            var src = IMG_DIR + (autoSlug(alt) || "picture").slice(0, 50).replace(/-+$/, "") + "-" + id + "-" + p.w + "x" + p.h + (p.blob.type === "image/webp" ? ".webp" : ".jpg");
+            return idb("readwrite", function (s) { return s.put({ b: buf, t: p.blob.type }, src); }).then(function () {
+              pics[src] = link;
+              var b = $("body"), v = b.value, at = v.indexOf("\n", Math.min(picAt, v.length)); if (at < 0) at = v.length;
+              var before = v.slice(0, at).replace(/\s+$/, ""), after = v.slice(at).replace(/^\s+/, "");
+              closeDlg(); tab("edit");
+              insert((before ? "\n\n" : "") + "![" + alt + "](" + src + (cap ? ' "' + cap + '"' : "") + ")\n" + (after ? "\n" : ""), before.length, v.length - after.length);
+            });
+          });
+        }).catch(function () { $("im").className = "w-msg bad"; $("im").textContent = "This browser couldn’t store the picture. Free some space or try another browser."; });
+      };
+    }, function () { dialog("That file didn’t open", '<p>Use a photo or a JPG, PNG or WebP picture.</p><div class="w-row"><button type="button" class="btn sm" data-close>Close</button></div>'); });
+  }
+  $("file").onchange = function () { if (this.files[0]) addPic(this.files[0]); };
+  $("body").addEventListener("dragover", function (e) { if (Array.from(e.dataTransfer.types).includes("Files")) e.preventDefault(); });
+  $("body").addEventListener("drop", function (e) { var f = Array.from(e.dataTransfer.files).find(function (x) { return /^image\//.test(x.type); }); if (f) { e.preventDefault(); picAt = this.selectionStart; addPic(f); } });
+
+  /* ---------- Claude ---------- */
+  var marks = null, selText = "", job = null;
+  var FIELDS = ["title", "desc", "cat", "pillar", "tags", "body", "slug", "aihelp"];
+  function snap(x) { var o = {}; FIELDS.forEach(function (k) { o[k] = x[k]; }); return o; }
+  function money(c) { return c < 0.01 ? "less than US$0.01" : "about US$" + c.toFixed(2); }
+  function showSel() { $("sel").hidden = !selText; $("sel").firstChild.textContent = selText ? "Only this part: “" + MD.one(selText).slice(0, 90) + "”" : ""; }
+  document.addEventListener("selectionchange", function () {
+    var b = $("body"); if (document.activeElement !== b || job) return;
+    selText = b.value.slice(b.selectionStart, b.selectionEnd).trim(); if (selText.length < 3) selText = ""; showSel();
+  });
+  $("sel-x").onclick = function () { selText = ""; showSel(); $("ask").focus(); };
+  function aiShow(err) {
+    var busy = job && job.id === d.id, has = hasText(d), last = (d.chat || [])[(d.chat || []).length - 1], out = $("ai-out");
+    $("ask-l").textContent = has ? "Ask Claude for a change" : "Ask Claude to write it";
+    $("ask").placeholder = has ? "For example: make the opening shorter, or add an example for B1 students" : "What is the post about, and who is it for? Add your own points and examples.";
+    $("ask-go").textContent = has ? "Change post" : "Write draft";
+    $("ask-go").hidden = !!busy; $("ask-stop").hidden = !busy; $("ask-go").disabled = !!job;
+    ["title", "body", "desc", "tags"].forEach(function (k) { $(k).readOnly = !!busy; });
+    showSel();
+    if (busy) { out.innerHTML = '<div class="w-note w-busy"><p id="ai-st"></p></div>'; aiTick(); }
+    else if (err) out.innerHTML = '<div class="w-note bad"><p>' + esc(err) + "</p></div>";
+    else if (last) {
+      out.innerHTML = '<div class="w-note"><p class="w-asked">You: ' + esc(last.q) + "</p><p>" + esc(last.a) + '</p><div class="w-acts">' + (last.undo ? '<button type="button" id="ai-undo">Undo</button>' : "") + (marks && marks.id === d.id ? (document.querySelector(".w-new") ? '<button type="button" id="ai-see">See the change</button>' : "") + '<button type="button" id="ai-clear">Hide marks</button>' : "") + "<small>Cost " + money(last.cost) + "</small></div></div>";
+      if ($("ai-undo")) $("ai-undo").onclick = function () { undo(last); };
+      if ($("ai-see")) $("ai-see").onclick = function () { tab("preview"); document.querySelector(".w-new").scrollIntoView({ block: "center" }); };
+      if ($("ai-clear")) $("ai-clear").onclick = function () { marks = null; preview(); aiShow(); };
+    } else out.innerHTML = "";
+    grow($("ask"));
+  }
+  function aiTick() { if (job && $("ai-st")) $("ai-st").textContent = job.status + "… " + Math.round((Date.now() - job.t0) / 1000) + " s"; }
+  setInterval(aiTick, 1000);
+  function undo(last) {
+    var go = function () { Object.assign(d, last.undo); d.chat.pop(); marks = null; closeDlg(); fill(); save(); };
+    if (d.body === last.after) return go();
+    dialog("Undo Claude’s change?", '<p>You’ve edited the post since then. Undoing also removes those edits.</p><div class="w-row"><button type="button" class="btn sm danger" id="yes">Undo everything</button><button type="button" class="btn sm" data-close>Keep the post</button></div>');
+    $("yes").onclick = go;
+  }
+  function aiContext() {
+    return Promise.all([list(), fetch("/sitemap.xml", { cache: "no-store" }).then(function (r) { return r.text(); }, function () { return ""; })]).then(function (r) {
+      return { posts: r[0], today: sydney(), pages: (r[1].match(/<loc>[^<]+/g) || []).map(function (x) { return x.replace(/<loc>https:\/\/davenab\.com/, ""); }).filter(function (u) { return u.length > 1 && !u.startsWith("/blog/"); }) };
+    });
+  }
+  function aiWhy(e) {
+    if (e.name === "AbortError") return "Stopped. Nothing in the post changed.";
+    if (e.status === 401) return "Anthropic doesn’t accept your Claude key any more. Add a new one in Setup.";
+    if (e.status === 403) return "Your Claude key isn’t allowed to do this. Make a new key in the Claude Console and add it in Setup.";
+    if (e.status === 400 && /credit|billing/i.test(e.message)) return "Your Claude API account is out of credit. Add credit in the Claude Console under Billing, then try again.";
+    if (e.status === 429) return "You’ve reached a usage limit on your Claude API account. Wait a few minutes and try again.";
+    if (e.status === 529 || e.status >= 500) return "Claude is busy right now. Try again in a minute.";
+    if (e.type === "refusal") return "Claude declined this request. Try asking in a different way.";
+    if (e.type === "long") return "The answer was too long to finish. Ask for a shorter post, or one section at a time.";
+    if (e.type === "loop") return "Claude couldn’t make that change cleanly. Try describing the part you mean, or select it first.";
+    if (!e.status) return "The connection to Claude dropped. Nothing in the post changed. Try again.";
+    return "Claude couldn’t do that (" + e.message + "). Nothing in the post changed.";
+  }
+  function askClaude() {
+    var ask = $("ask").value.trim(), id = d.id;
+    if (!ask) return $("ask").focus();
+    if (job) return;
+    if (!aiKey) {
+      if (!read("dn-write-ai", null)) {
+        dialog("Connect Claude first", '<p>The box needs a Claude API key. You add it once on this device, and your request stays here.</p><div class="w-row"><button type="button" class="btn primary sm" id="gs">Go to Setup</button><button type="button" class="btn sm" data-close>Not yet</button></div>');
+        $("gs").onclick = function () { closeDlg(); view("setup"); $("s-ai").scrollIntoView(); };
+        return;
+      }
+      dialog("Enter your passcode", '<form id="uf">' + PASS + '<p class="w-msg" id="pm" role="alert"></p><div class="w-row"><button class="btn primary sm" id="go">Continue</button><button type="button" class="btn sm" data-close>Cancel</button></div></form>');
+      $("pass").focus();
+      $("uf").onsubmit = function (e) { e.preventDefault(); $("go").disabled = true; unlock($("pass").value).then(function () { closeDlg(); askClaude(); }, function () { $("go").disabled = false; $("pm").className = "w-msg bad"; $("pm").textContent = "That passcode didn’t work. Try again."; $("pass").select(); }); };
+      return;
+    }
+    clearTimeout(saveT); save();
+    var before = snap(d), had = hasText(d), sel = selText && d.body.includes(selText) ? selText : "", blocks;
+    preview(); blocks = new Set(parts().map(partKey));
+    var copy = JSON.parse(JSON.stringify(d));
+    job = { id: id, t0: Date.now(), status: "Thinking", stop: new AbortController() };
+    aiShow();
+    aiContext().then(function (ctx) {
+      return DNClaude.run({ key: aiKey, draft: copy, ask: ask, selection: sel, web: $("web").checked, context: ctx, signal: job.stop.signal, onStatus: function (s) { if (job) { job.status = s; aiTick(); } } });
+    }).then(function (r) {
+      job = null;
+      if (d.id !== id && !read("dn-write-v1", S).drafts[id] && had) return; // deleted meanwhile
+      var t = d.id === id ? d : read("dn-write-v1", S).drafts[id] || Object.assign(copy, {});
+      var entry = { q: ask, a: r.note + (r.webOff ? " (Web search is switched off in your Claude Console, so I wrote this without it.)" : ""), cost: r.cost };
+      t.chat = t.chat || [];
+      if (r.kind !== "reply") {
+        t.chat.forEach(function (c, i) { if (i < t.chat.length - 3) { delete c.undo; delete c.after; } });
+        Object.assign(t, r.fields); if (t.own) t.aihelp = true;
+        if (!t.path && !t.slugSet) t.slug = autoSlug(t.title);
+        entry.undo = before; entry.after = t.body;
+        marks = r.kind === "edit" && had ? { id: id, old: blocks } : null;
+      }
+      t.chat.push(entry); t.chat = t.chat.slice(-12);
+      if (t === d) {
+        $("ask").value = ""; save(); fill();
+        if (r.kind !== "reply") tab("preview");
+      } else { S.drafts = read("dn-write-v1", S).drafts; t.updated = Date.now(); S.drafts[id] = t; store("dn-write-v1", S); aiShow(); }
+    }).catch(function (e) { var mine = d.id === id; job = null; aiShow(mine ? aiWhy(e) : null); });
+  }
+  $("ai").onsubmit = function (e) { e.preventDefault(); askClaude(); };
+  $("ask").addEventListener("input", function () { grow(this); });
+  $("ask").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); askClaude(); } });
+  $("ask-stop").onclick = function () { if (job) job.stop.abort(); };
 
   /* ---------- views and dialog ---------- */
   function view(v) {
@@ -285,16 +464,18 @@
       return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: 600000 }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
     });
   }
-  function lock(tok, pass) {
+  function lock(name, tok, pass) {
     var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
     return derive(pass, salt).then(function (k) { return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(tok)); })
-      .then(function (c) { return store("dn-write-key", { s: b64(salt), i: b64(iv), c: b64(new Uint8Array(c)), made: sydney() }); });
+      .then(function (c) { return store(name, { s: b64(salt), i: b64(iv), c: b64(new Uint8Array(c)), made: sydney() }); });
   }
-  function unlock(pass) {
-    var x = read("dn-write-key", null);
+  function open1(name, pass) {
+    var x = read(name, null);
+    if (!x) return Promise.resolve(null);
     return derive(pass, unb64(x.s)).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(x.i) }, k, unb64(x.c)); })
-      .then(function (b) { token = new TextDecoder().decode(b); });
+      .then(function (b) { return new TextDecoder().decode(b); });
   }
+  function unlock(pass) { return Promise.all([open1("dn-write-key", pass), open1("dn-write-ai", pass)]).then(function (r) { token = r[0]; aiKey = r[1]; }); }
   var PASS = '<div class="w-field"><label for="pass">Passcode</label><input id="pass" type="password" autocomplete="current-password" required></div>';
   function needPass() { return !token && !!read("dn-write-key", null); }
   function unlockThen(msg) { // resolves true when the key is ready
@@ -313,6 +494,7 @@
   function list() { return fetch("/blog/posts.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }, function () { return []; }); }
   function remoteProblems() { // the same address or title twice, and links to pages that don't exist, would stop the build
     var inside = Array.from(new Set(MD.links(tidy(d.body)).filter(function (u) { return u[0] === "/"; }).map(function (u) { return u.split(/[?#]/)[0]; })));
+    MD.images(tidy(d.body)).forEach(function (x) { if (!pics[x.src]) inside.push(x.src); });
     return Promise.all([list()].concat(inside.map(function (u) { return fetch(u, { method: "HEAD", cache: "no-store" }).then(function (r) { return r.status === 404 ? u : null; }, function () { return null; }); }))).then(function (r) {
       var out = [];
       r[0].forEach(function (p) {
@@ -320,11 +502,12 @@
         if (p.slug === d.slug) out.push({ f: "slug", m: "Another post already uses this web address. Change it a little." });
         if (p.title.toLowerCase() === MD.one(d.title).toLowerCase()) out.push({ f: "title", m: "Another post already has this title." });
       });
-      r.slice(1).forEach(function (u) { if (u) out.push({ f: "body", m: "There is no page at " + u + " on your site. Fix or remove that link." }); });
+      r.slice(1).forEach(function (u) { if (u) out.push({ f: "body", m: u.startsWith(IMG_DIR) ? "A picture is missing: " + u.slice(IMG_DIR.length) + ". Remove its line and add the picture again." : "There is no page at " + u + " on your site. Fix or remove that link." }); });
       return out;
     });
   }
   function start() {
+    if (job && job.id === d.id) return;
     clearTimeout(saveT); save(); count();
     var p = MD.check(d);
     if (p.length) return showProblems(p);
@@ -350,7 +533,25 @@
   }
   function target() { if (!d.path) d.date = sydney(); return d.path || DIR + d.date + "-" + d.slug + ".md"; }
   function message() { return "post(dave): " + (d.path ? "update " : "publish ") + d.slug; }
+  /* Pictures go first, one file each. Their names contain a fingerprint, so a file that is already there is the same picture. */
+  function sendPics() {
+    return MD.images(tidy(d.body)).map(function (x) { return x.src; }).filter(function (s, i, a) { return pics[s] && a.indexOf(s) === i; }).reduce(function (p, src, i, a) {
+      return p.then(function () { return picGet(src); }).then(function (blob) {
+        if (!blob) return;
+        if ($("pm")) $("pm").textContent = "Uploading picture " + (i + 1) + " of " + a.length + "…";
+        return blob.arrayBuffer().then(function (buf) {
+          return gh("PUT", "/contents" + src, { message: "post(dave): add picture " + src.slice(IMG_DIR.length), content: b64(new Uint8Array(buf)), branch: "main" })
+            .catch(function (e) { if (e.status !== 422) throw e; return gh("GET", "/contents" + src + "?ref=main"); });
+        });
+      });
+    }, Promise.resolve()).then(function () { if ($("pm")) $("pm").textContent = "Publishing…"; });
+  }
   function viaWebsite() {
+    if (MD.images(tidy(d.body)).some(function (x) { return pics[x.src]; })) {
+      dialog("Pictures need one-tap publishing", '<p>This post has new pictures, and GitHub’s website can’t add them for you. Set up one-tap publishing to upload them with the post.</p><div class="w-row"><button type="button" class="btn primary sm" id="gs">Set up one-tap publishing</button><button type="button" class="btn sm" data-close>Not yet</button></div>');
+      $("gs").onclick = function () { closeDlg(); view("setup"); };
+      return;
+    }
     var path = target(), file = MD.buildFile(d), name = path.slice(DIR.length);
     var u = d.path ? GH + "/edit/main/" + path : GH + "/new/main/" + DIR.slice(0, -1) + "?filename=" + encodeURIComponent(name) + "&message=" + encodeURIComponent(message());
     var short = !d.path && u.length + encodeURIComponent(file).length < 7000;
@@ -374,7 +575,7 @@
     var path = target(), body = { message: message(), content: b64(new TextEncoder().encode(MD.buildFile(d))), branch: "main" };
     var was = { path: d.path || null, sha: d.sha || null };
     if (d.path) body.sha = d.sha;
-    return gh("PUT", "/contents/" + path, body).then(function (r) {
+    return sendPics().then(function () { return gh("PUT", "/contents/" + path, body); }).then(function (r) {
       d.path = path; d.sha = r.content.sha; save(); fill(); // publishing again now updates this post instead of making a second one
       watch({ slug: d.slug, sha: r.content.sha, commit: r.commit.sha, id: d.id, title: MD.one(d.title), was: was });
     });
@@ -470,33 +671,53 @@
   }
 
   /* ---------- setup ---------- */
+  function passField(id, other) { // one passcode for both keys
+    var has = read(other, null);
+    return '<div class="w-field"><label for="' + id + '">' + (has ? "Your passcode" : "Choose a passcode") + '</label><p class="w-hint" id="' + id + 'h">' + (has ? "The same one you chose before." : "At least 8 characters. It locks your keys on this device, and nobody can recover it for you.") + '</p><input id="' + id + '" type="password" autocomplete="' + (has ? "current" : "new") + '-password" minlength="8" required aria-describedby="' + id + 'h"></div>';
+  }
   function setup() {
-    var k = read("dn-write-key", null), el = $("setup");
-    if (k) {
-      el.innerHTML = '<p class="w-msg good">One-tap publishing is on for this device.</p><p>Your key was added on ' + fmtDate(k.made) + '. GitHub keys last up to a year; when yours expires, make a new one here.</p><div class="w-row"><button type="button" class="btn sm" id="rm">Remove the key from this device</button></div>';
-      $("rm").onclick = function () { store("dn-write-key", null); token = null; setup(); };
-      return;
-    }
-    el.innerHTML = "<p>You can write without any setup. To publish with one tap, give this app a key that can update your website. Do this once on each device.</p><ol>" +
-      '<li><a class="link" target="_blank" rel="noopener" href="' + attr(KEY_URL) + '">Open GitHub’s key page</a>. Most of it is filled in.</li>' +
-      "<li>Under “Repository access”, choose “Only select repositories” and pick <strong>davenab.github.io</strong>.</li>" +
-      "<li>Under “Permissions”, check that <strong>Contents</strong> is there and set to “Read and write”.</li>" +
-      "<li>Press “Generate token”, copy the key and paste it below.</li></ol>" +
-      '<form class="w-form" id="sf"><div class="w-field"><label for="tok">Key from GitHub</label><input id="tok" type="password" autocomplete="off" required placeholder="github_pat_…"></div>' +
-      '<div class="w-field"><label for="np">Choose a passcode</label><p class="w-hint" id="nph">At least 8 characters. You type it when you publish. It locks the key on this device, and nobody can recover it for you.</p><input id="np" type="password" autocomplete="new-password" minlength="8" required aria-describedby="nph"></div>' +
-      '<p class="w-msg" id="sm" role="alert"></p><div><button class="btn primary sm" id="sb">Turn on publishing</button></div></form>';
-    $("sf").onsubmit = function (e) {
-      e.preventDefault(); var t = $("tok").value.trim(), m = $("sm"), b = $("sb"), bad = function (s) { b.disabled = false; m.className = "w-msg bad"; m.textContent = s; };
+    var g = read("dn-write-key", null), a = read("dn-write-ai", null);
+    $("setup").innerHTML = "<p>You can write without any setup. Each part below is done once on each device.</p>" +
+      '<section><h2>One-tap publishing</h2>' + (g
+        ? '<p class="w-msg good">On for this device.</p><p>Key added on ' + fmtDate(g.made) + '. GitHub keys last up to a year; when yours expires, remove it and add a new one.</p><div class="w-row"><button type="button" class="btn sm" id="rm-g">Remove this key</button></div>'
+        : "<p>Gives this app permission to update your website, so Publish works straight away. Posts with pictures need it.</p><ol>" +
+          '<li><a class="link" target="_blank" rel="noopener" href="' + attr(KEY_URL) + '">Open GitHub’s key page</a>. Most of it is filled in.</li>' +
+          "<li>Under “Repository access”, choose “Only select repositories” and pick <strong>davenab.github.io</strong>.</li>" +
+          "<li>Under “Permissions”, check that <strong>Contents</strong> is there and set to “Read and write”.</li>" +
+          "<li>Press “Generate token”, copy the key and paste it below.</li></ol>" +
+          '<form class="w-form" id="sf"><div class="w-field"><label for="tok">Key from GitHub</label><input id="tok" type="password" autocomplete="off" required placeholder="github_pat_…"></div>' + passField("np", "dn-write-ai") +
+          '<p class="w-msg" id="sm" role="alert"></p><div><button class="btn primary sm" id="sb">Turn on publishing</button></div></form>') + "</section>" +
+      '<section id="s-ai"><h2>Claude</h2>' + (a
+        ? '<p class="w-msg good">Connected on this device.</p><p>Key added on ' + fmtDate(a.made) + '. The app shows what each request cost.</p><div class="w-row"><button type="button" class="btn sm" id="rm-a">Remove this key</button></div>'
+        : "<p>Lets you ask Claude to write and change posts here. It uses the Claude API, which you pay for by use. This is separate from a Claude subscription.</p><ol>" +
+          '<li><a class="link" target="_blank" rel="noopener" href="' + AI_KEY_URL + '">Open the Claude Console</a> and sign in.</li>' +
+          "<li>Under Billing, check that you have credit. Set a monthly spending limit there too.</li>" +
+          "<li>Under API keys, create a key called “Blog writing”, copy it and paste it below.</li></ol>" +
+          '<form class="w-form" id="af"><div class="w-field"><label for="ak">Claude API key</label><input id="ak" type="password" autocomplete="off" required placeholder="sk-ant-…"></div>' + passField("ap", "dn-write-key") +
+          '<p class="w-msg" id="am" role="alert"></p><div><button class="btn primary sm" id="ab">Connect Claude</button></div></form>') + "</section>";
+    if (g) $("rm-g").onclick = function () { store("dn-write-key", null); token = null; setup(); };
+    if (a) $("rm-a").onclick = function () { store("dn-write-ai", null); aiKey = null; setup(); };
+    // Checking the key costs nothing: a loose blob shows the GitHub key can write without changing the website.
+    if (!g) keyForm("sf", "tok", "np", "sm", "sb", "dn-write-key", "dn-write-ai", function (t) { return gh("POST", "/git/blobs", { content: "writing app key check", encoding: "utf-8" }, t); },
+      { 401: "GitHub doesn’t recognise that key. Copy it again and paste the whole thing.", 403: "The key works, but it can’t change the website. On GitHub, check steps 2 and 3.", 404: "The key works, but it can’t change the website. On GitHub, check steps 2 and 3." });
+    if (!a) keyForm("af", "ak", "ap", "am", "ab", "dn-write-ai", "dn-write-key", DNClaude.check,
+      { 401: "Anthropic doesn’t recognise that key. Copy it again and paste the whole thing.", 403: "That key isn’t allowed to use Claude here. Create a new one in the Console.", 404: "That key can’t use the model this app needs. Create the key in your default workspace." });
+  }
+  function keyForm(form, key, pass, msg, btn, name, other, test, errs) {
+    $(form).onsubmit = function (e) {
+      e.preventDefault();
+      var t = $(key).value.trim(), p = $(pass).value, m = $(msg), b = $(btn), bad = function (s) { b.disabled = false; m.className = "w-msg bad"; m.textContent = s; };
       m.className = "w-msg"; m.textContent = "Checking the key…"; b.disabled = true;
-      // Saving a loose blob proves the key can write, without changing the website.
-      gh("POST", "/git/blobs", { content: "writing app key check", encoding: "utf-8" }, t).then(function () {
-        return lock(t, $("np").value).then(function (ok) { if (!ok) return bad("This browser blocks storage, so the key can’t be kept. Try another browser."); token = t; setup(); });
-      }).catch(function (x) {
-        bad(x.status === 401 ? "GitHub doesn’t recognise that key. Copy it again and paste the whole thing." : x.status === 403 || x.status === 404 ? "The key works, but it can’t change the website. On GitHub, check steps 2 and 3." : x.status === 0 ? "Couldn’t reach GitHub. Check your connection and try again." : "Couldn’t check the key. Try again in a minute.");
-      });
+      open1(other, p).then(function () {
+        return test(t).then(function () {
+          return lock(name, t, p).then(function (ok) { if (!ok) return bad("This browser blocks storage, so the key can’t be kept. Try another browser."); return unlock(p).then(setup); });
+        }).catch(function (x) { bad(errs[x.status] || (!x.status ? "Couldn’t connect. Check your internet connection and try again." : "Couldn’t check the key. Try again in a minute.")); });
+      }, function () { bad("That isn’t the passcode you chose before."); $(pass).select(); });
     };
   }
 
+  addEventListener("beforeunload", function (e) { if (job) e.preventDefault(); });
+  picLoad();
   fill();
   if (hasText(d)) $("saved").textContent = "Saved";
 })();
