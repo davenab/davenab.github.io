@@ -758,6 +758,9 @@ section{padding-block:clamp(72px,10vw,128px)}
 .tbl table{border-collapse:collapse;width:100%;font-size:.95rem}
 .tbl th,.tbl td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
 .tbl th{background:var(--surface-2)}
+.post-body figure{margin-left:0;margin-right:0}
+.post-body figure img{display:block;max-width:100%;height:auto;border-radius:var(--radius-sm)}
+.post-body figcaption{margin-top:.6em;font-size:.9rem;line-height:1.5;color:var(--muted)}
 .post-body hr{border:0;border-top:1px solid var(--border);margin:2.2em 0}
 .post-end{margin-top:clamp(32px,5vw,56px)}
 .post-cta p{margin-top:4px}
