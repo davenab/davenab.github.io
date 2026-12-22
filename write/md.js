@@ -13,13 +13,16 @@
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function attr(s) { return esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#x27;"); }
   function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section"; }
+  var IMG = /^!\[([^\]]*)\]\((\/assets\/img\/blog\/[a-z0-9-]+\.(?:webp|jpg))(?:\s+"([^"]*)")?\)\s*$/;
+  function noImages(md) { return md.split("\n").map(function (l) { return IMG.test(l) ? "" : l; }).join("\n"); }
+  function images(md) { return noCode(md).split("\n").map(function (l) { return IMG.exec(l); }).filter(Boolean).map(function (m) { return { alt: m[1], src: m[2], cap: m[3] || "" }; }); }
   function noCode(md) { return md.replace(/```[\s\S]*?```/g, " "); }
   function countWords(md) {
-    var t = noCode(md).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+    var t = noCode(noImages(md)).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
     return (t.match(/[A-Za-z0-9’'-]+/g) || []).length;
   }
   function links(md) {
-    var t = noCode(md).replace(/`[^`]*`/g, " "), out = [], re = /\[[^\]]+\]\(([^)\s]+)\)/g, m;
+    var t = noCode(noImages(md)).replace(/`[^`]*`/g, " "), out = [], re = /\[[^\]]+\]\(([^)\s]+)\)/g, m;
     while ((m = re.exec(t))) out.push(m[1]);
     return out;
   }
@@ -48,7 +51,7 @@
   }
   function starts(L, i) {
     var ln = L[i];
-    return ln.startsWith("```") || /^#{1,6}\s/.test(ln) || ln[0] === ">" || LI.test(ln) || HR.test(ln) || (ln.includes("|") && i + 1 < L.length && TSEP.test(L[i + 1]));
+    return ln.startsWith("```") || /^#{1,6}\s/.test(ln) || ln[0] === ">" || LI.test(ln) || HR.test(ln) || IMG.test(ln) || (ln.includes("|") && i + 1 < L.length && TSEP.test(L[i + 1]));
   }
   function kind(m) { return /\d/.test(m[0]) ? "ol" : "ul"; }
 
@@ -74,6 +77,11 @@
         i++; continue;
       }
       if (HR.test(ln)) { out.push("<hr>"); i++; continue; }
+      if ((m = IMG.exec(ln))) {
+        var wh = /-(\d+)x(\d+)\.\w+$/.exec(m[2]);
+        out.push('<figure><img src="' + attr(m[2]) + '" alt="' + attr(m[1]) + '"' + (wh ? ' width="' + wh[1] + '" height="' + wh[2] + '"' : "") + ' loading="lazy">' + (m[3] ? "<figcaption>" + inline(m[3]) + "</figcaption>" : "") + "</figure>");
+        i++; continue;
+      }
       if (ln[0] === ">") {
         var inner = [];
         for (j = i; j < L.length && L[j][0] === ">"; j++) inner.push(L[j].replace(/^>\s?/, ""));
@@ -169,7 +177,10 @@
     if (!PILLARS[d.pillar]) add("pillar", "Choose a topic.");
     range("desc", "a summary", Array.from(desc).length, R.desc, "characters");
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.slug || "")) add("slug", "Add a web address using lowercase letters, numbers and hyphens.");
-    if (body.includes("![")) add("body", "Pictures don’t work in posts yet. Remove the ![ ] part.");
+    if (noCode(noImages(body)).includes("![")) add("body", "A picture needs a line of its own, and must be added with the Picture button.");
+    if (images(body).some(function (x) { return !x.alt.trim(); })) add("body", "Describe every picture: write a few words between ![ and ].");
+    var todo = /\[Dave:[^\]]*\]?/i.exec(noCode(title + "\n" + desc + "\n" + body));
+    if (todo) add("body", "Replace Claude’s note to you with your own words: " + todo[0].slice(0, 90));
     if ((body.match(/^```/gm) || []).length % 2) add("body", "A prompt box is not closed. End it with a line that has only ```.");
     u.forEach(function (x) { if (!/^(https:\/\/|mailto:|\/)/.test(x)) add("body", "The link “" + x + "” should start with https:// (or / for a page on your site)."); });
     if (!d.own) {
@@ -184,5 +195,5 @@
     return out;
   }
 
-  root.MD = { render: render, check: check, buildFile: buildFile, parseFile: parseFile, countWords: countWords, links: links, slugify: slugify, one: one, esc: esc, attr: attr, PILLARS: PILLARS, OWN: OWN, AGENT: AGENT };
+  root.MD = { render: render, check: check, buildFile: buildFile, parseFile: parseFile, countWords: countWords, links: links, images: images, slugify: slugify, one: one, esc: esc, attr: attr, PILLARS: PILLARS, OWN: OWN, AGENT: AGENT };
 })(typeof window !== "undefined" ? window : globalThis);

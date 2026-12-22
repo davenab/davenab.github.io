@@ -46,6 +46,11 @@ BANNED = ["in today's rapidly", "in today’s rapidly", "rapidly evolving", "art
           "game changer", "unlock the power", "ever-evolving", "in conclusion,", "it's important to note", "it’s important to note"]
 
 
+# A picture is a line of its own: ![description](/assets/img/blog/name-1200x800.webp "optional caption").
+# /write/ makes the files (resized, location data removed) and puts the size in the name.
+IMG = re.compile(r'^!\[([^\]]*)\]\((/assets/img/blog/[a-z0-9-]+\.(?:webp|jpg))(?:\s+"([^"]*)")?\)\s*$')
+
+
 class BlogError(Exception):
     pass
 
@@ -80,14 +85,29 @@ def parse_post(path):
     return name, m.group(1), m.group(2), meta, body
 
 
+def no_images(md):
+    return "\n".join("" if IMG.match(ln) else ln for ln in md.split("\n"))
+
+
+def images(md):
+    """[(alt, path, caption)] in order, ignoring code blocks."""
+    t = re.sub(r"```.*?```", " ", md, flags=re.S)
+    return [m.groups() for m in map(IMG.match, t.split("\n")) if m]
+
+
+def image_size(path):
+    m = re.search(r"-(\d+)x(\d+)\.\w+$", path)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
 def count_words(md):
-    t = re.sub(r"```.*?```", " ", md, flags=re.S)  # code blocks (prompts) do not count towards length
+    t = re.sub(r"```.*?```", " ", no_images(md), flags=re.S)  # code blocks (prompts) and pictures do not count towards length
     t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
     return len(re.findall(r"[A-Za-z0-9’'-]+", t))
 
 
 def inner_links(md):
-    t = re.sub(r"```.*?```", " ", md, flags=re.S)
+    t = re.sub(r"```.*?```", " ", no_images(md), flags=re.S)
     t = re.sub(r"`[^`]*`", " ", t)
     return re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", t)
 
@@ -126,6 +146,9 @@ def load_posts(roots=(".",)):
             err = _check_link(u, slugs, roots)
             if err:
                 errs.append(f"{p['file']}: {err}")
+        for _, src, _ in images(p["body"]):
+            if not any(os.path.isfile(os.path.join(r, src.lstrip("/"))) for r in roots):
+                errs.append(f"{p['file']}: picture {src} does not exist")
     if errs:
         raise BlogError("\n".join(errs))
     posts.sort(key=lambda p: (p["date"], p["file"]), reverse=True)
@@ -182,8 +205,10 @@ def _validate(name, date_s, slug, meta, body):
         raise e(f"description is {len(desc)} characters; keep it between {DESC_MIN} and {DESC_MAX} (aim for 140-155)")
     if re.search(r"^# ", body, re.M):
         raise e("do not use a '# ' heading in the body: the page title comes from the header. Start sections with '## '")
-    if "![" in body:
-        raise e("images are not supported in posts")
+    if "![" in re.sub(r"```.*?```", " ", no_images(body), flags=re.S):
+        raise e('a picture must be on its own line, like ![description](/assets/img/blog/name.webp "optional caption")')
+    if any(not alt.strip() for alt, _, _ in images(body)):
+        raise e("every picture needs a description between ![ and ]")
     if not own and re.search(r"<[a-zA-Z/!]", re.sub(r"```.*?```", "", body, flags=re.S)):
         raise e("raw HTML is not allowed in posts; use Markdown")
     low = (title + " " + desc + " " + body).lower()
@@ -254,7 +279,7 @@ def _cells(ln):
 
 def _starts_block(lines, i):
     ln = lines[i]
-    return (ln.startswith("```") or re.match(r"^#{1,6}\s", ln) or ln.startswith(">") or _LI.match(ln) or _HR.match(ln)
+    return (ln.startswith("```") or re.match(r"^#{1,6}\s", ln) or ln.startswith(">") or _LI.match(ln) or _HR.match(ln) or IMG.match(ln)
             or ("|" in ln and i + 1 < len(lines) and _TSEP.match(lines[i + 1])))
 
 
@@ -291,6 +316,15 @@ def render(md, rel, ids=None):
             continue
         if _HR.match(ln):
             out.append("<hr>")
+            i += 1
+            continue
+        m = IMG.match(ln)
+        if m:
+            alt, src, cap = m.groups()
+            size = image_size(src)
+            wh = f' width="{size[0]}" height="{size[1]}"' if size else ""
+            out.append(f'<figure><img src="{html.escape(rel(src), quote=True)}" alt="{html.escape(alt, quote=True)}"{wh} loading="lazy">'
+                       + (f"<figcaption>{inline(cap, rel)}</figcaption>" if cap else "") + "</figure>")
             i += 1
             continue
         if ln.startswith(">"):
