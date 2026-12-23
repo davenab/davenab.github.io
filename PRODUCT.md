@@ -48,7 +48,7 @@ Success means:
 
 ## Brand Commitments
 
-- Name: Dave Nab. Contact email shown: dave.naserbakht@gmail.com. Recruiters email or use LinkedIn (no recruiter form).
+- Name: Dave Nab. Contact email shown: info@davenab.com. Recruiters email or use LinkedIn (no recruiter form).
 - Existing identity: DN logo, navy ink + amber accent + skill colours; yellow `#FFFF00` only for the logo, highlighter swipes, scroll-progress bar, text selection and tiny dots. Headings not too large.
 - Voice: plain, direct, encouraging; written for English learners.
 - Result names: first name only; never the original certificate file names.
