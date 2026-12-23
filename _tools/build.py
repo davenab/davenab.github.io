@@ -13,6 +13,7 @@ PAY_HEDGING = "https://www.paypal.com/ncp/payment/TYYAE8VP9CW2U"
 SITE = "https://davenab.com/"
 import hashlib
 import ai_prompts as AP   # sample AI prompts (page /ai-prompts/ and the home strip)
+import academy_site as AC   # Dave Academy pages (/academy/...)
 import blog as BL         # blog engine: Markdown posts in _tools/blog/posts/ -> /blog/ (see _tools/blog.py)
 PROMPTS_V = hashlib.md5(open("assets/prompts.js","rb").read()).hexdigest()[:8]
 PROMPTS_JS = f'\n<script src="{{P}}assets/prompts.js?v={PROMPTS_V}"></script>'
@@ -49,6 +50,12 @@ EXT = '<span aria-hidden="true">↗</span>'
 FAV = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFFF00'/%3E"
        "%3Ctext x='32' y='42' font-family='Inter,Arial,sans-serif' font-size='27' font-weight='800' letter-spacing='-1.5' text-anchor='middle' fill='%2314181f'%3EDN%3C/text%3E%3C/svg%3E")
 
+ACADEMY = [
+ ("academy/", "Dave Academy", "Self-paced courses: start here"),
+ ("academy/grammar-for-ielts/", "Grammar for IELTS", "64 lessons, A2 to C1"),
+ ("academy/vocabulary-for-ielts/", "Vocabulary for IELTS", "40 units and 936 words and phrases"),
+ ("academy/bundle/", "Grammar and Vocabulary Bundle", "Both courses, one price"),
+]
 COURSES = [
  ("ielts-courses/", "IELTS Courses", "Live coaching and self-paced Writing"),
  ("ielts-mock-test/", "IELTS Mock Test", "Speaking and Writing, real exam conditions"),
@@ -152,16 +159,16 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     if "og:image" not in extra_head:
         extra_head = OG + extra_head
     rel_html = related_strip(L, RELATED.get(path))
-    is_course = cur in [c[0] for c in COURSES]
+    is_course = cur in [c[0] for c in COURSES] or cur.startswith("academy/")
     is_res = cur.startswith("resources/")
     rsub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in RES)
     sheet_r = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in RES)
-    sub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in COURSES)
+    sub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in ACADEMY + COURSES)
     is_app = cur in ("apps/", "ai-prompts/")
     asub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in APPS_MENU)
     top1 = f'<li class="has-sub{" cur" if is_app else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">Apps {I["chev"]}</button><ul class="sub">{asub}</ul></li>'
     top = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}</a></li>' for h, t in TOP2)
-    sheet_c = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in COURSES)
+    sheet_c = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in ACADEMY + COURSES)
     sheet_1 = '<li class="label">Apps</li>' + "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in APPS_MENU)
     sheet_t = "".join(f'<li><a href="{L(h)}">{t}</a></li>' for h, t in TOP2)
     canon = canonical if canonical is not None else SITE + path.replace("index.html", "")
@@ -202,6 +209,8 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     </nav>
     <div class="nav-actions">
       <button class="icon-btn theme" aria-label="Switch light or dark mode" title="Light / dark mode">{I['moon']}{I['sun']}</button>
+      <a class="btn sm nav-acad" href="https://learn.davenab.com/#/">My Academy</a>
+      <a class="nav-sign" href="https://learn.davenab.com/#/login">Sign in</a>
       <a class="btn primary sm nav-cta" href="{L('book/')}">Book a class</a>
       <a class="btn primary sm nav-book" href="{L('book/')}">Book</a>
       <button class="icon-btn burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">{I['menu']}</button>
@@ -212,6 +221,8 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
   <div class="sheet-top"><a class="brand" href="{L('')}"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a><button class="icon-btn sheet-close" aria-label="Close menu">{I['x']}</button></div>
   <ul>
     <li><a href="{L('')}">Home</a></li>
+    <li><a href="https://learn.davenab.com/#/">My Academy</a></li>
+    <li><a href="https://learn.davenab.com/#/login">Sign in to the academy</a></li>
     {sheet_1}
     <li class="label">Resources</li>
     {sheet_r}
@@ -237,13 +248,13 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
           <a href="mailto:{EMAIL}" aria-label="Email {EMAIL}">{I['mail']}</a>
         </div>
       </div>
-      <div><h4>Courses</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t,d in COURSES)}</ul></div>
+      <div><h4>Courses</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t,d in ACADEMY + COURSES)}</ul></div>
       <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in TOP1)}<li><a href="{L('resources/students/')}">Resources for students</a></li><li><a href="{L('resources/teachers/')}">Resources for teachers</a></li>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in TOP2)}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{L('book/')}">Book a class</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {EXT}</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram {EXT}</a></li></ul></div>
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> Dave Nab. All rights reserved.</span>
-      <span>This site is not affiliated with, endorsed by, or representing any institution mentioned.</span>{chr(10) + '      <span><a href="' + L("privacy/") + '">Privacy</a> · <a href="#" id="dn-choices">Analytics choices</a></span>' if GA4_ON else ''}
+      <span>This site is not affiliated with, endorsed by, or representing any institution mentioned.</span>{chr(10) + '      <span><a href="' + L("privacy/") + '">Privacy</a> · <a href="' + L("academy/terms/") + '">Academy terms</a> · <a href="#" id="dn-choices">Analytics choices</a></span>' if GA4_ON else ''}
     </div>
   </div>
 </footer>
@@ -551,6 +562,8 @@ def home(L):
   <a class="who-opt" href="{L('resources/teachers/')}"><b>I’m a teacher</b><span>Zero-prep lesson kits, courses and free slides</span><i aria-hidden="true">→</i></a>
   <a class="who-opt" href="{L('book/')}"><b>Book a class</b><span>IELTS, General English or a mock test</span><i aria-hidden="true">→</i></a>
 </nav></div></section>
+
+{AC.home_strip(L, ARR)}
 
 {prompt_strip(L)}
 
@@ -1460,7 +1473,7 @@ def privacy(L):
 <header class="page-hero"><div class="wrap">
   <span class="eyebrow">Privacy</span>
   <h1 style="margin-top:20px">Privacy and analytics</h1>
-  <p class="lead">Last updated: 12 December 2026</p>
+  <p class="lead">Last updated: {AC.UPDATED}</p>
 </div></header>
 <section><div class="wrap prose" style="max-width:70ch">
   <h2>Booking requests</h2>
@@ -1470,16 +1483,17 @@ def privacy(L):
   <h2>Analytics</h2>
   <p>davenab.com uses Google Analytics 4 to see which pages help learners and which lead to booking requests. It sets first-party cookies (_ga and _ga_0YGGXE9JBB) and records the pages you view, the site that sent you, your device and browser, your approximate location (worked out by Google from your IP address, which Google does not store) and when a booking request is sent (only the course you picked, never what you typed). Google signals and advertising features are switched off, and this data is not used for advertising. Google processes it for us, mostly outside Australia. It is kept for 14 months.</p>
   <p>The site also uses Cloudflare Web Analytics, which counts page views without cookies.</p>
-  <h2>Your choices</h2>
+{AC.PRIVACY.format(EMAIL=EMAIL)}  <h2>Your choices</h2>
   <p>To switch Google Analytics off, choose <a href="#" id="dn-choices-2" onclick="document.getElementById('dn-choices').click();return false">Analytics choices</a> at the bottom of any page and select <strong>No thanks</strong>. The choice is remembered for 180 days in a cookie called dn_analytics. You can also use Google's opt-out browser add-on. If you are in the European Economic Area, the United Kingdom or Switzerland, analytics stays off unless you allow it.</p>
   <p>To see, correct or delete your booking details, email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></section>
 """
 if GA4_ON:
-    page("privacy/index.html", "Privacy and analytics · Dave Nab", "How davenab.com handles booking requests and analytics.", privacy, cur="privacy/")
+    page("privacy/index.html", "Privacy and analytics · Dave Nab", "How davenab.com and Dave Academy handle booking requests, accounts, payments and analytics.", privacy, cur="privacy/")
 elif os.path.exists(os.path.join(OUT, "privacy", "index.html")):  # a build with GA4 off never leaves the page behind
     os.remove(os.path.join(OUT, "privacy", "index.html"))
 
+AC.build(globals())
 page("404.html", "Page not found · Dave Nab", "This page could not be found on davenab.com.", notfound, canonical="https://davenab.com/", extra_head='<meta name="robots" content="noindex">\n')
 
 print("built")
