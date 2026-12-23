@@ -3,7 +3,7 @@ Prices, inventories and links live here. build.py calls build(globals()) once it
 import html, json
 
 LEARN = "https://learn.davenab.com/"
-UPDATED = "23 December 2026"
+UPDATED = "24 December 2026"
 G_SLUG, V_SLUG, B_SLUG = "grammar-for-ielts-course", "vocabulary-for-ielts-course", "grammar-vocabulary-bundle"
 def app(route=""): return LEARN + ("#/" + route if route else "")
 def buy(slug): return app("billing?buy=" + slug)
@@ -199,7 +199,8 @@ fetch("{LEARN}api/interest",{{method:"POST",headers:{{"Content-Type":"applicatio
 
     def terms(L):
         return f'''<header class="page-hero"><div class="wrap"><span class="eyebrow">Dave Academy</span><h1 style="margin-top:20px">Purchase terms and refunds</h1><p class="lead">Last updated: {UPDATED}</p></div></header>
-<section><div class="wrap prose" style="max-width:70ch">
+<style>.legal h2{{font-size:1.45rem;margin:36px 0 10px}}</style>
+<section><div class="wrap prose legal" style="max-width:70ch">
   <p>These terms apply when you create a Dave Academy account or buy a course at learn.davenab.com. Dave Academy is run by {SELLER}, who sells the courses. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   <h2>What you buy</h2><p>You buy personal online access to the course named on the payment page. Grammar for IELTS has 64 lessons and 10 tests and checks. Vocabulary for IELTS has 40 units, 936 words and phrases, and 8 tests and checks. The bundle gives you both. Classes, marking by a teacher and official IELTS tests are not included.</p>
   <h2>Price and payment</h2><p>Grammar for IELTS is A$39, Vocabulary for IELTS is A$39 and the bundle is A$59. Prices are in Australian dollars and are the total you pay to us, including any tax that applies. You pay once. There is no subscription, renewal or enrolment fee. Payment is by card through Stripe. If your card uses another currency, your bank may add its own fee.</p>
