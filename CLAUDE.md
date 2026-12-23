@@ -51,7 +51,7 @@ This repo is Dave Nab's website, live at https://davenab.com (custom domain via 
 - To remove or fix a post, edit or delete its `.md`, rebuild, and commit; the build deletes pages of removed posts. To pause the agent, disable the workflow in the Actions tab.
 
 ## Contact
-- Contact email shown on the site: dave.naserbakht@gmail.com (`EMAIL` in `_tools/build.py`, and the error message in `assets/book.js`).
+- Contact email shown on the site: info@davenab.com (`EMAIL` in `_tools/build.py`, and the error message in `assets/book.js`).
 
 ## Booking form (`/book/`)
 - Submits (no-cors POST) to Dave's Google Form "Student Information Form": `https://docs.google.com/forms/d/e/1FAIpQLSda5OD0a74n93Vw6FKQF-HaWF5spCccaGKzCvCje4vWa11yKA/formResponse`. Entry IDs are in `assets/book.js`. Radio values must match the Google Form's options exactly, or Google rejects the response.
