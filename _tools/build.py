@@ -1475,7 +1475,8 @@ def privacy(L):
   <h1 style="margin-top:20px">Privacy and analytics</h1>
   <p class="lead">Last updated: {AC.UPDATED}</p>
 </div></header>
-<section><div class="wrap prose" style="max-width:70ch">
+<style>.legal h2{{font-size:1.45rem;margin:36px 0 10px}}</style>
+<section><div class="wrap prose legal" style="max-width:70ch">
   <h2>Booking requests</h2>
   <p>When you book a class, the details you enter go to a Google Form that only Dave reads. They are used to reply to you and arrange lessons, and are never sold or shared for marketing.</p>
   <h2>Apps and practice tools</h2>
