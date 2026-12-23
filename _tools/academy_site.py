@@ -200,7 +200,7 @@ fetch("{LEARN}api/interest",{{method:"POST",headers:{{"Content-Type":"applicatio
     def terms(L):
         return f'''<header class="page-hero"><div class="wrap"><span class="eyebrow">Dave Academy</span><h1 style="margin-top:20px">Purchase terms and refunds</h1><p class="lead">Last updated: {UPDATED}</p></div></header>
 <section><div class="wrap prose" style="max-width:70ch">
-  <p>These terms apply when you create a Dave Academy account or buy a course at learn.davenab.com. The courses are sold by {SELLER}. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  <p>These terms apply when you create a Dave Academy account or buy a course at learn.davenab.com. Dave Academy is run by {SELLER}, who sells the courses. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   <h2>What you buy</h2><p>You buy personal online access to the course named on the payment page. Grammar for IELTS has 64 lessons and 10 tests and checks. Vocabulary for IELTS has 40 units, 936 words and phrases, and 8 tests and checks. The bundle gives you both. Classes, marking by a teacher and official IELTS tests are not included.</p>
   <h2>Price and payment</h2><p>Grammar for IELTS is A$39, Vocabulary for IELTS is A$39 and the bundle is A$59. Prices are in Australian dollars and are the total you pay to us, including any tax that applies. You pay once. There is no subscription, renewal or enrolment fee. Payment is by card through Stripe. If your card uses another currency, your bank may add its own fee.</p>
   <p>If you bought one course at full price and have not been refunded, you can add the other for A$20 from the Purchases page in your account.</p>
@@ -214,7 +214,7 @@ fetch("{LEARN}api/interest",{{method:"POST",headers:{{"Content-Type":"applicatio
   <h2>What the courses can and can’t do</h2><p>The courses teach English grammar and vocabulary for people preparing for IELTS. We can’t promise a band score or a result in any test. Results inside the academy are practice results, not IELTS scores. Dave Academy is not affiliated with or endorsed by the organisations that own IELTS. Exam rules can change, so check the official IELTS website for test details.</p>
   <h2>Changes and problems</h2><p>We may correct and improve the courses. If we change these terms, the new version applies to later purchases and won’t reduce what you have already paid for. If you have a complaint, email us first and we’ll do our best to put it right. You can also contact your state or territory consumer protection agency. Australian law applies, along with any consumer rights you have where you live.</p>
   <p>How we use your information is on the <a href="{L("privacy/")}#academy">Privacy page</a>.</p></div></section>'''
-    SELLER = "Dave Nab, trading as Dave Academy, in Australia"
+    SELLER = "Dave Nab, in Australia"
     page("academy/terms/index.html", "Purchase terms and refunds · Dave Academy", "Dave Academy purchase terms: price, one payment, what lifetime access means, refunds and your consumer rights.", terms, cur="academy/terms/")
 
 PRIVACY = """
