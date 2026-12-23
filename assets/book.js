@@ -89,7 +89,7 @@
         if (typeof window.dnLead === "function") window.dnLead(val("service")); // GA4 builds only: the course picked, nothing typed
       })
       .catch(function () {
-        errBox.textContent = "Your request couldn’t be sent. Check your internet connection and try again, or email dave.naserbakht@gmail.com.";
+        errBox.textContent = "Your request couldn’t be sent. Check your internet connection and try again, or email info@davenab.com.";
         errBox.hidden = false; send.disabled = false; send.firstChild.textContent = "Send booking request ";
       });
   });

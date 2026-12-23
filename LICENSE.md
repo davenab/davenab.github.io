@@ -28,4 +28,4 @@ Some files belong to others and keep their own licences:
 - Linked or embedded content (for example TED Talks and Breaking News English) belongs to its owners.
 
 ## Permission requests
-Email dave.naserbakht@gmail.com.
+Email info@davenab.com.

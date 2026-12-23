@@ -3,7 +3,7 @@
 import os, sys, html, re
 OUT = sys.argv[1]
 
-EMAIL = "dave.naserbakht@gmail.com"
+EMAIL = "info@davenab.com"
 LINKEDIN = "https://www.linkedin.com/in/dave-nab/"
 INSTA = "https://www.instagram.com/ieltsdave/"
 FORM = "https://forms.gle/1BSwoCTL5CjwVJJi6"
