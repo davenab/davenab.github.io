@@ -42,12 +42,23 @@ FAQ = [("What do I get when I buy a course?", "Every lesson, unit, test and chec
  ("Can I get a refund?", 'If something is wrong with a course, email us. You have rights under the Australian Consumer Law, and our <a class="link" href="{terms}#refunds">refund section</a> explains what we do.'),
  ("Is Dave Academy connected to IELTS?", "No. Dave Academy is independent. It is not affiliated with, or endorsed by, the organisations that own and run IELTS.")]
 
+def cover(L, key, alt="", lazy=True):
+    """Course covers are drawn once, in the academy app (scripts/export-covers.mjs there), and copied to assets/img/covers/."""
+    return f'<img src="{L("assets/img/covers/" + key + ".svg")}" alt="{alt}" width="400" height="200"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} decoding="async">'
+def course_cards(L, ARR):
+    """The two open courses and the bundle: one card each, with its cover, what is inside, the price and one clear action."""
+    def card(cov, badge, title, facts, amt, note, href, label, cls="", d=0):
+        return (f'<article class="ac-card{cls} reveal" style="--d:{d}s"><div class="ac-cov">{cov}</div><div class="ac-in"><div class="ac-top"><h3><a href="{href}">{title}</a></h3><span class="{"badge" if cls else "chip"}">{badge}</span></div>'
+                f'<ul class="ac-facts">{"".join(f"<li>{x}</li>" for x in facts)}</ul><p class="ac-price"><b>{amt}</b> <span>{note}</span></p><span class="btn{" primary" if cls else ""}" aria-hidden="true">{label} {ARR}</span></div></article>')
+    return ('<div class="ac-cards">' + card(cover(L, "grammar"), "A2 to C1", "Grammar for IELTS", ["64 lessons", "10 tests and checks", "Approx. 72 study hours"], "A$39", "one payment", L("academy/grammar-for-ielts/"), "See the course")
+            + card(cover(L, "vocabulary"), "B1 to C1", "Vocabulary for IELTS", ["40 units, 936 words and phrases", "8 tests and checks", "Approx. 54 study hours"], "A$39", "one payment", L("academy/vocabulary-for-ielts/"), "See the course", d=.06)
+            + card(cover(L, "grammar") + cover(L, "vocabulary"), "Best value", "Grammar and Vocabulary Bundle", ["Both complete courses", "18 tests and checks", "One study plan for the two"], "A$59", "one payment, A$78 separately", L("academy/bundle/"), "See the bundle", " ac-feat", .12) + "</div>")
 def home_strip(L, ARR):
-    """Home page announcement: the two courses that are open now."""
-    return f'''<section class="ac-home" style="padding:12px 0 0" aria-labelledby="ac-home-h"><div class="wrap"><div class="ac-bundle reveal">
-  <div><span class="badge">New · Dave Academy</span><h2 id="ac-home-h" class="ac-h3" style="margin:14px 0 8px">Grammar and Vocabulary for IELTS, in your own time</h2><p>Two self-paced courses with practice, instant marking and a study plan. Four full lessons are free.</p></div>
-  <div><p><b>A$39 each, or both for A$59.</b> One payment, lifetime access.</p><div class="cta"><a class="btn primary" href="{L("academy/")}">Explore the academy {ARR}</a><a class="btn" href="{L("academy/")}#free">Try a free lesson</a></div></div>
-</div></div></section>'''
+    """Home page: the courses that are open now, with a free way in."""
+    return f'''<section class="ac-home" aria-labelledby="ac-home-h"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow reveal">Dave Academy</span><h2 id="ac-home-h" class="reveal">Grammar and Vocabulary for IELTS, in your own time.</h2><p class="reveal">Short sections, practice that is marked and explained straight away, and a study plan that fits your test date. Pay once and keep your access.</p></div><a class="btn reveal" href="{L("academy/")}#free">Try four lessons free {ARR}</a></div>
+  {course_cards(L, ARR)}
+</div></section>'''
 
 def build(g):
     page, words, crumb, ARR, SITE, EMAIL, RELATED = (g[k] for k in ("page", "words", "crumb", "ARR", "SITE", "EMAIL", "RELATED"))
@@ -70,31 +81,25 @@ def build(g):
                 "offers": {"@type": "Offer", "price": f"{price}.00", "priceCurrency": "AUD", "availability": "https://schema.org/InStock", "url": SITE + path, "seller": {"@type": "Person", "name": "Dave Nab"}}}
     def course(name, desc, path):
         return {"@context": "https://schema.org", "@type": "Course", "name": name, "description": desc, "url": SITE + path, "inLanguage": "en", "provider": {"@type": "Person", "name": "Dave Nab", "url": SITE + "about/"}}
-    def bundle_card(L, link=True):
-        more = f'<a class="btn" href="{L("academy/bundle/")}">What’s included</a>' if link else ""
-        return f'''<div class="ac-bundle reveal">
-      <div><span class="badge">Best value</span><h3>Grammar and Vocabulary Bundle</h3><p>Both complete courses: 104 lessons and units, and 18 tests and checks.</p></div>
-      <div class="ac-buy"><div class="amt">A$59</div><p class="note">One payment. A$78 separately, so you save A$19.</p><div class="cta"><a class="btn primary" href="{buy(B_SLUG)}">Get the bundle {ARR}</a>{more}</div></div>
-    </div>'''
-    def single_cards(L):
-        return f'''<div class="prices ac-two">
-      <div class="price-card reveal"><span class="chip" style="align-self:flex-start">A2 to C1</span><h3>Grammar for IELTS</h3><div class="amt">A$39</div><p>64 lessons and 10 tests and checks, from core sentences to advanced accuracy.</p><a class="btn" href="{L('academy/grammar-for-ielts/')}">See the course {ARR}</a></div>
-      <div class="price-card reveal" style="--d:.08s"><span class="chip" style="align-self:flex-start">B1 to C1</span><h3>Vocabulary for IELTS</h3><div class="amt">A$39</div><p>40 units, 936 words and phrases, and 8 tests and checks, with spaced review.</p><a class="btn" href="{L('academy/vocabulary-for-ielts/')}">See the course {ARR}</a></div>
-    </div>'''
     def previews(course_slug, items):
         return '<div class="ac-free">' + "".join(f'<a class="card reveal ac-free-card" href="{free(course_slug, s)}"><span class="chip">Free · {k}</span><h3>{t}</h3><p>{d}</p><span class="link">Open the lesson {ARR}</span></a>' for s, t, k, d in items) + "</div>"
     def buy_panel(L, name, price, slug, lines, alt=""):
         return f'''<aside class="panel reveal" style="--d:.1s" aria-label="Price"><h2 class="ac-h3">{name[0].upper() + name[1:]}</h2><div class="amt">A${price}</div><p class="note">One payment in Australian dollars. Lifetime access. No subscription.</p>
       <ul class="ticks">{"".join(f"<li><span>{x}</span></li>" for x in lines)}</ul><div class="cta" style="margin-top:22px"><a class="btn primary" href="{buy(slug)}">Buy {name} {ARR}</a></div>{alt}
       <p class="note" style="margin-top:14px">Secure payment by Stripe. <a class="link" href="{L('academy/terms/')}">Terms and refunds</a></p></aside>'''
-    def hero(L, trail, eyebrow, h1, lead, cta):
-        return f'''<header class="page-hero"><div class="wrap">
+    def hero(L, trail, eyebrow, h1, lead, cta, covers=()):
+        art = f'<div class="ac-art n{len(covers)} fade-up" style="--d:.3s" aria-hidden="true">{"".join(cover(L, c, lazy=False) for c in covers)}</div>' if covers else ""
+        return f'''<header class="page-hero"><div class="wrap{" ac-hero" if covers else ""}"><div>
   {crumb(L, *trail) if len(trail) == 1 else f'<nav class="crumb" aria-label="Breadcrumb"><a href="{L("")}">Home</a> / <a href="{L("academy/")}">Dave Academy</a> / <span>{trail[-1]}</span></nav>'}
   <span class="eyebrow fade-up" style="--d:.05s">{eyebrow}</span>
   <h1 class="rise" style="margin-top:20px">{words(h1)}</h1>
   <p class="lead fade-up" style="--d:.6s">{lead}</p>
-  <div class="cta fade-up" style="--d:.75s">{cta}</div>
+  <div class="cta fade-up" style="--d:.75s">{cta}</div></div>{art}
 </div></header>'''
+    INSIDE = lambda L: f'''<section><div class="wrap"><div class="sec-head"><div><h2 class="h2 reveal">Inside the academy</h2><p class="reveal">Open it, and it shows you the next thing to do. Your target band, test date and free time shape the study plan.</p></div></div>
+  <div class="ac-shots"><figure class="reveal"><img src="{L("assets/img/academy/dashboard.webp")}" alt="The academy overview: the lesson to continue, study time this week, lessons finished, target band and days until the test." width="1200" height="800" loading="lazy" decoding="async"><figcaption>Your overview: carry on, see today’s plan and follow your progress. (Example account)</figcaption></figure>
+  <figure class="reveal" style="--d:.08s"><img src="{L("assets/img/academy/lesson.webp")}" alt="A grammar lesson with four stages, Learn, Practise, Use it and Review, and the form shown as a coloured pattern." width="1200" height="800" loading="lazy" decoding="async"><figcaption>A lesson: learn, practise, use it, then check yourself. (From a free lesson)</figcaption></figure></div>
+  <ul class="ac-does">{"".join(f'<li class="reveal"><b>{t}</b><span>{d}</span></li>' for t, d in (("A plan for your test date", "Tell the academy your target and free time. It suggests what to study each day."), ("Every answer explained", "See why an answer is right or wrong as soon as you check it."), ("Mistakes come back", "Wrong answers go to a review list, so you can try them again."), ("Words you keep", "Save words to Vocabulary Studio and review them with timed cards.")))}</ul></div></section>'''
     HOW = '''<ol class="ac-steps">
       <li class="reveal"><b>Find your start</b><p>Take the course check, or open any lesson. The check suggests what to study first.</p></li>
       <li class="reveal"><b>Learn in short sections</b><p>Clear explanations and examples, followed by practice that is marked straight away.</p></li>
@@ -106,12 +111,13 @@ def build(g):
     def academy(L):
         return hero(L, ("Dave Academy",), "Dave Academy · Self-paced courses", "Build the English |behind your IELTS answers.|",
             "Two complete courses for the grammar and vocabulary that IELTS Writing and Speaking need. Study in your own time, pay once, and keep your access.",
-            f'<a class="btn primary" href="#free">Try four lessons free {ARR}</a><a class="btn" href="{L("academy/courses/")}">See courses and prices</a><a class="btn" href="{app("login")}">Sign in</a>') + f'''
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
+            f'<a class="btn primary" href="#courses">See the courses {ARR}</a><a class="btn" href="#free">Try four lessons free</a>', ("grammar", "vocabulary")) + f'''
+<section id="courses" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
   <h2 class="h2 reveal">Choose your course</h2>
-  {bundle_card(L)}
-  {single_cards(L)}
+  {course_cards(L, ARR)}
+  <p class="note">One payment in Australian dollars. Lifetime access, no subscription. <a class="link" href="{L("academy/courses/")}">Compare the courses</a></p>
 </div></section>
+{INSIDE(L)}
 <section class="band"><div class="wrap"><h2 class="h2 reveal">How you study</h2>{HOW}</div></section>
 <section id="free"><div class="wrap"><h2 class="h2 reveal">Start with a full lesson, free</h2>
   <p class="reveal" style="max-width:64ch;margin:12px 0 24px">Read these without an account. Create a free account to do the exercises, save your progress and keep new words.</p>
@@ -128,7 +134,7 @@ def build(g):
     def catalogue(L):
         return hero(L, ("Dave Academy", "Courses"), "Courses and prices", "Pay once. |Study for as long as you like.|", "All prices are in Australian dollars and are the full price. There is no subscription and nothing to renew.",
             f'<a class="btn primary" href="{buy(B_SLUG)}">Get both for A$59 {ARR}</a><a class="btn" href="{L("academy/")}#free">Try a free lesson</a>') + f'''
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">{bundle_card(L)}{single_cards(L)}
+<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">{course_cards(L, ARR)}
   <div class="tbl ac-tbl reveal" tabindex="0" role="region" aria-label="Compare the courses"><table><thead><tr><th scope="col">Compare</th><th scope="col">Grammar</th><th scope="col">Vocabulary</th><th scope="col">Bundle</th></tr></thead><tbody>
   <tr><th scope="row">Price, one payment</th><td>A$39</td><td>A$39</td><td>A$59</td></tr><tr><th scope="row">Lessons and units</th><td>64</td><td>40</td><td>104</td></tr><tr><th scope="row">Tests and checks</th><td>10</td><td>8</td><td>18</td></tr>
   <tr><th scope="row">Words and phrases</th><td>–</td><td>936</td><td>936</td></tr><tr><th scope="row">Level</th><td>A2 to C1</td><td>B1 to C1</td><td>A2 to C1</td></tr><tr><th scope="row">Access</th><td>Lifetime</td><td>Lifetime</td><td>Lifetime</td></tr></tbody></table></div>
@@ -141,15 +147,16 @@ def build(g):
     def grammar(L):
         mods = "".join(f'<div class="ac-stage"><h3>{s} <span class="note">{n}</span></h3><ul>' + "".join(f"<li><b>{t}</b><span>{d}</span></li>" for t, d in ms) + "</ul></div>" for s, n, ms in G_MODULES)
         return hero(L, ("Dave Academy", "Grammar for IELTS"), "Grammar for IELTS · A2 to C1", "Say what you mean, |with fewer mistakes.|", "64 lessons that start with the sentence and finish with the grammar of confident academic writing. Each one ends with an IELTS-style task.",
-            f'<a class="btn primary" href="{buy(G_SLUG)}">Buy for A$39 {ARR}</a><a class="btn" href="#free">Try two lessons free</a>') + f'''
+            f'<a class="btn primary" href="{buy(G_SLUG)}">Buy for A$39 {ARR}</a><a class="btn" href="#free">Try two lessons free</a>', ("grammar",)) + f'''
 <section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap feature"><div class="prose"><h2 class="h2 reveal">Who it’s for</h2>
   <p class="reveal">You know the rules when you see them, but the same mistakes come back when you write or speak. Or you started English a while ago and want to rebuild it in a sensible order.</p>
   <h3 class="reveal">In each lesson</h3><ul class="ticks reveal"><li><span>A clear explanation with examples, in short sections</span></li><li><span>Practice that moves from choosing to correcting to writing</span></li><li><span>An answer and a reason for every question</span></li><li><span>A Speaking or Writing task with a model answer</span></li><li><span>Persian notes in selected lessons, for problems Persian speakers often have</span></li></ul>
   <p class="reveal">Most lessons take about an hour. You can stop at any section and carry on later.</p></div>
   {buy_panel(L, "Grammar for IELTS", 39, G_SLUG, ["64 lessons: 32 Foundations, 32 Mastery", "10 tests and checks", "More than 3,300 practice questions", "Mistake review and a study plan"], f'<p style="margin-top:14px">Want vocabulary too? <a class="link" href="{L("academy/bundle/")}">Both courses are A$59.</a></p>')}</div></section>
 <section class="band"><div class="wrap"><h2 class="h2 reveal">What you’ll study</h2><div class="ac-stages">{mods}</div><p class="note">The 10 tests and checks are a starting check, a shorter re-test, and eight review tests, one for every eight lessons.</p></div></section>
-<section id="free"><div class="wrap"><h2 class="h2 reveal">Try two full lessons free</h2>{previews("grammar-for-ielts", FREE_G)}</div></section>
-<section class="band"><div class="wrap ac-narrow"><h2 class="h2">Questions</h2>{faq_items(L, (1, 2, 4, 5, 8, 11))}{NOTE}</div></section>'''
+{INSIDE(L)}
+<section id="free" class="band"><div class="wrap"><h2 class="h2 reveal">Try two full lessons free</h2>{previews("grammar-for-ielts", FREE_G)}</div></section>
+<section><div class="wrap ac-narrow"><h2 class="h2">Questions</h2>{faq_items(L, (1, 2, 4, 5, 8, 11))}{NOTE}</div></section>'''
     page("academy/grammar-for-ielts/index.html", "Grammar for IELTS course · Dave Academy", G_DESC + " A$39 once.", grammar, cur="academy/grammar-for-ielts/",
          extra_head=head("academy-grammar.png", "Grammar for IELTS: 64 lessons, A$39", [crumbs(("Grammar for IELTS", "academy/grammar-for-ielts/")), product("Grammar for IELTS", G_DESC, "academy/grammar-for-ielts/", 39, "academy-grammar.png"), course("Grammar for IELTS", G_DESC, "academy/grammar-for-ielts/")]))
 
@@ -157,21 +164,22 @@ def build(g):
     def vocab(L):
         ls = lambda xs: '<ul class="ac-chips">' + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
         return hero(L, ("Dave Academy", "Vocabulary for IELTS"), "Vocabulary for IELTS · B1 to C1", "Learn words you can |actually use.|", "936 words and phrases in 40 units, taught with the words they go with, then brought back for review before you forget them.",
-            f'<a class="btn primary" href="{buy(V_SLUG)}">Buy for A$39 {ARR}</a><a class="btn" href="#free">Try two units free</a>') + f'''
+            f'<a class="btn primary" href="{buy(V_SLUG)}">Buy for A$39 {ARR}</a><a class="btn" href="#free">Try two units free</a>', ("vocabulary",)) + f'''
 <section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap feature"><div class="prose"><h2 class="h2 reveal">More than a word list</h2>
   <p class="reveal">Knowing a word is not the same as using it well. Each unit shows meaning, common partners, grammar and register, and then asks you to use the words in IELTS-style sentences.</p>
   <ul class="ticks reveal"><li><span>Definitions, examples and common partners for each word</span></li><li><span>Practice with meaning, word form, collocation and paraphrase</span></li><li><span>Speaking and Writing tasks that use the unit’s words</span></li><li><span>Vocabulary Studio: save words and review them at spaced intervals</span></li></ul></div>
   {buy_panel(L, "Vocabulary for IELTS", 39, V_SLUG, ["40 units: 24 topics, 16 word skills", "936 words and phrases", "8 tests and checks", "More than 2,300 practice questions"], f'<p style="margin-top:14px">Want grammar too? <a class="link" href="{L("academy/bundle/")}">Both courses are A$59.</a></p>')}</div></section>
 <section class="band"><div class="wrap"><h2 class="h2 reveal">24 IELTS topics</h2>{ls(V_TOPICS)}<h2 class="h2 reveal" style="margin-top:36px">16 word skills</h2>{ls(V_SKILLS)}</div></section>
-<section id="free"><div class="wrap"><h2 class="h2 reveal">Try two full units free</h2>{previews("vocabulary-for-ielts", FREE_V)}</div></section>
-<section class="band"><div class="wrap ac-narrow"><h2 class="h2">Questions</h2>{faq_items(L, (1, 2, 4, 5, 6, 11))}{NOTE}</div></section>'''
+{INSIDE(L)}
+<section id="free" class="band"><div class="wrap"><h2 class="h2 reveal">Try two full units free</h2>{previews("vocabulary-for-ielts", FREE_V)}</div></section>
+<section><div class="wrap ac-narrow"><h2 class="h2">Questions</h2>{faq_items(L, (1, 2, 4, 5, 6, 11))}{NOTE}</div></section>'''
     page("academy/vocabulary-for-ielts/index.html", "Vocabulary for IELTS course · Dave Academy", V_DESC + " A$39 once.", vocab, cur="academy/vocabulary-for-ielts/",
          extra_head=head("academy-vocabulary.png", "Vocabulary for IELTS: 40 units, A$39", [crumbs(("Vocabulary for IELTS", "academy/vocabulary-for-ielts/")), product("Vocabulary for IELTS", V_DESC, "academy/vocabulary-for-ielts/", 39, "academy-vocabulary.png"), course("Vocabulary for IELTS", V_DESC, "academy/vocabulary-for-ielts/")]))
 
     B_DESC = "Both complete Dave Academy courses, Grammar for IELTS and Vocabulary for IELTS: 104 lessons and units, and 18 tests and checks."
     def bundle(L):
         return hero(L, ("Dave Academy", "Bundle"), "Grammar and Vocabulary Bundle", "Better sentences. |Better words in them.|", "Both complete courses in one account, for A$59. Bought separately they cost A$78.",
-            f'<a class="btn primary" href="{buy(B_SLUG)}">Get the bundle for A$59 {ARR}</a><a class="btn" href="{L("academy/")}#free">Try four free lessons</a>') + f'''
+            f'<a class="btn primary" href="{buy(B_SLUG)}">Get the bundle for A$59 {ARR}</a><a class="btn" href="{L("academy/")}#free">Try four free lessons</a>', ("grammar", "vocabulary")) + f'''
 <section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap feature"><div class="prose"><h2 class="h2 reveal">Why take them together</h2>
   <p class="reveal">Grammar and vocabulary are marked separately in IELTS Writing and Speaking, but you use them in the same sentence. With both courses, one study plan covers the two, and related lessons are suggested side by side.</p>
   <h3 class="reveal"><a class="link" href="{L("academy/grammar-for-ielts/")}">Grammar for IELTS</a></h3><p class="reveal">64 lessons, Foundations and Mastery, with 10 tests and checks.</p>
@@ -182,7 +190,7 @@ def build(g):
          extra_head=head("academy-bundle.png", "Grammar and Vocabulary Bundle, A$59", [crumbs(("Bundle", "academy/bundle/")), product("Grammar and Vocabulary Bundle", B_DESC, "academy/bundle/", 59, "academy-bundle.png")]))
 
     def reading(L):
-        return hero(L, ("Dave Academy", "Reading for IELTS"), "Coming soon", "Reading for IELTS |is on its way.|", "A course on reading for IELTS is being prepared. It is not on sale, and there is no pre-order.", f'<a class="btn primary" href="#interest">Tell me when it opens {ARR}</a><a class="btn" href="{L("academy/courses/")}">See the courses you can start now</a>') + f'''
+        return hero(L, ("Dave Academy", "Reading for IELTS"), "Coming soon", "Reading for IELTS |is on its way.|", "A course on reading for IELTS is being prepared. It is not on sale, and there is no pre-order.", f'<a class="btn primary" href="#interest">Tell me when it opens {ARR}</a><a class="btn" href="{L("academy/courses/")}">See the courses you can start now</a>', ("reading",)) + f'''
 <section id="interest"><div class="wrap ac-narrow"><h2 class="h2">Get one email when it opens</h2>
   <form class="ac-interest" id="ac-interest" novalidate><label for="ac-email">Your email</label><div class="ac-row"><input id="ac-email" name="email" type="email" autocomplete="email" required maxlength="200"><button class="btn primary" type="submit">Tell me</button></div>
   <p class="note">We’ll use your address only for news of this course. See <a class="link" href="{L("privacy/")}">Privacy</a>.</p><p id="ac-msg" role="status" aria-live="polite"></p></form>
