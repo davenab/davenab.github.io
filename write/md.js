@@ -55,12 +55,14 @@
   }
   function kind(m) { return /\d/.test(m[0]) ? "ol" : "ul"; }
 
-  function render(md, ids) {
+  /* `at` (optional) collects the first line of each block, so the app knows where a block sits in the text. */
+  function render(md, ids, at) {
     ids = ids || {};
     var L = md.split("\n"), out = [], i = 0, m, j;
     while (i < L.length) {
       var ln = L[i];
       if (!ln.trim()) { i++; continue; }
+      if (at) at[out.length] = i;
       if ((m = /^```\s*(\w*)\s*$/.exec(ln))) {
         j = i + 1;
         while (j < L.length && !/^```\s*$/.test(L[j])) j++;
@@ -135,6 +137,15 @@
     }).join("") + "</" + tag + ">";
   }
 
+  /* Moves the one-line block (a picture) that starts at line `from` so that it comes before line `to`. */
+  function moveLine(md, from, to) {
+    var L = md.split("\n"), line = L[from], drop = from > 0 && !L[from - 1].trim() && from + 1 < L.length && !L[from + 1].trim() ? 2 : 1;
+    var a = L.slice(0, Math.min(from, to)), b = L.slice(Math.max(from + drop, to));
+    if (to > from) a = a.concat(L.slice(from + drop, to)); else b = L.slice(to, from).concat(L.slice(from + drop));
+    a = a.join("\n").replace(/\s+$/, ""); b = b.join("\n").replace(/^\n+/, "");
+    return ((a ? a + "\n\n" : "") + line + (b ? "\n\n" + b : "")).replace(/^\n+|\n+$/g, "");
+  }
+
   /* ---------- the post file ---------- */
   function one(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   function field(s) { s = one(s); return s.length > 1 && s[0] === s.slice(-1) && /["']/.test(s[0]) ? '"' + s + '"' : s; }
@@ -195,5 +206,5 @@
     return out;
   }
 
-  root.MD = { render: render, check: check, buildFile: buildFile, parseFile: parseFile, countWords: countWords, links: links, images: images, slugify: slugify, one: one, esc: esc, attr: attr, PILLARS: PILLARS, OWN: OWN, AGENT: AGENT };
+  root.MD = { render: render, check: check, buildFile: buildFile, parseFile: parseFile, countWords: countWords, links: links, images: images, moveLine: moveLine, slugify: slugify, one: one, esc: esc, attr: attr, PILLARS: PILLARS, OWN: OWN, AGENT: AGENT };
 })(typeof window !== "undefined" ? window : globalThis);
