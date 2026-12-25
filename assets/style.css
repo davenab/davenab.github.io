@@ -278,7 +278,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .page-hero h1{font-size:clamp(2.1rem,4.8vw,3.5rem);letter-spacing:-.04em;line-height:1.05}
 .page-hero .lead{font-size:clamp(1.08rem,1.6vw,1.24rem);color:var(--muted);max-width:60ch;margin-top:22px}
 .page-hero .cta{margin-top:30px}
-.crumb{font-size:.88rem;color:var(--muted);margin-bottom:22px;display:flex;gap:8px;flex-wrap:wrap}
+.crumb{font-size:.88rem;color:var(--muted);margin-bottom:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .crumb a{text-decoration:none} .crumb a:hover{color:var(--text)}
 
 /* feature blocks (course pages) */
@@ -818,6 +818,6 @@ section{padding-block:clamp(72px,10vw,128px)}
 .eyebrow{color:var(--eyebrow)}
 @media (max-width:640px){.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero-stats dt{font-size:.82rem;line-height:1.35}}
 @media (max-width:760px){.crumb a{display:inline-block;padding:6px 0}.link{min-height:32px}.nav-actions .btn{min-height:44px;align-items:center}.nav-actions .nav-acad{display:none}}
-@media (max-width:760px){.icon-btn{width:44px;height:44px}.btn,.crumb a,.link,.brand,.menu a,.menu button.drop{min-height:44px}.crumb a,.link{display:inline-flex;align-items:center}.sheet .sub-l a{padding-block:8px}.sheet .brand{display:flex;padding:0}}
+@media (max-width:760px){.icon-btn{width:44px;height:44px}.btn,.crumb a,.link,.brand,.menu a,.menu button.drop{min-height:44px}.crumb a,.link{display:inline-flex;align-items:center}.crumb a{padding:0}.sheet .sub-l a{padding-block:8px}.sheet .brand{display:flex;padding:0}}
 @media (max-width:1170px){.menu a,.menu button.drop,.menu .has-sub a{min-height:44px}.menu .has-sub a{display:flex;align-items:center}}
 @media (max-width:350px){.nav-actions .nav-book{display:none}}
