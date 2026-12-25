@@ -267,21 +267,56 @@
   function picGet(src) { return idb("readonly", function (s) { return s.get(src); }).then(function (x) { return x && new Blob([x.b], { type: x.t }); }); }
   function picDrop(src) { if (pics[src]) { URL.revokeObjectURL(pics[src]); delete pics[src]; } idb("readwrite", function (s) { return s.delete(src); }).catch(function () {}); }
   function picLoad() {
+    var used = JSON.stringify(read("dn-write-v1", S)); // includes the versions that Undo can bring back
     return idb("readonly", function (s) { return s.getAllKeys(); }).then(function (ks) {
+      ks = ks.filter(function (k) { if (used.includes(k)) return true; picDrop(k); return false; });
       return Promise.all(ks.map(function (k) { return picGet(k).then(function (b) { if (b && !pics[k]) pics[k] = URL.createObjectURL(b); }); }));
     }).then(preview, function () {});
+  }
+  /* Keeps a finished picture on this device until the post is published. Gives its address on the website. */
+  function storePic(p, alt, svg) {
+    return p.blob.arrayBuffer().then(function (buf) {
+      return crypto.subtle.digest("SHA-256", buf).then(function (h) {
+        var id = Array.from(new Uint8Array(h)).slice(0, 4).map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
+        var src = IMG_DIR + (autoSlug(alt) || "picture").slice(0, 50).replace(/-+$/, "") + "-" + id + "-" + p.w + "x" + p.h + (p.blob.type === "image/webp" ? ".webp" : ".jpg");
+        return idb("readwrite", function (s) { return s.put({ b: buf, t: p.blob.type, svg: svg || "" }, src); }).then(function () { pics[src] = pics[src] || URL.createObjectURL(p.blob); return src; });
+      });
+    });
+  }
+  function encode(c) { // WebP, or JPEG where the browser can't write WebP (Safari)
+    var out = function (type, q) { return new Promise(function (ok) { c.toBlob(ok, type, q); }); };
+    return out("image/webp", .84).then(function (b) {
+      if (b && b.type === "image/webp") return b;
+      var g = c.getContext("2d");
+      g.globalCompositeOperation = "destination-over"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); // JPEG has no transparency
+      return out("image/jpeg", .85);
+    }).then(function (b) { return { blob: b, w: c.width, h: c.height }; });
+  }
+  /* Claude's drawing -> canvas. Only plain shapes and text survive: no scripts, styles or outside files. */
+  function drawSvg(text, w, h) {
+    var svg = new DOMParser().parseFromString(text.trim(), "image/svg+xml"), root = svg.documentElement;
+    if (root.nodeName !== "svg" || svg.querySelector("parsererror")) return Promise.reject(new Error("The SVG is not valid XML. Check that every tag is closed and that & is written as &amp;."));
+    svg.querySelectorAll("script,style,foreignObject,image,a,animate,animateTransform,animateMotion,set,iframe").forEach(function (n) { n.remove(); });
+    [root].concat(Array.from(root.querySelectorAll("*"))).forEach(function (n) {
+      (n.getAttribute("style") || "").split(";").forEach(function (r) { var i = r.indexOf(":"); if (i > 0) n.setAttribute(r.slice(0, i).trim(), r.slice(i + 1).trim()); });
+      Array.from(n.attributes).forEach(function (a) { if (a.name === "style" || /^on/i.test(a.name) || (/href$/i.test(a.name) && a.value[0] !== "#") || /url\(\s*['"]?(?!#)/i.test(a.value)) n.removeAttribute(a.name); });
+    });
+    if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", "0 0 1200 675");
+    root.setAttribute("width", w); root.setAttribute("height", h);
+    var link = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+    return new Promise(function (ok, no) {
+      var im = new Image();
+      im.onload = function () { var c = document.createElement("canvas"); c.width = w; c.height = h; var g = c.getContext("2d"); g.fillStyle = "#FAF8F4"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(link); ok(c); };
+      im.onerror = function () { URL.revokeObjectURL(link); no(new Error("The browser could not draw this SVG. Simplify it.")); };
+      im.src = link;
+    });
   }
   function shrink(file) { // at most 1600 px wide. Redrawing also removes the location and camera details phones save in photos.
     return createImageBitmap(file).then(function (bm) {
       var k = Math.min(1, 1600 / bm.width, 2000 / bm.height), c = document.createElement("canvas");
       c.width = Math.max(1, Math.round(bm.width * k)); c.height = Math.max(1, Math.round(bm.height * k));
-      var g = c.getContext("2d"), out = function (type, q) { return new Promise(function (ok) { c.toBlob(ok, type, q); }); };
-      g.drawImage(bm, 0, 0, c.width, c.height);
-      return out("image/webp", .84).then(function (b) {
-        if (b && b.type === "image/webp") return b;
-        g.globalCompositeOperation = "destination-over"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); // JPEG has no transparency
-        return out("image/jpeg", .85);
-      }).then(function (b) { return { blob: b, w: c.width, h: c.height }; });
+      c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+      return encode(c);
     });
   }
   function addPic(file) {
@@ -295,18 +330,11 @@
         e.preventDefault();
         var alt = MD.one($("ia").value).replace(/[\[\]]/g, ""), cap = MD.one($("ic").value).replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
         if (!alt) return $("ia").focus();
-        p.blob.arrayBuffer().then(function (buf) {
-          return crypto.subtle.digest("SHA-256", buf).then(function (h) {
-            var id = Array.from(new Uint8Array(h)).slice(0, 4).map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
-            var src = IMG_DIR + (autoSlug(alt) || "picture").slice(0, 50).replace(/-+$/, "") + "-" + id + "-" + p.w + "x" + p.h + (p.blob.type === "image/webp" ? ".webp" : ".jpg");
-            return idb("readwrite", function (s) { return s.put({ b: buf, t: p.blob.type }, src); }).then(function () {
-              pics[src] = link;
+        storePic(p, alt).then(function (src) {
               var b = $("body"), v = b.value, at = v.indexOf("\n", Math.min(picAt, v.length)); if (at < 0) at = v.length;
               var before = v.slice(0, at).replace(/\s+$/, ""), after = v.slice(at).replace(/^\s+/, "");
               closeDlg(); tab("edit");
               insert((before ? "\n\n" : "") + "![" + alt + "](" + src + (cap ? ' "' + cap + '"' : "") + ")\n" + (after ? "\n" : ""), before.length, v.length - after.length);
-            });
-          });
         }).catch(function () { $("im").className = "w-msg bad"; $("im").textContent = "This browser couldn’t store the picture. Free some space or try another browser."; });
       };
     }, function () { dialog("That file didn’t open", '<p>Use a photo or a JPG, PNG or WebP picture.</p><div class="w-row"><button type="button" class="btn sm" data-close>Close</button></div>'); });
@@ -329,8 +357,9 @@
   function aiShow(err) {
     var busy = job && job.id === d.id, has = hasText(d), last = (d.chat || [])[(d.chat || []).length - 1], out = $("ai-out");
     $("ask-l").textContent = has ? "Ask Claude for a change" : "Ask Claude to write it";
-    $("ask").placeholder = has ? "For example: make the opening shorter, or add an example for B1 students" : "What is the post about, and who is it for? Add your own points and examples.";
+    $("ask").placeholder = has ? "For example: make the opening shorter, or add an example for B1 students" : "What is the post about, and who is it for? Add your own points, and ask for a picture if you want one.";
     $("ask-go").textContent = has ? "Change post" : "Write draft";
+    $("ask-pic").hidden = !d.body.trim() || !!busy; $("ask-pic").disabled = !!job;
     $("ask-go").hidden = !!busy; $("ask-stop").hidden = !busy; $("ask-go").disabled = !!job;
     ["title", "body", "desc", "tags"].forEach(function (k) { $(k).readOnly = !!busy; });
     showSel();
@@ -353,8 +382,8 @@
     $("yes").onclick = go;
   }
   function aiContext() {
-    return Promise.all([list(), fetch("/sitemap.xml", { cache: "no-store" }).then(function (r) { return r.text(); }, function () { return ""; })]).then(function (r) {
-      return { posts: r[0], today: sydney(), pages: (r[1].match(/<loc>[^<]+/g) || []).map(function (x) { return x.replace(/<loc>https:\/\/davenab\.com/, ""); }).filter(function (u) { return u.length > 1 && !u.startsWith("/blog/"); }) };
+    return Promise.all([list(), fetch("/blog/pages.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (r) {
+      return { posts: r[0], today: sydney(), pages: r[1] };
     });
   }
   function aiWhy(e) {
@@ -366,9 +395,30 @@
     if (e.status === 529 || e.status >= 500) return "Claude is busy right now. Try again in a minute.";
     if (e.type === "refusal") return "Claude declined this request. Try asking in a different way.";
     if (e.type === "long") return "The answer was too long to finish. Ask for a shorter post, or one section at a time.";
+    if (e.type === "art") return "The picture didn’t work this time. Nothing in the post changed. Try again, or describe a simpler picture.";
     if (e.type === "loop") return "Claude couldn’t make that change cleanly. Try describing the part you mean, or select it first.";
     if (!e.status) return "The connection to Claude dropped. Nothing in the post changed. Try again.";
     return "Claude couldn’t do that (" + e.message + "). Nothing in the post changed.";
+  }
+  /* Draws the picture and puts it in the new text. If the drawing fails, the text changes are still kept. */
+  function withPicture(r, post) {
+    var p = r.picture, body = r.fields.body == null ? post.body : r.fields.body, stop = job.stop.signal;
+    var alt = MD.one(p.alt).replace(/[\[\]]/g, "").slice(0, 200), cap = MD.one(p.caption || "").replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
+    return (p.replaces ? idb("readonly", function (s) { return s.get(p.replaces); }).catch(function () {}) : Promise.resolve()).then(function (old) {
+      return DNClaude.draw({ key: aiKey, picture: p, old: old && old.svg, signal: stop, post: { title: r.fields.title || post.title, body: body }, onStatus: function (s) { if (job) { job.status = s; aiTick(); } },
+        render: function (svg) { return drawSvg(svg, 1200, 675).then(function (c) { return c.toDataURL("image/png").split(",")[1]; }); } });
+    }).then(function (a) {
+      r.cost += a.cost;
+      return drawSvg(a.svg, 1600, 900).then(encode).then(function (x) { return storePic(x, alt, a.svg); }).then(function (src) {
+        r.fields.body = DNClaude.place(body, "![" + alt + "](" + src + (cap ? ' "' + cap + '"' : "") + ")", p.after, p.replaces);
+        return r;
+      });
+    }).catch(function (e) {
+      r.cost += e.cost || 0;
+      if (e.name === "AbortError" || !Object.keys(r.fields).length) throw e;
+      r.note += " The picture didn’t work this time, so I added only the text. Ask for the picture again.";
+      return r;
+    });
   }
   function askClaude() {
     var ask = $("ask").value.trim(), id = d.id;
@@ -393,7 +443,7 @@
     aiShow();
     aiContext().then(function (ctx) {
       return DNClaude.run({ key: aiKey, draft: copy, ask: ask, selection: sel, web: $("web").checked, context: ctx, signal: job.stop.signal, onStatus: function (s) { if (job) { job.status = s; aiTick(); } } });
-    }).then(function (r) {
+    }).then(function (r) { return r.picture ? withPicture(r, copy) : r; }).then(function (r) {
       job = null;
       if (d.id !== id && !read("dn-write-v1", S).drafts[id] && had) return; // deleted meanwhile
       var t = d.id === id ? d : read("dn-write-v1", S).drafts[id] || Object.assign(copy, {});
@@ -416,6 +466,7 @@
   $("ai").onsubmit = function (e) { e.preventDefault(); askClaude(); };
   $("ask").addEventListener("input", function () { grow(this); });
   $("ask").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); askClaude(); } });
+  $("ask-pic").onclick = function () { $("ask").value = "Draw a picture that fits this post, and put it in the best place."; grow($("ask")); askClaude(); };
   $("ask-stop").onclick = function () { if (job) job.stop.abort(); };
 
   /* ---------- views and dialog ---------- */

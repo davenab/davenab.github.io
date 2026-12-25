@@ -1458,6 +1458,7 @@ if os.path.isdir(os.path.join(OUT, "blog")):
 BL.write_feed(OUT, BLOG_POSTS)
 BL.write_index(OUT, BLOG_POSTS)
 BL.update_sitemap(OUT, BLOG_POSTS)
+BL.write_pages(OUT)
 
 # ------------------------------------------------------------------ 404 (GitHub Pages serves /404.html for any missing address)
 def notfound(L):
