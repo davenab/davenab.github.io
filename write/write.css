@@ -106,3 +106,5 @@
 .w-page section+section{margin-top:44px;padding-top:32px;border-top:1px solid var(--border)}
 .w-page section>h2:first-child{margin-top:20px}
 .w-page h1+div>p:first-child{margin-top:12px}
+.w .w-link{border:0;background:none;padding:8px 0 0;font-size:.92rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.w .w-link[disabled]{opacity:.5}
