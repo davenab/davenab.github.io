@@ -41,9 +41,12 @@ Task 2 questions often deal with topics such as education, health, technology, t
 3. Write your own sentence with each one.
 4. Check the pattern in a learner's dictionary.
 
+
 For the environment, your list might include *renewable energy*, *carbon emissions*, *protect wildlife* and *take action on climate change*.
 
-The [Vocabulary Hub](/vocabulary-hub/) is another place to practise. For more structured study, see the [Vocabulary for IELTS course](/academy/vocabulary-for-ielts/) on Dave Academy.
+![A notebook showing a mind map about the environment with four collocations: renewable energy, carbon emissions, protect wildlife and take action on climate change.](/assets/img/blog/a-notebook-showing-a-mind-map-about-the-environmen-3ba2f351-1600x900.webp "Collect collocations around one topic at a time.")
+
+For more structured study, see the [Vocabulary for IELTS course](/academy/vocabulary-for-ielts/) on Dave Academy.
 
 ## 3. Be precise
 
