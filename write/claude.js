@@ -30,7 +30,7 @@
       "- body is Markdown: ## and ### headings (never #, and never repeat the title), lists, **bold**, *italic*, > quotes, simple tables, [text](link). No HTML.\n" +
       "- A prompt that readers can copy goes in a fenced block that starts with ```prompt.\n" +
       "- Links to pages on the site start with / and end with /, exactly as listed below. Outside links are full https addresses.\n" +
-      "- Lines that start with ![ are Dave's pictures. Keep them exactly as they are, in a sensible place, unless he asks you to change or remove one.\n" +
+      "- Lines that start with ![ are Dave's pictures. Keep them exactly as they are, in a sensible place, unless he asks you to change, move or remove one.\n" +
       "- When he asks for a picture, image, illustration or diagram, fill in `picture` in write_post or edit_post (edit_post can have a picture and no edits). An illustrator draws it from your brief as a flat illustration or diagram and the app puts it in the post. Never write the ![ line yourself, and never say you can't make pictures. It can't make photographs: if he asks for a photo, have an illustration drawn and say so in `note`. If he did not ask for a picture, leave `picture` out.\n" +
       "- title: " + R.title.join(" to ") + " characters. description: one concrete sentence, " + R.desc.join(" to ") + " characters, best 140 to 155. body: " + R.words.join(" to ") + " words." +
       (own ? "" : " This post was made by the automatic writer, so it must keep at least 2 links to pages on the site, 1 outside https link and one ## heading.") + "\n\n" +

@@ -108,3 +108,17 @@
 .w-page h1+div>p:first-child{margin-top:12px}
 .w .w-link{border:0;background:none;padding:8px 0 0;font-size:.92rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .w .w-link[disabled]{opacity:.5}
+/* moving pictures in the preview */
+#preview{position:relative}
+.w-fig{position:relative}
+.w-move{display:flex;align-items:center;gap:4px;width:max-content;margin-bottom:8px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:.88rem;font-weight:600}
+.w .w-move button{width:40px;height:38px;border:0;border-radius:999px;background:none;font-size:1.05rem;color:var(--ink)}
+.w .w-move button[disabled]{opacity:.3;cursor:default}
+.w-grip{padding:8px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.w-drag{opacity:.45}
+.w-dragging,.w-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.w-drop{position:absolute;left:0;right:0;height:4px;margin-top:-2px;border-radius:4px;background:var(--accent);pointer-events:none}
+.w-moved img{animation:w-flash 1s ease-out}
+@keyframes w-flash{from{box-shadow:0 0 0 6px var(--accent)}to{box-shadow:0 0 0 6px transparent}}
+@media(hover:hover) and (pointer:fine){.w-fig img{cursor:grab}}
+@media(prefers-reduced-motion:reduce){.w-moved img{animation:none}}
