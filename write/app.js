@@ -9,6 +9,7 @@
   var KEY_URL = "https://github.com/settings/personal-access-tokens/new?name=davenab.com%20writing%20app&description=Publishes%20blog%20posts%20from%20davenab.com%2Fwrite&target_name=davenab&expires_in=365&contents=write";
   var AI_KEY_URL = "https://platform.claude.com/settings/keys", IMG_DIR = "/assets/img/blog/";
   var $ = function (id) { return document.getElementById(id); }, esc = MD.esc, attr = MD.attr;
+  var marks = null, job = null, shown = { body: "", at: [] }; // shown: the text and block positions of the last preview
   var token = null, aiKey = null, saveT, prevT, watching = 0;
 
   /* ---------- storage ---------- */
@@ -75,12 +76,14 @@
     $("preview").innerHTML = '<div class="post-meta">' + (d.cat ? '<span class="tag ' + (t ? "slides" : "listen") + '">' + d.cat + "</span>" : "") +
       (d.pillar ? "<span>" + MD.PILLARS[d.pillar] + "</span>" : "") + "<span>" + fmtDate(d.date || sydney()) + "</span><span>" + Math.max(1, Math.round(n / 200)) + " min read</span></div>" +
       "<h1>" + esc(MD.one(d.title) || "Untitled") + "</h1>" + (MD.one(d.desc) ? '<p class="lead">' + esc(MD.one(d.desc)) + "</p>" : "") +
-      '<article class="post-body">' + MD.render(body).replace(/<img src="([^"]+)"/g, function (m, s) { return pics[s] ? '<img src="' + pics[s] + '"' : m; }) + "</article>";
+      '<article class="post-body">' + MD.render(body, {}, shown.at = []).replace(/<img src="([^"]+)"/g, function (m, s) { return pics[s] ? '<img src="' + pics[s] + '"' : m; }) + "</article>";
+    shown.body = body; picTools();
     if (marks && marks.id === d.id) parts().forEach(function (x) { if (!marks.old.has(partKey(x))) x.classList.add("w-new"); });
   }
   // Paragraphs, headings and single list items: what the change marks compare.
+  function blocks() { return Array.from($("preview").querySelector(".post-body").children); }
   function parts() { return Array.from($("preview").querySelectorAll(".post-body>:not(ul,ol),.post-body>ul>li,.post-body>ol>li")); }
-  function partKey(x) { return x.tagName + x.textContent + (x.querySelector("img") ? x.innerHTML : ""); }
+  function partKey(x) { var im = x.querySelector("img"); return x.tagName + (im ? im.src + im.alt + (x.querySelector("figcaption") || im).textContent : x.textContent); }
   function count() {
     var n = MD.countWords(d.body), p = MD.check(d).length;
     $("count").innerHTML = n + (n === 1 ? " word" : " words") + (!hasText(d) ? "" : p ? " · <b>" + p + (p === 1 ? " thing" : " things") + " to finish</b>" : " · Ready to publish");
@@ -343,8 +346,74 @@
   $("body").addEventListener("dragover", function (e) { if (Array.from(e.dataTransfer.types).includes("Files")) e.preventDefault(); });
   $("body").addEventListener("drop", function (e) { var f = Array.from(e.dataTransfer.files).find(function (x) { return /^image\//.test(x.type); }); if (f) { e.preventDefault(); picAt = this.selectionStart; addPic(f); } });
 
+  /* Moving a picture in the preview: drag it (on a phone, by its handle), or use the up and down buttons. */
+  function picTools() {
+    if (job && job.id === d.id) return;
+    var bs = blocks();
+    bs.forEach(function (f, i) {
+      if (f.tagName !== "FIGURE") return;
+      var bar = document.createElement("div"), name = f.querySelector("img").alt;
+      bar.className = "w-move";
+      bar.innerHTML = '<button type="button" data-by="-1">↑</button><span class="w-grip">Drag to move</span><button type="button" data-by="1">↓</button>';
+      bar.children[0].setAttribute("aria-label", "Move picture up: " + name); bar.children[2].setAttribute("aria-label", "Move picture down: " + name);
+      bar.children[0].disabled = i === 0; bar.children[2].disabled = i === bs.length - 1;
+      f.classList.add("w-fig"); f.querySelector("img").draggable = false;
+      f.insertBefore(bar, f.firstChild);
+    });
+  }
+  function movePic(from, to, by) { // block numbers; `to` is the block it should come before
+    if (to === from || to === from + 1 || shown.body !== tidy(d.body) || (job && job.id === d.id)) return;
+    var line = to < shown.at.length ? shown.at[to] : shown.body.split("\n").length;
+    $("body").value = MD.moveLine(shown.body, shown.at[from], line);
+    changed(); clearTimeout(prevT); preview(); count(); grow($("body"));
+    var f = blocks()[to > from ? to - 1 : to], b = by && f.querySelector('[data-by="' + by + '"]');
+    f.classList.add("w-moved");
+    if (b) { (b.disabled ? f.querySelector("[data-by]:not([disabled])") : b).focus({ preventScroll: true }); f.scrollIntoView({ block: "center" }); }
+  }
+  $("preview").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-by]"); if (!b) return;
+    var i = blocks().indexOf(b.closest("figure")), by = +b.dataset.by;
+    movePic(i, by < 0 ? i - 1 : i + 2, by);
+  });
+  $("preview").addEventListener("pointerdown", function (e) {
+    var f = e.target.closest(".w-fig"), grip = e.target.closest(".w-grip");
+    if (!f || e.button || e.target.closest("button") || (!grip && (e.pointerType !== "mouse" || e.target.tagName !== "IMG"))) return;
+    e.preventDefault();
+    var bs = blocks(), from = bs.indexOf(f), to = null, y = e.clientY, y0 = y, on = false, raf, line = document.createElement("div"), pid = e.pointerId;
+    line.className = "w-drop";
+    f.setPointerCapture(pid);
+    function aim() { // the gap nearest to the pointer
+      var best = 1e9;
+      bs.forEach(function (b, i) {
+        var r = b.getBoundingClientRect();
+        [[r.top, i], [r.bottom, i + 1]].forEach(function (g) { var d1 = Math.abs(g[0] - y); if (d1 < best) { best = d1; to = g[1]; } });
+      });
+      if (to === from || to === from + 1) { to = null; line.remove(); return; }
+      var P = $("preview"), top = P.getBoundingClientRect().top, a = to ? bs[to - 1].getBoundingClientRect().bottom : bs[0].getBoundingClientRect().top - 16, z = to < bs.length ? bs[to].getBoundingClientRect().top : a + 16;
+      line.style.top = (a + z) / 2 - top + "px"; P.appendChild(line);
+    }
+    function tick() { // scroll when the pointer is near the top or bottom
+      var hi = 130, lo = innerHeight - 130, v = y < hi ? y - hi : y > lo ? y - lo : 0;
+      if (v) scrollBy({ top: v / 6, behavior: "instant" });
+      aim(); raf = requestAnimationFrame(tick);
+    }
+    function move(ev) {
+      if (ev.pointerId !== pid) return;
+      y = ev.clientY;
+      if (!on && Math.abs(y - y0) > 5) { on = true; f.classList.add("w-drag"); document.body.classList.add("w-dragging"); tick(); }
+    }
+    function end(ev) {
+      if (ev.type !== "keydown" && ev.pointerId !== pid) return;
+      if (ev.type === "keydown" && ev.key !== "Escape") return;
+      cancelAnimationFrame(raf); line.remove(); f.classList.remove("w-drag"); document.body.classList.remove("w-dragging");
+      f.removeEventListener("pointermove", move); f.removeEventListener("pointerup", end); f.removeEventListener("pointercancel", end); removeEventListener("keydown", end);
+      if (on && to != null && ev.type === "pointerup") movePic(from, to);
+    }
+    f.addEventListener("pointermove", move); f.addEventListener("pointerup", end); f.addEventListener("pointercancel", end); addEventListener("keydown", end);
+  });
+
   /* ---------- Claude ---------- */
-  var marks = null, selText = "", job = null;
+  var selText = "";
   var FIELDS = ["title", "desc", "cat", "pillar", "tags", "body", "slug", "aihelp"];
   function snap(x) { var o = {}; FIELDS.forEach(function (k) { o[k] = x[k]; }); return o; }
   function money(c) { return c < 0.01 ? "less than US$0.01" : "about US$" + c.toFixed(2); }
