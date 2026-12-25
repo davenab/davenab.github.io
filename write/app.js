@@ -7,6 +7,7 @@
   var REPO = "davenab/davenab.github.io", API = "https://api.github.com/repos/" + REPO, DIR = "_tools/blog/posts/";
   var GH = "https://github.com/" + REPO, SITE = "https://davenab.com/blog/";
   var KEY_URL = "https://github.com/settings/personal-access-tokens/new?name=davenab.com%20writing%20app&description=Publishes%20blog%20posts%20from%20davenab.com%2Fwrite&target_name=davenab&expires_in=365&contents=write";
+  var PHOTO_API = "https://api.davenab.com/photo", DEVICES = "_tools/write-devices/";
   var AI_KEY_URL = "https://platform.claude.com/settings/keys", IMG_DIR = "/assets/img/blog/";
   var $ = function (id) { return document.getElementById(id); }, esc = MD.esc, attr = MD.attr;
   var marks = null, job = null, shown = { body: "", at: [] }; // shown: the text and block positions of the last preview
@@ -76,7 +77,7 @@
     $("preview").innerHTML = '<div class="post-meta">' + (d.cat ? '<span class="tag ' + (t ? "slides" : "listen") + '">' + d.cat + "</span>" : "") +
       (d.pillar ? "<span>" + MD.PILLARS[d.pillar] + "</span>" : "") + "<span>" + fmtDate(d.date || sydney()) + "</span><span>" + Math.max(1, Math.round(n / 200)) + " min read</span></div>" +
       "<h1>" + esc(MD.one(d.title) || "Untitled") + "</h1>" + (MD.one(d.desc) ? '<p class="lead">' + esc(MD.one(d.desc)) + "</p>" : "") +
-      '<article class="post-body">' + MD.render(body, {}, shown.at = []).replace(/<img src="([^"]+)"/g, function (m, s) { return pics[s] ? '<img src="' + pics[s] + '"' : m; }) + "</article>";
+      '<article class="post-body">' + MD.render(body, {}, shown.at = []).replace(/<img src="([^"]+)"/g, function (m, s) { return '<img data-src="' + s + '" src="' + (pics[s] || s) + '"'; }) + "</article>";
     shown.body = body; picTools();
     if (marks && marks.id === d.id) parts().forEach(function (x) { if (!marks.old.has(partKey(x))) x.classList.add("w-new"); });
   }
@@ -261,6 +262,7 @@
   addEventListener("pagehide", function () { if (hasText(d)) save(); });
 
   /* ---------- pictures ---------- */
+  var prompts = {}; // address -> prompt, for generated photos not on the website yet
   var pics = {}, picAt = 0, db = null; // pics: address -> preview link, for pictures not on the website yet
   function idb(mode, fn) {
     db = db || new Promise(function (ok, no) { var r = indexedDB.open("dn-write", 1); r.onupgradeneeded = function () { r.result.createObjectStore("img"); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; });
@@ -273,16 +275,16 @@
     var used = JSON.stringify(read("dn-write-v1", S)); // includes the versions that Undo can bring back
     return idb("readonly", function (s) { return s.getAllKeys(); }).then(function (ks) {
       ks = ks.filter(function (k) { if (used.includes(k)) return true; picDrop(k); return false; });
-      return Promise.all(ks.map(function (k) { return picGet(k).then(function (b) { if (b && !pics[k]) pics[k] = URL.createObjectURL(b); }); }));
+      return Promise.all(ks.map(function (k) { return idb("readonly", function (s) { return s.get(k); }).then(function (x) { if (!x) return; if (x.prompt) prompts[k] = x.prompt; if (!pics[k]) pics[k] = URL.createObjectURL(new Blob([x.b], { type: x.t })); }); }));
     }).then(preview, function () {});
   }
   /* Keeps a finished picture on this device until the post is published. Gives its address on the website. */
-  function storePic(p, alt, svg) {
+  function storePic(p, alt, svg, prompt) {
     return p.blob.arrayBuffer().then(function (buf) {
       return crypto.subtle.digest("SHA-256", buf).then(function (h) {
         var id = Array.from(new Uint8Array(h)).slice(0, 4).map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
         var src = IMG_DIR + (autoSlug(alt) || "picture").slice(0, 50).replace(/-+$/, "") + "-" + id + "-" + p.w + "x" + p.h + (p.blob.type === "image/webp" ? ".webp" : ".jpg");
-        return idb("readwrite", function (s) { return s.put({ b: buf, t: p.blob.type, svg: svg || "" }, src); }).then(function () { pics[src] = pics[src] || URL.createObjectURL(p.blob); return src; });
+        return idb("readwrite", function (s) { return s.put({ b: buf, t: p.blob.type, svg: svg || "", prompt: prompt || "" }, src); }).then(function () { if (prompt) prompts[src] = prompt; pics[src] = pics[src] || URL.createObjectURL(p.blob); return src; });
       });
     });
   }
@@ -357,6 +359,8 @@
       bar.innerHTML = '<button type="button" data-by="-1">↑</button><span class="w-grip">Drag to move</span><button type="button" data-by="1">↓</button>';
       bar.children[0].setAttribute("aria-label", "Move picture up: " + name); bar.children[2].setAttribute("aria-label", "Move picture down: " + name);
       bar.children[0].disabled = i === 0; bar.children[2].disabled = i === bs.length - 1;
+      var src = f.querySelector("img").dataset.src;
+      if (prompts[src] && !job) { var nv = document.createElement("button"); nv.type = "button"; nv.className = "w-new-v"; nv.dataset.again = src; nv.textContent = "New version"; bar.appendChild(nv); }
       f.classList.add("w-fig"); f.querySelector("img").draggable = false;
       f.insertBefore(bar, f.firstChild);
     });
@@ -371,6 +375,7 @@
     if (b) { (b.disabled ? f.querySelector("[data-by]:not([disabled])") : b).focus({ preventScroll: true }); f.scrollIntoView({ block: "center" }); }
   }
   $("preview").addEventListener("click", function (e) {
+    var ag = e.target.closest("[data-again]"); if (ag) return photoAgain(ag.dataset.again);
     var b = e.target.closest("[data-by]"); if (!b) return;
     var i = blocks().indexOf(b.closest("figure")), by = +b.dataset.by;
     movePic(i, by < 0 ? i - 1 : i + 2, by);
@@ -428,14 +433,14 @@
     $("ask-l").textContent = has ? "Ask Claude for a change" : "Ask Claude to write it";
     $("ask").placeholder = has ? "For example: make the opening shorter, or add an example for B1 students" : "What is the post about, and who is it for? Add your own points, and ask for a picture if you want one.";
     $("ask-go").textContent = has ? "Change post" : "Write draft";
-    $("ask-pic").hidden = !d.body.trim() || !!busy; $("ask-pic").disabled = !!job;
+    $("ask-pics").hidden = !d.body.trim() || !!busy; $("ask-ph-w").hidden = !photosOn; $("ask-pic").disabled = $("ask-photo").disabled = !!job;
     $("ask-go").hidden = !!busy; $("ask-stop").hidden = !busy; $("ask-go").disabled = !!job;
     ["title", "body", "desc", "tags"].forEach(function (k) { $(k).readOnly = !!busy; });
     showSel();
     if (busy) { out.innerHTML = '<div class="w-note w-busy"><p id="ai-st"></p></div>'; aiTick(); }
     else if (err) out.innerHTML = '<div class="w-note bad"><p>' + esc(err) + "</p></div>";
     else if (last) {
-      out.innerHTML = '<div class="w-note"><p class="w-asked">You: ' + esc(last.q) + "</p><p>" + esc(last.a) + '</p><div class="w-acts">' + (last.undo ? '<button type="button" id="ai-undo">Undo</button>' : "") + (marks && marks.id === d.id ? (document.querySelector(".w-new") ? '<button type="button" id="ai-see">See the change</button>' : "") + '<button type="button" id="ai-clear">Hide marks</button>' : "") + "<small>Cost " + money(last.cost) + "</small></div></div>";
+      out.innerHTML = '<div class="w-note"><p class="w-asked">You: ' + esc(last.q) + "</p><p>" + esc(last.a) + '</p><div class="w-acts">' + (last.undo ? '<button type="button" id="ai-undo">Undo</button>' : "") + (marks && marks.id === d.id ? (document.querySelector(".w-new") ? '<button type="button" id="ai-see">See the change</button>' : "") + '<button type="button" id="ai-clear">Hide marks</button>' : "") + "<small>" + (last.cost ? "Cost " + money(last.cost) : "Free") + "</small></div></div>";
       if ($("ai-undo")) $("ai-undo").onclick = function () { undo(last); };
       if ($("ai-see")) $("ai-see").onclick = function () { tab("preview"); document.querySelector(".w-new").scrollIntoView({ block: "center" }); };
       if ($("ai-clear")) $("ai-clear").onclick = function () { marks = null; preview(); aiShow(); };
@@ -452,11 +457,18 @@
   }
   function aiContext() {
     return Promise.all([list(), fetch("/blog/pages.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })]).then(function (r) {
-      return { posts: r[0], today: sydney(), pages: r[1] };
+      return { posts: r[0], today: sydney(), pages: r[1], photos: photosOn, prompts: MD.images(tidy(d.body)).filter(function (x) { return prompts[x.src]; }).map(function (x) { return x.src + ": " + prompts[x.src]; }) };
     });
   }
   function aiWhy(e) {
     if (e.name === "AbortError") return "Stopped. Nothing in the post changed.";
+    if (e.type === "photo") return {
+      setup: "Photos need one-tap publishing first. Turn it on in Setup, then ask again.",
+      device: "The photo service didn’t recognise this device. Ask again and I’ll register it.",
+      "daily-limit": "Today’s free photos are used up. They start again at 11 am Sydney time (10 am in winter). Illustrations still work.",
+      "slow-down": "That was a lot of photos in a minute. Wait a minute and try again.",
+      refused: "The image generator refused that description. Try a different scene."
+    }[e.code] || "The photo service is busy right now. Try again in a minute.";
     if (e.status === 401) return "Anthropic doesn’t accept your Claude key any more. Add a new one in Setup.";
     if (e.status === 403) return "Your Claude key isn’t allowed to do this. Make a new key in the Claude Console and add it in Setup.";
     if (e.status === 400 && /credit|billing/i.test(e.message)) return "Your Claude API account is out of credit. Add credit in the Claude Console under Billing, then try again.";
@@ -469,10 +481,71 @@
     if (!e.status) return "The connection to Claude dropped. Nothing in the post changed. Try again.";
     return "Claude couldn’t do that (" + e.message + "). Nothing in the post changed.";
   }
+  /* Photos: FLUX on Dave's own Cloudflare account, through the /photo route of api.davenab.com. Free, 20 a day. */
+  var photosOn = false;
+  fetch(PHOTO_API, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (x) { photosOn = !!x.on; if (photosOn && !job) aiShow(); }).catch(function () {});
+  function hex(buf) { return Array.from(new Uint8Array(buf)).map(function (n) { return n.toString(16).padStart(2, "0"); }).join(""); }
+  function pfail(code) { var e = new Error(code); e.type = "photo"; e.code = code; return e; }
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  /* The first photo on a device: a random key stays here, and its fingerprint goes into the website's files with the
+     GitHub key. That is how the photo service knows the request comes from Dave. */
+  function device() {
+    var x = read("dn-write-device", null);
+    if (x) return Promise.resolve(x);
+    if (!token) return Promise.reject(pfail("setup"));
+    var key = hex(crypto.getRandomValues(new Uint8Array(32)));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)).then(function (h) {
+      var put = function () { return gh("PUT", "/contents/" + DEVICES + hex(h) + ".txt", { message: "Let a device of Dave's make photos in /write/", content: btoa("Added " + sydney() + ". Delete this file to stop this device making photos.\n"), branch: "main" }); };
+      return put().catch(function (e) { if (e.status !== 409) throw e; return wait(1500).then(put); });
+    }).then(function () { x = { key: key, fresh: Date.now() }; store("dn-write-device", x); return x; }, function (e) { throw pfail(e.status === 401 || e.status === 403 || e.status === 404 ? "setup" : "busy"); });
+  }
+  function makePhoto(prompt, stop) {
+    var tries = 0, slow = setTimeout(function () { if (job) job.stop.abort(); }, 120000);
+    if (job) { job.status = "Making the photo"; aiTick(); }
+    return device().then(function (dev) {
+      function ask() {
+        return fetch(PHOTO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: dev.key, prompt: prompt, seed: Math.floor(Math.random() * 1e9) }), signal: stop }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (r.ok && j.image) return j.image;
+            if (r.status === 401 && Date.now() - dev.fresh < 600000 && ++tries < 5) return wait(4000).then(function () { if (stop.aborted) throw new DOMException("", "AbortError"); return ask(); }); // GitHub needs a moment to show a new file
+            if (r.status === 401) store("dn-write-device", null);
+            throw pfail(j.error || "busy");
+          });
+        }, function (e) { throw e.name === "AbortError" ? e : pfail("busy"); });
+      }
+      return ask();
+    }).then(function (b) { return createImageBitmap(new Blob([unb64(b)])); }).then(function (bm) {
+      var c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height; c.getContext("2d").drawImage(bm, 0, 0);
+      return encode(c);
+    }).finally(function () { clearTimeout(slow); });
+  }
+  function photoAgain(src) {
+    if (job || !prompts[src]) return;
+    var id = d.id, was = d, before = snap(d), im = MD.images(tidy(d.body)).find(function (x) { return x.src === src; });
+    if (!im) return;
+    job = { id: id, t0: Date.now(), status: "Making the photo", stop: new AbortController() };
+    aiShow(); preview();
+    makePhoto(prompts[src], job.stop.signal).then(function (p) { return storePic(p, im.alt, "", prompts[src]); }).then(function (n) {
+      job = null;
+      if (d !== was) return aiShow(); // Dave opened another post meanwhile
+      d.body = DNClaude.place(d.body, "![" + im.alt + "](" + n + (im.cap ? ' "' + im.cap + '"' : "") + ")", "", src);
+      d.chat = (d.chat || []).concat([{ q: "New version of the photo", a: "Here’s another version. Undo brings the last one back.", cost: 0, undo: before, after: d.body }]).slice(-12);
+      marks = null; save(); fill();
+    }).catch(function (e) { job = null; aiShow(d.id === id ? aiWhy(e) : null); preview(); });
+  }
+
   /* Draws the picture and puts it in the new text. If the drawing fails, the text changes are still kept. */
   function withPicture(r, post) {
     var p = r.picture, body = r.fields.body == null ? post.body : r.fields.body, stop = job.stop.signal;
     var alt = MD.one(p.alt).replace(/[\[\]]/g, "").slice(0, 200), cap = MD.one(p.caption || "").replace(/"([^"]*)"/g, "“$1”").replace(/"/g, "”");
+    if (p.kind === "photo" && photosOn) return makePhoto(p.brief, stop).then(function (x) { return storePic(x, alt, "", p.brief); }).then(function (src) {
+      r.fields.body = DNClaude.place(body, "![" + alt + "](" + src + (cap ? ' "' + cap + '"' : "") + ")", p.after, p.replaces);
+      return r;
+    }).catch(function (e) {
+      if (e.name === "AbortError" || !Object.keys(r.fields).length) throw e;
+      r.note += " The photo didn’t work, so I added only the text. " + aiWhy(e).replace(" Nothing in the post changed.", "");
+      return r;
+    });
     return (p.replaces ? idb("readonly", function (s) { return s.get(p.replaces); }).catch(function () {}) : Promise.resolve()).then(function (old) {
       return DNClaude.draw({ key: aiKey, picture: p, old: old && old.svg, signal: stop, post: { title: r.fields.title || post.title, body: body }, onStatus: function (s) { if (job) { job.status = s; aiTick(); } },
         render: function (svg) { return drawSvg(svg, 1200, 675).then(function (c) { return c.toDataURL("image/png").split(",")[1]; }); } });
@@ -535,7 +608,8 @@
   $("ai").onsubmit = function (e) { e.preventDefault(); askClaude(); };
   $("ask").addEventListener("input", function () { grow(this); });
   $("ask").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); askClaude(); } });
-  $("ask-pic").onclick = function () { $("ask").value = "Draw a picture that fits this post, and put it in the best place."; grow($("ask")); askClaude(); };
+  $("ask-pic").onclick = function () { $("ask").value = "Draw an illustration that fits this post, and put it in the best place."; grow($("ask")); askClaude(); };
+  $("ask-photo").onclick = function () { $("ask").value = "Make a photo that fits this post, and put it in the best place."; grow($("ask")); askClaude(); };
   $("ask-stop").onclick = function () { if (job) job.stop.abort(); };
 
   /* ---------- views and dialog ---------- */

@@ -31,7 +31,7 @@
       "- A prompt that readers can copy goes in a fenced block that starts with ```prompt.\n" +
       "- Links to pages on the site start with / and end with /, exactly as listed below. Outside links are full https addresses.\n" +
       "- Lines that start with ![ are Dave's pictures. Keep them exactly as they are, in a sensible place, unless he asks you to change, move or remove one.\n" +
-      "- When he asks for a picture, image, illustration or diagram, fill in `picture` in write_post or edit_post (edit_post can have a picture and no edits). An illustrator draws it from your brief as a flat illustration or diagram and the app puts it in the post. Never write the ![ line yourself, and never say you can't make pictures. It can't make photographs: if he asks for a photo, have an illustration drawn and say so in `note`. If he did not ask for a picture, leave `picture` out.\n" +
+      "- When he asks for a picture, image, illustration or diagram, fill in `picture` in write_post or edit_post (edit_post can have a picture and no edits). An illustrator draws it from your brief as a flat illustration or diagram and the app puts it in the post. Never write the ![ line yourself, and never say you can't make pictures. " + (ctx.photos ? "\n- `picture.kind`: \"photo\" is made by an image generator and looks like a real photograph; use it when he says photo, image or realistic. \"illustration\" is drawn; use it when he says illustration, drawing, diagram or picture, and always when the picture has to explain something or contain words. Say in `note` which one you chose." : "Only illustrations are possible now: if he asks for a photo, have an illustration drawn and say so in `note`.") + "\n- If he did not ask for a picture, leave `picture` out.\n" +
       "- title: " + R.title.join(" to ") + " characters. description: one concrete sentence, " + R.desc.join(" to ") + " characters, best 140 to 155. body: " + R.words.join(" to ") + " words." +
       (own ? "" : " This post was made by the automatic writer, so it must keep at least 2 links to pages on the site, 1 outside https link and one ## heading.") + "\n\n" +
       "PAGES ON THE SITE (address | title | what it is)\n" + ctx.pages.map(function (p) { return p.path + " | " + p.title + " | " + p.description; }).join("\n") +
@@ -48,9 +48,11 @@
     category: { type: "string", enum: ["For Students", "For Teachers"] }, pillar: { type: "string", enum: Object.keys(MD.PILLARS) }, tags: str("3 to 6 tags, separated with commas")
   };
   var PICTURE = { type: "object", description: "Only when Dave asks for a picture, or asks to change one that was drawn.", properties: {
-    brief: str("For the illustrator, who also sees the post: what to show, the main idea in one glance, and any words or steps to include exactly. If Dave asked for a change to a drawing, say what to change and what to keep."),
+    kind: { type: "string", enum: ["illustration", "photo"], description: "illustration (the default) or photo" },
+    brief: str("For an illustration: for the illustrator, who also sees the post: what to show, the main idea in one glance, and any words or steps to include exactly. If Dave asked for a change to a drawing, say what to change and what to keep. " +
+      "For a photo: the complete prompt for the image generator, which sees nothing else. 40 to 90 words in plain English: the subject and what it is doing, the setting, the light, the camera view and the mood, as a natural editorial photograph with one clear subject. No words, signs, screens with text, logos, brands or exam papers, because generated text is garbled: books and pages are closed, blank or out of focus. Prefer objects, places, hands and quiet scenes. Avoid groups of students in class, because readers could think they are Dave's real students, and never a real person. If he asked for a change, write the whole new prompt."),
     alt: str("What the picture shows, for readers who can't see it. One plain sentence without square brackets."),
-    caption: str("Short caption under the picture. Leave out if it adds nothing."),
+    caption: str("Short caption under the picture. Leave out if it adds nothing. Never suggest that a generated photo shows Dave, his students or a real event."),
     after: str("Where it goes: a few words copied exactly from the body (after your edits). The picture goes after that paragraph, list or heading."),
     replaces: str("Address of the picture in the body that this one replaces, starting with /assets/img/blog/. Leave out for a new picture.")
   }, required: ["brief", "alt"] };
@@ -62,11 +64,12 @@
       note: str("One or two sentences to Dave") }), required: ["note"] } }
   ];
 
-  function userText(d, ask, sel) {
+  function userText(d, ask, sel, prompts) {
     var has = d.title.trim() || d.body.trim() || d.desc.trim(), t = "";
     if ((d.chat || []).length) t += "Earlier in this draft:\n" + d.chat.slice(-6).map(function (c) { return "Dave: " + c.q + "\nYou: " + c.a; }).join("\n") + "\n\n";
     if (has) t += "The post as it is now (Dave may have edited it since):\n<post>\ntitle: " + d.title + "\ndescription: " + d.desc + "\ncategory: " + (d.cat || "not chosen") + "\npillar: " + (d.pillar || "not chosen") + "\ntags: " + d.tags + "\n<body>\n" + d.body + "\n</body>\n</post>\n\n";
     else if (d.cat || d.pillar) t += "Dave has already chosen: " + [d.cat, d.pillar].filter(Boolean).join(", ") + ".\n\n";
+    if ((prompts || []).length) t += "Prompts behind the generated photos in this post:\n" + prompts.join("\n") + "\n\n";
     if (sel) t += "Dave selected this part of the body, so his request is about it:\n<selected>\n" + sel + "\n</selected>\n\n";
     return t + "Dave's request:\n" + ask;
   }
@@ -185,7 +188,7 @@
   }
 
   function run(o) {
-    var msgs = [{ role: "user", content: userText(o.draft, o.ask, o.selection) }], cost = 0, web = o.web, webOff = false, rounds = 0;
+    var msgs = [{ role: "user", content: userText(o.draft, o.ask, o.selection, o.context.prompts) }], cost = 0, web = o.web, webOff = false, rounds = 0;
     function step() {
       if (++rounds > 7) throw fail(0, "loop", "Claude could not finish.");
       var tools = web ? [{ type: "web_search_20250305", name: "web_search", max_uses: 4, user_location: { type: "approximate", country: "AU", timezone: "Australia/Sydney" } }].concat(TOOLS) : TOOLS;
