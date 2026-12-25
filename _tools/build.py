@@ -78,6 +78,7 @@ RES = [
  ("resources/", "All resources", "Not sure? Start here"),
 ]
 TOP2 = [("blog/", "Blog"), ("testimonials/", "Results"), ("gallery/", "Gallery"), ("about/", "About")]
+ABOUT = [("about/", "About Dave", "Experience and qualifications"), ("gallery/", "Gallery", "Photos with students and colleagues")]  # one menu on wide screens
 TOP = TOP1 + TOP2
 
 def words(text):
@@ -159,17 +160,23 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     if "og:image" not in extra_head:
         extra_head = OG + extra_head
     rel_html = related_strip(L, RELATED.get(path))
-    is_course = cur in [c[0] for c in COURSES] or cur.startswith("academy/")
+    is_course = cur in [c[0] for c in COURSES]
+    is_ac = cur.startswith("academy/")
     is_res = cur.startswith("resources/")
     rsub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in RES)
     sheet_r = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in RES)
-    sub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in ACADEMY + COURSES)
+    sub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in COURSES)
+    acsub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in ACADEMY)
     is_app = cur in ("apps/", "ai-prompts/")
     asub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in APPS_MENU)
     top1 = f'<li class="has-sub{" cur" if is_app else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">Apps {I["chev"]}</button><ul class="sub">{asub}</ul></li>'
-    top = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}</a></li>' for h, t in TOP2)
-    sheet_c = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in ACADEMY + COURSES)
-    sheet_1 = '<li class="label">Apps</li>' + "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in APPS_MENU)
+    top0 = f'<li class="has-sub{" cur" if is_ac else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">Academy {I["chev"]}</button><ul class="sub">{acsub}</ul></li>'
+    top = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}</a></li>' for h, t in TOP2 if h not in ("gallery/", "about/"))
+    absub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in ABOUT)
+    top += f'<li class="has-sub{" cur" if cur in ("gallery/", "about/") else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">About {I["chev"]}</button><ul class="sub">{absub}</ul></li>'
+    sheet_c = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in COURSES)
+    sheet_a = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in ACADEMY)
+    sheet_1 = '<li class="label">Free apps</li>' + "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in APPS_MENU)
     sheet_t = "".join(f'<li><a href="{L(h)}">{t}</a></li>' for h, t in TOP2)
     canon = canonical if canonical is not None else SITE + path.replace("index.html", "")
     doc = f'''<!doctype html>
@@ -201,16 +208,16 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     <a class="brand" href="{L('')}" aria-label="Dave Nab, home"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a>
     <nav aria-label="Main">
       <ul class="menu">
+        {top0}
         {top1}
         <li class="has-sub{' cur' if is_res else ''}"><button class="drop" aria-expanded="false" aria-haspopup="true">Resources {I['chev']}</button><ul class="sub">{rsub}</ul></li>
-        <li class="has-sub{' cur' if is_course else ''}"><button class="drop" aria-expanded="false" aria-haspopup="true">Courses {I['chev']}</button><ul class="sub">{sub}</ul></li>
+        <li class="has-sub{' cur' if is_course else ''}"><button class="drop" aria-expanded="false" aria-haspopup="true">Coaching {I['chev']}</button><ul class="sub">{sub}</ul></li>
         {top}
       </ul>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn theme" aria-label="Switch light or dark mode" title="Light / dark mode">{I['moon']}{I['sun']}</button>
       <a class="btn sm nav-acad" href="https://learn.davenab.com/#/">My Academy</a>
-      <a class="nav-sign" href="https://learn.davenab.com/#/login">Sign in</a>
       <a class="btn primary sm nav-cta" href="{L('book/')}">Book a class</a>
       <a class="btn primary sm nav-book" href="{L('book/')}">Book</a>
       <button class="icon-btn burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">{I['menu']}</button>
@@ -221,12 +228,13 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
   <div class="sheet-top"><a class="brand" href="{L('')}"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a><button class="icon-btn sheet-close" aria-label="Close menu">{I['x']}</button></div>
   <ul>
     <li><a href="{L('')}">Home</a></li>
-    <li><a href="https://learn.davenab.com/#/">My Academy</a></li>
-    <li><a href="https://learn.davenab.com/#/login">Sign in to the academy</a></li>
+    <li><a class="btn primary" href="https://learn.davenab.com/#/">My Academy</a></li>
+    <li class="label">Academy</li>
+    {sheet_a}
     {sheet_1}
     <li class="label">Resources</li>
     {sheet_r}
-    <li class="label">Courses</li>
+    <li class="label">Coaching</li>
     {sheet_c}
     {sheet_t}
     <li><a href="{L('book/')}">Book a class</a></li>
@@ -542,11 +550,13 @@ def home(L):
     return f'''
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow fade-up" style="--d:.05s">AI learning tools · Resources · IELTS</span>
+    <span class="eyebrow fade-up" style="--d:.05s">Expert-designed English learning</span>
     <h1 class="rise" style="margin-top:22px">{words("Learn smarter. Teach better. |Think deeper.|")}</h1>
     <p class="motto fade-up" style="--d:.6s">Don’t train AI. <em>Use AI to train you.</em></p>
-    <p class="lead fade-up" style="--d:.7s">Free AI practice apps, ready-made EAP resources and IELTS coaching, built by a CELTA and DELTA qualified teacher and experienced speaking examiner with 15+ years in Australian higher education.</p>
-    <div class="cta fade-up" style="--d:.85s">{f'<a class="btn primary" href="#coach">Try the Feedback Coach {ARR}</a><a class="btn" href="#ai">Free apps</a>' if COACH_BAND else f'<a class="btn primary" href="#ai">Try the free apps {ARR}</a>'}<a class="btn" href="{L('book/?service=ielts-live')}">Book IELTS coaching</a></div>
+    <p class="lead fade-up" style="--d:.7s">Self-paced IELTS courses, free practice apps and ready-made teaching resources, made by a CELTA and DELTA qualified teacher and experienced speaking examiner.</p>
+    <div class="cta fade-up" style="--d:.85s"><a class="btn primary" href="{L('academy/')}">Explore Dave Academy {ARR}</a><a class="btn" href="{L('academy/')}#free">Try free lessons</a></div>
+    <p class="hero-alt fade-up" style="--d:.9s">Or go to the <a href="#ai">free apps</a> or <a href="{L('book/?service=ielts-live')}">IELTS coaching</a>.</p>
+    <dl class="hero-stats fade-up" style="--d:.95s"><div><dt>Lessons and units</dt><dd>104</dd></div><div><dt>Words and phrases</dt><dd>936</dd></div><div><dt>Years of teaching</dt><dd>15+</dd></div></dl>
   </div>
   <div class="portrait fade-up" style="--d:.3s">
     <div class="ring" aria-hidden="true"></div>
@@ -597,13 +607,13 @@ def home(L):
 <section id="testimonials"><div class="wrap" data-carousel>
   <div class="sec-head"><div><span class="eyebrow reveal">Results &amp; testimonials</span><h2 class="reveal">What students say, and score.</h2></div>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="link" href="{L('testimonials/')}">Read all {ARR}</a><div class="car-nav"><button data-prev aria-label="Previous testimonial">{I['left']}</button><button data-next aria-label="Next testimonial">{I['right']}</button></div></div></div>
-  <div class="quotes">{q}</div>
+  <div class="quotes" tabindex="0" role="group" aria-label="Student testimonials">{q}</div>
 {results_strip(L)}
 </div></section>
 
 {contact_band(L)}
 '''
-page("index.html", "Dave Nab · Free AI Apps & Resources for Academic English", "Free AI practice apps, ready-made EAP resources and IELTS coaching from Dave Nab, a CELTA and DELTA qualified teacher and experienced speaking examiner with 15+ years in Australian higher education.", home, cur="", extra_foot=PROMPTS_JS)
+page("index.html", "Dave Nab · IELTS Courses, Free AI Apps and English Resources", "Self-paced Grammar and Vocabulary courses for IELTS, free AI practice apps and EAP resources by Dave Nab, a CELTA and DELTA qualified teacher and speaking examiner.", home, cur="", extra_foot=PROMPTS_JS)
 
 # ------------------------------------------------------------------ IELTS COURSES
 def ielts(L):
@@ -919,7 +929,7 @@ def about(L):
   <div class="by reveal">My focus across every role, from the classroom to the examiner’s chair.</div>
 </div></section>
 <section id="moments" style="padding-bottom:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow reveal">Moments</span><h2 class="reveal">Classrooms, colleagues and graduations.</h2></div><a class="link reveal" href="{L('gallery/')}">Open the gallery {ARR}</a></div></div>
-  <div class="marquee" aria-label="Photo strip"><div class="marquee-track">{marq}{marq.replace('alt="Dave Nab with students and colleagues"','alt="" aria-hidden="true"')}</div></div>
+  <div class="marquee" tabindex="0" role="group" aria-label="Photo strip"><div class="marquee-track">{marq}{marq.replace('alt="Dave Nab with students and colleagues"','alt="" aria-hidden="true"')}</div></div>
 </section>
 <div id="contact"></div>
 {contact_band(L)}
