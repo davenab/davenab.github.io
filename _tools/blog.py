@@ -432,6 +432,21 @@ def write_index(out, posts):
     open(os.path.join(out, "blog", "posts.json"), "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
 
 
+def write_pages(out):
+    """/blog/pages.json: every page in the sitemap except blog posts, with its title and description, so that
+    Claude in /write/ links to the right one (the paid Vocabulary course is not the free Vocabulary Hub)."""
+    rows = []
+    for path in re.findall(r"<loc>https://davenab\.com(/[^<]*)", open(os.path.join(out, "sitemap.xml"), encoding="utf-8").read()):
+        fp = os.path.join(out, path.strip("/"), "index.html")
+        if path.startswith("/blog/") or not os.path.isfile(fp):
+            continue
+        src = open(fp, encoding="utf-8").read()
+        t = re.search(r"<title>([^<]*)", src)
+        d = re.search(r'<meta name="description" content="([^"]*)"', src)
+        rows.append({"path": path, "title": html.unescape(t.group(1)).strip() if t else "", "description": html.unescape(d.group(1)).strip() if d else ""})
+    open(os.path.join(out, "blog", "pages.json"), "w", encoding="utf-8").write(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
+
+
 def update_sitemap(out, posts):
     fp = os.path.join(out, "sitemap.xml")
     if not os.path.isfile(fp):
