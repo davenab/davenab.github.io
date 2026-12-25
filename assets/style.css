@@ -98,7 +98,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 :root[data-theme="dark"] .theme .sun-i{display:block} :root[data-theme="dark"] .theme .moon-i{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun-i{display:block} :root:not([data-theme="light"]) .theme .moon-i{display:none}}
 .burger{display:none}
-@media (max-width:1100px){.menu{display:none}.burger{display:grid}.nav-actions .nav-cta{display:none}}
+@media (max-width:1170px){.menu{display:none}.burger{display:grid}.nav-actions .nav-cta{display:none}}
 
 /* mobile sheet */
 .sheet{position:fixed;inset:0;z-index:70;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 18px) max(24px,env(safe-area-inset-right,0px)) 32px max(24px,env(safe-area-inset-left,0px));overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
@@ -780,7 +780,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .ac-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}.ac-chips li{border:1px solid var(--border);border-radius:999px;padding:7px 14px;background:var(--surface);font-size:.94rem}
 .ac-tbl{overflow-x:auto;margin:32px 0 14px}.ac-tbl table{width:100%;border-collapse:collapse;min-width:480px}.ac-tbl th,.ac-tbl td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--border)}
 .ac-interest{margin-top:20px}.ac-interest label{font-weight:600}.ac-row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.ac-row input{flex:1 1 240px;min-height:48px;padding:0 14px;font:inherit;border:1px solid var(--ink);border-radius:12px;background:var(--surface);color:inherit}
-@media (max-width:1100px){.nav-actions .nav-cta{display:none}.nav-actions .nav-book{display:inline-flex}}
+@media (max-width:1170px){.nav-actions .nav-cta{display:none}.nav-actions .nav-book{display:inline-flex}}
 .ac-narrow h2+p,.page-hero~section .prose h2.h2+p,.panel h2.ac-h3+p{margin-top:16px}.panel .cta,.ac-narrow>p+.cta{margin-top:18px}
 
 /* ---------- Dave Academy: covers, course cards, product pictures (Dec 2026) ---------- */
@@ -806,7 +806,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .ac-shots img{width:100%;border:1px solid var(--border);border-radius:14px}.ac-shots figcaption{margin-top:10px;font-size:.92rem;color:var(--muted)}
 .ac-does{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 28px}
 .ac-does b{display:block}.ac-does span{color:var(--muted);font-size:.96rem}
-.sheet li>.btn{width:100%;justify-content:center;font-size:1.05rem;margin-bottom:6px}
+.sheet li>.btn{display:flex;width:100%;justify-content:center;font-size:1.05rem;margin-bottom:6px}
 @media (max-width:960px){.ac-cards{grid-template-columns:minmax(0,1fr)}.ac-hero{grid-template-columns:minmax(0,1fr)}.ac-art{max-width:420px}.ac-art.n2{grid-template-columns:1fr 1fr;max-width:none}}
 @media (min-width:600px) and (max-width:960px){.ac-card{flex-direction:row}.ac-cov{flex:0 0 40%;aspect-ratio:auto}}
 @media (max-width:640px){.ac-shots{grid-template-columns:minmax(0,1fr)}.ac-hero>div:first-child{order:0}.ac-art{display:none}.hero-stats{gap:12px 24px}}
@@ -817,4 +817,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--eyebrow:#f4b860}}
 .eyebrow{color:var(--eyebrow)}
 @media (max-width:640px){.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hero-stats dt{font-size:.82rem;line-height:1.35}}
-@media (max-width:760px){.crumb a{display:inline-block;padding:6px 0}.link{min-height:32px}.nav-actions .btn{min-height:44px;display:inline-flex;align-items:center}.nav-actions .nav-acad{display:none}}
+@media (max-width:760px){.crumb a{display:inline-block;padding:6px 0}.link{min-height:32px}.nav-actions .btn{min-height:44px;align-items:center}.nav-actions .nav-acad{display:none}}
+@media (max-width:760px){.icon-btn{width:44px;height:44px}.btn,.crumb a,.link,.brand,.menu a,.menu button.drop{min-height:44px}.crumb a,.link{display:inline-flex;align-items:center}.sheet .sub-l a{padding-block:8px}.sheet .brand{display:flex;padding:0}}
+@media (max-width:1170px){.menu a,.menu button.drop,.menu .has-sub a{min-height:44px}.menu .has-sub a{display:flex;align-items:center}}
+@media (max-width:350px){.nav-actions .nav-book{display:none}}
