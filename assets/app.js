@@ -56,7 +56,10 @@
   }
   document.querySelectorAll(".burger").forEach(function (b) { b.addEventListener("click", function () { setSheet(true); }); });
   document.querySelectorAll(".sheet-close").forEach(function (b) { b.addEventListener("click", function () { setSheet(false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setSheet(false); });
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return;
+    setSheet(false);
+    document.querySelectorAll(".has-sub.open").forEach(function (x) { x.classList.remove("open"); x.firstElementChild.setAttribute("aria-expanded", "false"); if (x.contains(document.activeElement)) x.firstElementChild.focus(); });
+  });
 
   // Reveal on scroll
   var revealEls = document.querySelectorAll(".reveal,.reveal-scale,.hl");
