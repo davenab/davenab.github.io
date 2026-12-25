@@ -11,6 +11,7 @@
    POST /notes     Notetaking Trainer: which key ideas are in the student's notes.
    POST /dictogloss Dictogloss Trainer: key ideas kept, grammar points (codes), target grammar.
    POST /register  Register Swapper: spoken/over-formal words (swap codes), meaning check, one-word check, X-ray.
+   POST /photo     Pictures for Dave's blog posts, from /write/ on his own devices only (GET says whether it is on).
 
    Student text is sent to Workers AI and then forgotten: it is never logged or stored here.
    Every AI route has a per-visitor rate limit and its own daily cap, so usage stays inside the free allowance
@@ -21,7 +22,7 @@
 */
 
 const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const DEFAULT_CAPS = { feedback: 250, coach: 200, gsc: 120, rewrite: 150, notes: 80, dicto: 120, register: 120 };
+const DEFAULT_CAPS = { feedback: 250, coach: 200, gsc: 120, rewrite: 150, notes: 80, dicto: 120, register: 120, photo: 20 };
 const SLUG = /^[a-z0-9-]{1,40}$/;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const HUBS = ["grammar", "vocab"];
@@ -49,6 +50,8 @@ export default {
       if (url.pathname === "/notes" && req.method === "POST") return await notes(req, env, cors);
       if (url.pathname === "/dictogloss" && req.method === "POST") return await dictogloss(req, env, cors);
       if (url.pathname === "/register" && req.method === "POST") return await register(req, env, cors);
+      if (url.pathname === "/photo" && req.method === "GET") return json({ on: !!env.AI }, 200, cors);
+      if (url.pathname === "/photo" && req.method === "POST") return await photo(req, env, cors);
     } catch (e) {
       return json({ error: e && e.code ? e.code : "server" }, e && e.status ? e.status : 500, cors);
     }
@@ -499,4 +502,41 @@ Return one JSON object only: {"verdict":"...","level":3,"meaning":"kept"|"change
     meaningHint: meaning === "kept" ? "" : regSafeHint(r.meaningHint, models, answer, "meaning"),
     spans, grammar: g, well: clip(r.well, 200)
   }, 200, cors);
+}
+
+/* ---------- /photo : pictures for Dave's own blog posts (only from his writing app, /write/) ----------
+   Who may use it: a device whose random key has a matching file in the website's repository,
+   _tools/write-devices/<SHA-256 of the key>.txt. Only someone who can already change the website can add one.
+   Delete the file to switch a device off. Prompts and pictures are not stored or logged here. */
+const PHOTO_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"; // about 130 neurons a picture
+const DEVICES = "https://raw.githubusercontent.com/davenab/davenab.github.io/main/_tools/write-devices/";
+async function photo(req, env, cors) {
+  const b = await readJson(req, 6000);
+  const prompt = clip(b.prompt, 3000).trim();
+  if (!/^[0-9a-f]{64}$/.test(String(b.key || "")) || prompt.length < 10) return json({ error: "bad" }, 400, cors);
+  if (env.FEEDBACK_LIMITER) {
+    const { success } = await env.FEEDBACK_LIMITER.limit({ key: "photo|" + (req.headers.get("CF-Connecting-IP") || "anon") });
+    if (!success) throw fail("slow-down", 429);
+  }
+  const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(b.key));
+  const id = [...new Uint8Array(sum)].map(n => n.toString(16).padStart(2, "0")).join("");
+  const known = await fetch(DEVICES + id + ".txt", { cf: { cacheTtlByStatus: { "200-299": 300, "300-599": 0 } } });
+  if (known.status === 404) return json({ error: "device" }, 401, cors);
+  if (!known.ok) throw fail("busy", 503);
+  await guard(req, env, "photo");
+
+  const form = new FormData();
+  form.append("prompt", prompt);
+  form.append("width", "1536");
+  form.append("height", "864");
+  if (Number.isInteger(b.seed) && b.seed >= 0) form.append("seed", String(b.seed));
+  const packed = new Response(form); // gives the form its multipart boundary
+  let out;
+  try { out = await env.AI.run(PHOTO_MODEL, { multipart: { body: packed.body, contentType: packed.headers.get("content-type") } }); }
+  catch (e) {
+    const m = String(e);
+    throw /4006|neurons|allocation/i.test(m) ? fail("daily-limit", 429) : /flag|nsfw|safety|3030/i.test(m) ? fail("refused", 422) : fail("ai-error", 503);
+  }
+  if (!out || !out.image) throw fail("ai-format", 502);
+  return json({ image: out.image }, 200, cors);
 }

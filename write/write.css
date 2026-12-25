@@ -108,6 +108,7 @@
 .w-page h1+div>p:first-child{margin-top:12px}
 .w .w-link{border:0;background:none;padding:8px 0 0;font-size:.92rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .w .w-link[disabled]{opacity:.5}
+.w-pics{margin:0;padding-top:4px;font-size:.92rem;color:var(--muted)}
 /* moving pictures in the preview */
 #preview{position:relative}
 .w-fig{position:relative}
@@ -122,3 +123,4 @@
 @keyframes w-flash{from{box-shadow:0 0 0 6px var(--accent)}to{box-shadow:0 0 0 6px transparent}}
 @media(hover:hover) and (pointer:fine){.w-fig img{cursor:grab}}
 @media(prefers-reduced-motion:reduce){.w-moved img{animation:none}}
+.w .w-move .w-new-v{width:auto;padding:0 14px;font-size:.88rem;font-weight:600;border-left:1px solid var(--border);border-radius:0 999px 999px 0}
