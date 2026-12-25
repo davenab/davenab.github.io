@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.anthropic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.anthropic.com https://api.davenab.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Write · Dave Nab</title>
@@ -42,7 +42,7 @@
         <button class="btn primary sm" id="ask-go">Write draft</button>
         <button type="button" class="btn sm" id="ask-stop" hidden>Stop</button>
       </div>
-      <button type="button" class="w-link" id="ask-pic" hidden>Draw a picture for this post</button>
+      <p class="w-pics" id="ask-pics" hidden>Add <button type="button" class="w-link" id="ask-pic">an illustration</button><span id="ask-ph-w" hidden> or <button type="button" class="w-link" id="ask-photo">a photo</button></span></p>
     </form>
     <div id="ai-out" role="status"></div>
   </section>
