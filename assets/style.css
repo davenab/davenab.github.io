@@ -840,12 +840,9 @@ section{padding-block:clamp(72px,10vw,128px)}
 .p-hl{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-hl{background:linear-gradient(transparent 88%,var(--sun) 88% 95%,transparent 95%)}}
 :root[data-theme="dark"] .p-hl{background:linear-gradient(transparent 88%,var(--sun) 88% 95%,transparent 95%)}
-.p-hero{padding-block:clamp(36px,6vw,80px)}
-.p-hero-in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(36px,6vw,72px);align-items:center}
-.p-hero h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:1.06}
+.p-new{aspect-ratio:4/5}
 .p-page h1{font-size:clamp(2.2rem,4.8vw,3.6rem);line-height:1.07;max-width:18ch;margin-top:18px}
 .p-lead{font-size:clamp(1.06rem,1.5vw,1.2rem);line-height:1.6;color:var(--muted);max-width:58ch;margin:24px 0 28px}
-.p-face{width:100%;max-width:380px;aspect-ratio:1;object-fit:cover;border-radius:50%;justify-self:end}
 .p-page{padding-block:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
 .p-sec{padding-block:clamp(56px,7vw,92px)} .p-first{padding-top:clamp(20px,3vw,36px)}
 .p-warm{background:var(--warm)} .p-rule{padding-top:0} .p-rule .wrap::before{content:"";grid-column:1/-1;border-top:1px solid var(--rule)}
@@ -863,7 +860,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .p-proj.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center} .p-proj.big h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-top:0} .p-proj.big p{font-size:1.09rem}
 .p-shot{display:block} .p-shot img{width:100%;aspect-ratio:3/2;border-radius:16px;border:1px solid var(--rule)}
 .p-acts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:16px} .p-acts .link,.p-more .link{min-height:44px} .link.quiet{color:var(--muted);font-weight:500}
-.p-hero .link,.p-sec .link,.p-page .link,.p-cases .link,.p-groups .link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.p-sec .link,.p-page .link,.p-cases .link,.p-groups .link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .p-more{margin-top:32px}
 .pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;margin-top:40px}
 .pc{position:relative;min-width:0} .pc img{width:100%;aspect-ratio:16/9;border-radius:14px}
@@ -887,8 +884,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 
 .menu .nav-direct a{color:var(--text)}
 @media (max-width:760px){
-  .p-hero-in,.p-two,.p-exp,.p-about,.p-case-top,.p-proj.big,.p-projs,.p-apps,.p-case>dl{grid-template-columns:minmax(0,1fr)}
-  .p-face{order:-1;max-width:170px;justify-self:start} .p-about .p-tall,.p-exp .p-tall{max-width:260px}
+  .p-two,.p-exp,.p-about,.p-case-top,.p-proj.big,.p-projs,.p-apps,.p-case>dl{grid-template-columns:minmax(0,1fr)}
+  .p-about .p-tall,.p-exp .p-tall{max-width:260px}
   .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px} .pc h3{font-size:1.1rem} .pc p{font-size:.88rem} .pc img{border-radius:10px}
   .p-rows a{grid-template-columns:minmax(0,1fr);gap:2px;padding:15px 0} .p-dl>div{grid-template-columns:minmax(0,1fr)}
 }
@@ -914,5 +911,6 @@ section{padding-block:clamp(72px,10vw,128px)}
 .res-dlg{border:0;border-radius:20px;padding:20px;width:min(92vw,620px);max-height:90vh;overflow:auto;background:var(--surface);color:inherit}
 .res-dlg::backdrop{background:rgba(10,20,40,.6)} .res-dlg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px} .res-dlg h2{font-size:1.25rem;margin:0} .res-dlg img{display:block;width:100%;height:auto} .res-dlg img[hidden]{display:none}
 /* Same size as Inter, so text doesn't move when the web font arrives. */
-@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
-@font-face{font-family:"Inter Fallback";font-weight:700 800;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:104%;ascent-override:93%;descent-override:23.2%;line-gap-override:0%}
+.p-head p.rd-ai{font-size:.95rem}
+@font-face{font-family:"Inter Fallback";src:local("Arial");unicode-range:U+0-218F;size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";font-weight:700 800;src:local("Arial Bold"),local("Arial-BoldMT");unicode-range:U+0-218F;size-adjust:104%;ascent-override:93%;descent-override:23.2%;line-gap-override:0%}

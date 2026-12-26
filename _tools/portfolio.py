@@ -68,6 +68,13 @@ def shot(L, k, alt="", lazy=True, sizes="(max-width:760px) 92vw, 520px"):
     return (f'<img src="{L(f"assets/img/apps/{k}-960.webp")}" srcset="{L(f"assets/img/apps/{k}-480.webp")} 480w, {L(f"assets/img/apps/{k}-960.webp")} 960w" sizes="{sizes}" '
             f'width="960" height="640" alt="{html.escape(alt)}" decoding="async"{" loading=\"lazy\"" if lazy else ""}>')
 
+def portrait(L, tall=False, cls="", lazy=True, sizes="(max-width:860px) 92vw, 440px"):
+    """Dave’s 2026 portrait. Cropped and resized only: never regenerate or retouch it."""
+    k, ws, h = ("dave-nab-tall", (480, 960), 1200) if tall else ("dave-nab", (240, 480, 900), 900)
+    ss = ", ".join(f'{L(f"assets/img/{k}-{w}.webp")} {w}w' for w in ws)
+    return (f'<img src="{L(f"assets/img/{k}-{ws[-1]}.webp")}" srcset="{ss}" sizes="{sizes}" alt="Portrait of Dave Nab" width="{ws[-1]}" height="{h}" decoding="async"'
+            + (' loading="lazy"' if lazy else ' fetchpriority="high"') + (f' class="{cls}"' if cls else "") + ">")
+
 APP_LIST = json.load(open("_tools/app_inventory.json", encoding="utf-8"))   # every app and prompt that must stay on the site
 
 def check_inventory(g):
@@ -130,8 +137,8 @@ def build(g):
     page, crumb, ARR, SITE, EMAIL, LINKEDIN, img, I = (g[k] for k in ("page", "crumb", "ARR", "SITE", "EMAIL", "LINKEDIN", "img", "I"))
     cover = g["AC"].cover
     ld = lambda *d: "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for x in d)
-    person = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "#dave", "name": "Dave Nab", "url": SITE + "about/", "image": SITE + "assets/img/dave-portrait.webp",
-              "jobTitle": "English language educator", "sameAs": [LINKEDIN], "knowsAbout": ["English for academic purposes", "IELTS preparation", "Language assessment", "AI in education", "Educational technology"]}
+    person = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "#dave", "name": "Dave Nab", "url": SITE + "about/", "image": SITE + "assets/img/dave-nab-900.webp",
+              "jobTitle": "English language educator and educational technology developer", "sameAs": [LINKEDIN], "knowsAbout": ["English for academic purposes", "IELTS preparation", "Language assessment", "AI in education", "Educational technology"]}
     posts = json.load(open("blog/posts.json", encoding="utf-8"))
     pick = lambda cat, n: [p for p in posts if p["category"] == cat][:n]
 
@@ -140,16 +147,34 @@ def build(g):
         art = rows(L, [("Students", html.escape(p["title"]), f'blog/{p["slug"]}/') for p in pick("For Students", 3)] + [("Teachers", html.escape(p["title"]), f'blog/{p["slug"]}/') for p in pick("For Teachers", 2)]
                    + [("Teachers", "Lesson kits, worksheets and free slides", "resources/teachers/")])
         return f'''
-<section class="p-hero"><div class="wrap p-hero-in">
-  <div><h1>English language education. <span class="p-hl">Enhanced by technology.</span></h1>
-    <p class="p-lead">I’m Dave Nab, an English language educator in Sydney. I teach academic English and IELTS, have led teaching teams, and build AI learning tools that keep the thinking with the student.</p>
-    <div class="cta"><a class="btn primary" href="{L("ai-education/")}">See my AI and education work</a><a class="btn" href="{L("academy/")}">Go to Dave Academy</a></div></div>
-  {img(L, "dave-portrait.webp", "Portrait of Dave Nab", 900, 900, cls="p-face", lazy=False)}
-</div></section>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow fade-up" style="--d:.05s">Education, leadership and AI</span>
+    <h1 class="rise" style="margin-top:22px">{g["words"]("English language education. |Enhanced by technology.|")}</h1>
+    <p class="motto fade-up" style="--d:.6s">Don’t train AI. <em>Use AI to train you.</em></p>
+    <p class="lead fade-up" style="--d:.7s">I’m Dave Nab, an English language educator and former Head Teacher in Sydney. I teach academic English and IELTS, and build online courses and AI learning tools that keep the thinking with the student.</p>
+    <div class="cta fade-up" style="--d:.85s"><a class="btn primary" href="{L("academy/")}">Explore Dave Academy {ARR}</a><a class="btn" href="#free">Free tools and resources</a></div>
+    <p class="hero-alt fade-up" style="--d:.9s">Or see my <a href="{L("ai-education/")}">AI and education work</a> or <a href="{L("about/")}">professional experience</a>.</p>
+    <dl class="hero-stats fade-up" style="--d:.95s"><div><dt>Years of teaching</dt><dd>15+</dd></div><div><dt>Free learning apps</dt><dd>{N_APPS}</dd></div><div><dt>Academy lessons and units</dt><dd>{sum(x["lessons"] for c in DATA["categories"] for x in c["courses"] if x["open"])}</dd></div></dl>
+  </div>
+  <div class="portrait fade-up" style="--d:.3s">
+    <div class="ring" aria-hidden="true"></div>
+    {portrait(L, lazy=False)}
+    <div class="float f1"><b>CELTA</b>&nbsp;&amp;&nbsp;<b>DELTA</b></div>
+    <div class="float f2"><b>15+</b>&nbsp;years teaching</div>
+    <div class="float f3">Speaking examiner</div>
+    <div class="float f4"><b>FHEA</b>&nbsp;Fellow</div>
+  </div>
+</div>
+<div class="wrap"><nav class="who fade-up" style="--d:1s" aria-label="Who are you?"><span class="who-q">Who are you?</span>
+  <a class="who-opt" href="{L("resources/students/")}"><b>I’m a student</b><span>Self-study packs, free practice and apps</span><i aria-hidden="true">→</i></a>
+  <a class="who-opt" href="{L("resources/teachers/")}"><b>I’m a teacher</b><span>Zero-prep lesson kits, courses and free slides</span><i aria-hidden="true">→</i></a>
+  <a class="who-opt" href="{L("book/")}"><b>Book a class</b><span>IELTS, General English or a mock test</span><i aria-hidden="true">→</i></a>
+</nav></div></section>
 
 <section class="p-sec p-first" id="ai"><div class="wrap p-two">
-  <div class="p-head"><h2>AI and education projects</h2><p>I design and build learning tools for academic English. Each one starts with a teaching problem, and AI is used only where it helps a student practise, notice or revise.</p><a class="link" href="{L("ai-education/")}">See how they were designed</a></div>
-  {rows(L, [("Case study", f"{c[2]}: {c[4][0].lower() + c[4][1:].rstrip('.')}", f"ai-education/#{c[0]}") for c in CASES])}
+  <div class="p-head"><h2>AI and education projects</h2><p>I design and build learning tools and online courses. Each one starts with a teaching problem, and AI is used only where it helps a student practise, notice or revise.</p><a class="link" href="{L("ai-education/")}">See how they were designed</a></div>
+  {rows(L, [("Platform", "Dave Academy: an online learning platform with self-paced IELTS courses", "ai-education/#dave-academy")] + [("Case study", f"{c[2]}: {c[4][0].lower() + c[4][1:].rstrip('.')}", f"ai-education/#{c[0]}") for c in CASES])}
 </div></section>
 
 <section class="p-sec p-warm" id="free"><div class="wrap">
@@ -191,8 +216,13 @@ def build(g):
 <header class="p-page"><div class="wrap">{crumb(L, "AI and Education")}
   <h1>AI in education, <span class="p-hl">led by teaching.</span></h1>
   <p class="p-lead">I design learning tools from the classroom problem outwards. These case studies explain the teaching reason for each tool, what the technology does, and where its limits are.</p>
-  <nav class="p-jump" aria-label="Case studies">{"".join(f'<a href="#{c[0]}">{c[2]}</a>' for c in CASES)}</nav></div></header>
-<div class="wrap p-cases">{cs}</div>
+  <nav class="p-jump" aria-label="Case studies"><a href="#dave-academy">Dave Academy</a>{"".join(f'<a href="#{c[0]}">{c[2]}</a>' for c in CASES)}</nav></div></header>
+<div class="wrap p-cases"><article class="p-case" id="dave-academy"><div class="p-case-top"><div><h2>Dave Academy</h2><p class="p-lead">My online learning platform for IELTS: self-paced courses in one place, with a study plan and practice that explains itself.</p><div class="cta"><a class="btn primary" href="{L("academy/")}">See Dave Academy</a></div></div>
+  <div class="p-shot"><img src="{L("assets/img/academy/dashboard.webp")}" alt="Dave Academy, the student overview page" width="1200" height="800" decoding="async" loading="lazy"></div></div>
+  <dl><div><dt>The problem</dt><dd>Many students do test after test without finding out why an answer is wrong or what to study next.</dd></div>
+  <div><dt>Why it is designed this way</dt><dd>Each lesson moves from understanding a point to practising it, using it in an IELTS answer and reviewing it later. Mistakes come back for review.</dd></div>
+  <div><dt>How technology is used</dt><dd>Exercises are marked and explained straight away, and the study plan follows the test date. Writing tasks come with a model answer and a checklist, not an automatic score.</dd></div>
+  <div><dt>Limits</dt><dd>Grammar and Vocabulary come first, and the other subjects open as they are finished. A course can’t promise a band score.</dd></div></dl></article>{cs}</div>
 <section class="p-sec p-warm" id="principles"><div class="wrap p-two"><div class="p-head"><h2>How I use AI with students</h2><p>These are the rules I build the apps by.</p></div>
   <dl class="p-dl"><div><dt>The student does the work</dt><dd>AI gives hints, questions and checks. It is told not to write assignments.</dd></div>
   <div><dt>AI is optional</dt><dd>It runs only when a student asks for it. Apart from the Feedback-to-Mastery Coach, which is an AI tutor, the apps work without it.</dd></div>
@@ -229,14 +259,14 @@ def build(g):
         areas = [("Teaching", "I teach academic English, English for academic purposes (EAP) and IELTS. My focus is academic writing, speaking, and helping students understand and use feedback. I currently teach at Macquarie University College and UTS College."),
                  ("Academic leadership", "As a former Head Teacher I led a teaching team, observed lessons and contributed to quality assurance and compliance. I have also supported semester preparation, staff onboarding and student progression."),
                  ("Assessment", "I have long experience in marking and moderation. I also work as a calibrated, CEFR-aligned speaking examiner for an international English test, applying set criteria and standardisation procedures. That test is not IELTS."),
-                 ("Educational technology and AI", f'I design free learning apps for academic English and the self-paced courses at Dave Academy. <a class="link" href="{L("ai-education/")}">Read the case studies</a>'),
+                 ("Educational technology and AI", f'I develop free learning apps for academic English, and Dave Academy, an online platform for self-paced IELTS courses. <a class="link" href="{L("ai-education/")}">Read the case studies</a>'),
                  ("Professional development", "Recent work includes an Action Research Project award at Macquarie University College, a microcredential in teaching English as a medium of instruction, and training in mentoring TESOL practicum teachers.")]
         return f'''
 <header class="p-page"><div class="wrap p-about">
   <div>{crumb(L, "About")}<h1>Teacher, academic leader and <span class="p-hl">learning designer.</span></h1>
   <p class="p-lead">I’m Dave Nab. For more than 15 years I have taught English in higher education and English language colleges. I now combine that work with designing courses and AI learning tools.</p>
   <div class="cta"><a class="btn primary" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="mailto:{EMAIL}">Email Dave</a></div></div>
-  {img(L, "dave-ih-sydney.webp", "Dave Nab beside the International House Sydney City sign, holding a notebook", 734, 1070, cls="p-tall", lazy=False)}
+  {portrait(L, tall=True, cls="p-tall p-new", lazy=False, sizes="(max-width:760px) 260px, 380px")}
 </div></header>
 <section class="p-sec p-warm"><div class="wrap p-two"><div class="p-head"><h2>What I do</h2></div><dl class="p-dl">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in areas)}</dl></div></section>
 <section class="p-sec" id="qualifications"><div class="wrap"><div class="p-head"><h2>Qualifications</h2><p>CELTA and DELTA qualified, with recent professional development in assessment, mentoring and teaching practice.</p></div>

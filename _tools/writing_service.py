@@ -41,7 +41,7 @@ def build(g):
   <h1>Stop guessing your <span class="p-hl">IELTS Writing score.</span></h1>
   <p class="p-lead">Submit your writing and receive personalised feedback from an experienced IELTS educator.</p>
   <div class="cta"><a class="btn primary" href="{L(book)}">Book a Writing correction</a><a class="btn" href="#options">See prices</a></div>
-  <div class="ws-by">{L_img(L, "dave-portrait.webp", "Dave Nab", 640, 640, cls="ws-face", lazy=False)}<p><b>Marked by Dave Nab</b>CELTA and DELTA qualified. More than 15 years of teaching.</p></div></div>
+  <div class="ws-by">{L_img(L, "dave-nab-240.webp", "Dave Nab", 240, 240, cls="ws-face", lazy=False)}<p><b>Marked by Dave Nab</b>CELTA and DELTA qualified. More than 15 years of teaching.</p></div></div>
   {report()}</div></header>
 
 <section class="p-sec p-warm" id="options"><div class="wrap"><div class="p-head"><span id="writing"></span><h2>Choose your feedback</h2><p>Both options cover Task 1 and Task 2, Academic or General Training.</p></div>
