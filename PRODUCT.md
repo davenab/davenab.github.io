@@ -51,11 +51,11 @@ Success means:
 - Name: Dave Nab. Contact email shown: info@davenab.com. Recruiters email or use LinkedIn (no recruiter form).
 - Existing identity: DN logo, navy ink + amber accent + skill colours; yellow `#FFFF00` only for the logo, highlighter swipes, scroll-progress bar, text selection and tiny dots. Headings not too large.
 - Voice: plain, direct, encouraging; written for English learners.
-- Result names: first name only; never the original certificate file names.
+- Results: typed scores only. No student names, certificate images or exact test dates.
 
 ## Evidence on Hand
 
-- 49 real IELTS results with redacted certificates (`RESULTS` in `_tools/build.py`, `assets/img/results/`).
+- 49 real IELTS results as typed scores (`RESULTS` in `_tools/build.py`). Certificates are private and never go in this repository.
 - Student testimonials (`/testimonials/`), photos with students and colleagues (`/gallery/`, `/about/`), Dave's portrait.
 - Live apps listed in `LIVE` in `_tools/build.py`; hub impact stats at `api.davenab.com/stats`.
 - Do not invent testimonials, results, student numbers, partner institutions or prices beyond what is in `_tools/build.py`.

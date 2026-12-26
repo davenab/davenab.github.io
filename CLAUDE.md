@@ -20,9 +20,11 @@ This repo is Dave Nab's website, live at https://davenab.com (custom domain via 
 - Phone header shows a small "Book" button next to the menu.
 
 ## IELTS results
-- 49 student results live on `/testimonials/#results` (menu label "Results"): data in `RESULTS` in `_tools/build.py` (n, first name, module, YYYY-MM, L, R, W, S, overall); certificate images in `assets/img/results/result-NN.webp` (n = image number). Names: first name only. Never use the original file names (they contain full names).
+- This repository is PUBLIC. Dave approved removing all identifiable student certificates on 26 Dec 2026. Never add a certificate (TRF) image, student name, exact test date, or any note linking a result to a person, here or in any other public repository or public asset URL. Originals are kept offline by Dave.
+- 49 typed results live on `/testimonials/#results` (menu label "Results"): data in `RESULTS` in `_tools/build.py` (module, year, L, R, W, S, overall), newest first. No names, no images. `RES_NOTE` is the required disclaimer (previous students, taught before the Academy courses existed).
+- Approved test reports may return later behind a "View Test Report" button, only after Dave confirms each student's consent and each file passes the privacy check.
 - A results strip sits inside the home testimonials section, and a proof link under the IELTS Courses and Mock Test intros. Counts (49 / 6.5+ / 7+) are computed from `RESULTS`.
-- To add a result: add a row to `RESULTS`, add the redacted image as the next `result-NN.webp`, rebuild. Check overall = IELTS rounding of the four scores.
+- To add a result: check it against the original certificate, add a row to `RESULTS`, rebuild. Check overall = IELTS rounding of the four scores.
 
 ## AI feedback (Cloudflare Worker davenab-api, https://api.davenab.com)
 - Routes: `/register` (Register Swapper: rewrite coach, one-word check, X-ray), `/feedback` (hubs' Use it step), `/coach` (Feedback Coach; only accepts prompts starting "You are the Feedback-to-Mastery Coach"), `/gsc` (Grammar Self-Correction Trainer "My own writing": marks errors with codes, positions computed server-side), `/rewrite` (Nominalisation & Hedging + APA Trainer rewrite questions), `/notes` (Notetaking Trainer: AI check of typed notes vs key ideas), `/dictogloss` (Dictogloss Trainer), `/photo` (blog photos, Dave's devices only), `/e` + `/stats` (anonymous hub scores).

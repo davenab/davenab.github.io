@@ -137,7 +137,7 @@
     lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("x")) lb.close(); });
   }
 
-  // IELTS results: filters, "show all", certificate lightbox
+  // IELTS results: filters and "show all"
   var resGrid = document.getElementById("resGrid");
   if (resGrid) {
     var moreBtn = document.getElementById("resMore"), expanded = false, rf = "all";
@@ -158,16 +158,6 @@
     });
     if (moreBtn) moreBtn.addEventListener("click", function () { expanded = true; applyRes(); });
     applyRes();
-    var lbx = document.getElementById("lightbox");
-    if (lbx && lbx.showModal) {
-      resGrid.addEventListener("click", function (e) {
-        var c = e.target.closest(".res-card"); if (!c) return;
-        var im = lbx.querySelector("img"); im.src = c.dataset.img; im.alt = "IELTS certificate: " + c.getAttribute("aria-label").replace(". View certificate", "");
-        lbx.querySelector("p").textContent = c.getAttribute("aria-label").replace(". View certificate", "");
-        lbx.showModal();
-      });
-      lbx.addEventListener("click", function (e) { if (e.target === lbx || e.target.classList.contains("x")) lbx.close(); });
-    }
   }
 
   // Filters: <div class="filters"><button data-f="all|x"> + items with data-cat="x"
