@@ -578,9 +578,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .res-stats{margin-bottom:28px}
 .res-filters{margin-bottom:20px}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.res-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--border);transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .25s;font-family:var(--f-sans);color:var(--text)}
-.res-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--ink)}
-.res-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.res-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--border);transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .25s;font-family:var(--f-sans);color:var(--text)}
 .res-top{display:flex;align-items:center;gap:14px}
 .res-band{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.45rem;font-weight:800;letter-spacing:-.04em;background:var(--surface-2);color:var(--text)}
 .res-card.b7 .res-band{background:var(--ink);color:var(--ink-contrast);box-shadow:inset 0 -5px 0 var(--sun)}
@@ -594,8 +592,6 @@ section{padding-block:clamp(72px,10vw,128px)}
 .res-bars i{height:6px;border-radius:6px;background:var(--surface-2);position:relative;overflow:hidden}
 .res-bars i::after{content:"";position:absolute;inset:0;width:calc(var(--v) * 100%);border-radius:6px;background:var(--ink);transform-origin:left;transition:transform 1s var(--ease-out)}
 .res-bars b{text-align:right;font-variant-numeric:tabular-nums}
-.res-view{font-size:.82rem;font-weight:600;color:var(--ink)}
-.res-card:hover .res-view{text-decoration:underline;text-underline-offset:3px}
 .proof{display:inline-flex;flex-wrap:wrap;gap:4px 6px;margin-top:22px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.9rem;color:var(--muted);text-decoration:none;transition:border-color .2s}
 .proof b{color:var(--text)}
 .proof:hover{border-color:var(--ink)}
