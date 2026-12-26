@@ -402,54 +402,49 @@ def ordered_apps():
     return out
 
 
-# ------------------------------------------------------------------ IELTS RESULTS (49 students; certificates in assets/img/results/result-NN.webp)
-# (n, first name, module A/G/?, "YYYY-MM", L, R, W, S, overall)  n matches the image number.
+# ------------------------------------------------------------------ IELTS RESULTS (typed scores only)
+# This repository is PUBLIC. Never add a student's name, photo, exact test date, certificate image or anything that
+# links a row to a person. The private index and the original certificates are kept offline by Dave.
+# (module A/G/?, year, L, R, W, S, overall), newest first.
 RESULTS = [
-(1,"Serineh","A","2023-03",7.5,5.5,5.5,6.5,6.5),(2,"Sevan","A","2023-03",7.5,6.0,6.5,6.5,6.5),(3,"Sara","A","2023-03",8.0,7.0,6.0,6.5,7.0),
-(4,"Zahra","G","2022-11",7.5,9.0,6.5,6.5,7.5),(5,"Mahla","A","2022-12",7.0,5.0,6.0,7.0,6.5),(6,"Vahid","G","2022-11",4.5,4.5,5.5,6.0,5.0),
-(7,"Sahar","A","2022-12",6.5,6.5,6.0,6.5,6.5),(8,"Mitra","A","2023-01",7.0,6.5,6.5,7.0,7.0),(9,"Shima","A","2022-12",7.5,6.5,6.5,7.0,7.0),
-(10,"Tahereh","A","2022-12",6.5,6.5,6.5,6.5,6.5),(11,"Mahsa","A","2022-12",7.5,7.0,6.5,6.5,7.0),(12,"Mahsa","A","2022-11",6.5,7.5,6.5,7.0,7.0),
-(13,"Zeinab","G","2021-09",5.0,4.0,5.5,5.0,5.0),(14,"Zahra","A","2021-11",6.5,7.0,6.5,7.0,7.0),(15,"Shiva","G","2015-12",5.0,5.0,6.0,6.0,5.5),
-(16,"Siavash","A","2021-08",8.5,7.0,6.0,8.0,7.5),(17,"Zahra","A","2020-06",8.5,7.5,6.5,7.0,7.5),(18,"Touraj","A","2017-11",8.0,7.0,6.5,6.0,7.0),
-(19,"Taraneh","A","2017-02",6.5,6.0,6.0,6.5,6.5),(20,"Shahram","G","2013-05",8.0,7.5,7.5,7.5,7.5),(21,"Sara","G","2021-11",6.5,7.0,6.5,7.5,7.0),
-(22,"Pendar","A","2022-06",7.0,7.0,5.5,6.0,6.5),(23,"Mojtaba","G","2021-10",5.0,4.0,5.0,6.0,5.0),(24,"Melina","G","2022-05",5.5,4.0,6.0,6.5,5.5),
-(25,"Mohammad","A","2022-01",6.0,6.5,6.0,6.5,6.5),(26,"Mahnaz","G","2016-12",5.0,4.5,5.0,6.0,5.0),(27,"Nilgoon","G","2016-03",6.0,6.5,7.0,6.5,6.5),
-(28,"Navid","G","2015-06",7.5,7.0,6.0,6.5,7.0),(29,"Mohammadreza","A","2015-12",7.0,6.0,6.0,7.5,6.5),(30,"Sarah","A","2022-03",7.5,7.0,6.5,7.0,7.0),
-(31,"Morteza","G","2021-05",6.0,5.0,5.5,6.0,5.5),(32,"Niloufar","A","2016-06",8.0,7.0,6.5,6.5,7.0),(33,"Mehdi","G","2022-02",5.0,7.0,6.0,6.0,6.0),
-(34,"Mahsa","A","2022-03",6.5,7.0,6.5,7.0,7.0),(35,"Marjan","A","2021-10",8.0,8.0,7.5,7.0,7.5),(36,"Hadi","G","2022-01",5.0,4.5,5.0,5.5,5.0),
-(37,"Majid","?","2019-02",5.0,4.5,5.5,5.5,5.0),(38,"Fateme","A","2013-06",7.5,8.0,7.0,7.0,7.5),(39,"Elham","G","2021-05",4.0,4.0,6.0,6.0,5.0),
-(40,"Hamed","A","2014-05",7.0,6.5,7.0,7.5,7.0),(41,"Elaheh","A","2017-01",7.5,8.0,7.0,7.5,7.5),(42,"Elham","G","2016-09",6.0,6.0,7.5,7.0,6.5),
-(43,"Maryam","A","2022-03",7.5,6.0,6.0,7.0,6.5),(44,"Behrouz","G","2012-03",7.0,5.5,7.5,6.0,6.5),(45,"Hosein","A","2013-10",7.5,7.0,6.5,7.0,7.0),
-(46,"Anahita","G","2013-07",6.5,7.0,7.0,6.0,6.5),(47,"Diana","A","2022-03",8.0,6.5,6.0,8.0,7.0),(48,"Bita","G","2012-02",8.5,6.5,7.0,6.0,7.0),
-(49,"Amir","A","2021-02",6.5,6.5,6.0,7.0,6.5),
+("A",2023,7.5,5.5,5.5,6.5,6.5),("A",2023,7.5,6.0,6.5,6.5,6.5),("A",2023,8.0,7.0,6.0,6.5,7.0),("A",2023,7.0,6.5,6.5,7.0,7.0),
+("A",2022,7.0,5.0,6.0,7.0,6.5),("A",2022,6.5,6.5,6.0,6.5,6.5),("A",2022,7.5,6.5,6.5,7.0,7.0),("A",2022,6.5,6.5,6.5,6.5,6.5),
+("A",2022,7.5,7.0,6.5,6.5,7.0),("G",2022,7.5,9.0,6.5,6.5,7.5),("G",2022,4.5,4.5,5.5,6.0,5.0),("A",2022,6.5,7.5,6.5,7.0,7.0),
+("A",2022,7.0,7.0,5.5,6.0,6.5),("G",2022,5.5,4.0,6.0,6.5,5.5),("A",2022,7.5,7.0,6.5,7.0,7.0),("A",2022,6.5,7.0,6.5,7.0,7.0),
+("A",2022,7.5,6.0,6.0,7.0,6.5),("A",2022,8.0,6.5,6.0,8.0,7.0),("G",2022,5.0,7.0,6.0,6.0,6.0),("A",2022,6.0,6.5,6.0,6.5,6.5),
+("G",2022,5.0,4.5,5.0,5.5,5.0),("A",2021,6.5,7.0,6.5,7.0,7.0),("G",2021,6.5,7.0,6.5,7.5,7.0),("G",2021,5.0,4.0,5.0,6.0,5.0),
+("A",2021,8.0,8.0,7.5,7.0,7.5),("G",2021,5.0,4.0,5.5,5.0,5.0),("A",2021,8.5,7.0,6.0,8.0,7.5),("G",2021,6.0,5.0,5.5,6.0,5.5),
+("G",2021,4.0,4.0,6.0,6.0,5.0),("A",2021,6.5,6.5,6.0,7.0,6.5),("A",2020,8.5,7.5,6.5,7.0,7.5),("?",2019,5.0,4.5,5.5,5.5,5.0),
+("A",2017,8.0,7.0,6.5,6.0,7.0),("A",2017,6.5,6.0,6.0,6.5,6.5),("A",2017,7.5,8.0,7.0,7.5,7.5),("G",2016,5.0,4.5,5.0,6.0,5.0),
+("G",2016,6.0,6.0,7.5,7.0,6.5),("A",2016,8.0,7.0,6.5,6.5,7.0),("G",2016,6.0,6.5,7.0,6.5,6.5),("G",2015,5.0,5.0,6.0,6.0,5.5),
+("A",2015,7.0,6.0,6.0,7.5,6.5),("G",2015,7.5,7.0,6.0,6.5,7.0),("A",2014,7.0,6.5,7.0,7.5,7.0),("A",2013,7.5,7.0,6.5,7.0,7.0),
+("G",2013,6.5,7.0,7.0,6.0,6.5),("A",2013,7.5,8.0,7.0,7.0,7.5),("G",2013,8.0,7.5,7.5,7.5,7.5),("G",2012,7.0,5.5,7.5,6.0,6.5),
+("G",2012,8.5,6.5,7.0,6.0,7.0),
 ]
 
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-RES_SORTED = sorted(RESULTS, key=lambda r: r[3], reverse=True)
 RES_N = len(RESULTS)
-RES_65 = sum(r[8] >= 6.5 for r in RESULTS)
-RES_7 = sum(r[8] >= 7 for r in RESULTS)
-RES_TOP = max(max(r[4:8]) for r in RESULTS)
+RES_65 = sum(r[6] >= 6.5 for r in RESULTS)
+RES_7 = sum(r[6] >= 7 for r in RESULTS)
+RES_TOP = max(max(r[2:6]) for r in RESULTS)
 
 def fmt(b): return f"{b:.1f}"
-def res_card(L, r, i):
-    n, name, mod, ym, l, rd, w, sp, ov = r
-    y, m = ym.split("-")
-    modl = {"A": "Academic", "G": "General Training"}.get(mod, "IELTS")
+RES_NOTE = "These are results of students I taught before the Dave Academy courses existed. They are not outcomes of those courses, and results vary from person to person."
+def res_mod(m): return {"A": "Academic", "G": "General Training"}.get(m, "IELTS")
+def res_card(r, i):
+    mod, y, l, rd, w, sp, ov = r
     cat = {"A": "acad", "G": "gt"}.get(mod, "other")
     tier = "b7" if ov >= 7 else ("b65" if ov >= 6.5 else "b6")
-    bars = "".join(f'<li><span>{k}</span><i style="--v:{v/9:.3f}"></i><b>{fmt(v)}</b></li>' for k, v in (("L", l), ("R", rd), ("W", w), ("S", sp)))
+    bars = "".join(f'<li><span aria-hidden="true">{k[0]}</span><span class="sr-only">{k}</span><i style="--v:{v/9:.3f}"></i><b>{fmt(v)}</b></li>' for k, v in (("Listening", l), ("Reading", rd), ("Writing", w), ("Speaking", sp)))
     hidden = " res-more" if i >= 12 else ""
-    return (f'<button type="button" class="res-card {tier}{hidden}" data-cat="{cat}" data-band="{ov}" data-img="{L("assets/img/results/result-%02d.webp" % n)}" '
-            f'aria-label="{name}, overall band {fmt(ov)}, {modl}, {MONTHS[int(m)-1]} {y}. View certificate">'
-            f'<span class="res-top"><span class="res-band">{fmt(ov)}</span><span class="res-meta"><b>{name}</b><small>{modl} · {MONTHS[int(m)-1]} {y}</small></span></span>'
-            f'<ul class="res-bars">{bars}</ul><span class="res-view">View certificate</span></button>')
+    return (f'<div class="res-card {tier}{hidden}" role="listitem" data-cat="{cat}" data-band="{ov}">'
+            f'<div class="res-top"><span class="res-band"><span class="sr-only">Overall band </span>{fmt(ov)}</span><span class="res-meta"><b>{res_mod(mod)}</b><small>{y}</small></span></div>'
+            f'<ul class="res-bars">{bars}</ul></div>')
 
 def results_section(L):
-    cards = "".join(res_card(L, r, i) for i, r in enumerate(RES_SORTED))
+    cards = "".join(res_card(r, i) for i, r in enumerate(RESULTS))
     return f"""
 <section id="results" class="results-sec"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">IELTS results</span><h2 class="reveal">{RES_N} students. Real certificates.</h2><p class="reveal">Every result my students have shared with me, from Band 5 to Band 7.5. Names are shortened and personal details are removed. Tap a card to see the certificate.</p></div></div>
+  <div class="sec-head"><div><span class="eyebrow reveal">IELTS results</span><h2 class="reveal">{RES_N} real IELTS results.</h2><p class="reveal">Scores from my previous students, from Band 5 to Band 7.5. Names and personal details are left out to protect their privacy.</p></div></div>
   <div class="stats res-stats reveal">
     <div><div class="n" data-count="{RES_N}">{RES_N}</div><div class="l">IELTS results shared</div></div>
     <div><div class="n" data-count="{RES_65}">{RES_65}</div><div class="l">scored Band 6.5 or higher</div></div>
@@ -459,18 +454,17 @@ def results_section(L):
   <div class="filters res-filters reveal" role="group" aria-label="Filter results">
     <button aria-pressed="true" data-rf="all">All {RES_N}</button><button aria-pressed="false" data-rf="b7">Band 7+</button><button aria-pressed="false" data-rf="acad">Academic</button><button aria-pressed="false" data-rf="gt">General Training</button>
   </div>
-  <div class="res-grid" id="resGrid">{cards}</div>
+  <div class="res-grid" id="resGrid" role="list">{cards}</div>
   <div class="cta res-more-row" style="justify-content:center;margin-top:24px"><button type="button" class="btn" id="resMore">Show all {RES_N} results</button></div>
-  <p class="note" style="margin-top:18px;text-align:center">Results are shown with each student’s permission. This site is not affiliated with IELTS, the British Council, IDP or Cambridge.</p>
+  <p class="note" style="margin-top:18px;text-align:center">{RES_NOTE} This site is not affiliated with IELTS, the British Council, IDP or Cambridge.</p>
 </div></section>
-<dialog class="lightbox" id="lightbox" aria-label="IELTS certificate"><button class="x" aria-label="Close">×</button><img src="" alt=""><p></p></dialog>
 """
 
 def results_strip(L):
-    chips = "".join(f'<span class="rchip {"b7" if r[8]>=7 else ""}"><b>{fmt(r[8])}</b>{r[1]}</span>' for r in RES_SORTED)
+    chips = "".join(f'<span class="rchip {"b7" if r[6]>=7 else ""}"><b>{fmt(r[6])}</b>{res_mod(r[0])}</span>' for r in RESULTS)
     return f"""
   <div class="res-strip reveal">
-    <div class="res-strip-head"><div><span class="res-strip-n"><b data-count="{RES_N}">{RES_N}</b> IELTS results</span><span class="res-strip-sub">{RES_65} at Band 6.5+ · {RES_7} at Band 7+</span></div><a class="link" href="{L('testimonials/')}#results">See all {RES_N} certificates {ARR}</a></div>
+    <div class="res-strip-head"><div><span class="res-strip-n"><b data-count="{RES_N}">{RES_N}</b> IELTS results</span><span class="res-strip-sub">{RES_65} at Band 6.5+ · {RES_7} at Band 7+</span></div><a class="link" href="{L('testimonials/')}#results">See all {RES_N} results {ARR}</a></div>
     <div class="marquee res-marquee" aria-hidden="true"><div class="marquee-track">{chips}{chips}</div></div>
   </div>"""
 
@@ -838,14 +832,14 @@ def testi(L):
   {crumb(L, "Testimonials")}
   <span class="eyebrow fade-up" style="--d:.05s">Results &amp; testimonials</span>
   <h1 class="rise" style="margin-top:20px">{words("Real students, |real results.|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">{RES_N} IELTS certificates from my students, and what they said after their results came in.</p>
+  <p class="lead fade-up" style="--d:.6s">{RES_N} IELTS results from my previous students, and what students said about their classes.</p>
   <div class="cta fade-up" style="--d:.75s"><a class="btn primary" href="#results">See the results {ARR}</a><a class="btn" href="#words">Read testimonials</a></div>
 </div></header>
 {results_section(L)}
 <section id="words" class="band"><div class="wrap"><div class="sec-head"><div><span class="eyebrow reveal">Testimonials</span><h2 class="reveal">In my students’ words.</h2></div></div><div class="wall">{q}</div></div></section>
 {contact_band(L, "Your result could be next.", "Tell me your target band and deadline, and we’ll make a plan.")}
 '''
-page("testimonials/index.html", "IELTS Results & Testimonials · Dave Nab", "49 real IELTS results from Dave Nab’s students, with certificates, plus what students say about his classes.", testi, cur="testimonials/")
+page("testimonials/index.html", "IELTS Results & Testimonials · Dave Nab", "49 real IELTS results from Dave Nab’s previous students, with scores for each skill, plus what students say about his classes.", testi, cur="testimonials/")
 
 # ------------------------------------------------------------------ GALLERY
 def gallery(L):
