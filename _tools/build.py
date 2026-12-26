@@ -8,7 +8,6 @@ LINKEDIN = "https://www.linkedin.com/in/dave-nab/"
 INSTA = "https://www.instagram.com/ieltsdave/"
 FORM = "https://forms.gle/1BSwoCTL5CjwVJJi6"
 PAY_WRITING = "https://www.paypal.com/ncp/payment/GRJE2W72TS2LC"
-PAY_GE = "https://www.paypal.com/ncp/payment/UWDH5M4MPMHYU"
 PAY_HEDGING = "https://www.paypal.com/ncp/payment/TYYAE8VP9CW2U"
 SITE = "https://davenab.com/"
 import hashlib
@@ -123,7 +122,6 @@ RELATED = {
  "ielts-courses/index.html": ([], ["ielts", "bc", "idp"]),
  "ielts-mock-test/index.html": ([("ielts-courses/", "IELTS Coaching"), ("book/?service=speaking-mock", "Book a mock test"), ("testimonials/", "Testimonials")], ["ielts", "bc", "idp"]),
  "general-english/index.html": ([], ["cefr", "camb", "bne"]),
- "general-english/level-up/index.html": ([("general-english/", "Private English Lessons"), ("ielts-courses/", "IELTS Coaching"), ("book/?service=level-up", "Ask about placement")], ["cefr", "oxf", "bne"]),
  "testimonials/index.html": ([("ielts-courses/", "IELTS Coaching"), ("ielts-mock-test/", "IELTS Writing Correction"), ("book/", "Book a class")], ["ielts", "bc"]),
  "gallery/index.html": ([("about/", "About Dave"), ("testimonials/", "Testimonials"), ("book/", "Book a class")], []),
  "about/index.html": ([], []),
@@ -400,6 +398,11 @@ RES_TOP = max(max(r[2:6]) for r in RESULTS)
 def fmt(b): return f"{b:.1f}"
 RES_NOTE = "These are results of students I taught before the Dave Academy courses existed. They are not outcomes of those courses, and results vary from person to person."
 def res_mod(m): return {"A": "Academic", "G": "General Training"}.get(m, "IELTS")
+# Checked, redacted test reports. They are shown from the Academy's address and are NEVER stored in this public repository.
+# Row number: report. Rows without a report stay typed only.
+REPORTS = {21: "14", 22: "06", 24: "13", 26: "02", 29: "07", 30: "11", 32: "08", 34: "09", 36: "10", 37: "03", 38: "01", 42: "15", 44: "05"}
+REPORT_DIALOG = """<dialog id="resDlg" class="res-dlg" aria-labelledby="resDlgT"><div class="res-dlg-top"><h2 id="resDlgT">IELTS test report</h2><button type="button" class="btn" data-close>Close</button></div><p id="resDlgM" role="status"></p><img alt="IELTS test report with personal details removed" width="800" height="1100"></dialog>
+<script>(function(){var d=document.getElementById("resDlg"),i=d.querySelector("img"),m=document.getElementById("resDlgM");document.getElementById("resGrid").addEventListener("click",function(e){var b=e.target.closest("[data-report]");if(!b)return;m.textContent="Loading…";i.hidden=true;i.src="https://learn.davenab.com/site/media/test-report-"+b.dataset.report+".webp";d.showModal()});i.addEventListener("load",function(){m.textContent="";i.hidden=false});i.addEventListener("error",function(){m.textContent="This report can’t be shown right now."});d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-close]"))d.close()})})()</script>"""
 def res_card(r, i):
     mod, y, l, rd, w, sp, ov = r
     cat = {"A": "acad", "G": "gt"}.get(mod, "other")
@@ -408,7 +411,7 @@ def res_card(r, i):
     hidden = " res-more" if i >= 12 else ""
     return (f'<div class="res-card {tier}{hidden}" role="listitem" data-cat="{cat}" data-band="{ov}">'
             f'<div class="res-top"><span class="res-band"><span class="sr-only">Overall band </span>{fmt(ov)}</span><span class="res-meta"><b>{res_mod(mod)}</b><small>{y}</small></span></div>'
-            f'<ul class="res-bars">{bars}</ul></div>')
+            f'<ul class="res-bars">{bars}</ul>' + (f'<button type="button" class="res-view" data-report="{REPORTS[i]}">View test report</button>' if i in REPORTS else "") + "</div>")
 
 def results_section(L):
     cards = "".join(res_card(r, i) for i, r in enumerate(RESULTS))
@@ -428,7 +431,7 @@ def results_section(L):
   <div class="cta res-more-row" style="justify-content:center;margin-top:24px"><button type="button" class="btn" id="resMore">Show all {RES_N} results</button></div>
   <p class="note" style="margin-top:18px;text-align:center">{RES_NOTE} This site is not affiliated with IELTS, the British Council, IDP or Cambridge.</p>
 </div></section>
-"""
+""" + REPORT_DIALOG
 
 def results_strip(L):
     chips = "".join(f'<span class="rchip {"b7" if r[6]>=7 else ""}"><b>{fmt(r[6])}</b>{res_mod(r[0])}</span>' for r in RESULTS)
@@ -520,22 +523,7 @@ LEVELS = [
  ("C1","Advanced","90 hours (3 terms × 30 sessions) aligned to CEFR C1 standards.","Refines mastery of English for academic, professional, and social contexts. Students learn to interpret subtle meanings, adapt register for different audiences, and write/speak with precision and style.","<em>Outcomes Advanced</em> (National Geographic Learning), <em>Oxford Word Skills – Advanced</em>, <em>Real Listening &amp; Speaking 4</em> (Cambridge).","Includes analysis of academic texts, high-level presentations, and training in persuasive and diplomatic communication."),
  ("C2","Proficiency","100 hours (3 terms × 33–34 sessions) aligned to CEFR C2 standards.","Develops near-native fluency for high-stakes professional, academic, or diplomatic use. Focus on nuance, idiomatic expression, and mastery of tone in both speech and writing.","<em>Outcomes Advanced</em> (National Geographic Learning, C2-adapted), <em>Oxford Word Skills – Advanced</em>, <em>Real Listening &amp; Speaking 4</em> (Cambridge).","Ideal for professional negotiations, advanced research, and public speaking at the highest level of proficiency."),
 ]
-def levelup(L):
-    lv = "".join(f'''<article class="level lv{i+1} reveal" id="{c.lower()}"><div class="code">{c}<small>{h.split(' ')[0]}h total</small></div><div><h3>Level {c} – {n}</h3><p>{d}</p><dl><dt>Structure</dt><dd>{s}</dd><dt>Main Coursebook</dt><dd>{b}</dd><dt>Extra Notes</dt><dd>{x}</dd></dl></div></article>'''
-                 for i,(c,n,s,d,b,x) in enumerate(LEVELS) for h in [s])
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, ("general-english/","Private English Lessons"), "Level UP Course")}
-  <span class="eyebrow fade-up" style="--d:.05s">General English – Level UP Course</span>
-  <h1 class="rise" style="margin-top:20px">{words("Six levels. One |steady climb.|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">A General English program aligned to the CEFR, from A1 Beginner to C2 Proficiency. Each level runs over three terms with recognised coursebooks.</p>
-  <div class="cta fade-up" style="--d:.75s"><a class="btn primary" href="{PAY_GE}" target="_blank" rel="noopener">Buy Course with PayPal {EXT}</a><a class="btn" href="{L('book/?service=level-up')}">Ask about placement</a></div>
-  <div class="filters fade-up" style="--d:.85s;margin-top:28px" aria-label="Jump to level">{''.join(f'<a class="chip" style="text-decoration:none" href="#{c.lower()}">{c}</a>' for c,*_ in LEVELS)}</div>
-</div></header>
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap"><div class="levels">{lv}</div>
-<div class="cta reveal" style="margin-top:40px;justify-content:center"><a class="btn primary" href="{PAY_GE}" target="_blank" rel="noopener">Buy Course with PayPal {EXT}</a></div></div></section>
-'''
-page("general-english/level-up/index.html", "General English Level UP · Dave Nab", "CEFR-aligned General English course from A1 Beginner to C2 Proficiency, with structure, coursebooks and focus for each level.", levelup, cur="general-english/level-up/")
+# Level UP is retired (Dave, 26 Dec 2026): its page now sends visitors to private lessons (portfolio.py).
 
 # ------------------------------------------------------------------ TESTIMONIALS
 def testi(L):
