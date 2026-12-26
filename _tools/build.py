@@ -1106,7 +1106,7 @@ def privacy(L):
 <header class="page-hero"><div class="wrap">
   <span class="eyebrow">Privacy</span>
   <h1 style="margin-top:20px">Privacy and analytics</h1>
-  <p class="lead">Last updated: {AC.UPDATED}</p>
+  <p class="lead">Last updated: 27 December 2026</p>
 </div></header>
 <style>.legal h2{{font-size:1.45rem;margin:36px 0 10px}}</style>
 <section><div class="wrap prose legal" style="max-width:70ch">

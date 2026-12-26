@@ -175,3 +175,18 @@
 
   onScroll();
 })();
+
+// Links to Dave Academy say which page they were on, so Dave can see which links lead to sales. A visitor who arrived by a
+// labelled link (?utm_source=instagram) keeps that label instead, until the tab is closed. Nothing about the visitor is
+// added. After "No thanks", or in a European time zone without "Allow analytics", the links stay as they are.
+(function () {
+  var c = (document.cookie.match(/(?:^|;\s*)dn_analytics=(granted|denied)(?:;|$)/) || [])[1], tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* older browsers */ }
+  if (c === "denied" || (c !== "granted" && /^Europe\//.test(tz)) || !window.URLSearchParams) return;
+  var q = new URLSearchParams(location.search), out = new URLSearchParams(), kept = "";
+  ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (q.get("utm_source") && q.get(k)) out.set(k, q.get(k).slice(0, 40)); });
+  try { if (String(out)) sessionStorage.setItem("dn_from", String(out)); else kept = sessionStorage.getItem("dn_from") || ""; } catch (e) { /* storage off */ }
+  var page = location.pathname.replace(/index\.html$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 40) || "home";
+  var label = String(out) || kept || "utm_source=davenab&utm_medium=website&utm_campaign=" + page;
+  document.querySelectorAll('a[href^="https://learn.davenab.com/#"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href").replace("/#", "/?" + label + "#")); });
+})();
