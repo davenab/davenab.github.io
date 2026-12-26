@@ -651,6 +651,8 @@ def ielts(L):
   </div>
 </div></section>
 
+{AC.promo(L, ARR)}
+
 <section id="independent" class="band"><div class="wrap feature">
   <div class="prose">
     <span class="eyebrow reveal">Self-paced · Canvas · Writing</span>
