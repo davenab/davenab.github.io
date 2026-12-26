@@ -15,10 +15,10 @@
   var SERVICE = {
     "ielts-live": ["IELTS", "IELTS Live Skills Mastery Program"],
     "ielts-writing": ["IELTS", "IELTS Independent Study Program (Writing, Canvas)"],
-    "speaking-mock": ["IELTS", "IELTS Speaking Mock Test ($30)"],
-    "writing-mock": ["IELTS", "IELTS Writing Mock Test ($25 / $35)"],
-    "speaking-fluency": ["General English", "Speaking Fluency Course"],
-    "level-up": ["General English", "General English Level UP Course"]
+    "speaking-mock": ["IELTS", "IELTS Speaking Mock Test (A$30)"],
+    "writing-mock": ["IELTS", "IELTS Writing Mock Test (A$25 / A$35)"],
+    "speaking-fluency": ["General English", "Private lessons: Speaking"],
+    "level-up": ["General English", "Private lessons: all skills"]
   };
 
   // Preselect a service from ?service=...

@@ -1,5 +1,5 @@
 """IELTS Writing Correction & Feedback at /ielts-mock-test/ (Dave's decision, 26 Dec 2026).
-The address, prices ($25, $35, $30) and booking options are the existing ones. Add or change a price only when Dave says so.
+The address, prices (A$25, A$35, A$30) and booking options are the existing ones, in Australian dollars (Dave, 27 Dec 2026). Add or change a price only when Dave says so.
 The example report is invented, and says so on the page. Never put a real student's writing here."""
 
 SCORES = [("Task Response", "6.0", "You answer both sides, but your own view only appears in the last sentence."),
@@ -46,8 +46,8 @@ def build(g):
 
 <section class="p-sec p-warm" id="options"><div class="wrap"><div class="p-head"><span id="writing"></span><h2>Choose your feedback</h2><p>Both options cover Task 1 and Task 2, Academic or General Training.</p></div>
   <div class="ws-opts">
-   <article><h3>Scores</h3><p class="ws-price">$25</p><p>For a clear estimate of where you are now.</p><ul><li>Both tasks marked by Dave</li><li>Marked against the public IELTS band descriptors</li><li>Results in 48 to 72 working hours</li></ul><a class="btn" href="{L(book)}" aria-label="Book Scores, $25">Book for $25</a></article>
-   <article class="on"><h3>Scores and detailed comments</h3><p class="ws-price">$35</p><p>For knowing what to change and how.</p><ul><li>Everything in the $25 option</li><li>Detailed comments on both tasks</li><li>An audio file from Dave on your strengths, weaknesses and next steps</li></ul><a class="btn primary" href="{L(book)}" aria-label="Book Scores and detailed comments, $35">Book for $35</a></article>
+   <article><h3>Scores</h3><p class="ws-price">A$25</p><p>For a clear estimate of where you are now.</p><ul><li>Both tasks marked by Dave</li><li>Marked against the public IELTS band descriptors</li><li>Results in 48 to 72 working hours</li></ul><a class="btn" href="{L(book)}" aria-label="Book Scores, A$25">Book for A$25</a></article>
+   <article class="on"><h3>Scores and detailed comments</h3><p class="ws-price">A$35</p><p>For knowing what to change and how.</p><ul><li>Everything in the A$25 option</li><li>Detailed comments on both tasks</li><li>An audio file from Dave on your strengths, weaknesses and next steps</li></ul><a class="btn primary" href="{L(book)}" aria-label="Book Scores and detailed comments, A$35">Book for A$35</a></article>
   </div><p class="p-tip ws-tip">Band scores are Dave’s educational estimates. They are not official IELTS results. Dave Nab is independent and not affiliated with IELTS.</p></div></section>
 
 <section class="p-sec"><div class="wrap p-two"><div class="p-head"><h2>How it works</h2><p>Allow one hour to write.</p></div><ol class="ws-steps">
@@ -68,11 +68,11 @@ def build(g):
   <div><dt>A self-paced course</dt><dd>Lessons and practice in order, with no personal marking. Writing courses are not open yet. <a class="link" href="{L("academy/")}">Dave Academy</a></dd></div>
   <div><dt>Personal coaching</dt><dd>Live lessons with Dave over several weeks, for any IELTS skill. <a class="link" href="{L("ielts-courses/")}">IELTS Coaching</a></dd></div></dl></div></section>
 
-<section class="p-sec" id="speaking"><div class="wrap p-two"><div class="p-head"><h2>IELTS Speaking mock test</h2><p class="ws-price">$30</p><a class="btn primary" href="{L("book/?service=speaking-mock")}">Book the Speaking test</a></div>
+<section class="p-sec" id="speaking"><div class="wrap p-two"><div class="p-head"><h2>IELTS Speaking mock test</h2><p class="ws-price">A$30</p><a class="btn primary" href="{L("book/?service=speaking-mock")}">Book the Speaking test</a></div>
   <ul class="p-list big"><li>An 11 to 14 minute interview with Dave on Zoom or Google Meet</li><li>An estimated band score straight after the test</li><li>A 10-minute conversation about your strengths, weaknesses and next steps</li><li>A video recording of your interview</li><li>Dave contacts you within 24 working hours to set a time. The interview takes place within one week of booking.</li></ul></div></section>
 
 <section class="p-sec p-rule"><div class="wrap p-two"><div class="p-head"><h2>Questions</h2><p>Something else? <a class="link" href="mailto:{EMAIL}">Email Dave</a></p></div><div class="ws-faq">{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)}</div></div></section>
 
 <section class="ws-end"><div class="wrap"><h2>Find out what is holding your writing back.</h2><a class="btn" href="{L(book)}">Book a Writing correction</a></div></section>
 '''
-    page("ielts-mock-test/index.html", "IELTS Writing Correction and Mock Tests, Marked by Dave · Dave Nab", "Have your IELTS Writing Task 1 and Task 2 marked by Dave Nab. Estimated band scores ($25) or scores with detailed comments and audio ($35). Speaking mock test $30.", service, cur="ielts-mock-test/")
+    page("ielts-mock-test/index.html", "IELTS Writing Correction and Mock Tests, Marked by Dave · Dave Nab", "Have your IELTS Writing Task 1 and Task 2 marked by Dave Nab. Estimated band scores (A$25) or scores with detailed comments and audio (A$35). Speaking mock test A$30.", service, cur="ielts-mock-test/")

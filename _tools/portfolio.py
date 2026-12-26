@@ -128,7 +128,7 @@ def rows(L, items):
 def writing_compare(L):
     """Keeps three different things apart: Dave’s marking, free AI hints and the self-paced courses."""
     return f'''<section class="p-sec p-warm" id="writing-help"><div class="wrap p-two"><div class="p-head"><h2>Three kinds of help with IELTS Writing</h2><p>They do different jobs, and you can use one without the others.</p></div>
-  <dl class="p-dl"><div><dt>Marked by Dave</dt><dd>You write both tasks. Dave reads them, estimates your band scores and, if you choose, adds detailed comments and an audio file. $25 or $35. <a class="link" href="{L("ielts-mock-test/")}">IELTS Writing Correction</a></dd></div>
+  <dl class="p-dl"><div><dt>Marked by Dave</dt><dd>You write both tasks. Dave reads them, estimates your band scores and, if you choose, adds detailed comments and an audio file. A$25 or A$35. <a class="link" href="{L("ielts-mock-test/")}">IELTS Writing Correction</a></dd></div>
   <div><dt>Free AI practice</dt><dd>Automatic hints on grammar, vocabulary and teacher comments. Quick and free, but it can be wrong and gives no score. <a class="link" href="{L("apps/")}">AI Learning Lab</a></dd></div>
   <div><dt>A self-paced course</dt><dd>Lessons and practice in order, with no personal marking. The Academy’s Writing courses are not open yet. <a class="link" href="{L("academy/")}">Dave Academy</a></dd></div></dl></div></section>'''
 
@@ -195,7 +195,7 @@ def build(g):
 </div></section>
 
 <section class="p-sec p-warm" id="about"><div class="wrap p-exp">
-  {img(L, "dave-ih-sydney.webp", "Dave Nab beside the International House Sydney City sign, holding a notebook", 734, 1070, cls="p-tall")}
+  {portrait(L, tall=True, cls="p-tall p-new", sizes="(max-width:760px) 260px, 380px")}
   <div class="p-head"><h2>Teaching, assessment and academic leadership</h2>
     <p>I have taught English for more than 15 years. I currently teach at Macquarie University College and UTS College, and I’m a former Head Teacher and a CEFR-aligned speaking examiner.</p>
     <ul class="p-list"><li>{QUAL}</li><li>Fellow of the Higher Education Academy (FHEA)</li><li>International House Director of Studies Certificate</li></ul>
@@ -302,8 +302,7 @@ def build(g):
   <div class="cta"><a class="btn primary" href="{L("book/?service=speaking-fluency")}">Request a time</a></div></div></header>
 <section class="p-sec p-first"><div class="wrap p-two"><div class="p-head"><h2>Choose your focus</h2></div>
   <dl class="p-dl"><div id="speaking"><dt>Speaking</dt><dd>For A2 and above. Practise conversation for everyday and work situations, with help on hesitation, vocabulary, rhythm and pronunciation. Book one 60-minute lesson or a block of five, one-to-one or in a small group. <a class="link" href="{L("book/?service=speaking-fluency")}">Ask about speaking lessons</a></dd></div>
-  <div id="all-skills"><dt>All skills, A1 to C2</dt><dd>Reading, writing, listening, speaking, grammar and vocabulary, planned around your level. <a class="link" href="{L("book/?service=level-up")}">Ask about lessons</a></dd></div></dl></div>
-  <div class="wrap"><p class="p-note"><b>Already bought the Level UP course?</b> It is no longer on sale, but nothing changes for you. Email <a class="link" href="mailto:{EMAIL}">{EMAIL}</a> if you need help.</p></div></section>
+  <div id="all-skills"><dt>All skills, A1 to C2</dt><dd>Reading, writing, listening, speaking, grammar and vocabulary, planned around your level. <a class="link" href="{L("book/?service=level-up")}">Ask about lessons</a></dd></div></dl></div></section>
 <section class="p-sec p-warm"><div class="wrap p-two"><div class="p-head"><h2>Practise between lessons</h2><p>Free, with no account.</p></div>{rows(L, [("Level", "Find your level first", "level-check/"), ("Vocabulary", "Test your vocabulary in five minutes", "level-check/vocabulary/"), ("Grammar", "Grammar Hub, B1 to C1", "grammar-hub/"), ("Course", "Grammar for IELTS at Dave Academy", "academy/grammar-for-ielts/")])}</div></section>
 '''
     page("general-english/index.html", "Private English Lessons Online · Dave Nab", "Private online English lessons with Dave Nab: speaking lessons from A2, or all-skills lessons from A1 to C2.", private, cur="general-english/")

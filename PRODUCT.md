@@ -12,7 +12,7 @@ Three audiences, weighted equally. The home page's "Who are you?" chooser splits
 
 - **Students**: international students preparing for university (EAP, direct-entry, first year) or IELTS. They use the free apps to practise one academic English skill at a time, and buy self-study packs.
 - **Teachers**: EAP/ESL teachers who want zero-prep lesson kits, whole courses and free single slides, worksheets and Quizlet sets.
-- **Coaching clients**: students who book live IELTS coaching, IELTS mock tests or General English courses (Speaking Fluency, Level Up) through `/book/`.
+- **Coaching clients**: students who book live IELTS coaching, IELTS mock tests or private English lessons through `/book/`.
 
 Most readers are English learners, often on a phone.
 

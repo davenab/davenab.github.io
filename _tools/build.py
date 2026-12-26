@@ -7,7 +7,6 @@ EMAIL = "info@davenab.com"
 LINKEDIN = "https://www.linkedin.com/in/dave-nab/"
 INSTA = "https://www.instagram.com/ieltsdave/"
 FORM = "https://forms.gle/1BSwoCTL5CjwVJJi6"
-PAY_WRITING = "https://www.paypal.com/ncp/payment/GRJE2W72TS2LC"
 PAY_HEDGING = "https://www.paypal.com/ncp/payment/TYYAE8VP9CW2U"
 SITE = "https://davenab.com/"
 import hashlib
@@ -871,7 +870,7 @@ if COACH_ON: assemble_coach()
 GF = "https://docs.google.com/forms/d/e/1FAIpQLSda5OD0a74n93Vw6FKQF-HaWF5spCccaGKzCvCje4vWa11yKA"
 def book(L):
     svc = [("ielts-live","IELTS Coaching","One-to-one, blocks of 5 lessons"),
-           ("speaking-mock","IELTS Speaking Mock Test","$30 · 11–14 min interview"),("writing-mock","IELTS Writing Correction","$25 / $35 · Task 1 + Task 2, marked by Dave"),
+           ("speaking-mock","IELTS Speaking Mock Test","A$30 · 11–14 min interview"),("writing-mock","IELTS Writing Correction","A$25 / A$35 · Task 1 + Task 2, marked by Dave"),
            ("speaking-fluency","Private lessons: Speaking","1 or 5 lessons"),("level-up","Private lessons: all skills","General English, A1 to C2")]
     svch = "".join(f'<label class="opt"><input type="radio" name="service" value="{v}" required><span><b>{t}</b><small>{d}</small></span></label>' for v,t,d in svc)
     days = "".join(f'<label class="pill"><input type="checkbox" name="days" value="{d}"><span>{d[:3]}</span></label>' for d in ["Monday","Tuesday","Wednesday","Thursday","Friday"])
@@ -935,7 +934,7 @@ def book(L):
 
 </div></section>
 '''
-page("book/index.html", "Book a Class · Dave Nab", "Book IELTS lessons, an IELTS mock test or a General English course with Dave Nab. Takes two minutes; replies within 24 hours.", book, cur="book/", extra_foot='<script src="{P}assets/book.js"></script>')
+page("book/index.html", "Book a Class · Dave Nab", "Book IELTS lessons, an IELTS mock test or private English lessons with Dave Nab. Takes two minutes; replies within 24 hours.", book, cur="book/", extra_foot='<script src="{P}assets/book.js"></script>')
 
 # ------------------------------------------------------------------ RESOURCE PAGE TEMPLATE (noindex)
 def template(L):
@@ -1087,7 +1086,7 @@ BL.write_pages(OUT)
 def notfound(L):
     picks = [("apps/", "AI apps", "Free practice apps for academic English"), ("resources/students/", "Resources for students", "Self-study packs and Quizlet sets"),
              ("resources/teachers/", "Resources for teachers", "Lesson kits, courses and slides"), ("ielts-courses/", "IELTS Courses", "Live coaching and a self-paced Writing course"),
-             ("ielts-mock-test/", "IELTS Writing Correction", "Marked by Dave, from $25"), ("book/", "Book a class", "Takes about two minutes")]
+             ("ielts-mock-test/", "IELTS Writing Correction", "Marked by Dave, from A$25"), ("book/", "Book a class", "Takes about two minutes")]
     cards = "".join(f'<a class="who-opt" href="{L(h)}"><b>{t}</b><span>{d}</span><i aria-hidden="true">→</i></a>' for h, t, d in picks)
     return f"""
 <header class="page-hero"><div class="wrap">

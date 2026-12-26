@@ -67,7 +67,7 @@ This repo is Dave Nab's website, live at https://davenab.com (custom domain via 
 
 ## Booking form (`/book/`)
 - Submits (no-cors POST) to Dave's Google Form "Student Information Form": `https://docs.google.com/forms/d/e/1FAIpQLSda5OD0a74n93Vw6FKQF-HaWF5spCccaGKzCvCje4vWa11yKA/formResponse`. Entry IDs are in `assets/book.js`. Radio values must match the Google Form's options exactly, or Google rejects the response.
-- The chosen service is prefixed to the "What do you want to improve?" answer. Pages link to `book/?service=<id>` to preselect it (ielts-live, ielts-writing, speaking-mock, writing-mock, speaking-fluency, level-up).
+- The chosen service is prefixed to the "What do you want to improve?" answer. Pages link to `book/?service=<id>` to preselect it (ielts-live, ielts-writing, speaking-mock, writing-mock, speaking-fluency, level-up; the last two are now private lessons, the Level UP course is retired).
 - No recruiter/organisation form: Dave wants them to email him or use LinkedIn.
 
 ## Apps
