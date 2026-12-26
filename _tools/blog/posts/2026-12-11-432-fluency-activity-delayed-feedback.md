@@ -78,4 +78,4 @@ Count words per minute in round 1 each week and let students graph their own res
 
 ## Related resources
 
-For a full course built on this kind of practice, see [Speaking Fluency](/general-english/speaking-fluency/). More prompts that ask for feedback and questions, not finished answers, are on the [AI prompts page](/ai-prompts/). For another listening and speaking routine with feedback, try the [Dictogloss Trainer](/dictogloss/).
+For a full course built on this kind of practice, see [Speaking Fluency](/general-english/). More prompts that ask for feedback and questions, not finished answers, are on the [AI prompts page](/ai-prompts/). For another listening and speaking routine with feedback, try the [Dictogloss Trainer](/dictogloss/).

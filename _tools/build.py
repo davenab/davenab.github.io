@@ -13,7 +13,8 @@ PAY_HEDGING = "https://www.paypal.com/ncp/payment/TYYAE8VP9CW2U"
 SITE = "https://davenab.com/"
 import hashlib
 import ai_prompts as AP   # sample AI prompts (page /ai-prompts/ and the home strip)
-import academy_site as AC   # Dave Academy pages (/academy/...)
+import academy_site as AC # Dave Academy pages (/academy/...)
+import portfolio as PF   # portfolio pages: home, AI & Education, AI Learning Lab, About, coaching, private lessons
 import blog as BL         # blog engine: Markdown posts in _tools/blog/posts/ -> /blog/ (see _tools/blog.py)
 PROMPTS_V = hashlib.md5(open("assets/prompts.js","rb").read()).hexdigest()[:8]
 PROMPTS_JS = f'\n<script src="{{P}}assets/prompts.js?v={PROMPTS_V}"></script>'
@@ -56,30 +57,24 @@ ACADEMY = [
  ("academy/vocabulary-for-ielts/", "Vocabulary for IELTS", "40 units and 936 words and phrases"),
  ("academy/bundle/", "Grammar and Vocabulary Bundle", "Both courses, one price"),
 ]
-COURSES = [
- ("ielts-courses/", "IELTS Courses", "Live coaching and self-paced Writing"),
- ("ielts-mock-test/", "IELTS Mock Test", "Speaking and Writing, real exam conditions"),
- ("general-english/", "General English", "Fluency and level-up programs"),
- ("general-english/speaking-fluency/", "Speaking Fluency", "Flexible 1–5 session blocks"),
- ("general-english/level-up/", "Level UP Course", "CEFR A1 to C2"),
-]
-TOP1 = [("apps/", "AI Apps")]
-APPS_MENU = [
- ("level-check/", "Level Check", "Find your level in about 18 minutes (B1–C1)"),
- ("level-check/vocabulary/", "Vocabulary Level Check", "A 5-minute vocabulary estimate (B1–C1)"),
- ("grammar-hub/", "Grammar Hub", "B1–C1 grammar lessons for essay writing"),
- ("vocabulary-hub/", "Vocabulary Hub", "IELTS writing vocabulary by topic"),
- ("ai-prompts/", "AI prompts", "Copy-and-paste prompts for students"),
- ("apps/", "All apps", "Every free practice app"),
+SERVICES = [
+ ("ielts-mock-test/", "IELTS Writing Correction", "Marked by Dave, with feedback"),
+ ("ielts-courses/", "IELTS Coaching", "One-to-one online lessons"),
+ ("ielts-mock-test/#speaking", "IELTS Speaking Mock Test", "An interview with a band estimate"),
+ ("general-english/", "Private English Lessons", "Speaking or all skills, A1 to C2"),
+]  # only services that can be booked today
+AIED = [
+ ("ai-education/", "Projects and case studies", "How the tools were designed"),
+ ("apps/", "AI Learning Lab", "All free apps, no sign-in"),
+ ("ai-prompts/", "AI prompts", "Prompts that make you do the work"),
 ]
 RES = [
  ("resources/students/", "For students", "Self-study packs and free practice"),
  ("resources/teachers/", "For teachers", "Lesson kits, courses and free slides"),
- ("resources/", "All resources", "Not sure? Start here"),
+ ("blog/", "Articles", "Practical ideas for study and teaching"),
 ]
-TOP2 = [("blog/", "Blog"), ("testimonials/", "Results"), ("gallery/", "Gallery"), ("about/", "About")]
-ABOUT = [("about/", "About Dave", "Experience and qualifications"), ("gallery/", "Gallery", "Photos with students and colleagues")]  # one menu on wide screens
-TOP = TOP1 + TOP2
+ABOUT = [("about/", "About Dave", "Experience and qualifications"), ("testimonials/", "Student results", "IELTS results and testimonials"), ("gallery/", "Gallery", "Photos with students and colleagues")]
+GROUPS = [("AI &amp; Education", AIED), ("Resources", RES), ("Services", SERVICES), ("About", ABOUT)]
 
 def words(text):
     """Wrap words for the hero rise animation; keeps inline markup tokens intact (|...| = highlight)."""
@@ -123,19 +118,18 @@ X = {
 # path -> ([(site path, label), ...], [outside link keys])
 RELATED = {
  "index.html": ([], []),
- "apps/index.html": ([("ai-prompts/", "AI prompts for students"), ("resources/students/", "Resources for students"), ("resources/teachers/", "Resources for teachers"), ("book/", "Book a class")], ["ted", "phrase", "camb"]),
+ "apps/index.html": ([], []),
  "ai-prompts/index.html": ([("apps/", "Free AI apps"), ("resources/students/", "Resources for students"), ("book/", "Book a class")], ["phrase", "owl", "camb"]),
- "ielts-courses/index.html": ([("ielts-mock-test/", "IELTS Mock Test"), ("testimonials/", "Testimonials"), ("book/?service=ielts-live", "Book a block")], ["ielts", "bc", "idp"]),
- "ielts-mock-test/index.html": ([("ielts-courses/", "IELTS Courses"), ("book/?service=speaking-mock", "Book a mock test"), ("testimonials/", "Testimonials")], ["ielts", "bc", "idp"]),
- "general-english/index.html": ([("general-english/speaking-fluency/", "Speaking Fluency"), ("general-english/level-up/", "Level UP Course"), ("book/", "Book a class")], ["cefr", "camb", "bne"]),
- "general-english/speaking-fluency/index.html": ([("general-english/level-up/", "Level UP Course"), ("ielts-mock-test/", "IELTS Speaking Mock Test"), ("testimonials/", "Testimonials")], ["bne", "camb", "ted"]),
- "general-english/level-up/index.html": ([("general-english/speaking-fluency/", "Speaking Fluency"), ("ielts-courses/", "IELTS Courses"), ("book/?service=level-up", "Ask about placement")], ["cefr", "oxf", "bne"]),
- "testimonials/index.html": ([("ielts-courses/", "IELTS Courses"), ("ielts-mock-test/", "IELTS Mock Test"), ("book/", "Book a class")], ["ielts", "bc"]),
+ "ielts-courses/index.html": ([], ["ielts", "bc", "idp"]),
+ "ielts-mock-test/index.html": ([("ielts-courses/", "IELTS Coaching"), ("book/?service=speaking-mock", "Book a mock test"), ("testimonials/", "Testimonials")], ["ielts", "bc", "idp"]),
+ "general-english/index.html": ([], ["cefr", "camb", "bne"]),
+ "general-english/level-up/index.html": ([("general-english/", "Private English Lessons"), ("ielts-courses/", "IELTS Coaching"), ("book/?service=level-up", "Ask about placement")], ["cefr", "oxf", "bne"]),
+ "testimonials/index.html": ([("ielts-courses/", "IELTS Coaching"), ("ielts-mock-test/", "IELTS Writing Correction"), ("book/", "Book a class")], ["ielts", "bc"]),
  "gallery/index.html": ([("about/", "About Dave"), ("testimonials/", "Testimonials"), ("book/", "Book a class")], []),
- "about/index.html": ([("testimonials/", "Testimonials"), ("apps/", "AI apps"), ("resources/teachers/", "Resources for teachers")], []),
- "book/index.html": ([("ielts-courses/", "IELTS Courses"), ("ielts-mock-test/", "Mock test fees"), ("testimonials/", "Testimonials")], []),
- "resources/index.html": ([("apps/", "AI apps"), ("ielts-courses/", "IELTS Courses"), ("book/", "Book a class")], ["quizlet", "phrase", "eapf"]),
- "resources/students/index.html": ([("apps/", "AI apps"), ("ielts-courses/", "IELTS Courses"), ("ielts-mock-test/", "IELTS Mock Test")], ["phrase", "owl", "camb", "eapf"]),
+ "about/index.html": ([], []),
+ "book/index.html": ([("ielts-courses/", "IELTS Coaching"), ("ielts-mock-test/", "Writing Correction and mock tests"), ("testimonials/", "Testimonials")], []),
+ "resources/index.html": ([("apps/", "AI apps"), ("ielts-courses/", "IELTS Coaching"), ("book/", "Book a class")], ["quizlet", "phrase", "eapf"]),
+ "resources/students/index.html": ([("apps/", "AI apps"), ("ielts-courses/", "IELTS Coaching"), ("ielts-mock-test/", "IELTS Writing Correction")], ["phrase", "owl", "camb", "eapf"]),
  "resources/teachers/index.html": ([("apps/", "AI apps for your class"), ("resources/hedging-in-academic-writing/", "Hedging lesson"), ("resources/students/", "Resources for students")], ["phrase", "apa", "eapf", "cefr"]),
  "feedback-coach/index.html": ([("apps/", "More AI apps"), ("resources/students/", "Resources for students"), ("grammar-self-correction/", "Grammar Self-Correction Trainer")], ["phrase", "owl", "eapf"]),
  "resources/hedging-in-academic-writing/index.html": ([("resources/teachers/", "More teacher resources"), ("nominalisation-hedging-trainer/", "Nominalisation and Hedging Trainer (app)"), ("apps/", "AI apps")], ["phrase", "owl"]),
@@ -148,7 +142,7 @@ def related_strip(L, spec):
     a = "".join(f'<a class="rel-link" href="{L(h)}">{t} {ARR}</a>' for h, t in inner)
     b = "".join(f'<li><a href="{X[k][1]}" target="_blank" rel="noopener">{X[k][0]} {EXT}</a></li>' for k in outer)
     ext = f'<div class="rel-ext"><h3>Useful links</h3><ul>{b}</ul></div>' if b else ""
-    return f'<section class="related" aria-label="Related pages"><div class="wrap"><div class="rel-in"><div class="rel-main"><h2>Keep exploring</h2><div class="rel-links">{a}</div></div>{ext}</div></div></section>'
+    return f'<section class="related" aria-label="Related pages"><div class="wrap"><div class="rel-in">{f'<div class="rel-main"><h2>Keep exploring</h2><div class="rel-links">{a}</div></div>' if a else ""}{ext}</div></div></section>'
 
 def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_foot="", og_type="website"):
     depth = path.count("/")
@@ -160,24 +154,11 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     if "og:image" not in extra_head:
         extra_head = OG + extra_head
     rel_html = related_strip(L, RELATED.get(path))
-    is_course = cur in [c[0] for c in COURSES]
-    is_ac = cur.startswith("academy/")
-    is_res = cur.startswith("resources/")
-    rsub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in RES)
-    sheet_r = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in RES)
-    sub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in COURSES)
-    acsub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in ACADEMY)
-    is_app = cur in ("apps/", "ai-prompts/")
-    asub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in APPS_MENU)
-    top1 = f'<li class="has-sub{" cur" if is_app else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">Apps {I["chev"]}</button><ul class="sub">{asub}</ul></li>'
-    top0 = f'<li class="has-sub{" cur" if is_ac else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">Academy {I["chev"]}</button><ul class="sub">{acsub}</ul></li>'
-    top = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}</a></li>' for h, t in TOP2 if h not in ("gallery/", "about/"))
-    absub = "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur==h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in ABOUT)
-    top += f'<li class="has-sub{" cur" if cur in ("gallery/", "about/") else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">About {I["chev"]}</button><ul class="sub">{absub}</ul></li>'
-    sheet_c = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in COURSES)
-    sheet_a = "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in ACADEMY)
-    sheet_1 = '<li class="label">Free apps</li>' + "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in APPS_MENU)
-    sheet_t = "".join(f'<li><a href="{L(h)}">{t}</a></li>' for h, t in TOP2)
+    def in_group(items): return any(cur == h or (h != "resources/" and cur and cur.startswith(h)) for h, t, d in items) or (cur == "resources/" and items is RES)
+    menu = "".join(f'<li class="has-sub{" cur" if in_group(items) else ""}"><button class="drop" aria-expanded="false" aria-haspopup="true">{name} {I["chev"]}</button><ul class="sub">'
+                   + "".join(f'<li><a href="{L(h)}"{" aria-current=\"page\"" if cur == h else ""}>{t}<small>{d}</small></a></li>' for h, t, d in items) + '</ul></li>' for name, items in GROUPS)
+    menu += f'<li class="nav-direct"><a href="{L("academy/")}"{" aria-current=\"page\"" if cur.startswith("academy/") else ""}>Courses</a></li>'
+    sheet = f'<li class="label">Courses</li><li class="sub-l"><a href="{L("academy/")}">Dave Academy</a></li>' + "".join(f'<li class="label">{name}</li>' + "".join(f'<li class="sub-l"><a href="{L(h)}">{t}</a></li>' for h, t, d in items) for name, items in GROUPS)
     canon = canonical if canonical is not None else SITE + path.replace("index.html", "")
     doc = f'''<!doctype html>
 <html lang="en">
@@ -208,18 +189,14 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     <a class="brand" href="{L('')}" aria-label="Dave Nab, home"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a>
     <nav aria-label="Main">
       <ul class="menu">
-        {top0}
-        {top1}
-        <li class="has-sub{' cur' if is_res else ''}"><button class="drop" aria-expanded="false" aria-haspopup="true">Resources {I['chev']}</button><ul class="sub">{rsub}</ul></li>
-        <li class="has-sub{' cur' if is_course else ''}"><button class="drop" aria-expanded="false" aria-haspopup="true">Coaching {I['chev']}</button><ul class="sub">{sub}</ul></li>
-        {top}
+        {menu}
       </ul>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn theme" aria-label="Switch light or dark mode" title="Light / dark mode">{I['moon']}{I['sun']}</button>
-      <a class="btn sm nav-acad" href="https://learn.davenab.com/#/">My Academy</a>
-      <a class="btn primary sm nav-cta" href="{L('book/')}">Book a class</a>
-      <a class="btn primary sm nav-book" href="{L('book/')}">Book</a>
+      <a class="btn sm nav-acad" href="{L('book/')}">Book a class</a>
+      <a class="btn primary sm nav-cta" href="https://learn.davenab.com/#/">Dave Academy</a>
+      <a class="btn primary sm nav-book" href="https://learn.davenab.com/#/">Academy</a>
       <button class="icon-btn burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">{I['menu']}</button>
     </div>
   </div>
@@ -228,15 +205,8 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
   <div class="sheet-top"><a class="brand" href="{L('')}"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a><button class="icon-btn sheet-close" aria-label="Close menu">{I['x']}</button></div>
   <ul>
     <li><a href="{L('')}">Home</a></li>
-    <li><a class="btn primary" href="https://learn.davenab.com/#/">My Academy</a></li>
-    <li class="label">Academy</li>
-    {sheet_a}
-    {sheet_1}
-    <li class="label">Resources</li>
-    {sheet_r}
-    <li class="label">Coaching</li>
-    {sheet_c}
-    {sheet_t}
+    <li><a class="btn primary" href="https://learn.davenab.com/#/">Dave Academy</a></li>
+    {sheet}
     <li><a href="{L('book/')}">Book a class</a></li>
   </ul>
 </div>
@@ -249,15 +219,15 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
     <div class="foot-grid">
       <div>
         <a class="brand" href="{L('')}"><span class="mark">DN</span><span>Dave Nab<span class="dot">.</span></span></a>
-        <p style="margin-top:14px;max-width:34ch">CELTA and DELTA qualified English teacher. IELTS, Academic English and EAP.</p>
+        <p style="margin-top:14px;max-width:34ch">CELTA and DELTA qualified English language educator. Academic English, IELTS, and AI in education.</p>
         <div class="social">
           <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{I['in']}</a>
           <a href="{INSTA}" target="_blank" rel="noopener" aria-label="Instagram">{I['ig']}</a>
           <a href="mailto:{EMAIL}" aria-label="Email {EMAIL}">{I['mail']}</a>
         </div>
       </div>
-      <div><h4>Courses</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t,d in ACADEMY + COURSES)}</ul></div>
-      <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in TOP1)}<li><a href="{L('resources/students/')}">Resources for students</a></li><li><a href="{L('resources/teachers/')}">Resources for teachers</a></li>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in TOP2)}</ul></div>
+      <div><h4>Learn</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in [("academy/","Dave Academy courses"),("apps/","AI Learning Lab"),("resources/students/","For students"),("resources/teachers/","For teachers"),("blog/","Articles")])}</ul></div>
+      <div><h4>Work with Dave</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in [("ai-education/","AI and education projects")]+[(h,t) for h,t,d in SERVICES+ABOUT])}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{L('book/')}">Book a class</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {EXT}</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram {EXT}</a></li></ul></div>
     </div>
     <div class="foot-bottom">
@@ -534,271 +504,14 @@ def prompt_strip(L):
 </div></section>
 """
 
-def home(L):
-    q = "".join(quote(L, t, n, p, d=i*.08) for i, (t, n, p) in enumerate(T_HOME))
-    marq = "".join(img(L, f, "Dave Nab with students and colleagues", w, h, lazy=False) for f, w, h in MOMENTS)
-    feat = "".join(f'''<article class="card feature {c} reveal" style="--d:{i*.06:.2f}s" data-cat="{c}"><span class="f-icon" aria-hidden="true">{FEATURE[t][0]}</span><div class="f-main"><div class="top"><span class="tag">{s}</span><span class="status live">Live</span></div><h3>{CARD_NAME.get(t, t)}</h3><p>{FEATURE[t][1]}</p></div><div class="go"><a class="btn-card stretch" href="{L(LIVE[t])}">{FEATURE[t][2]} {ARR}</a></div></article>''' for i,(c,s,t,d,fo) in enumerate(x for x in ordered_apps() if x[2] in FEATURE and x[2] in LIVE))
-    apps = ", ".join(t for c,s_,t,d,fo in APPS if t not in LIVE)
-    soon = [("res-nominalisation.webp","Nominalisation"),("res-dependent-clauses.webp","Dependent clauses"),("res-paraphrasing.webp","Paraphrasing")]
-    soonh = "".join(f'<a class="res reveal" style="--d:{i*.06:.2f}s" href="{L("resources/")}"><div class="thumb">{img(L,f,t+" lesson slides",600,600)}</div><div><h3>{t}</h3><div class="meta">Coming soon</div></div></a>' for i,(f,t) in enumerate(soon))
-    return f'''
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="eyebrow fade-up" style="--d:.05s">Expert-designed English learning</span>
-    <h1 class="rise" style="margin-top:22px">{words("Learn smarter. Teach better. |Think deeper.|")}</h1>
-    <p class="motto fade-up" style="--d:.6s">Don’t train AI. <em>Use AI to train you.</em></p>
-    <p class="lead fade-up" style="--d:.7s">Self-paced IELTS courses, free practice apps and ready-made teaching resources, made by a CELTA and DELTA qualified teacher and experienced speaking examiner.</p>
-    <div class="cta fade-up" style="--d:.85s"><a class="btn primary" href="{L('academy/')}">Explore Dave Academy {ARR}</a><a class="btn" href="{L('academy/')}#free">Try free lessons</a></div>
-    <p class="hero-alt fade-up" style="--d:.9s">Or go to the <a href="#ai">free apps</a> or <a href="{L('book/?service=ielts-live')}">IELTS coaching</a>.</p>
-    <dl class="hero-stats fade-up" style="--d:.95s"><div><dt>Lessons and units</dt><dd>104</dd></div><div><dt>Words and phrases</dt><dd>936</dd></div><div><dt>Years of teaching</dt><dd>15+</dd></div></dl>
-  </div>
-  <div class="portrait fade-up" style="--d:.3s">
-    <div class="ring" aria-hidden="true"></div>
-    {img(L,"dave-portrait.webp","Portrait of Dave Nab",900,900,lazy=False)}
-    <div class="float f1"><b>CELTA</b>&nbsp;&amp;&nbsp;<b>DELTA</b></div>
-    <div class="float f2"><b>15+</b>&nbsp;years teaching</div>
-    <div class="float f3">Speaking examiner</div>
-    <div class="float f4"><b>FHEA</b>&nbsp;Fellow</div>
-  </div>
-</div>
-<div class="wrap"><nav class="who fade-up" style="--d:1s" aria-label="Who are you?"><span class="who-q">Who are you?</span>
-  <a class="who-opt" href="{L('resources/students/')}"><b>I’m a student</b><span>Self-study packs, free practice and apps</span><i aria-hidden="true">→</i></a>
-  <a class="who-opt" href="{L('resources/teachers/')}"><b>I’m a teacher</b><span>Zero-prep lesson kits, courses and free slides</span><i aria-hidden="true">→</i></a>
-  <a class="who-opt" href="{L('book/')}"><b>Book a class</b><span>IELTS, General English or a mock test</span><i aria-hidden="true">→</i></a>
-</nav></div></section>
-
-{AC.home_strip(L, ARR)}
-
-{prompt_strip(L)}
-
-{coach_band(L) if COACH_BAND else ""}
-
-<section class="ai-band" id="ai"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">AI apps &amp; resources</span><h2 class="reveal">Small, smart tools that help students <em>think</em>, not just get answers.</h2><p class="reveal">AI-supported apps for academic English. Each one targets one real skill students need at university, gives feedback that makes them do the thinking, and runs in any browser with no sign-in. Student work stays on their own device.</p></div>
-    <a class="btn primary reveal" href="{L('apps/')}">See all apps {ARR}</a></div>
-  <div class="filters reveal" role="group" aria-label="Filter apps by skill" style="margin-bottom:24px"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="listen">Listening</button><button aria-pressed="false" data-f="read">Reading</button><button aria-pressed="false" data-f="write">Writing</button><button aria-pressed="false" data-f="gram">Grammar</button><button aria-pressed="false" data-f="vocab">Vocabulary</button></div>
-  <div class="grid ai-feature">{feat}</div>
-  <p class="ai-next reveal"><b>Coming next:</b> {apps}. <a href="{L('apps/')}">See all apps</a></p>
-</div></section>
-
-<section id="shop"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">Resources</span><h2 class="reveal">Ready-made materials for <em>students</em> and <em>teachers</em>.</h2><p class="reveal">Two separate shelves, so you only see what’s made for you. Single slides, worksheets and Quizlet sets are free. Lesson kits, courses and self-study packs save you hours.</p></div></div>
-  <div class="aud-grid">
-    <a class="aud reveal" href="{L('resources/students/')}"><span class="chip">For students</span><h3>Study smarter for university and IELTS</h3><ul class="ticks"><li><span>Self-study packs with model answers and checklists</span></li><li><span>Free Quizlet sets and practice apps</span></li><li><span>Built around what direct-entry and first-year courses assess</span></li></ul><span class="more">Go to student resources {ARR}</span></a>
-    <a class="aud reveal" style="--d:.08s" href="{L('resources/teachers/')}"><span class="chip">For teachers</span><h3>Zero-prep lessons and whole courses</h3><ul class="ticks"><li><span>Lesson kits: slides, worksheet, answer key, Quizlet and teacher notes</span></li><li><span>Full course sequences with progression and assessment</span></li><li><span>Free single slides and worksheets</span></li></ul><span class="more">Go to teacher resources {ARR}</span></a>
-  </div>
-</div></section>
-
-<section id="services"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">Courses &amp; services</span><h2 class="reveal">Courses built around <em>your</em> target score.</h2></div><a class="link reveal" href="{L('general-english/')}">General English courses {ARR}</a></div>
-  <div class="svc-grid">
-    <a class="svc reveal" href="{L('ielts-courses/')}"><div class="art">{img(L,"svc-ielts.webp","Student holding books with a speech bubble saying Aced it",900,814)}</div><div class="body"><span class="chip">IELTS Skill Courses</span><h3>IELTS Courses</h3><p>Master the key skills and strategies needed to improve your IELTS band score in Listening, Reading, Writing, and Speaking.</p><span class="more">View courses {ARR}</span></div></a>
-    <a class="svc reveal" style="--d:.08s" href="{L('general-english/')}"><div class="art">{img(L,"svc-speaking.webp","Two students giving an OK sign",458,408)}</div><div class="body"><span class="chip">General English</span><h3>Speaking Fluency Course</h3><p>Boost your English fluency and communicate confidently in everyday and professional situations.</p><span class="more">Learn more {ARR}</span></div></a>
-    <a class="svc reveal" style="--d:.16s" href="{L('ielts-mock-test/')}"><div class="art">{img(L,"svc-mock.webp","Student with a speech bubble saying Mock me as you want",900,793)}</div><div class="body"><span class="chip">From $25</span><h3>IELTS Mock Test</h3><p>Experience a real IELTS exam simulation and receive an accurate band score with detailed feedback.</p><span class="more">See formats &amp; fees {ARR}</span></div></a>
-  </div>
-</div></section>
-
-<section id="testimonials"><div class="wrap" data-carousel>
-  <div class="sec-head"><div><span class="eyebrow reveal">Results &amp; testimonials</span><h2 class="reveal">What students say, and score.</h2></div>
-    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="link" href="{L('testimonials/')}">Read all {ARR}</a><div class="car-nav"><button data-prev aria-label="Previous testimonial">{I['left']}</button><button data-next aria-label="Next testimonial">{I['right']}</button></div></div></div>
-  <div class="quotes" tabindex="0" role="group" aria-label="Student testimonials">{q}</div>
-{results_strip(L)}
-</div></section>
-
-{contact_band(L)}
-'''
-page("index.html", "Dave Nab · IELTS Courses, Free AI Apps and English Resources", "Self-paced Grammar and Vocabulary courses for IELTS, free AI practice apps and EAP resources by Dave Nab, a CELTA and DELTA qualified teacher and speaking examiner.", home, cur="", extra_foot=PROMPTS_JS)
-
 # ------------------------------------------------------------------ IELTS COURSES
-def ielts(L):
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, "IELTS Courses")}
-  <span class="eyebrow fade-up" style="--d:.05s">IELTS Courses</span>
-  <h1 class="rise" style="margin-top:20px">{words("Two ways to reach your |target band.|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">Choose live, personalised coaching across all four skills, or study IELTS Writing at your own pace in a structured Canvas course.</p>
-  <div class="cta fade-up" style="--d:.75s"><a class="btn primary" href="#live">Live Skills Mastery {ARR}</a><a class="btn" href="#independent">Independent Study</a></div>
-  <a class="proof fade-up" style="--d:.85s" href="{L('testimonials/')}#results"><b>{RES_N}</b> student results · <b>{RES_65}</b> at Band 6.5+ · <b>{RES_7}</b> at Band 7+ <span aria-hidden="true">→</span></a>
-</div></header>
-
-<section id="live" style="padding-top:clamp(40px,6vw,72px)"><div class="wrap feature">
-  <div class="prose">
-    <span class="eyebrow reveal">Live · Online · 1-to-1</span>
-    <h2 class="h2 reveal" style="margin:16px 0 22px">IELTS Live Skills Mastery Program</h2>
-    <p class="reveal">For ambitious IELTS candidates seeking <strong>personalized, results-driven coaching</strong>, this program offers live, interactive training to elevate all four language skills: Listening, Reading, Writing, and Speaking.</p>
-    <p class="reveal">Sessions are conducted online in <strong>60-minute lessons</strong>, typically booked in <strong>five-session blocks</strong>, ensuring <strong>focused progression, continuity, and measurable improvement</strong>. Each block is carefully structured to maximize efficiency and accelerate your path to your target band score.</p>
-    <p class="reveal">Every session is <strong>tailored to your current level and objectives</strong>, ensuring you make consistent, measurable progress. With structured blocks and expert-led instruction, this program provides the ultimate combination of <strong>guidance, accountability, and strategy</strong> to maximize your IELTS performance.</p>
-    <p class="reveal"><strong>Elevate your preparation! Achieve your desired score with confidence and precision.</strong></p>
-    <div class="facts reveal"><div class="fact"><b>60 min</b><span>per lesson</span></div><div class="fact"><b>5 sessions</b><span>per block</span></div><div class="fact"><b>4 skills</b><span>L · R · W · S</span></div></div>
-  </div>
-  <div class="panel reveal" style="--d:.1s">
-    <h3>Throughout the program, you will:</h3>
-    <ul class="ticks">
-      <li><span>Master <strong>proven IELTS strategies</strong> for every skill</span></li>
-      <li><span>Refine <strong>advanced techniques</strong> for time management, task analysis, and accuracy</span></li>
-      <li><span>Achieve excellence in <strong>Writing Task 1 and Task 2</strong> with expert guidance</span></li>
-      <li><span>Strengthen <strong>Speaking fluency, coherence, and pronunciation</strong> through targeted practice</span></li>
-      <li><span>Receive <strong>direct, personalized feedback</strong> and actionable advice</span></li>
-      <li><span>Identify and systematically correct recurring weaknesses</span></li>
-    </ul>
-    <div class="cta" style="margin-top:28px"><a class="btn primary" href="{L('book/?service=ielts-live')}">Book a block {ARR}</a></div>
-  </div>
-</div></section>
-
-{AC.promo(L, ARR)}
-
-<section id="independent" class="band"><div class="wrap feature">
-  <div class="prose">
-    <span class="eyebrow reveal">Self-paced · Canvas · Writing</span>
-    <h2 class="h2 reveal" style="margin:16px 0 22px">IELTS Independent Study Program</h2>
-    <p class="reveal">After taking a placement test, if your current general English level is close to your target score, you can confidently enrol in this course.</p>
-    <p class="reveal">This comprehensive <strong>self-paced Canvas Writing course</strong> is designed for independent learners who want structured, effective preparation without the need for a full-time tutor. You can study anytime, anywhere, and progress according to your own schedule.</p>
-    <p class="reveal">The program goes beyond advanced grammar and essential vocabulary for Writing Task 1 or/and Task 2. You will receive step-by-step training in structure, task achievement, coherence and cohesion, vocabulary development, and grammatical accuracy.</p>
-    <p class="reveal">Each lesson includes clear explanations, practical models, and focused exercises. After every instructional section, you will complete structured assessments designed to help you identify weaknesses and improve your ability to apply techniques accurately and confidently.</p>
-    <p class="reveal">After completing the Writing Task 1 and Task 2 modules, you may evaluate your progress by taking an <strong>IELTS Writing Mock Test</strong>, assessed according to official IELTS criteria.</p>
-    <p class="reveal">If at any point during the course you feel you need additional clarification, you also have the option to book a one-off support session for personalized explanation and Q&amp;A on any topic covered in the program. Please note that these individual sessions are optional and available for an additional fee.</p>
-    <p class="reveal">This course offers the ideal balance of flexibility, structure, and optional support — giving you full control over your preparation while ensuring you stay on track toward your target score.</p>
-  </div>
-  <div style="position:sticky;top:96px">
-    <div class="media reveal-scale">{img(L,"canvas-preview.gif","Animated preview of the Canvas course modules for IELTS Writing Task 2",800,252)}</div>
-    <p class="note reveal" style="margin-top:12px">Here’s a little sneak peek of what you can expect to see in this Canvas course for IELTS Writing Task 2.</p>
-    <div class="cta reveal" style="margin-top:22px"><a class="btn primary" href="{PAY_WRITING}" target="_blank" rel="noopener">Buy Writing Course with PayPal {EXT}</a></div>
-  </div>
-</div></section>
-{contact_band(L, "Not sure which program fits?", "Tell me your current level, target band and deadline, and I’ll suggest the best route.")}
-'''
-page("ielts-courses/index.html", "IELTS Courses · Dave Nab", "Live 1-to-1 IELTS coaching in 5-session blocks across all four skills, plus a self-paced Canvas course for IELTS Writing Task 1 and Task 2.", ielts, cur="ielts-courses/")
-
 # ------------------------------------------------------------------ MOCK TEST
-def mock(L):
-    contact = f'You may contact me <a class="link" href="mailto:{EMAIL}">via email</a> (please include your full details, preferred date, and time) or complete <a class="link" href="{L('book/')}">this form</a> and I’ll get back to you in 24 hours.'
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, "IELTS Mock Test")}
-  <span class="eyebrow fade-up" style="--d:.05s">IELTS Mock Test</span>
-  <h1 class="rise" style="margin-top:20px">{words("Rehearse test day |before test day.|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">The IELTS Mock Test is conducted under conditions that closely replicate the official IELTS exam. The test format, scoring system, timing, and level of difficulty are all aligned with the real IELTS exam. Many IELTS candidates choose to take a mock test to become more familiar with the exam environment and to better prepare for test day.</p>
-  <a class="proof fade-up" style="--d:.75s" href="{L('testimonials/')}#results"><b>{RES_N}</b> student results · <b>{RES_65}</b> at Band 6.5+ · <b>{RES_7}</b> at Band 7+ <span aria-hidden="true">→</span></a>
-</div></header>
-
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-  <div class="prices">
-    <div class="price-card feat reveal"><span class="badge">Speaking</span><h3>Online IELTS Speaking Mock Test</h3><div class="amt">$30</div><p>11–14 minute speaking interview with an immediate band score and a 10-minute consultation.</p><a class="btn primary" href="#speaking">Details {ARR}</a></div>
-    <div class="price-card reveal" style="--d:.08s"><span class="chip" style="align-self:flex-start">Writing</span><h3>Writing Mock Test, without detailed comments</h3><div class="amt">$25</div><p>Task 1 and Task 2, assessed according to official IELTS marking criteria.</p><a class="btn" href="#writing">Details {ARR}</a></div>
-    <div class="price-card reveal" style="--d:.16s"><span class="chip" style="align-self:flex-start">Writing</span><h3>Writing Mock Test, with detailed comments</h3><div class="amt">$35</div><p>Includes an audio file from the examiner explaining strengths, weaknesses, and practical strategies.</p><a class="btn" href="#writing">Details {ARR}</a></div>
-  </div>
-</div></section>
-
-<section id="speaking" class="band"><div class="wrap feature">
-  <div class="prose">
-    <span class="eyebrow reveal">Speaking · $30</span>
-    <h2 class="h2 reveal" style="margin:16px 0 22px">Online IELTS Speaking Mock Test</h2>
-    <h3 class="reveal">Format</h3>
-    <ul class="ticks reveal">
-      <li><span>11–14 minute speaking interview</span></li>
-      <li><span>Immediate band score provided after the test</span></li>
-      <li><span>10-minute consultation session with the examiner to review strengths and weaknesses and provide guidance for improving your speaking score</span></li>
-      <li><span>Video recording of the interview sent to the candidate</span></li>
-    </ul>
-    <p class="reveal" style="margin-top:18px">Listening to your own recorded performance is one of the most effective ways to improve pronunciation, fluency, and overall speaking performance.</p>
-  </div>
-  <div class="panel reveal" style="--d:.1s">
-    <h3>Requirements &amp; Conditions</h3>
-    <ul class="ticks">
-      <li><span>A stable internet connection and access to Zoom or Google Meet are required.</span></li>
-      <li><span>After registration, you will be contacted within 24 working hours to schedule your interview time.</span></li>
-      <li><span>Your selected interview date must be within one week of registration.</span></li>
-    </ul>
-    <p class="note" style="margin-top:20px">To check availability for your preferred time, {contact[0].lower()+contact[1:]}</p>
-    <div class="cta" style="margin-top:22px"><a class="btn primary" href="{L('book/?service=speaking-mock')}">Book the Speaking test {ARR}</a></div>
-  </div>
-</div></section>
-
-<section id="writing"><div class="wrap feature">
-  <div class="prose">
-    <span class="eyebrow reveal">Writing · $25 / $35</span>
-    <h2 class="h2 reveal" style="margin:16px 0 22px">Online IELTS Writing Mock Test</h2>
-    <p class="reveal">This test includes both Writing Task 1 and Task 2.</p>
-    <h3 class="reveal">Feedback Options</h3>
-    <ul class="ticks reveal">
-      <li><span><strong>Without detailed comments</strong> – $25</span></li>
-      <li><span><strong>With detailed comments</strong> – $35. Includes an audio file from the examiner explaining strengths, weaknesses, and practical strategies to improve your Writing band score.</span></li>
-    </ul>
-    <p class="reveal" style="margin-top:18px">All writing scripts are assessed according to official IELTS marking criteria. This service is designed to familiarize candidates with the exam format, expectations, and scoring standards while helping them improve their performance effectively.</p>
-  </div>
-  <div class="panel reveal" style="--d:.1s">
-    <h3>Important Notes &amp; Conditions</h3>
-    <ul class="ticks">
-      <li><span>After registration, you will be contacted within 24 working hours to confirm your test type (Academic or General Training).</span></li>
-      <li><span>Candidates must allocate <strong>20 minutes for Task 1</strong> and <strong>40 minutes for Task 2</strong>.</span></li>
-      <li><span>The timing must strictly include the full writing process (start to finish), just like the real exam. Time spent transferring answers is included within this limit.</span></li>
-      <li><span>Responses must be handwritten. After completion, you should scan or take a clear photo of your writing and send it via WhatsApp.</span></li>
-      <li><span>Results will be delivered within 48–72 working hours after submission.</span></li>
-    </ul>
-    <p class="note" style="margin-top:20px">{contact}</p>
-    <div class="cta" style="margin-top:22px"><a class="btn primary" href="{L('book/?service=writing-mock')}">Book the Writing test {ARR}</a></div>
-  </div>
-</div></section>
-{contact_band(L, "Ready to see your band score?", "Email me your full details, preferred date and time, or use the booking form. I’ll reply within 24 hours.")}
-'''
-page("ielts-mock-test/index.html", "IELTS Mock Test · Dave Nab", "Online IELTS Speaking ($30) and Writing ($25 / $35) mock tests under real exam conditions, with band scores and examiner feedback.", mock, cur="ielts-mock-test/")
+writing_compare = PF.writing_compare
+# IELTS Writing Correction and the Speaking mock test: _tools/writing_service.py
+import writing_service
+writing_service.build(globals())
 
 # ------------------------------------------------------------------ GENERAL ENGLISH
-def ge(L):
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, "General English")}
-  <span class="eyebrow fade-up" style="--d:.05s">General English</span>
-  <h1 class="rise" style="margin-top:20px">{words("Ready to take your English to the |next level?|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">Choose <strong>Speaking Fluency</strong> to improve confidence and flow in conversation, or join <strong>General English Level UP</strong> to develop all skills and make steady, measurable progress.</p>
-</div></header>
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-  <div class="svc-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-    <a class="svc reveal" href="{L('general-english/speaking-fluency/')}"><div class="art" style="background:#0b0b0d">{img(L,"ge-speaking.webp","Colourful letters flowing from a head silhouette",383,383,extra=' style="width:100%;height:100%;object-fit:cover"')}</div><div class="body"><span class="chip">1 or 5 × 60 min</span><h3>Speaking Fluency Course</h3><p>Improve your speaking fluency and confidence in a short, focused block of lessons. Perfect for busy schedules.</p><span class="more">Speaking Boost – Fluency Focus {ARR}</span></div></a>
-    <a class="svc reveal" style="--d:.08s" href="{L('general-english/level-up/')}"><div class="art" style="background:#fff">{img(L,"ge-levelup.webp","Word cloud reading Learn English",319,319)}</div><div class="body"><span class="chip">CEFR A1 – C2</span><h3>General English – Level UP Course</h3><p>Six CEFR-aligned levels, from first steps in English to near-native proficiency.</p><span class="more">See all six levels {ARR}</span></div></a>
-  </div>
-</div></section>
-{contact_band(L, "Not sure where to start?", "Tell me about your goals and current level, and I’ll recommend a course.")}
-'''
-page("general-english/index.html", "General English Courses · Dave Nab", "General English courses with Dave Nab: Speaking Fluency blocks and the CEFR-aligned General English Level UP course from A1 to C2.", ge, cur="general-english/")
-
-def fluency(L):
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, ("general-english/","General English"), "Speaking Fluency")}
-  <span class="eyebrow fade-up" style="--d:.05s">Speaking Fluency Course</span>
-  <h1 class="rise" style="margin-top:20px">{words("Speaking Boost – |Fluency Focus|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">Improve your speaking fluency and confidence in a short, focused block of lessons. You only commit to 1 to 5 sessions at a time — perfect for busy schedules and flexible learning. Continue with another block whenever you’re ready, building your skills step-by-step.</p>
-  <div class="cta fade-up" style="--d:.75s"><a class="btn primary" href="{PAY_GE}" target="_blank" rel="noopener">Buy Course with PayPal {EXT}</a><a class="btn" href="{L('book/?service=speaking-fluency')}">Book a session</a></div>
-</div></header>
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-  <div class="facts reveal" style="margin:0 0 40px"><div class="fact"><b>1 × 60 min</b><span>single session</span></div><div class="fact"><b>5 × 60 min</b><span>session block</span></div><div class="fact"><b>A2+</b><span>suitable level</span></div></div>
-  <div class="feature">
-    <div class="panel reveal"><h3>What You’ll Work On</h3><ul class="ticks">
-      <li><span>Speaking more naturally and without hesitation</span></li>
-      <li><span>Conversation strategies for everyday and professional situations</span></li>
-      <li><span>Expanding active vocabulary and expressions</span></li>
-      <li><span>Improving pronunciation, rhythm, and intonation</span></li>
-      <li><span>Overcoming pauses, fillers, and self-correction</span></li></ul></div>
-    <div style="display:grid;gap:20px">
-      <div class="panel reveal" style="--d:.06s"><h3>Suitable for</h3><ul class="ticks">
-        <li><span>Learners at A2 and above</span></li>
-        <li><span>Busy professionals or students who prefer short, manageable commitments</span></li>
-        <li><span>Those preparing for presentations, interviews, or social situations</span></li></ul></div>
-      <div class="panel reveal" style="--d:.12s"><h3>Booking &amp; Payment</h3><ul class="ticks">
-        <li><span>Pay in advance for each 5-session block</span></li>
-        <li><span>Option to renew for additional blocks with no re-registration</span></li></ul></div>
-      <div class="panel reveal" style="--d:.18s"><h3>Extra Notes</h3><ul class="ticks">
-        <li><span>Small group or 1-to-1 available</span></li>
-        <li><span>Personalised feedback after each session</span></li>
-        <li><span>Combine with any General English level for faster progress</span></li></ul></div>
-    </div>
-  </div>
-  <div class="cta reveal" style="margin-top:40px;justify-content:center"><a class="btn primary" href="{PAY_GE}" target="_blank" rel="noopener">Buy Course with PayPal {EXT}</a></div>
-</div></section>
-'''
-page("general-english/speaking-fluency/index.html", "Speaking Fluency Course · Dave Nab", "Speaking Boost – Fluency Focus: flexible 1 or 5 × 60-minute sessions to speak English more naturally and confidently. A2 and above.", fluency, cur="general-english/speaking-fluency/")
-
 LEVELS = [
  ("A1","Beginner","60 hours (3 terms × 20 sessions) aligned to CEFR A1 standards.","Focuses on building essential communication skills for everyday life. Students learn basic grammar, high-frequency vocabulary, and practise listening and speaking in familiar situations. They begin to read short texts and write simple sentences.","<em>Speakout Starter</em> (Pearson), <em>Oxford Word Skills – Basic</em>, <em>Real Listening &amp; Speaking 1</em> (Cambridge).","Highly interactive, with role-plays and visual aids to boost confidence. Suitable for learners starting English for the first time."),
  ("A2","Elementary / Pre-Intermediate","60 hours (3 terms × 20 sessions) aligned to CEFR A2 standards.","Expands vocabulary and grammar for everyday contexts. Students develop the ability to understand short spoken and written texts, give basic descriptions, and handle predictable social and work situations.","<em>Speakout Elementary</em> (Pearson), <em>Oxford Word Skills – Basic</em>, <em>Real Listening &amp; Speaking 1–2</em> (Cambridge).","Includes practical English for travel, shopping, and personal communication, with increased focus on connected speech."),
@@ -812,7 +525,7 @@ def levelup(L):
                  for i,(c,n,s,d,b,x) in enumerate(LEVELS) for h in [s])
     return f'''
 <header class="page-hero"><div class="wrap">
-  {crumb(L, ("general-english/","General English"), "Level UP Course")}
+  {crumb(L, ("general-english/","Private English Lessons"), "Level UP Course")}
   <span class="eyebrow fade-up" style="--d:.05s">General English – Level UP Course</span>
   <h1 class="rise" style="margin-top:20px">{words("Six levels. One |steady climb.|")}</h1>
   <p class="lead fade-up" style="--d:.6s">A General English program aligned to the CEFR, from A1 Beginner to C2 Proficiency. Each level runs over three terms with recognised coursebooks.</p>
@@ -881,58 +594,6 @@ def qual_cards(L, items, alt_prefix):
         for i, (f, t, m, w, h) in enumerate(items))
 
 # ------------------------------------------------------------------ ABOUT
-def about(L):
-    marq = "".join(img(L, f, "Dave Nab with students and colleagues", w, h, lazy=False) for f, w, h in MOMENTS)
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, "About")}
-  <span class="eyebrow fade-up" style="--d:.05s">About me</span>
-  <h1 class="rise" style="margin-top:20px">{words("Hi, I’m |Dave Nab.|")}</h1>
-  <p class="lead fade-up" style="--d:.6s">I am a CELTA and DELTA qualified English language educator with over 15 years of experience across higher education, ELICOS, and international assessment contexts.</p>
-</div></header>
-<div class="wrap" style="margin-top:8px"><div class="stats reveal">
-  <div><div class="n" data-count="15" data-suffix="+">15+</div><div class="l">Years teaching English</div></div>
-  <div><div class="n">CELTA</div><div class="l">and DELTA qualified</div></div>
-  <div><div class="n">Band 7</div><div class="l">Results students report</div></div>
-  <div><div class="n">CEFR</div><div class="l">Calibrated speaking examiner</div></div>
-</div></div>
-<section id="qualifications" style="padding-top:clamp(32px,5vw,64px);padding-bottom:0"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">Qualifications</span><h2 class="reveal">Teaching qualifications and recognition.</h2></div></div>
-  <div class="quals">{qual_cards(L, QUALS, "Certificate")}</div>
-  <h3 class="reveal quals-sub">Professional development and awards</h3>
-  <div class="quals quals-sm">{qual_cards(L, PD_AWARDS, "Certificate")}</div>
-  <p class="quals-note reveal">Tap a certificate to see it larger. ID numbers, signatures and other private details are blurred.</p>
-</div></section>
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap split" style="align-items:start">
-  <div style="position:sticky;top:96px;display:grid;gap:18px">
-    <div class="photo reveal-scale">{img(L,"dave-ih-sydney.webp","Dave Nab at International House Sydney City",734,1070,lazy=False)}</div>
-  </div>
-  <div class="prose">
-    <p class="reveal">I currently teach at <strong>Macquarie University College</strong> and <strong>UTS College</strong>, supporting students who are preparing for university study and high stakes English examinations.</p>
-    <p class="reveal">My qualifications underpin my approach to lesson design, language analysis, and principled teaching practice, and over the years I have developed a broad skill set that connects teaching, assessment, and academic leadership.</p>
-    <h3 class="reveal">Teaching and Academic Development</h3>
-    <p class="reveal">I specialise in IELTS, Academic English, and EAP, with a strong focus on academic writing, speaking performance, and feedback literacy. I design structured, outcome driven lessons that help students understand expectations and make measurable progress.</p>
-    <h3 class="reveal">Assessment and Standards</h3>
-    <p class="reveal">I have extensive experience in marking, moderation, and maintaining academic standards. I also work as a calibrated CEFR-aligned speaking examiner for an international English test, applying strict rating criteria and standardisation procedures. This experience allows me to give feedback that reflects real assessment practices.</p>
-    <h3 class="reveal">Academic Coordination and Leadership</h3>
-    <p class="reveal">I have supported semester preparation, moderation processes, staff onboarding, and student progression systems. As a former Head Teacher, I have led teaching teams, conducted observations, and contributed to quality assurance and compliance processes.</p>
-    <p class="reveal" style="margin-top:24px;font-size:1.25rem;color:var(--text);font-weight:600;letter-spacing:-.02em">Across all roles, my focus remains consistent: <span class="hl">structured teaching, fair assessment, and high academic standards</span> that support both students and institutions.</p>
-    <div class="cta reveal" style="margin-top:28px"><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{I['in']} LinkedIn</a><a class="btn" href="{INSTA}" target="_blank" rel="noopener">{I['ig']} Instagram</a><a class="btn" href="{L('gallery/')}">Gallery {ARR}</a></div>
-  </div>
-</div></section>
-<section class="statement band"><div class="wrap">
-  <p data-fill>Structured teaching, fair assessment, and high academic standards that support both students and institutions.</p>
-  <div class="by reveal">My focus across every role, from the classroom to the examiner’s chair.</div>
-</div></section>
-<section id="moments" style="padding-bottom:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow reveal">Moments</span><h2 class="reveal">Classrooms, colleagues and graduations.</h2></div><a class="link reveal" href="{L('gallery/')}">Open the gallery {ARR}</a></div></div>
-  <div class="marquee" tabindex="0" role="group" aria-label="Photo strip"><div class="marquee-track">{marq}{marq.replace('alt="Dave Nab with students and colleagues"','alt="" aria-hidden="true"')}</div></div>
-</section>
-<div id="contact"></div>
-{contact_band(L)}
-<dialog class="lightbox" id="lightbox" aria-label="Certificate"><button class="x" aria-label="Close">×</button><img src="" alt=""><p></p></dialog>
-'''
-page("about/index.html", "About Dave Nab · CELTA & DELTA English Teacher", "Dave Nab is a CELTA and DELTA qualified English educator with 15+ years in higher education, ELICOS and international assessment, teaching at Macquarie University College and UTS College.", about, cur="about/")
-
 # ------------------------------------------------------------------ RESOURCES
 # ---------- resources data
 # Each item: (class, tag, title, description, focus tags, status "live"|"soon", price "Free"|"$2"|None, link)
@@ -1141,33 +802,6 @@ def ai_prompts(L):
 page("ai-prompts/index.html", "AI Prompts for Academic English Students · Dave Nab", f"{len(AP.PROMPTS)} free copy-and-paste AI prompts for academic writing, reading, vocabulary, grammar, listening, speaking and IELTS. They ask for feedback and questions, not finished work.", ai_prompts, cur="ai-prompts/", extra_foot=PROMPTS_JS)
 
 # ------------------------------------------------------------------ APPS
-def apps(L):
-    cards = "".join(f'''<article class="card {c} reveal" style="--d:{(i%3)*.06:.2f}s" data-cat="{c}"><div class="top"><span class="tag">{s}</span>{'<span class="status live">Live</span>' if t in LIVE else '<span class="status">In development</span>'}</div><h3>{CARD_NAME.get(t, t)}</h3>{meta(t)}<p>{d}</p><div class="focus">{''.join(f'<span>{x}</span>' for x in fo)}</div><div class="go">{f'<a class="btn-card stretch" href="{L(LIVE[t])}">Try it {ARR}</a>' if t in LIVE else '<span class="soon">Coming soon</span>'}</div></article>''' for i,(c,s,t,d,fo) in enumerate(ordered_apps()))
-    return f'''
-<header class="page-hero"><div class="wrap">
-  {crumb(L, "Apps")}
-  <span class="eyebrow fade-up" style="--d:.05s">Free apps for academic English</span>
-  <h1 class="rise" style="margin-top:20px">{words("Learn the rule. |Then practise it.|")}</h1>
-  <p class="lead fade-up" style="--d:.7s">Each app teaches one skill for university. Read a short lesson, then practise. Free, with no sign-in.</p>
-</div></header>
-<section style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
-  <div class="sec-head" style="margin-bottom:28px"><div><h2 class="subhead" style="margin:0">The apps</h2><p style="margin-top:8px">Choose a skill. New apps are added when they are ready.</p></div>
-    <div class="filters" role="group" aria-label="Filter apps by skill"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="listen">Listening</button><button aria-pressed="false" data-f="read">Reading</button><button aria-pressed="false" data-f="write">Writing</button><button aria-pressed="false" data-f="gram">Grammar</button><button aria-pressed="false" data-f="vocab">Vocabulary</button></div></div>
-  <!-- HOW TO UPDATE AN APP: put it in /<slug>/index.html, set status to <span class="status live">Live</span>, replace "Coming soon" with <a href="../<slug>/">Try it →</a>. -->
-  <p class="start-here">Not sure where to start? <a href="{L(LIVE["Level Check"])}">Take Level Check {ARR}</a> It takes about 18 minutes and tells you which units to study next.</p>
-  <div class="grid">{cards}</div>
-</div></section>
-<section class="band"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">How the apps work</span><h2 class="reveal">Three ideas behind every app.</h2></div></div>
-  <div class="principles">
-    <div class="pr reveal"><h3>You do the thinking</h3><p>The apps give hints, not answers. You think more, so you remember more.</p></div>
-    <div class="pr reveal" style="--d:.06s"><h3>One skill at a time</h3><p>Each app teaches one skill, like citations or hedging. Use it in class or at home.</p></div>
-    <div class="pr reveal" style="--d:.12s"><h3>Free and private</h3><p>No account and nothing to install. Your work stays on your device.</p></div>
-  </div>
-</div></section>
-'''
-page("apps/index.html", "AI Learning Apps · Dave Nab", "AI-supported apps for academic English: listening, reading, writing, grammar and vocabulary. Free to use, no sign-in.", apps, cur="apps/")
-
 # ------------------------------------------------------------------ FEEDBACK COACH
 def coach_page(L):
     mods = [("Cohesion and coherence","Linking words, reference words (it, this, they), substitution, ellipsis, word links, sentence flow and logical order.",["Conjunction","Reference","Lexical cohesion","Coherence"]),
@@ -1248,9 +882,9 @@ if COACH_ON: assemble_coach()
 # ------------------------------------------------------------------ BOOKING
 GF = "https://docs.google.com/forms/d/e/1FAIpQLSda5OD0a74n93Vw6FKQF-HaWF5spCccaGKzCvCje4vWa11yKA"
 def book(L):
-    svc = [("ielts-live","IELTS Live Skills Mastery","Live 1-to-1, 5-session blocks"),("ielts-writing","IELTS Writing course","Self-paced Canvas course"),
-           ("speaking-mock","IELTS Speaking Mock Test","$30 · 11–14 min interview"),("writing-mock","IELTS Writing Mock Test","$25 / $35 · Task 1 + Task 2"),
-           ("speaking-fluency","Speaking Fluency","General English · 1 or 5 sessions"),("level-up","General English Level UP","CEFR A1 – C2")]
+    svc = [("ielts-live","IELTS Coaching","One-to-one, blocks of 5 lessons"),
+           ("speaking-mock","IELTS Speaking Mock Test","$30 · 11–14 min interview"),("writing-mock","IELTS Writing Correction","$25 / $35 · Task 1 + Task 2, marked by Dave"),
+           ("speaking-fluency","Private lessons: Speaking","1 or 5 lessons"),("level-up","Private lessons: all skills","General English, A1 to C2")]
     svch = "".join(f'<label class="opt"><input type="radio" name="service" value="{v}" required><span><b>{t}</b><small>{d}</small></span></label>' for v,t,d in svc)
     days = "".join(f'<label class="pill"><input type="checkbox" name="days" value="{d}"><span>{d[:3]}</span></label>' for d in ["Monday","Tuesday","Wednesday","Thursday","Friday"])
     lv = "".join(f'<label class="pill"><input type="radio" name="level" value="{v}" required><span>{v}</span></label>' for v in ["Elementary","Pre Intermediate","Intermediate","Upper Intermediate","Advanced"])
@@ -1394,7 +1028,7 @@ def blog_cta(L, p):
         t, d = "Use this in your classroom", "Find ready-made lesson kits, free slides and worksheets, and AI-supported practice apps your students can use without signing in."
         a = f'<a class="btn primary" href="{L("resources/teachers/")}">Resources for teachers {ARR}</a><a class="btn" href="{L("apps/")}">Free AI apps</a>'
     else:
-        t, d = "Practise this skill", "Use the free apps and copy-and-paste AI prompts to practise, or book a class if you want live feedback from an experienced IELTS speaking examiner."
+        t, d = "Practise this skill", "Use the free apps and copy-and-paste AI prompts to practise, or book a class if you want live feedback from Dave."
         a = f'<a class="btn primary" href="{L("apps/")}">Free practice apps {ARR}</a><a class="btn" href="{L("ai-prompts/")}">AI prompts</a><a class="btn" href="{L("book/")}">Book a class</a>'
     return f'<aside class="notebox post-cta"><h3>{t}</h3><p>{d}</p><div class="cta" style="margin-top:16px">{a}</div></aside>'
 
@@ -1402,6 +1036,11 @@ def blog_note(p):
     who = "By Dave Nab. This post was researched and drafted with AI help." if not p["own"] else "By Dave Nab, written with AI help." if p["aihelp"] else "Written by Dave Nab."
     exam = " Exam rules change, so check the official IELTS website before you rely on a detail." if not p["own"] or p["pillar"] == "ielts" else ""
     return who + exam
+
+def writing_line(L, p):
+    """Student posts about IELTS Writing end with a link to Dave's marking."""
+    if p["category"] != "For Students" or "ielts" not in p["slug"] or "writing" not in p["slug"]: return ""
+    return f'<p>Want a person to read your essay? <a class="link" href="{L("ielts-mock-test/")}">See IELTS Writing Correction</a></p>'
 
 def blog_post(p):
     def body(L):
@@ -1419,7 +1058,7 @@ def blog_post(p):
   </article>
   <div class="post-end">
     {blog_cta(L, p)}
-    <p class="note post-note">{blog_note(p)} <a class="link" href="{L("blog/")}">More posts</a></p>
+    {writing_line(L, p)}<p class="note post-note">{blog_note(p)} <a class="link" href="{L("blog/")}">More posts</a></p>
   </div>
 </div></section>
 """
@@ -1460,7 +1099,7 @@ BL.write_pages(OUT)
 def notfound(L):
     picks = [("apps/", "AI apps", "Free practice apps for academic English"), ("resources/students/", "Resources for students", "Self-study packs and Quizlet sets"),
              ("resources/teachers/", "Resources for teachers", "Lesson kits, courses and slides"), ("ielts-courses/", "IELTS Courses", "Live coaching and a self-paced Writing course"),
-             ("ielts-mock-test/", "IELTS Mock Test", "Speaking and Writing, from $25"), ("book/", "Book a class", "Takes about two minutes")]
+             ("ielts-mock-test/", "IELTS Writing Correction", "Marked by Dave, from $25"), ("book/", "Book a class", "Takes about two minutes")]
     cards = "".join(f'<a class="who-opt" href="{L(h)}"><b>{t}</b><span>{d}</span><i aria-hidden="true">→</i></a>' for h, t, d in picks)
     return f"""
 <header class="page-hero"><div class="wrap">
@@ -1502,6 +1141,7 @@ elif os.path.exists(os.path.join(OUT, "privacy", "index.html")):  # a build with
     os.remove(os.path.join(OUT, "privacy", "index.html"))
 
 AC.build(globals())
+PF.build(globals())
 page("404.html", "Page not found · Dave Nab", "This page could not be found on davenab.com.", notfound, canonical="https://davenab.com/", extra_head='<meta name="robots" content="noindex">\n')
 
 print("built")

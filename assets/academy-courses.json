@@ -1,0 +1,8 @@
+{"source":"snapshot of the Academy's public course feed; assets/courses.js refreshes it in the browser","currency":"AUD","categories":[
+{"key":"vocabulary","name":"Vocabulary","courses":[{"slug":"vocabulary-for-ielts","title":"Vocabulary for IELTS","open":true,"price":39,"lessons":40}]},
+{"key":"grammar","name":"Grammar","courses":[{"slug":"grammar-for-ielts","title":"Grammar for IELTS","open":true,"price":39,"lessons":64}]},
+{"key":"listening","name":"Listening","courses":[]},
+{"key":"reading","name":"Reading","courses":[]},
+{"key":"speaking","name":"Speaking","courses":[]},
+{"key":"writing","name":"Writing","courses":[]}],
+"bundles":[{"slug":"grammar-vocabulary-bundle","title":"Grammar and Vocabulary Bundle","price":59}]}

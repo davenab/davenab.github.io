@@ -82,4 +82,4 @@ Then answer the questions out loud and record a third time. Follow your course's
 | Fri | Redo Monday's topic. Is it longer and clearer? |
 | Sat | Ask a friend or teacher to listen to one recording |
 
-Fifteen minutes on three or four days is better than one long session. For vocabulary you can use in your talks, try the [Vocabulary Hub](/vocabulary-hub/), and for more feedback prompts see the [AI prompts library](/ai-prompts/). If you want live speaking practice with feedback from a teacher, look at the [speaking fluency course](/general-english/speaking-fluency/).
+Fifteen minutes on three or four days is better than one long session. For vocabulary you can use in your talks, try the [Vocabulary Hub](/vocabulary-hub/), and for more feedback prompts see the [AI prompts library](/ai-prompts/). If you want live speaking practice with feedback from a teacher, look at the [speaking fluency course](/general-english/).

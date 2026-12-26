@@ -284,7 +284,7 @@
   }
   function viewAbout() {
     app.innerHTML = '<div class="wrap narrow player"><p class="eyebrow">About</p><h1>About the level check</h1><div class="stage">' +
-      "<p>This free test was written by Dave Nab, an EAP teacher and IELTS examiner, for university and IELTS students at about B1 to C1 (CEFR). Levels are guided by the English Grammar Profile, the English Vocabulary Profile and the Academic Word List.</p>" +
+      "<p>This free test was written by Dave Nab, an EAP teacher and speaking examiner, for university and IELTS students at about B1 to C1 (CEFR). Levels are guided by the English Grammar Profile, the English Vocabulary Profile and the Academic Word List.</p>" +
       "<ul><li>It checks grammar, vocabulary and collocations, and reading short academic texts. It does not test listening, speaking or extended writing.</li>" +
       "<li>Everyone gets the same 51 questions. A level is passed with at least 11 of its 17 questions right, and only counts if every level below it is passed too.</li>" +
       "<li>The test is new and is being piloted, so treat the result as a guide, not a certificate.</li>" +

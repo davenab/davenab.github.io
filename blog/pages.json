@@ -1,13 +1,18 @@
 [
  {
   "path": "/",
-  "title": "Dave Nab · IELTS Courses, Free AI Apps and English Resources",
-  "description": "Self-paced Grammar and Vocabulary courses for IELTS, free AI practice apps and EAP resources by Dave Nab, a CELTA and DELTA qualified teacher and speaking examiner."
+  "title": "Dave Nab · English Language Education, AI in Education and IELTS",
+  "description": "English language educator in Sydney. Free AI learning apps, case studies in educational technology, IELTS courses at Dave Academy and resources for teachers."
+ },
+ {
+  "path": "/ai-education/",
+  "title": "AI in Education: Projects and Case Studies · Dave Nab",
+  "description": "How Dave Nab designs AI learning tools for academic English: the teaching problem, the approach, the limits and the intended learning outcomes."
  },
  {
   "path": "/apps/",
-  "title": "AI Learning Apps · Dave Nab",
-  "description": "AI-supported apps for academic English: listening, reading, writing, grammar and vocabulary. Free to use, no sign-in."
+  "title": "AI Learning Lab: Free Apps for Academic English and IELTS · Dave Nab",
+  "description": "11 free apps for academic English and IELTS: level checks, grammar, vocabulary, listening, note-taking, feedback and APA referencing. No sign-in."
  },
  {
   "path": "/ai-prompts/",
@@ -117,7 +122,7 @@
  {
   "path": "/academy/reading-for-ielts/",
   "title": "Reading for IELTS, coming soon · Dave Academy",
-  "description": "A Reading for IELTS course is being prepared at Dave Academy. Leave your email to hear when it opens."
+  "description": "Reading for IELTS at Dave Academy: 48 self-paced lessons for Academic and General Training, coming soon. See what it covers and get one email when it opens."
  },
  {
   "path": "/academy/faq/",
@@ -131,23 +136,18 @@
  },
  {
   "path": "/ielts-courses/",
-  "title": "IELTS Courses · Dave Nab",
-  "description": "Live 1-to-1 IELTS coaching in 5-session blocks across all four skills, plus a self-paced Canvas course for IELTS Writing Task 1 and Task 2."
+  "title": "IELTS Coaching: One-to-One Online Lessons · Dave Nab",
+  "description": "One-to-one online IELTS coaching with Dave Nab: 60-minute lessons in blocks of five, covering Listening, Reading, Writing and Speaking."
  },
  {
   "path": "/ielts-mock-test/",
-  "title": "IELTS Mock Test · Dave Nab",
-  "description": "Online IELTS Speaking ($30) and Writing ($25 / $35) mock tests under real exam conditions, with band scores and examiner feedback."
+  "title": "IELTS Writing Correction and Mock Tests, Marked by Dave · Dave Nab",
+  "description": "Have your IELTS Writing Task 1 and Task 2 marked by Dave Nab. Estimated band scores ($25) or scores with detailed comments and audio ($35). Speaking mock test $30."
  },
  {
   "path": "/general-english/",
-  "title": "General English Courses · Dave Nab",
-  "description": "General English courses with Dave Nab: Speaking Fluency blocks and the CEFR-aligned General English Level UP course from A1 to C2."
- },
- {
-  "path": "/general-english/speaking-fluency/",
-  "title": "Speaking Fluency Course · Dave Nab",
-  "description": "Speaking Boost – Fluency Focus: flexible 1 or 5 × 60-minute sessions to speak English more naturally and confidently. A2 and above."
+  "title": "Private English Lessons Online · Dave Nab",
+  "description": "Private online English lessons with Dave Nab: speaking lessons from A2, or a structured General English programme from A1 to C2."
  },
  {
   "path": "/general-english/level-up/",
@@ -166,8 +166,8 @@
  },
  {
   "path": "/about/",
-  "title": "About Dave Nab · CELTA & DELTA English Teacher",
-  "description": "Dave Nab is a CELTA and DELTA qualified English educator with 15+ years in higher education, ELICOS and international assessment, teaching at Macquarie University College and UTS College."
+  "title": "About Dave Nab · English Educator and Academic Leader",
+  "description": "Dave Nab has taught English for 15+ years. Teaching, academic leadership, assessment, educational technology and AI projects, CELTA and DELTA qualified."
  },
  {
   "path": "/privacy/",
