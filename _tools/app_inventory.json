@@ -1,0 +1,126 @@
+{
+ "note": "Taken from the live site on 26 December 2026. Dave: retain every app and the full prompt library. Add new ones here; remove one only when Dave asks.",
+ "apps": [
+  {
+   "name": "Feedback-to-Mastery Coach",
+   "category": "write",
+   "url": "feedback-coach/",
+   "status": "live"
+  },
+  {
+   "name": "Level Check",
+   "category": "gram",
+   "url": "level-check/",
+   "status": "live"
+  },
+  {
+   "name": "Vocabulary Level Check",
+   "category": "vocab",
+   "url": "level-check/vocabulary/",
+   "status": "live"
+  },
+  {
+   "name": "Grammar Hub",
+   "category": "gram",
+   "url": "grammar-hub/",
+   "status": "live"
+  },
+  {
+   "name": "Vocabulary Hub",
+   "category": "vocab",
+   "url": "vocabulary-hub/",
+   "status": "live"
+  },
+  {
+   "name": "Dictogloss",
+   "category": "listen",
+   "url": "dictogloss/",
+   "status": "live"
+  },
+  {
+   "name": "Notetaking Trainer",
+   "category": "listen",
+   "url": "note-taking-trainer-ted/",
+   "status": "live"
+  },
+  {
+   "name": "Grammar Self-Correction Trainer",
+   "category": "gram",
+   "url": "grammar-self-correction/",
+   "status": "live"
+  },
+  {
+   "name": "Nominalisation and Hedging Trainer",
+   "category": "gram",
+   "url": "nominalisation-hedging-trainer/",
+   "status": "live"
+  },
+  {
+   "name": "APA Trainer",
+   "category": "write",
+   "url": "apa-citation-trainer/",
+   "status": "live"
+  },
+  {
+   "name": "APA Reference Guide",
+   "category": "write",
+   "url": "apa-reference-guide/",
+   "status": "live"
+  },
+  {
+   "name": "Skim &amp; Scan Timer",
+   "category": "read",
+   "url": "",
+   "status": "in development"
+  },
+  {
+   "name": "Paragraph X-Ray",
+   "category": "write",
+   "url": "",
+   "status": "in development"
+  },
+  {
+   "name": "Synthesis Builder",
+   "category": "write",
+   "url": "",
+   "status": "in development"
+  },
+  {
+   "name": "Register Swapper",
+   "category": "vocab",
+   "url": "",
+   "status": "in development"
+  }
+ ],
+ "prompts": [
+  "w1",
+  "w2",
+  "w3",
+  "w4",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "v1",
+  "v2",
+  "v3",
+  "g1",
+  "g2",
+  "g3",
+  "l1",
+  "l2",
+  "l3",
+  "s1",
+  "s2",
+  "s3",
+  "c1",
+  "c2",
+  "c3",
+  "p1",
+  "p2",
+  "p3",
+  "i1",
+  "i2",
+  "i3"
+ ]
+}

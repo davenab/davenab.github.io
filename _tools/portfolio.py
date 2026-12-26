@@ -68,6 +68,42 @@ def shot(L, k, alt="", lazy=True, sizes="(max-width:760px) 92vw, 520px"):
     return (f'<img src="{L(f"assets/img/apps/{k}-960.webp")}" srcset="{L(f"assets/img/apps/{k}-480.webp")} 480w, {L(f"assets/img/apps/{k}-960.webp")} 960w" sizes="{sizes}" '
             f'width="960" height="640" alt="{html.escape(alt)}" decoding="async"{" loading=\"lazy\"" if lazy else ""}>')
 
+APP_LIST = json.load(open("_tools/app_inventory.json", encoding="utf-8"))   # every app and prompt that must stay on the site
+
+def check_inventory(g):
+    """Stops the build if an app, its address or a prompt has gone. Only Dave decides to remove one (26 Dec 2026)."""
+    have = {(a[2], a[0], g["LIVE"].get(a[2], "")) for a in g["APPS"]}
+    lost = [a["name"] for a in APP_LIST["apps"] if (a["name"], a["category"], a["url"]) not in have or (a["url"] and not os.path.exists(a["url"] + "index.html"))]
+    ids = {p["id"] for p in g["AP"].PROMPTS}
+    lost += [f"prompt {i}" for i in APP_LIST["prompts"] if i not in ids]
+    if lost: raise SystemExit("Missing from the site: " + ", ".join(lost) + ". See _tools/app_inventory.json.")
+
+DEV_ICON = {"Skim &amp; Scan Timer": "Sk", "Paragraph X-Ray": "¶", "Synthesis Builder": "Sy", "Register Swapper": "Rs"}
+USES_AI = {a[1]: a[7] for _, xs in LAB for a in xs}   # by folder
+
+def app_cards(L, g, only=None, full=False):
+    """The compact app card Dave wants kept (26 Dec 2026): icon, category colour, status, name, description and its own button.
+    Everything comes from APPS, FEATURE, META and LIVE in build.py. Don't replace it with large picture cards. full=True is the directory."""
+    F, META, LIVE, NAME, ARR = g["FEATURE"], g["META"], g["LIVE"], g["CARD_NAME"], g["ARR"]
+    out = ""
+    for i, (c, s, t, d, fo) in enumerate(x for x in g["ordered_apps"]() if (only is None or x[2] in only) and (full or x[2] in LIVE)):
+        live = t in LIVE
+        icon, short, act = F[t] if live else (DEV_ICON.get(t, t[0]), d, "")
+        extra = ""
+        if full and live:
+            lv, tm = META[t]; h = LIVE[t]
+            ai = "AI coach" if t.startswith("Feedback") else "optional AI feedback" if USES_AI[h] else "no AI"
+            extra = f'<p class="a-meta">{lv} · {tm} · {ai}</p>'
+        go = f'<a class="btn-card stretch" href="{L(LIVE[t])}">{act} {ARR}</a>' if live else '<span class="soon">Coming soon</span>'
+        st = '<span class="status live">Live</span>' if live else '<span class="status">In development</span>'
+        out += (f'<article class="card feature {c} reveal" style="--d:{(i % 2) * .06:.2f}s" data-cat="{c}"><span class="f-icon" aria-hidden="true">{icon}</span><div class="f-main"><div class="top"><span class="tag">{s}</span>{st}</div>'
+                f'<h3>{NAME.get(t, t)}</h3>{extra}<p>{short}</p></div><div class="go">{go}</div></article>')
+    return f'<div class="grid ai-feature">{out}</div>'
+
+FILTERS = ('<div class="filters" role="group" aria-label="Filter apps by skill"><button aria-pressed="true" data-f="all">All</button>'
+           + "".join(f'<button aria-pressed="false" data-f="{k}">{n}</button>' for k, n in (("listen", "Listening"), ("read", "Reading"), ("write", "Writing"), ("gram", "Grammar"), ("vocab", "Vocabulary"))) + "</div>")
+HOME_APPS = ["APA Trainer", "Grammar Hub", "Vocabulary Hub", "Level Check", "Dictogloss", "Feedback-to-Mastery Coach"]
+
 def courses(L, cover):
     out = ""
     for c in DATA["categories"]:
@@ -90,6 +126,7 @@ def writing_compare(L):
   <div><dt>A self-paced course</dt><dd>Lessons and practice in order, with no personal marking. The Academy’s Writing courses are not open yet. <a class="link" href="{L("academy/")}">Dave Academy</a></dd></div></dl></div></section>'''
 
 def build(g):
+    check_inventory(g)
     page, crumb, ARR, SITE, EMAIL, LINKEDIN, img, I = (g[k] for k in ("page", "crumb", "ARR", "SITE", "EMAIL", "LINKEDIN", "img", "I"))
     cover = g["AC"].cover
     ld = lambda *d: "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for x in d)
@@ -102,10 +139,6 @@ def build(g):
     def home(L):
         art = rows(L, [("Students", html.escape(p["title"]), f'blog/{p["slug"]}/') for p in pick("For Students", 3)] + [("Teachers", html.escape(p["title"]), f'blog/{p["slug"]}/') for p in pick("For Teachers", 2)]
                    + [("Teachers", "Lesson kits, worksheets and free slides", "resources/teachers/")])
-        def proj(c, big=False):
-            i, k, t, h, d, _ = c
-            return (f'<article class="p-proj{" big" if big else ""}"><a class="p-shot" href="{L("ai-education/")}#{i}" tabindex="-1" aria-hidden="true">{shot(L, k)}</a><div><h3>{t}</h3><p>{d}</p>'
-                    f'<div class="p-acts"><a class="link" href="{L(h)}">Launch app</a><a class="link quiet" href="{L("ai-education/")}#{i}">Read the case study</a></div></div></article>')
         return f'''
 <section class="p-hero"><div class="wrap p-hero-in">
   <div><h1>English language education. <span class="p-hl">Enhanced by technology.</span></h1>
@@ -114,16 +147,17 @@ def build(g):
   {img(L, "dave-portrait.webp", "Portrait of Dave Nab", 900, 900, cls="p-face", lazy=False)}
 </div></section>
 
-<section class="p-sec p-first" id="ai"><div class="wrap">
-  <div class="p-head"><h2>AI and education projects</h2><p>Each one starts with a teaching problem. AI is used only where it helps a student practise, notice or revise.</p></div>
-  <div class="p-projs">{proj(CASES[0], True)}{proj(CASES[1])}{proj(CASES[2])}</div>
-  <p class="p-more"><a class="link" href="{L("ai-education/")}">See all projects and how they were designed</a></p>
+<section class="p-sec p-first" id="ai"><div class="wrap p-two">
+  <div class="p-head"><h2>AI and education projects</h2><p>I design and build learning tools for academic English. Each one starts with a teaching problem, and AI is used only where it helps a student practise, notice or revise.</p><a class="link" href="{L("ai-education/")}">See how they were designed</a></div>
+  {rows(L, [("Case study", f"{c[2]}: {c[4][0].lower() + c[4][1:].rstrip('.')}", f"ai-education/#{c[0]}") for c in CASES])}
 </div></section>
 
-<section class="p-sec p-warm" id="free"><div class="wrap p-two">
-  <div class="p-head"><h2>Free apps and practice</h2><p>{N_APPS} apps for academic English and IELTS. Free, with no account.</p><a class="btn primary" href="{L("apps/")}">Open the AI Learning Lab</a></div>
-  {rows(L, [("Level", "Find your level in about 18 minutes", "level-check/"), ("Grammar", "Grammar for essay writing, B1 to C1", "grammar-hub/"), ("Vocabulary", "Word partners for 20 IELTS essay topics", "vocabulary-hub/"), ("Listening", "Take notes on a short talk and check them", "note-taking-trainer-ted/"), ("Referencing", "Find the APA pattern for any source", "apa-reference-guide/"), ("Prompts", "AI prompts that make you do the work", "ai-prompts/")])}
+<section class="p-sec p-warm" id="free"><div class="wrap">
+  <div class="sec-head"><div class="p-head"><h2>Free apps for academic English and IELTS</h2><p>Small tools that help students think, not just get answers. {N_APPS} apps, free, with no account.</p></div><a class="btn primary" href="{L("apps/")}">See all {N_APPS} apps</a></div>
+  {app_cards(L, g, HOME_APPS)}
 </div></section>
+
+{g["prompt_strip"](L)}
 
 <section class="p-sec" id="courses"><div class="wrap">
   <div class="p-head"><h2>Courses at Dave Academy</h2><p>Self-paced IELTS courses, with exercises marked and explained straight away. The others open as they are finished.</p></div>
@@ -147,7 +181,7 @@ def build(g):
 </div></section>
 '''
     page("index.html", "Dave Nab · English Language Education, AI in Education and IELTS", "English language educator in Sydney. Free AI learning apps, case studies in educational technology, IELTS courses at Dave Academy and resources for teachers.",
-         home, cur="", extra_head=ld(person, {"@context": "https://schema.org", "@type": "WebSite", "name": "Dave Nab", "url": SITE}), extra_foot='\n<script src="{P}assets/courses.js" defer></script>')
+         home, cur="", extra_head=ld(person, {"@context": "https://schema.org", "@type": "WebSite", "name": "Dave Nab", "url": SITE}), extra_foot='\n<script src="{P}assets/courses.js" defer></script>' + g["PROMPTS_JS"])
 
     # ---------------------------------------------------------------- AI & Education
     def aied(L):
@@ -172,23 +206,20 @@ def build(g):
 
     # ---------------------------------------------------------------- AI Learning Lab
     def lab(L):
-        def item(a):
-            k, h, t, d, why, who, tm, ai, case = a
-            return (f'<article class="p-app"><a class="p-shot" href="{L(h)}" tabindex="-1" aria-hidden="true">{shot(L, k)}</a><h3>{t}</h3><p>{d}</p>'
-                    f'<dl><div><dt>Purpose</dt><dd>{why}</dd></div><div><dt>For</dt><dd>{who}</dd></div><div><dt>Time</dt><dd>About {tm}</dd></div><div><dt>AI</dt><dd>{"Optional feedback, when you ask for it" if ai and k != "feedback-coach" else "Used for coaching and checking answers" if ai else "Not used"}</dd></div></dl>'
-                    f'<div class="p-acts"><a class="btn primary" href="{L(h)}" aria-label="Launch {t}">Launch app</a>' + (f'<a class="link quiet" href="{L("ai-education/")}#{case}">Case study</a>' if case else "") + "</div></article>")
-        sec = "".join(f'<section class="p-group" id="g{i}"><h2>{n}</h2><div class="p-apps">{"".join(item(a) for a in apps)}</div></section>' for i, (n, apps) in enumerate(LAB))
         return f'''
 <header class="p-page"><div class="wrap">{crumb(L, "AI Learning Lab")}
   <h1>AI Learning Lab</h1>
   <p class="p-lead">{N_APPS} free apps for academic English and IELTS. Learn a skill, practise it, and get feedback that keeps you thinking. There is no account to create.</p>
-  <p class="p-start">Not sure where to start? <a class="link" href="{L("level-check/")}">Check your level first</a></p>
-  <nav class="p-jump" aria-label="App groups">{"".join(f'<a href="#g{i}">{n}</a>' for i, (n, _) in enumerate(LAB))}</nav></div></header>
-<div class="wrap p-groups">{sec}</div>
+  <p class="p-lead">I design each app around one skill my students find hard. Some use AI for feedback and some don’t, and each card says which.</p></div></header>
+<section class="p-sec p-first" id="apps"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:28px"><div><h2 class="subhead" style="margin:0">The apps</h2><p class="start-here" style="margin-top:8px">Not sure where to start? <a href="{L("level-check/")}">Take Level Check</a> It takes about 18 minutes and tells you which units to study next.</p></div>{FILTERS}</div>
+  {app_cards(L, g, full=True)}
+  <p class="p-more"><a class="link" href="{L("ai-education/")}">Read the case studies behind four of these apps</a></p>
+</div></section>
 <section class="p-sec p-warm"><div class="wrap p-two"><div class="p-head"><h2>Using AI well</h2><p><a class="link" href="{L("ai-education/")}#principles">How AI is used in these apps</a></p></div>
   <ul class="p-list big"><li>Take out names, student numbers and other personal details before you paste any text.</li><li>Check AI feedback against the rule or with your teacher. It can be wrong.</li><li>Follow your college or university’s rules on AI, and make the changes yourself.</li><li>AI feedback is limited to ten requests an hour for each app on your device. The rest of the app keeps working.</li><li>Google Analytics counts that an app was opened. It never receives your answers or writing.</li></ul></div></section>
 <section class="p-sec"><div class="wrap p-two"><div class="p-head"><h2>When you want a full course</h2><p>The apps practise one skill at a time. Dave Academy courses take you through a subject in order.</p></div>
-  {rows(L, [("Course", "Grammar for IELTS, 64 lessons", "academy/grammar-for-ielts/"), ("Course", "Vocabulary for IELTS, 40 units", "academy/vocabulary-for-ielts/"), ("Feedback", "Have Dave mark your IELTS Writing", "ielts-mock-test/"), ("Prompts", "Prompts to use in your own AI tool", "ai-prompts/")])}</div></section>
+  {rows(L, [("Course", "Grammar for IELTS, 64 lessons", "academy/grammar-for-ielts/"), ("Course", "Vocabulary for IELTS, 40 units", "academy/vocabulary-for-ielts/"), ("Feedback", "Have Dave mark your IELTS Writing", "ielts-mock-test/"), ("Prompts", f"{len(g['AP'].PROMPTS)} prompts to use in your own AI tool", "ai-prompts/")])}</div></section>
 '''
     page("apps/index.html", "AI Learning Lab: Free Apps for Academic English and IELTS · Dave Nab", f"{N_APPS} free apps for academic English and IELTS: level checks, grammar, vocabulary, listening, note-taking, feedback and APA referencing. No sign-in.", lab, cur="apps/",
          extra_head=ld({"@context": "https://schema.org", "@type": "ItemList", "name": "AI Learning Lab", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a[2], "url": SITE + a[1]} for i, a in enumerate(x for _, xs in LAB for x in xs)]}))
