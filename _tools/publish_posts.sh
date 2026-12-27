@@ -14,7 +14,7 @@ for try in 1 2 3 4; do
   git clean -fdq _tools/blog/posts blog
   if [ -n "$NEW" ]; then cp "$TMP/post.md" "$NEW"; fi
   python3 _tools/build.py .
-  git add -A _tools/blog/posts blog sitemap.xml
+  git add -A _tools/blog/posts blog sitemap.xml index.html assets/img/blog
   if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi
   git commit --quiet -m "$MSG"
   if git push --quiet origin HEAD:main; then echo "Published."; exit 0; fi
