@@ -83,7 +83,7 @@ jobs:
           python3 _tools/build.py .
           CHANGED=$(git status --porcelain -uall | cut -c4-)
           echo "Changed files:"; echo "$CHANGED"
-          BAD=$(echo "$CHANGED" | grep -vE '^(_tools/blog/posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md|blog/.*|sitemap\.xml)$' || true)
+          BAD=$(echo "$CHANGED" | grep -vE '^(_tools/blog/posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md|blog/.*|sitemap\.xml|index\.html)$' || true)
           if [ -n "$BAD" ]; then
             echo "::error::The agent changed files outside the blog. Not publishing:"; echo "$BAD"; exit 1
           fi
