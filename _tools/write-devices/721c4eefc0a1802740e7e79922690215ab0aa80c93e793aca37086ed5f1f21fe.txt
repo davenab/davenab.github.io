@@ -1,0 +1,1 @@
+Added by the daily blog agent (blog_image.py). Delete this file to stop it making pictures.
