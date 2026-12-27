@@ -75,6 +75,21 @@ jobs:
             4. Run `python3 _tools/build.py .` and fix every error it prints until it ends with "built".
             Do not run git. Do not edit any file except the one new post and the files the build regenerates. The workflow commits and publishes.
 
+      # The agent only describes the picture (image_prompt in the post header). FLUX on Cloudflare, through
+      # api.davenab.com/photo, makes it here. A failure here never stops the post: it goes live without a picture.
+      - name: Make the post's picture (Cloudflare FLUX)
+        if: steps.gate.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          PHOTO_SECRET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.ANTHROPIC_API_KEY }}
+        run: |
+          NEW=$(git ls-files --others --exclude-standard _tools/blog/posts | head -1)
+          [ -n "$NEW" ] || { echo "No new post."; exit 0; }
+          git config user.name "Blog agent"
+          git config user.email "blog-agent@users.noreply.github.com"
+          pip install --quiet pillow
+          python3 _tools/blog_image.py "$NEW"
+
       - name: Validate, build and check what changed
         if: steps.gate.outputs.skip != 'true'
         id: build
@@ -83,7 +98,7 @@ jobs:
           python3 _tools/build.py .
           CHANGED=$(git status --porcelain -uall | cut -c4-)
           echo "Changed files:"; echo "$CHANGED"
-          BAD=$(echo "$CHANGED" | grep -vE '^(_tools/blog/posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md|blog/.*|sitemap\.xml|index\.html)$' || true)
+          BAD=$(echo "$CHANGED" | grep -vE '^(_tools/blog/posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md|blog/.*|sitemap\.xml|index\.html|assets/img/blog/[a-z0-9-]+\.webp)$' || true)
           if [ -n "$BAD" ]; then
             echo "::error::The agent changed files outside the blog. Not publishing:"; echo "$BAD"; exit 1
           fi

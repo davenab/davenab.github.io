@@ -14,7 +14,7 @@ You write ONE post per run for Dave Nab's teaching site. The build checks your p
 - **Build and check command:** `python3 _tools/build.py .` (it fails with a clear message if the post breaks a rule). `python3 _tools/blog.py check` validates only.
 - **Audit command:** `python3 _tools/blog.py audit`. Run it first. It prints today's category, the least-used pillar, whether the AI share is below 70%, every existing title (to avoid repeats) and the site pages you can link to.
 - Posts with `source: dave` were written by Dave. Never edit them, and never add `source` or `aihelp` to your own post.
-- **Do not run git** and **do not edit any other file.** Only the new post (and files the build regenerates) may change. The workflow rejects anything else.
+- **Do not run git** and **do not edit any other file.** Only the new post (and files the build regenerates) may change. The workflow rejects anything else (the picture file it makes itself is the one exception).
 - The page template already adds the call to action box (free apps, AI prompts, book a class, or teacher resources) and an AI-help note under every post. **Do not write a CTA section or a disclosure line yourself.**
 
 ## 2. Audience and voice (from PRODUCT.md)
@@ -62,6 +62,9 @@ category: For Students
 pillar: ielts
 ai: true
 tags: IELTS Writing, AI feedback, band descriptors
+image_prompt: A tidy study desk with an open notebook, a pen and a laptop in soft morning light, no people, no text.
+image_alt: An open notebook and a laptop on a tidy desk.
+image_caption: A study desk ready for a short writing session.
 ---
 
 Opening paragraph (no heading before it).
@@ -89,7 +92,11 @@ Opening paragraph (no heading before it).
 
   Prompt rules (same as `/ai-prompts/`): ask the AI for feedback and questions, not finished writing; put `[placeholders]` in square brackets; never ask the AI to invent sources; tell students to follow their course's AI rules.
 - **Links:** at least **2 internal links** written as `[text](/apps/)` (root path starting with `/`, ending with `/`; they must exist: use the list from `audit`, or a `/blog/<slug>/` post) and **at least 1 outside https source link**. Use descriptive link text, never "click here".
-- **No** images, raw HTML, em dashes, or the stock phrases listed above.
+- **Picture (every post):** do NOT write a `![` picture line yourself. Add the three header lines `image_prompt`, `image_alt` and (optional) `image_caption`. After you finish, the workflow makes the picture with Cloudflare FLUX and places it after your opening paragraph; it is also the post's share image.
+  - `image_prompt`: one or two English sentences describing a concrete scene that fits the post: objects, a desk, hands writing, a laptop, a notebook, a whiteboard seen from behind, a quiet study corner. Say the style ("soft natural light, realistic editorial photo" or "clean flat illustration"). Always end with "no people, no text".
+  - Never ask for faces, students, Dave, logos, exam papers, band scores, charts, or any writing or letters (FLUX spells badly). Never imply a real event or real people.
+  - `image_alt`: one plain sentence saying what the picture shows, no square brackets or quotation marks. `image_caption`: optional, short, no claim that it is a real photo; leave it out and "Image made with AI." is used.
+- **No** raw HTML, em dashes, or the stock phrases listed above.
 - Credibility: name real frameworks where relevant (CEFR levels, the public IELTS band descriptors, Bloom's taxonomy, task-based and communicative principles) and what you found in research.
 
 ## 6. Build, fix, finish
