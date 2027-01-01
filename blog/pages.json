@@ -173,5 +173,10 @@
   "path": "/book/",
   "title": "Book a Class · Dave Nab",
   "description": "Book IELTS lessons, an IELTS mock test or private English lessons with Dave Nab. Takes two minutes; replies within 24 hours."
+ },
+ {
+  "path": "/newsletter/",
+  "title": "English with Dave: free weekly English email · Dave Nab",
+  "description": "A free weekly email from Dave Nab for General English, IELTS and Academic English learners: a tip, a common mistake, vocabulary and a quick challenge."
  }
 ]

@@ -1,0 +1,49 @@
+{
+ "campaigns": [
+  {
+   "id": "intro-2027",
+   "kind": "intro",
+   "subject": "Fixture intro",
+   "html": "<p>STAGING FIXTURE</p><a href=\"https://davenab.com/apps/\">apps</a> [Postal address to be supplied] <a href=\"{{ unsubscribe }}\">u</a> <a href=\"{{ mirror }}\">m</a>"
+  },
+  {
+   "id": "ewd-2027-w01",
+   "kind": "news",
+   "week": 1,
+   "send_date": "2027-01-05",
+   "subject": "Fixture 1",
+   "html": "<p>STAGING FIXTURE</p><!-- DYNAMIC:COURSE_RECOMMENDATION START -->Grammar for IELTS A$39<!-- DYNAMIC:COURSE_RECOMMENDATION END --><a href=\"https://davenab.com/apps/\">apps</a> [Postal address to be supplied] <a href=\"{{ unsubscribe }}\">u</a> <a href=\"{{ mirror }}\">m</a>",
+   "block": "grammar"
+  },
+  {
+   "id": "ewd-2027-w02",
+   "kind": "news",
+   "week": 2,
+   "send_date": "2027-01-12",
+   "subject": "Fixture 2",
+   "html": "<p>STAGING FIXTURE</p><!-- DYNAMIC:COURSE_RECOMMENDATION START -->Grammar for IELTS A$39<!-- DYNAMIC:COURSE_RECOMMENDATION END --><a href=\"https://davenab.com/apps/\">apps</a> [Postal address to be supplied] <a href=\"{{ unsubscribe }}\">u</a> <a href=\"{{ mirror }}\">m</a>",
+   "block": "grammar"
+  },
+  {
+   "id": "ewd-2027-w03",
+   "kind": "news",
+   "week": 3,
+   "send_date": "2027-01-19",
+   "subject": "Fixture 3",
+   "html": "<p>STAGING FIXTURE</p><!-- DYNAMIC:COURSE_RECOMMENDATION START -->Grammar for IELTS A$39<!-- DYNAMIC:COURSE_RECOMMENDATION END --><a href=\"https://davenab.com/apps/\">apps</a> [Postal address to be supplied] <a href=\"{{ unsubscribe }}\">u</a> <a href=\"{{ mirror }}\">m</a>",
+   "block": "grammar"
+  }
+ ],
+ "templates": {
+  "confirm": {
+   "subject": "Confirm",
+   "html": "<a href=\"{{ doubleoptin }}\">ok</a>",
+   "text": ""
+  },
+  "welcome": {
+   "subject": "Welcome",
+   "html": "<a href=\"{{ update_profile }}\">p</a><a href=\"{{ unsubscribe }}\">u</a>",
+   "text": ""
+  }
+ }
+}

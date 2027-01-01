@@ -1,0 +1,36 @@
+# From the repo root:  npx wrangler d1 execute davenab-mail --remote --file=_tools/mail/schema.sql
+#                      npx wrangler deploy --config _tools/mail/wrangler.toml
+name = "davenab-mail"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "news.davenab.com", custom_domain = true }]
+
+[vars]
+BASE_URL = "https://news.davenab.com"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "davenab-mail"
+database_id = "REPLACE_WITH_D1_ID"
+
+[[d1_databases]]
+binding = "ACADEMY_DB"          # read for aggregate counts only
+database_name = "davenab-academy"
+database_id = "d1b33bd5-0e29-4fc1-a620-986e9643b5da"
+
+[[services]]
+binding = "ACADEMY"
+service = "davenab-academy"
+
+[[ratelimits]]
+name = "SIGNUP_LIMITER"
+namespace_id = "2001"
+simple = { limit = 5, period = 60 }
+
+[observability]
+enabled = false
