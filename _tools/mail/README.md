@@ -37,6 +37,12 @@ Brevo says it may suspend above 2% hard bounces, 1% unsubscribes or 0.2% complai
 | Soft bounce | 5% and at least 10 |
 Also: Brevo 401/402/403, five failed runs in a row (10, 20, 40... minute back-off), a suspended campaign, or a changed course list or price (introduction only).
 
+## DNS before any change (checked 2 Jan 2027)
+- MX: route1/2/3.mx.cloudflare.net (Email Routing). Keep.
+- SPF: `v=spf1 include:_spf.mx.cloudflare.net ~all`. Keep as it is; never add a second SPF record.
+- DMARC: exists, `p=none` with Cloudflare reports. Never add a second one; if Brevo asks for its report address, add it to the same record's `rua`, comma-separated.
+- Cloudflare's own DKIM `cf2024-1._domainkey` exists. No Brevo DKIM records yet. `news.davenab.com` is free.
+
 ## Set-up, in order
 1. On the Mac: `bash _tools/mail/deploy.sh` (asks for an admin password and the Brevo key).
 2. Brevo: add and authenticate davenab.com; add sender Dave Nab <info@davenab.com>. Add only the records Brevo shows. **Do not change MX or the existing SPF record**; there must be one DMARC record (if one exists, keep it).
