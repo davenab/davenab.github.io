@@ -1,13 +1,16 @@
 // davenab-mail: DaveNab's email engine (news.davenab.com). Design, runbook and thresholds: README.md.
 // Bindings: DB (D1), ACADEMY (service), ACADEMY_DB (D1, aggregate reads only), SIGNUP_LIMITER.
-// Secrets: BREVO_API_KEY, ADMIN_KEY, TOKEN_SECRET, REPORT_TOKEN (optional), TURNSTILE_SECRET (optional).
+// Secrets: BREVO_API_KEY, ADMIN_KEY, TOKEN_SECRET, REPORT_TOKEN (optional), TURNSTILE_SECRET and TURNSTILE_SITEKEY
+// (sign-ups are refused without them).
 // Nothing here logs or returns email addresses, except to the person who owns the address.
 
 const CFG = {
   daveCap: 200, bydaveCap: 100, accountCap: 300,
   ramp: [[3, 25], [7, 50], [14, 100], [21, 150], [Infinity, 200]], // by sending day, not calendar day
-  doiReserve: 10,        // kept back from batches for confirmations and welcomes
-  doiDailyCap: 30,       // most confirmation emails in one day (bot protection)
+  window: 24 * 3600e3,   // every limit counts the last 24 hours, so it holds whenever Brevo's own day starts
+  reserve: [5, 30],      // kept back from batches for confirmations and welcomes, only once people are signing up
+  doiDailyCap: 30,       // most confirmation emails in 24 hours (bot protection); the rest wait their turn
+  queueMax: 200,         // most confirmations allowed to wait
   tz: "Australia/Sydney",
   introWindow: [12, 17], // Sydney hours
   newsWeekday: "Tue", newsHour: 18,
@@ -68,28 +71,47 @@ async function credits(env) {
 }
 
 // ---------- quota ----------
-const used = async (env, day) => (await one(env, "SELECT used FROM quota WHERE day=?", day))?.used || 0;
-// Atomic: the UPDATE only happens if the total stays within the cap, so parallel jobs cannot oversubscribe.
-export async function reserve(env, day, n, cap = CFG.daveCap) {
-  if (n <= 0) return false;
-  await run(env, "INSERT OR IGNORE INTO quota (day,used) VALUES (?,0)", day);
-  return (await run(env, "UPDATE quota SET used=used+? WHERE day=? AND used+?<=?", n, day, n, cap)).meta.changes === 1;
+// quota is a ledger of every DaveNab send: batches, confirmations, welcomes, tests and alerts.
+export const used = async (env, now) => (await one(env, "SELECT COALESCE(SUM(n),0) n FROM quota WHERE at>?", now.getTime() - CFG.window)).n;
+// Atomic: the row is only written if the total stays within the cap, so parallel requests cannot oversubscribe.
+export async function reserve(env, now, n, cap = CFG.daveCap, kind = "batch") {
+  if (n <= 0) return 0;
+  const r = await run(env, "INSERT INTO quota (at,n,kind) SELECT ?,?,? WHERE (SELECT COALESCE(SUM(n),0) FROM quota WHERE at>?)+?<=?", now.getTime(), n, kind, now.getTime() - CFG.window, n, Math.min(cap, CFG.daveCap));
+  return r.meta.changes === 1 ? r.meta.last_row_id : 0;
 }
-export const release = (env, day, n) => run(env, "UPDATE quota SET used=MAX(0,used-?) WHERE day=?", n, day);
-// What DaveNab may still send today: its own cap, and what the account has left after protecting ByDave's share.
-export function available(accountLeft, daveUsed) {
-  const bydaveUsed = Math.max(0, CFG.accountCap - accountLeft - daveUsed);
+export const release = (env, id, n) => run(env, "UPDATE quota SET n=MAX(0,n-?) WHERE id=?", n, id);
+// What DaveNab may still send: its own cap, and what the account has left after protecting ByDave's share.
+// unsent = DaveNab recipients already in the ledger that Brevo has not charged yet.
+export function available(accountLeft, daveUsed, unsent = 0) {
+  const bydaveUsed = Math.max(0, CFG.accountCap - accountLeft - (daveUsed - unsent));
   const bydaveHeld = Math.max(0, CFG.bydaveCap - bydaveUsed);
-  return Math.max(0, Math.min(CFG.daveCap - daveUsed, accountLeft - bydaveHeld));
+  return Math.max(0, Math.min(CFG.daveCap - daveUsed, accountLeft - unsent - bydaveHeld));
+}
+// Every send goes through this: the live Brevo credit figure first, then the ledger.
+async function room(env, now) {
+  const left = await credits(env), u = await used(env, now);
+  const unsent = (await one(env, "SELECT COALESCE(SUM(size),0) n FROM batches WHERE status!='sent'")).n;
+  return { used: u, free: available(left, u, unsent), left };
+}
+async function claim(env, now, kind) {
+  const r = await room(env, now);
+  return r.free < 1 ? 0 : reserve(env, now, 1, r.used + r.free, kind);
+}
+export async function systemReserve(env, now) {
+  const n = (await one(env, "SELECT COALESCE(SUM(n),0) n FROM quota WHERE kind IN ('confirm','welcome') AND at>?", now.getTime() - 7 * 86400e3)).n
+    + (await one(env, "SELECT COUNT(*) n FROM contacts WHERE confirm_due='due' OR welcome='due'")).n;
+  return n ? Math.min(CFG.reserve[1], Math.max(CFG.reserve[0], 2 * Math.ceil(n / 7))) : 0;
 }
 export const rampSize = (sendingDay) => CFG.ramp.find(([upto]) => sendingDay <= upto)[1];
 
 // ---------- suppression ----------
+// 'unsubscribe' = our own DaveNab page: a fresh double opt-in may undo it.
+// 'provider' = blocklisted in the Brevo account (shared with ByDave), 'hard_bounce', 'complaint': never undone here.
 export async function suppress(env, email, reason) {
   const e = normalise(email), h = await sha(e);
   const c = await one(env, "SELECT id FROM contacts WHERE email=?", e);
   if (!c) return false; // not one of DaveNab's contacts (e.g. a ByDave event on the shared account)
-  await run(env, "INSERT INTO suppressions (hash,reason,at) VALUES (?,?,?) ON CONFLICT(hash) DO UPDATE SET reason=CASE WHEN suppressions.reason='unsubscribe' THEN excluded.reason ELSE suppressions.reason END", h, reason, new Date().toISOString());
+  await run(env, "INSERT INTO suppressions (hash,reason,at) VALUES (?,?,?) ON CONFLICT(hash) DO UPDATE SET reason=CASE WHEN suppressions.reason='unsubscribe' OR (suppressions.reason='provider' AND excluded.reason IN ('hard_bounce','complaint')) THEN excluded.reason ELSE suppressions.reason END", h, reason, new Date().toISOString());
   await run(env, "UPDATE contacts SET news=CASE WHEN news='none' THEN 'none' ELSE 'unsub' END, welcome='' WHERE email=?", e);
   return true;
 }
@@ -120,11 +142,12 @@ export function blockOk(key, html, d) {
   const has = (s) => open.some((c) => c.slug === s);
   const bundle = (d.bundles || [])[0];
   const truth = {
-    grammar: has("grammar-for-ielts"), vocabulary: has("vocabulary-for-ielts"), bundle: !!bundle,
+    grammar: has("grammar-for-ielts"), writing: has("writing-task-1-academic"), vocabulary: has("vocabulary-for-ielts"), bundle: !!bundle,
     "reading-waitlist": !has("reading-for-ielts"), "free-lessons": has("grammar-for-ielts") && has("vocabulary-for-ielts"),
-    "academy-overview": has("grammar-for-ielts") && has("vocabulary-for-ielts") && !has("reading-for-ielts"),
+    "academy-overview": has("grammar-for-ielts") && has("vocabulary-for-ielts") && has("writing-task-1-academic") && !has("reading-for-ielts"),
   }[key];
-  const prices = new Set([...open.map((c) => c.price), ...(bundle ? [bundle.price, open.reduce((n, c) => n + c.price, 0)] : [])]);
+  const inBundle = open.filter((c) => (bundle?.courses || ["grammar-for-ielts", "vocabulary-for-ielts"]).includes(c.slug));
+  const prices = new Set([...open.map((c) => c.price), ...(bundle ? [bundle.price, inBundle.reduce((n, c) => n + c.price, 0)] : [])]);
   return !!truth && [...html.matchAll(/A\$(\d+)/g)].every((m) => prices.has(+m[1]));
 }
 const ADDRESS_SLOT = "[Postal address to be supplied]";
@@ -142,10 +165,10 @@ export function introProblems(html, d) {
   if (!d) return ["the Academy course feed can't be reached"];
   const open = d.categories.flatMap((c) => c.courses).filter((c) => c.open).map((c) => c.slug).sort().join(",");
   const out = [];
-  if (open !== "grammar-for-ielts,vocabulary-for-ielts") out.push("the open courses have changed since the email was written");
+  if (open !== "grammar-for-ielts,vocabulary-for-ielts,writing-task-1-academic") out.push("the open courses have changed since the email was written");
   const shown = [...html.matchAll(/A\$(\d+)/g)].map((m) => +m[1]);
-  const now = d.categories.flatMap((c) => c.courses).filter((c) => c.open).map((c) => c.price).concat((d.bundles || []).map((b) => b.price)).join(",");
-  if (shown.length && now !== "39,39,59") out.push("the Academy prices have changed since the email was written");
+  const now = d.categories.flatMap((c) => c.courses).filter((c) => c.open).map((c) => c.price).concat((d.bundles || []).map((b) => b.price)).sort((a, b) => a - b).join(",");
+  if (shown.length && now !== "39,39,49,59") out.push("the Academy prices have changed since the email was written");
   return out;
 }
 
@@ -165,7 +188,7 @@ export async function pause(env, reason) {
   await setSet(env, "paused", reason);
   await log(env, "alert", "All campaigns paused: " + reason);
   // Tell the owner once. This uses one transactional send.
-  try { if (await reserve(env, utcDay(new Date()), 1)) await brevo(env, "POST", "/smtp/email", { sender: SENDER, to: [SENDER], subject: "DaveNab email sending is paused", textContent: `Campaigns are paused: ${reason}\nReview: ${env.BASE_URL}/admin` }); } catch { /* the admin page still shows it */ }
+  try { if (await claim(env, new Date(), "alert")) await brevo(env, "POST", "/smtp/email", { sender: SENDER, to: [SENDER], subject: "DaveNab email sending is paused", textContent: `Campaigns are paused: ${reason}\nReview: ${env.BASE_URL}/admin` }); } catch { /* the admin page still shows it */ }
 }
 async function refreshStats(env, now) {
   const since = utcDay(new Date(now - 10 * 86400e3));
@@ -183,24 +206,25 @@ async function refreshStats(env, now) {
 const audience = (kind) => kind === "intro" ? "c.historic=1" : kind === "launch" ? "c.news='active' AND c.course_news=1" : "c.news='active'";
 const remaining = async (env, c) => (await one(env, `SELECT COUNT(*) n FROM contacts c WHERE ${audience(c.kind)} AND ${notSuppressed} AND NOT EXISTS (SELECT 1 FROM sends s WHERE s.campaign=? AND s.contact=c.id)`, c.id)).n;
 
-export async function plan(env, camp, size, day) {
-  const id = `${camp.id}:${day}`;
+export async function plan(env, camp, size, now, cap = CFG.daveCap) {
+  const day = utcDay(now), id = `${camp.id}:${day}`;
   if (size <= 0 || await one(env, "SELECT 1 FROM batches WHERE id=?", id)) return null;
-  if (!await reserve(env, day, size)) return null;
+  const quota = await reserve(env, now, size, cap);
+  if (!quota) return null;
   const ins = await run(env, "INSERT OR IGNORE INTO batches (id,campaign,day,status,created_at) VALUES (?,?,?,'planned',?)", id, camp.id, day, new Date().toISOString());
-  if (ins.meta.changes !== 1) { await release(env, day, size); return null; }
+  if (ins.meta.changes !== 1) { await release(env, quota, size); return null; }
   await run(env, `INSERT OR IGNORE INTO sends (campaign,contact,batch) SELECT ?,c.id,? FROM contacts c WHERE ${audience(camp.kind)} AND ${notSuppressed} AND NOT EXISTS (SELECT 1 FROM sends s WHERE s.campaign=? AND s.contact=c.id) ORDER BY c.created_at, c.email LIMIT ?`, camp.id, id, camp.id, size);
   const n = (await one(env, "SELECT COUNT(*) n FROM sends WHERE batch=?", id)).n;
-  await release(env, day, size - n);
+  await release(env, quota, size - n);
   if (!n) { await run(env, "DELETE FROM batches WHERE id=?", id); return null; }
-  await run(env, "UPDATE batches SET size=? WHERE id=?", n, id);
+  await run(env, "UPDATE batches SET size=?, quota_id=? WHERE id=?", n, quota, id);
   await run(env, "UPDATE campaigns SET status='sending' WHERE id=? AND kind!='intro'", camp.id);
   return id;
 }
 async function cancel(env, b, why) {
   await run(env, "DELETE FROM sends WHERE batch=?", b.id);
   await run(env, "DELETE FROM batches WHERE id=?", b.id);
-  await release(env, b.day, b.size);
+  await release(env, b.quota_id, b.size);
   await log(env, "warn", `Batch ${b.id} cancelled: ${why}. Recipients stay eligible.`);
 }
 // One step per run, so each run stays well inside the Worker limits.
@@ -228,13 +252,12 @@ export async function advance(env, b, now) {
   }
   const st = (await brevo(env, "GET", `/emailCampaigns/${b.brevo_id}?excludeHtmlContent=true`)).status;
   if (st === "draft") {
-    // ByDave may have used the account since this batch was planned; and a late batch counts against today.
-    if (await credits(env) < b.size) return;
-    if (b.day !== utcDay(now)) {
-      if (!await reserve(env, utcDay(now), b.size)) return;
-      await release(env, b.day, b.size);
-      await run(env, "UPDATE batches SET day=? WHERE id=?", utcDay(now), b.id);
-    }
+    // ByDave may have used the account since this batch was planned, so check again; count it from now.
+    const mine = (await one(env, "SELECT COALESCE(SUM(n),0) n FROM quota WHERE id=? AND at>?", b.quota_id, now.getTime() - CFG.window)).n;
+    const r = await room(env, now), others = r.used - mine;
+    const unsent = (await one(env, "SELECT COALESCE(SUM(size),0) n FROM batches WHERE status!='sent' AND id!=?", b.id)).n;
+    if (available(r.left, others, unsent) < b.size) return;
+    await run(env, "UPDATE quota SET at=?, n=? WHERE id=?", now.getTime(), b.size, b.quota_id);
     await brevo(env, "POST", `/emailCampaigns/${b.brevo_id}/sendNow`);
   }
   else if (st === "suspended" || st === "archive") return pause(env, `Brevo shows campaign ${b.id} as ${st}`);
@@ -249,12 +272,36 @@ export const newsDue = (camp, now) => {
   const late = (Date.parse(t.date) - Date.parse(camp.send_date)) / 86400e3;
   return late >= 0 && late <= 2 && (late > 0 || t.hour >= CFG.newsHour); // an edition more than 2 days late is not sent
 };
-async function welcomes(env, day) {
+// Confirmations and welcomes that are waiting for room in the allocation.
+async function systemDue(env, now) {
+  await run(env, "UPDATE contacts SET confirm_due='' WHERE confirm_due='due' AND doi_sent_at<?", new Date(now - 3 * 86400e3).toISOString());
+  for (const c of await all(env, `SELECT c.email,c.id FROM contacts c WHERE c.confirm_due='due' AND c.news='pending' AND ${notSuppressed} ORDER BY doi_sent_at LIMIT 5`)) {
+    const recent = (await one(env, "SELECT COALESCE(SUM(n),0) n FROM quota WHERE kind='confirm' AND at>?", now.getTime() - CFG.window)).n;
+    if (recent >= CFG.doiDailyCap) break;
+    if (!await sendConfirm(env, c, now)) break;
+  }
   for (const c of await all(env, `SELECT c.email,c.id FROM contacts c WHERE c.welcome='due' AND ${notSuppressed} LIMIT 5`)) {
-    if (!await reserve(env, day, 1)) return;
-    await sendSystem(env, "welcome", c);
+    const q1 = await claim(env, now, "welcome");
+    if (!q1) return;
+    try { await sendSystem(env, "welcome", c); } catch (e) { await release(env, q1, 1); throw e; }
     await run(env, "UPDATE contacts SET welcome='sent' WHERE email=?", c.email);
   }
+}
+async function sendConfirm(env, c, now) {
+  const q1 = await claim(env, now, "confirm");
+  if (!q1) return false;
+  try { await sendSystem(env, "confirm", c, { confirm: `${env.BASE_URL}/confirm?t=${await token(env, c.id, "confirm", 7)}` }); }
+  catch (e) { await release(env, q1, 1); throw e; }
+  await run(env, "UPDATE contacts SET confirm_due='', doi_sent_at=?, doi_count=doi_count+1 WHERE id=?", now.toISOString(), c.id);
+  return true;
+}
+// Retention: sign-ups that were never confirmed are removed after 30 days.
+export async function purge(env, now) {
+  const old = new Date(now - 30 * 86400e3).toISOString();
+  await run(env, "DELETE FROM contacts WHERE historic=0 AND news='pending' AND doi_sent_at<?", old);
+  await run(env, "UPDATE contacts SET news='none', interests='[]', source='', doi_sent_at=NULL, doi_count=0, confirm_due='' WHERE historic=1 AND news='pending' AND doi_sent_at<?", old);
+  await run(env, "DELETE FROM quota WHERE at<?", now.getTime() - 60 * 86400e3);
+  await run(env, "DELETE FROM auth_fail WHERE at<?", now.getTime() - 86400e3);
 }
 export async function tick(env, now = new Date()) {
   await run(env, "INSERT OR IGNORE INTO settings (key,value) VALUES ('lock','0')");
@@ -277,7 +324,10 @@ export async function tick(env, now = new Date()) {
 async function work(env, now) {
   if (!env.BREVO_API_KEY) return "not configured";
   const day = utcDay(now), t = local(now);
-  await welcomes(env, day);
+  await purge(env, now);
+  await systemDue(env, now);
+  // Unsubscribes and blocks made anywhere in the shared Brevo account are re-read every day before sending.
+  if (await getSet(env, "reconciled") < new Date(now - 20 * 3600e3).toISOString() && await getSet(env, "intro", "off") + await getSet(env, "news", "off") !== "offoff") { await reconcile(env, now); if (await getSet(env, "reconcile_at", "0") !== "0") return "reconciling"; }
   if (await getSet(env, "stats_at") < new Date(now - 3600e3).toISOString()) { await refreshStats(env, now); await setSet(env, "stats_at", now.toISOString()); }
   await watchLaunches(env, now);
   if (await getSet(env, "paused")) return "paused";
@@ -288,8 +338,8 @@ async function work(env, now) {
     if (await getSet(env, kind === "intro" ? "intro" : "news", "off") !== "on" && open.status !== "sending") { await cancel(env, open, "that stream is paused"); return "cancelled"; }
     await advance(env, open, now); return `advanced ${open.id}`;
   }
-  const left = await credits(env);
-  let room = available(left, await used(env, day)) - CFG.doiReserve;
+  const r = await room(env, now), cap = r.used + r.free;
+  const free = r.free - await systemReserve(env, now);
   const newsOn = await getSet(env, "news", "off") === "on";
   const camps = await all(env, "SELECT * FROM campaigns WHERE kind!='intro' AND status IN ('scheduled','sending') ORDER BY kind='launch', send_date");
   let holdForNews = 0;
@@ -299,7 +349,7 @@ async function work(env, now) {
     if (!started && c.send_date === t.date && t.hour < CFG.newsHour) { holdForNews += await remaining(env, c); continue; } // keep room for tonight's edition
     if (!started && !newsDue(c, now)) continue;
     if (!await remaining(env, c)) { if (started || c.kind === "news") await run(env, "UPDATE campaigns SET status=? WHERE id=?", started ? "sent" : "skipped", c.id); continue; }
-    const id = await plan(env, c, Math.min(room, await remaining(env, c)), day);
+    const id = await plan(env, c, Math.min(free, await remaining(env, c)), now, cap);
     if (id) return `planned ${id}`;
     holdForNews += await remaining(env, c);
   }
@@ -310,7 +360,7 @@ async function work(env, now) {
   const problems = introProblems(intro.html, await feed(env));
   if (problems.length) { await pause(env, "introduction held: " + problems.join("; ")); return "held"; }
   const days = (await one(env, "SELECT COUNT(*) n FROM batches WHERE campaign=? AND status='sent'", intro.id)).n;
-  const id = await plan(env, intro, Math.min(rampSize(days + 1), room - holdForNews), day);
+  const id = await plan(env, intro, Math.min(rampSize(days + 1), free - holdForNews), now, cap);
   return id ? `planned ${id}` : "idle";
 }
 
@@ -361,10 +411,11 @@ async function subscribe(req, env) {
   if (b.website) return json({ ok: true }, 200, cors); // honeypot
   const email = normalise(b.email);
   if (!validEmail(email)) return json({ ok: false, error: "invalid" }, 400, cors);
-  if (env.TURNSTILE_SECRET) {
-    const v = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(b.turnstile || "") }) }).then((r) => r.json());
-    if (!v.success) return json({ ok: false, error: "check" }, 400, cors);
-  }
+  // Fails closed: without the bot check, strangers could use up the day's allocation.
+  if (!env.TURNSTILE_SECRET) return json({ ok: false, error: "server" }, 503, cors);
+  let v = null;
+  try { v = await (env.fetch || fetch)("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(b.turnstile || ""), remoteip: req.headers.get("cf-connecting-ip") || "" }) }).then((r) => r.json()); } catch { return json({ ok: false, error: "server" }, 503, cors); }
+  if (!v.success || (v.action && v.action !== "newsletter") || (v.hostname && !OK_ORIGINS.some((o) => o.endsWith("//" + v.hostname)))) return json({ ok: false, error: "check" }, 400, cors);
   // The reply is the same for every address, so nobody can use the form to find out who is on the list.
   const interests = JSON.stringify((Array.isArray(b.interests) ? b.interests : []).filter((i) => INTERESTS.includes(i)));
   const source = String(b.source || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
@@ -374,12 +425,13 @@ async function subscribe(req, env) {
   await run(env, "INSERT OR IGNORE INTO contacts (email,hash,id,created_at) VALUES (?,?,?,?)", email, h, rand(), now.toISOString());
   const c = await one(env, "SELECT * FROM contacts WHERE email=?", email);
   if (c.news === "active" || (c.doi_sent_at && c.doi_sent_at > new Date(now - 86400e3).toISOString())) return json({ ok: true }, 200, cors);
-  const day = utcDay(now);
-  const doiToday = (await one(env, "SELECT COUNT(*) n FROM contacts WHERE doi_sent_at>=?", day)).n;
-  if (doiToday >= CFG.doiDailyCap || !await reserve(env, day, 1)) { await log(env, "warn", "Confirmation email limit reached for today"); return json({ ok: false, error: "server" }, 503, cors); }
-  await run(env, "UPDATE contacts SET news='pending', interests=?, source=?, doi_sent_at=? WHERE email=?", interests, source, now.toISOString(), email);
-  try { await sendSystem(env, "confirm", c, { confirm: `${env.BASE_URL}/confirm?t=${await token(env, c.id, "confirm", 7)}` }); }
-  catch (e) { await release(env, day, 1); await run(env, "UPDATE contacts SET doi_sent_at=NULL WHERE email=?", email); await log(env, "error", "Confirmation not sent: " + e.message); return json({ ok: false, error: "server" }, 502, cors); }
+  if (c.doi_count >= 3) return json({ ok: true }, 200, cors); // three unanswered confirmations is enough
+  if ((await one(env, "SELECT COUNT(*) n FROM contacts WHERE confirm_due='due'")).n >= CFG.queueMax) return json({ ok: false, error: "server" }, 503, cors);
+  await run(env, "UPDATE contacts SET news='pending', interests=?, source=?, doi_sent_at=?, confirm_due='due' WHERE email=?", interests, source, now.toISOString(), email);
+  const recent = (await one(env, "SELECT COALESCE(SUM(n),0) n FROM quota WHERE kind='confirm' AND at>?", now.getTime() - CFG.window)).n;
+  // If it cannot go now it waits in the queue and the scheduled run sends it when there is room.
+  try { if (recent >= CFG.doiDailyCap || !await sendConfirm(env, c, now)) await log(env, "warn", "A confirmation email is waiting for room in the allocation"); }
+  catch (e) { await log(env, "error", "Confirmation delayed: " + e.message); }
   return json({ ok: true }, 200, cors);
 }
 
@@ -393,15 +445,20 @@ async function publicPage(req, env, url) {
     // A button, not an automatic confirm: mail scanners open links.
     if (!form) return page("Confirm your subscription", `<p>One click and you're in.</p><form method="post"><button>Yes, send me English with Dave</button></form>`);
     const sup = await one(env, "SELECT reason FROM suppressions WHERE hash=?", c.hash);
-    if (sup && sup.reason !== "unsubscribe") return page("We can't add this address", `<p>Please write to <a href="mailto:info@davenab.com">info@davenab.com</a>.</p>`, 400);
+    const blocked = () => page("We can't restart emails automatically", `<p>This address is on the do-not-email list of our email provider, so we have not added it. To receive English with Dave, please write to <a href="mailto:info@davenab.com">info@davenab.com</a> from this address.</p>`, 400);
+    if (sup && sup.reason !== "unsubscribe") return blocked();
     if (c.news === "pending") {
+      // Never reverse a block in the shared account (it may be a ByDave unsubscribe, a bounce or a complaint).
+      if (env.BREVO_API_KEY) {
+        const held = await brevo(env, "GET", `/contacts/${encodeURIComponent(c.email)}`).catch((e) => { if (e.status === 404) return {}; throw e; });
+        if (held.emailBlacklisted) { await suppress(env, c.email, "provider"); return blocked(); }
+      }
       await run(env, "DELETE FROM suppressions WHERE hash=? AND reason='unsubscribe'", c.hash);
-      await run(env, "UPDATE contacts SET news='active', confirmed_at=?, consent_version=?, welcome='due' WHERE id=?", new Date().toISOString(), CONSENT_VERSION, c.id);
+      await run(env, "UPDATE contacts SET news='active', confirmed_at=?, consent_version=?, welcome='due', confirm_due='', doi_count=0 WHERE id=?", new Date().toISOString(), CONSENT_VERSION, c.id);
       if (env.BREVO_API_KEY) {
         try {
-          if (sup) await brevo(env, "PUT", `/contacts/${encodeURIComponent(c.email)}`, { emailBlacklisted: false });
           await brevo(env, "POST", "/contacts", { email: c.email, updateEnabled: true, listIds: [+await getSet(env, "list_weekly")].filter(Boolean) });
-          await welcomes(env, utcDay(new Date()));
+          await systemDue(env, new Date());
         } catch (e) { await log(env, "error", "After confirmation: " + e.message); }
       }
     }
@@ -428,7 +485,7 @@ async function publicPage(req, env, url) {
 }
 
 // ---------- webhooks ----------
-const BAD = { unsubscribed: "unsubscribe", unsubscribe: "unsubscribe", hardbounce: "hard_bounce", invalid: "hard_bounce", invalidemail: "hard_bounce", spam: "complaint", complaint: "complaint" };
+const BAD = { unsubscribed: "provider", unsubscribe: "provider", hardbounce: "hard_bounce", invalid: "hard_bounce", invalidemail: "hard_bounce", spam: "complaint", complaint: "complaint" };
 async function webhook(req, env, url) {
   if (url.pathname !== `/webhook/${await hmac(env, "webhook")}` || req.method !== "POST") return new Response("Not found", { status: 404 });
   const body = await req.json().catch(() => null);
@@ -441,6 +498,10 @@ async function webhook(req, env, url) {
 }
 
 // ---------- report (aggregates only) ----------
+async function measured(env, since = "") {
+  const r = await one(env, "SELECT COUNT(*) n FROM batches WHERE status='sent' AND day>=? AND stats!='{}'", since);
+  return r.n ? totals(env, since) : null;
+}
 export async function report(env, now = new Date()) {
   const day = utcDay(now), week = utcDay(new Date(now - 7 * 86400e3));
   const n = async (sql, ...a) => (await one(env, sql, ...a)).n;
@@ -464,18 +525,43 @@ export async function report(env, now = new Date()) {
     paused: await getSet(env, "paused") || null,
     intro: { state: await getSet(env, "intro", "off"), eligible: await n(`SELECT COUNT(*) n FROM contacts c WHERE c.historic=1 AND ${notSuppressed}`), sent: intro ? await n("SELECT COALESCE(SUM(size),0) n FROM batches WHERE campaign=? AND status='sent'", intro.id) : 0 },
     newsletter: { state: await getSet(env, "news", "off"), subscribers: await n("SELECT COUNT(*) n FROM contacts WHERE news='active'"), new7d: await n("SELECT COUNT(*) n FROM contacts WHERE news='active' AND confirmed_at>=?", week), pending: await n("SELECT COUNT(*) n FROM contacts WHERE news='pending'"), next, editions: Object.fromEntries((await all(env, "SELECT status, COUNT(*) n FROM campaigns WHERE kind='news' GROUP BY status")).map((r) => [r.status, r.n])) },
-    quota: { day, davenabUsed: await used(env, day), davenabLeft: Math.max(0, CFG.daveCap - await used(env, day)) },
-    last7days: await totals(env, week), allTime: await totals(env), suppressed: sup,
+    quota: { day, davenabUsed: await used(env, now), davenabLeft: Math.max(0, CFG.daveCap - await used(env, now)), confirmationsWaiting: await n("SELECT COUNT(*) n FROM contacts WHERE confirm_due='due'") },
+    // null means "not measured": nothing has been sent, or Brevo's figures have not been read yet.
+    last7days: await measured(env, week), allTime: await measured(env), suppressed: sup,
     errors, academy,
   };
 }
 
 // ---------- admin ----------
+// Five wrong passwords from one address locks it out for 15 minutes, even if the next guess is right.
 async function authed(req, env) {
   const [, b64] = (req.headers.get("authorization") || "").match(/^Basic (.+)$/) || [];
-  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12 || !b64) return false;
-  let pass = ""; try { pass = atob(b64).split(":").slice(1).join(":"); } catch { return false; }
-  return await sha(pass) === await sha(env.ADMIN_KEY);
+  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12 || !b64) return 401;
+  const ip = await hmac(env, "ip." + (req.headers.get("cf-connecting-ip") || "?")), now = Date.now();
+  if ((await one(env, "SELECT COUNT(*) n FROM auth_fail WHERE ip=? AND at>?", ip, now - 15 * 60e3)).n >= 5) return 429;
+  let pass = ""; try { pass = atob(b64).split(":").slice(1).join(":"); } catch { /* counts as wrong */ }
+  if (await sha(pass) === await sha(env.ADMIN_KEY)) return 200;
+  await run(env, "INSERT INTO auth_fail (ip,at) VALUES (?,?)", ip, now);
+  return 401;
+}
+
+// A deletion request: remove what we can, and keep only a hash so the address is never emailed again.
+export async function forget(env, raw) {
+  const email = normalise(raw);
+  if (!validEmail(email)) return "Enter the address to delete";
+  const hash = await sha(email), c = await one(env, "SELECT * FROM contacts WHERE email=?", email);
+  await run(env, "INSERT OR IGNORE INTO suppressions (hash,reason,at) VALUES (?,'unsubscribe',?)", hash, new Date().toISOString());
+  let brevoNote = "Brevo was not checked (no API key)";
+  if (env.BREVO_API_KEY) {
+    const held = await brevo(env, "GET", `/contacts/${encodeURIComponent(email)}`).catch((e) => { if (e.status === 404) return null; throw e; });
+    const ours = new Set((await all(env, "SELECT list_id id FROM batches WHERE list_id IS NOT NULL")).map((r) => r.id));
+    for (const k of ["list_existing", "list_weekly", "list_customers"]) ours.add(+await getSet(env, k));
+    if (!held) brevoNote = "not held in Brevo";
+    else if (!held.emailBlacklisted && (held.listIds || []).every((id) => ours.has(id))) { await brevo(env, "DELETE", `/contacts/${encodeURIComponent(email)}`); brevoNote = "deleted from Brevo"; }
+    else brevoNote = "KEPT in Brevo, because it is blocklisted or on a list DaveNab does not own (ByDave). Handle that record in Brevo by hand";
+  }
+  if (c) { await run(env, "DELETE FROM sends WHERE contact=?", c.id); await run(env, "DELETE FROM contacts WHERE email=?", email); }
+  return `${c ? "Deleted from the DaveNab database" : "Not in the DaveNab database"}; ${brevoNote}. A hash is kept so it is never emailed again.`;
 }
 
 export async function importContacts(env, emails, label) {
@@ -516,18 +602,19 @@ async function setup(env) {
   return "Brevo folder, lists, attribute and webhooks are ready";
 }
 // Previous unsubscribes and bounces already in the Brevo account are honoured before any introduction email.
-async function reconcile(env) {
+async function reconcile(env, at) {
+  const now = at instanceof Date ? at : new Date();
   let offset = +await getSet(env, "reconcile_at", "0"), found = 0;
   for (let i = 0; i < 10; i++) {
     const r = await brevo(env, "GET", `/contacts?limit=1000&offset=${offset}`);
     const bad = (r.contacts || []).filter((c) => c.emailBlacklisted && c.email).map((c) => normalise(c.email));
     if (bad.length) {
       const j = JSON.stringify(bad);
-      found += (await run(env, "INSERT OR IGNORE INTO suppressions (hash,reason,at) SELECT hash,'unsubscribe',? FROM contacts WHERE email IN (SELECT value FROM json_each(?))", new Date().toISOString(), j)).meta.changes;
+      found += (await run(env, "INSERT INTO suppressions (hash,reason,at) SELECT hash,'provider',? FROM contacts WHERE email IN (SELECT value FROM json_each(?)) ON CONFLICT(hash) DO UPDATE SET reason='provider' WHERE suppressions.reason='unsubscribe'", new Date().toISOString(), j)).meta.changes;
       await run(env, "UPDATE contacts SET news='unsub', welcome='' WHERE news!='none' AND email IN (SELECT value FROM json_each(?))", j);
     }
     offset += 1000;
-    if ((r.contacts || []).length < 1000) { await setSet(env, "reconcile_at", 0); await setSet(env, "reconciled", new Date().toISOString()); return `Reconciled with Brevo: ${found} newly suppressed`; }
+    if ((r.contacts || []).length < 1000) { await setSet(env, "reconcile_at", 0); await setSet(env, "reconciled", now.toISOString()); return `Reconciled with Brevo: ${found} newly suppressed`; }
   }
   await setSet(env, "reconcile_at", offset);
   return `${found} suppressed so far: press Reconcile again`;
@@ -540,6 +627,7 @@ export async function readiness(env) {
   const intro = await one(env, "SELECT html FROM campaigns WHERE kind='intro'");
   need(intro, "the introduction email is not imported");
   need(!intro || !/\{\{ *[A-Z_]+ *\}\}|example\.invalid/.test(intro.html), "the introduction email still has a placeholder");
+  need(env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY, "the bot check (Turnstile) keys are not set");
   need(await getSet(env, "reconciled"), "contacts not yet reconciled with Brevo");
   need(await getSet(env, "test_sent"), "no test email has been sent");
   need((await audit(env)).eligible > 0, "no eligible contacts imported");
@@ -565,12 +653,15 @@ const ACTIONS = {
   test: async (env, f) => {
     const to = normalise(f.get("to")), camp = await one(env, "SELECT * FROM campaigns WHERE id=?", f.get("id"));
     if (!validEmail(to) || !camp) return "Enter your address and choose an email";
-    if (!await reserve(env, utcDay(new Date()), 1)) return "Today's DaveNab allocation is used up";
+    const q1 = await claim(env, new Date(), "test");
+    if (!q1) return "No room in the allocation right now";
     const html = (await renderCampaign(env, camp, await feed(env))).replace(/\{\{ *(unsubscribe|update_profile|mirror|contact\.DN_TOKEN) *\}\}/g, SITE);
-    await brevo(env, "POST", "/smtp/email", { sender: SENDER, replyTo: SENDER, to: [{ email: to }], subject: "[TEST] " + camp.subject, htmlContent: html });
+    try { await brevo(env, "POST", "/smtp/email", { sender: SENDER, replyTo: SENDER, to: [{ email: to }], subject: "[TEST] " + camp.subject, htmlContent: html }); }
+    catch (e) { await release(env, q1, 1); throw e; }
     await setSet(env, "test_sent", new Date().toISOString());
     return "Test sent";
   },
+  forget: async (env, f) => forget(env, f.get("email")),
   block: async (env, f) => { const mode = f.get("mode"); await run(env, "UPDATE campaigns SET override=? WHERE id=?", mode === "auto" ? null : mode === "remove" ? "" : String(f.get("html")), f.get("id")); return "Promotional block updated"; },
   "launch-approve": async (env, f) => {
     const html = String(f.get("html") || ""), d = f.get("date");
@@ -581,10 +672,9 @@ const ACTIONS = {
 };
 
 async function admin(req, env, url) {
-  if (!await authed(req, env)) {
-    if (env.SIGNUP_LIMITER && req.headers.get("authorization") && !(await env.SIGNUP_LIMITER.limit({ key: "admin:" + req.headers.get("cf-connecting-ip") })).success) return new Response("Too many attempts", { status: 429 });
-    return new Response("Sign in", { status: 401, headers: { "www-authenticate": 'Basic realm="DaveNab email"' } });
-  }
+  const auth = await authed(req, env);
+  if (auth === 429) return new Response("Too many attempts. Try again in 15 minutes.", { status: 429 });
+  if (auth !== 200) return new Response("Sign in", { status: 401, headers: { "www-authenticate": 'Basic realm="DaveNab email"' } });
   const api = url.pathname.startsWith("/admin/api/");
   if (req.method === "POST" && req.headers.get("origin") && req.headers.get("origin") !== env.BASE_URL) return new Response("Wrong origin", { status: 403 });
   if (url.pathname === "/admin/api/contacts" && req.method === "POST") { const b = await req.json(); return json(await importContacts(env, b.emails || [], b.label)); }
@@ -619,8 +709,8 @@ ${rows({
     "Newsletter": `${esc(r.newsletter.state)}: ${r.newsletter.subscribers} subscribers (${r.newsletter.new7d} new this week)`,
     "Next edition": r.newsletter.next ? `${esc(r.newsletter.next.send_date)} ${esc(r.newsletter.next.subject)}` : "none scheduled",
     "Allocation left today": `${r.quota.davenabLeft} of ${CFG.daveCap}`,
-    "Last 7 days": `${r.last7days.delivered} delivered, ${r.last7days.uniqueClicks} clicks, ${r.last7days.hardBounces} hard bounces, ${r.last7days.softBounces} soft, ${r.last7days.complaints} complaints, ${r.last7days.unsubscriptions} unsubscribes`,
-    "Academy revenue from email": money,
+    "Last 7 days": r.last7days ? `${r.last7days.delivered} delivered, ${r.last7days.uniqueClicks} clicks, ${r.last7days.hardBounces} hard bounces, ${r.last7days.softBounces} soft, ${r.last7days.complaints} complaints, ${r.last7days.unsubscriptions} unsubscribes` : "no figures yet",
+    "Academy revenue from email": !r.academy || r.academy.error ? "unavailable" : money,
     "Before going live": problems.length ? esc(problems.join("; ")) : "all checks pass",
   })}
 <p>${r.intro.state === "on" ? btn("intro-off", "Pause introduction") : btn("intro-on", "Start / resume introduction")}${r.newsletter.state === "on" ? btn("news-off", "Pause newsletter") : btn("news-on", "Start newsletter")}${r.paused ? btn("resume", "Resume after review") : btn("stop", "Emergency stop (all campaigns)")}</p>
@@ -628,6 +718,7 @@ ${rows({
 <h2>Promotional block</h2><form method="post"><input type="hidden" name="action" value="block"><select name="id">${opts}</select> <select name="mode"><option value="auto">Automatic (checked against the Academy)</option><option value="remove">Remove it</option><option value="replace">Replace with the HTML below</option></select><br><textarea name="html" rows="3" cols="50"></textarea><br><button>Save</button></form>
 <h2>Approve a course announcement</h2><form method="post"><input type="hidden" name="action" value="launch-approve"><select name="id">${camps.filter((c) => c.kind === "launch").map((c) => `<option>${esc(c.id)}</option>`).join("")}</select> <input name="date" type="date"> <input name="subject" placeholder="Subject"><br><textarea name="html" rows="3" cols="50" placeholder="Filled template HTML"></textarea><br><button>Schedule</button></form>
 <h2>Postal address (shown in every footer)</h2><form method="post"><input type="hidden" name="action" value="address"><input name="address" size="50" value="${esc(await getSet(env, "address") || ADDRESS)}"> <button>Save</button></form>
+<h2>Delete a person's data (on request)</h2><form method="post"><input type="hidden" name="action" value="forget"><input name="email" type="email" required> <button>Delete</button></form>
 <h2>Import the emails</h2><p>Choose content.json (the newsletters, introduction and welcome emails).</p><input type="file" id="c" accept=".json"><pre id="co"></pre>
 <h2>Import the mailing list</h2><p>Choose the .xlsx or .csv file. It is read in your browser; only the addresses go to your private database.</p><input type="file" id="f" accept=".xlsx,.csv,.txt"><pre id="o" style="white-space:pre-wrap"></pre>
 <p>${btn("setup", "1. Set up Brevo lists")}${btn("reconcile", "2. Reconcile with Brevo")}</p>
@@ -717,6 +808,7 @@ export default {
     const url = new URL(req.url);
     try {
       if (url.pathname === "/subscribe") return await subscribe(req, env);
+      if (url.pathname === "/config") return json({ sitekey: env.TURNSTILE_SITEKEY || null }, 200, { "access-control-allow-origin": "*" });
       if (["/confirm", "/preferences", "/unsubscribe"].includes(url.pathname)) return await publicPage(req, env, url);
       if (url.pathname.startsWith("/webhook/")) return await webhook(req, env, url);
       if (url.pathname === "/admin.js") return new Response(CLIENT(), { headers: { "content-type": "text/javascript", "cache-control": "no-store" } });

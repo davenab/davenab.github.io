@@ -12,7 +12,9 @@ CREATE TABLE IF NOT EXISTS contacts (
   doi_sent_at TEXT,
   confirmed_at TEXT,                    -- consent record: when they clicked the confirmation
   consent_version TEXT,
-  welcome TEXT NOT NULL DEFAULT ''      -- '' | due | sent | failed
+  welcome TEXT NOT NULL DEFAULT '',     -- '' | due | sent
+  confirm_due TEXT NOT NULL DEFAULT '', -- 'due' = confirmation waiting for room
+  doi_count INTEGER NOT NULL DEFAULT 0  -- unanswered confirmation emails
 );
 CREATE INDEX IF NOT EXISTS contacts_news ON contacts (news);
 -- Kept even if a contact is deleted: only a hash of the address.
@@ -26,11 +28,14 @@ CREATE TABLE IF NOT EXISTS batches (
   campaign TEXT NOT NULL, day TEXT NOT NULL,
   size INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL,                 -- planned | imported | sending | sent | cancelled
-  list_id INTEGER, brevo_id INTEGER,
+  list_id INTEGER, brevo_id INTEGER, quota_id INTEGER,
   created_at TEXT NOT NULL, sent_at TEXT,
   stats TEXT NOT NULL DEFAULT '{}'
 );
-CREATE TABLE IF NOT EXISTS quota (day TEXT PRIMARY KEY, used INTEGER NOT NULL DEFAULT 0);  -- DaveNab sends per UTC day
+-- Every DaveNab send, so the limit can be counted over the last 24 hours.
+CREATE TABLE IF NOT EXISTS quota (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, n INTEGER NOT NULL, kind TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS quota_at ON quota (at);
+CREATE TABLE IF NOT EXISTS auth_fail (ip TEXT NOT NULL, at INTEGER NOT NULL);  -- wrong admin passwords (hashed IP)
 CREATE TABLE IF NOT EXISTS campaigns (
   id TEXT PRIMARY KEY,                  -- intro-2027 | ewd-2027-w01 | launch-<course>
   kind TEXT NOT NULL,                   -- intro | news | launch

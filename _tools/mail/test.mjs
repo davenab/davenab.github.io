@@ -13,21 +13,24 @@ function d1() {
   const prepare = (sql) => ({ bind: (...a) => ({
     first: async () => db.prepare(sql).get(...a) ?? null,
     all: async () => ({ results: db.prepare(sql).all(...a) }),
-    run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...a).changes) } }),
+    run: async () => { const r = db.prepare(sql).run(...a); return { meta: { changes: Number(r.changes), last_row_id: Number(r.lastInsertRowid) } }; },
   }), all: async () => ({ results: db.prepare(sql).all() }) });
   return { prepare, raw: db };
 }
-const FEED = { categories: [{ key: "vocabulary", courses: [{ slug: "vocabulary-for-ielts", title: "Vocabulary", open: true, price: 39 }] }, { key: "grammar", courses: [{ slug: "grammar-for-ielts", title: "Grammar", open: true, price: 39 }] }, { key: "reading", courses: [] }], bundles: [{ price: 59 }] };
+const FEED = { categories: [{ key: "vocabulary", courses: [{ slug: "vocabulary-for-ielts", title: "Vocabulary", open: true, price: 39 }] }, { key: "grammar", courses: [{ slug: "grammar-for-ielts", title: "Grammar", open: true, price: 39 }] }, { key: "reading", courses: [] }], bundles: [{ price: 59, courses: ["vocabulary-for-ielts", "grammar-for-ielts"] }] };
+FEED.categories.push({ key: "writing", courses: [{ slug: "writing-task-1-academic", title: "Academic Writing Task 1", open: true, price: 49 }] });
 
 function world() {
-  const brevo = { credits: 300, calls: [], campaigns: [], lists: 10, fail: null, mail: [], stats: {}, imports: [], blacklisted: [] };
+  const brevo = { credits: 300, calls: [], campaigns: [], lists: 10, fail: null, mail: [], stats: {}, imports: [], blacklisted: [], contacts: {}, bodies: [], human: true };
   let feed = structuredClone(FEED);
   const env = {
     DB: d1(), BREVO_API_KEY: "test", TOKEN_SECRET: "s".repeat(32), ADMIN_KEY: "correct-horse-battery", BASE_URL: "https://news.davenab.com",
+    TURNSTILE_SECRET: "t", TURNSTILE_SITEKEY: "k",
     ACADEMY: { fetch: async () => new Response(JSON.stringify(feed)) },
     fetch: async (url, o) => {
+      if (url.includes("siteverify")) return new Response(JSON.stringify({ success: brevo.human && o.body.get("response") === "token", hostname: "davenab.com", action: "newsletter" }));
       const path = url.replace("https://api.brevo.com/v3", ""), body = o.body && JSON.parse(o.body);
-      brevo.calls.push(o.method + " " + path);
+      brevo.calls.push(o.method + " " + path); if (body) brevo.bodies.push(body);
       const res = (d, s = 200) => new Response(JSON.stringify(d), { status: s });
       if (brevo.fail) return res({ code: "x", message: "someone@example.com" }, brevo.fail);
       if (path === "/account") return res({ plan: [{ type: "free", creditsType: "sendLimit", credits: brevo.credits }] });
@@ -39,6 +42,7 @@ function world() {
       if (path.startsWith("/emailCampaigns?")) return res({ campaigns: brevo.campaigns.map((c) => ({ id: c.id, name: c.name })) });
       const m = path.match(/^\/emailCampaigns\/(\d+)(\/sendNow)?/);
       if (m) { const c = brevo.campaigns[m[1] - 1]; if (m[2]) { c.status = "sent"; c.sends = (c.sends || 0) + 1; brevo.credits -= brevo.imports.at(-1).jsonBody.length; return res({}); } return res({ status: c.status, statistics: { globalStats: brevo.stats } }); }
+      if (o.method === "GET" && /^\/contacts\/[^/?]+%40/.test(path)) { const c = brevo.contacts[decodeURIComponent(path.slice(10))]; return c ? res(c) : res({ code: "not_found" }, 404); }
       if (path.startsWith("/contacts?")) return res({ contacts: brevo.blacklisted.map((email) => ({ email, emailBlacklisted: true })) });
       return res({}, 201);
     },
@@ -68,8 +72,12 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("ByDave over its share reduces ours", M.available(120, 0) === 120);
   ok("ByDave partly used", M.available(260, 0) === 200 && M.available(150, 100) === 100 && M.available(80, 100) === 80);
   ok("our cap", M.available(100, 200) === 0);
-  const got = await Promise.all(Array.from({ length: 10 }, () => M.reserve(env, "2027-01-04", 50)));
+  ok("unsent batches are not counted twice", M.available(300, 150, 150) === 50 && M.available(100, 0, 60) === 40);
+  const t0 = at("2027-01-04T02:00:00Z");
+  const got = await Promise.all(Array.from({ length: 10 }, () => M.reserve(env, t0, 50)));
   ok("parallel reservations can't exceed 200", got.filter(Boolean).length === 4);
+  ok("still full 23 hours later, free after 24", !(await M.reserve(env, at("2027-01-05T01:00:00Z"), 1)) && !!(await M.reserve(env, at("2027-01-05T02:00:01Z"), 1)));
+  ok("no reserve before anyone signs up", await M.systemReserve(env, t0) === 0);
   ok("ramp", [1, 3, 4, 7, 8, 14, 15, 21, 22, 90].map(M.rampSize).join() === "25,25,50,50,100,100,150,150,200,200");
 }
 // --- content import ---
@@ -93,6 +101,7 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("test email has address and no open tags", brevo.mail[0].htmlContent.includes("Sydney, NSW, 2000") && !brevo.mail[0].htmlContent.includes("{{"));
   ok("starts when checks pass", (await action(env, "intro-on")).includes("campaign is on"));
   const noon = (d) => at(`2027-01-${String(d).padStart(2, "0")}T02:00:00Z`); // 13:00 Sydney
+  env.DB.raw.exec("DELETE FROM quota");
   ok("not outside window", (await M.tick(env, at("2027-01-04T10:00:00Z"))).includes("outside"));
   brevo.credits = 300;
   ok("plans", (await M.tick(env, noon(4))).startsWith("planned"));
@@ -119,9 +128,9 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("emergency stop", await M.tick(env, noon(6)) === "paused" && brevo.campaigns.length === 2);
   await action(env, "resume");
   await M.tick(env, noon(7));
-  ok("stale batch released", rows(env, "SELECT COUNT(*) n FROM sends")[0].n === 50 && rows(env, "SELECT used FROM quota WHERE day='2027-01-06'")[0].used === 0);
+  ok("stale batch released", rows(env, "SELECT COUNT(*) n FROM sends")[0].n === 50 && rows(env, "SELECT COALESCE(SUM(n),0) n FROM quota WHERE kind='batch'")[0].n === 50);
   // ByDave used the whole account
-  brevo.credits = 5;
+  brevo.credits = 0;
   ok("no room, no batch", await M.tick(env, noon(7)) === "idle");
   // safety pause from bounce figures
   brevo.credits = 300; brevo.stats = { sent: 25, delivered: 20, hardBounces: 4, complaints: 0, unsubscriptions: 0, softBounces: 0 };
@@ -143,7 +152,7 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
 {
   const { env, brevo } = world();
   await load(env);
-  const sub = (body, origin = "https://davenab.com") => call(env, "/subscribe", { method: "POST", headers: { origin }, body: JSON.stringify(body) });
+  const sub = (body, origin = "https://davenab.com") => call(env, "/subscribe", { method: "POST", headers: { origin }, body: JSON.stringify({ turnstile: "token", ...body }) });
   ok("other sites refused", (await sub({ email: "a@example.com" }, "https://evil.example")).status === 403);
   ok("bad address refused", (await sub({ email: "nope" })).status === 400);
   await sub({ email: "bot@example.com", website: "x" });
@@ -165,6 +174,18 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("opening unsubscribe changes nothing", rows(env, "SELECT news FROM contacts")[0].news === "active");
   await call(env, "/unsubscribe?t=" + pref, { method: "POST", body: new URLSearchParams() });
   ok("unsubscribed", rows(env, "SELECT news FROM contacts")[0].news === "unsub" && rows(env, "SELECT * FROM suppressions").length === 1);
+  // our own unsubscribe can be undone by a fresh double opt-in; Brevo is never told to unblock
+  env.DB.raw.exec("UPDATE contacts SET doi_sent_at=NULL");
+  await sub({ email: "new@example.com" });
+  await call(env, "/confirm?t=" + brevo.mail.at(-1).htmlContent.match(/confirm\?t=([^"&]+)/)[1], { method: "POST", body: new URLSearchParams() });
+  ok("fresh opt-in returns after our unsubscribe", rows(env, "SELECT news FROM contacts")[0].news === "active" && !brevo.calls.some((c) => c.startsWith("PUT /contacts")));
+  // blocklisted elsewhere in the shared account (e.g. a ByDave unsubscribe)
+  brevo.contacts["shared@example.com"] = { emailBlacklisted: true };
+  await sub({ email: "shared@example.com" });
+  const blockedPage = await (await call(env, "/confirm?t=" + brevo.mail.at(-1).htmlContent.match(/confirm\?t=([^"&]+)/)[1], { method: "POST", body: new URLSearchParams() })).text();
+  ok("account-wide block is not reversed", blockedPage.includes("automatically") && rows(env, "SELECT news FROM contacts WHERE email='shared@example.com'")[0].news === "unsub" && !brevo.bodies.some((b) => /blacklist/i.test(JSON.stringify(b))));
+  await call(env, "/unsubscribe?t=" + pref, { method: "POST", body: new URLSearchParams() });
+  env.DB.raw.exec("DELETE FROM contacts WHERE email='shared@example.com'; DELETE FROM suppressions WHERE reason='provider'");
   await M.importContacts(env, ["new@example.com", "b@example.com", "c@example.com"], "x");
   ok("import cannot resubscribe", (await M.audit(env)).eligible === 2);
   const hook = (e) => {
@@ -183,7 +204,13 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   await sub({ email: "b@example.com" });
   ok("bounced address gets nothing", brevo.mail.length === before);
   // admin and report
+  // deletion request
+  brevo.contacts["c@example.com"] = { emailBlacklisted: true };
+  ok("deletion keeps only a hash and leaves shared Brevo blocks", (await M.forget(env, "c@example.com")).includes("KEPT") && !rows(env, "SELECT 1 FROM contacts WHERE email='c@example.com'").length);
   ok("admin needs the key", (await call(env, "/admin")).status === 401);
+  const guess = (p) => call(env, "/admin", { headers: { authorization: "Basic " + btoa("dave:" + p), "cf-connecting-ip": "9.9.9.9" } }).then((r) => r.status);
+  for (let i = 0; i < 5; i++) await guess("wrong-password-" + i);
+  ok("lockout even with the right password", await guess("correct-horse-battery") === 429);
   ok("cross-site post refused", (await post(env, "/admin", "action=resume", { origin: "https://evil.example" })).status === 403);
   ok("report closed without token", (await call(env, "/report")).status === 401);
   ok("report has no addresses", !JSON.stringify(await M.report(env)).includes("@"));
@@ -191,6 +218,30 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("admin page renders", adminHtml.includes("DaveNab email"));
   const js = await (await call(env, "/admin.js")).text();
   ok("browser script parses", (() => { try { new Function("document", js); return true; } catch (e) { console.log(e.message); return false; } })());
+}
+// --- bot protection and a full allocation ---
+{
+  const { env, brevo } = world();
+  await load(env);
+  const sub = (body, e = env) => call(e, "/subscribe", { method: "POST", headers: { origin: "https://davenab.com" }, body: JSON.stringify(body) });
+  ok("no token refused", (await sub({ email: "a@example.com" })).status === 400);
+  ok("wrong token refused", (await sub({ email: "a@example.com", turnstile: "forged" })).status === 400);
+  ok("closed without Turnstile keys", (await sub({ email: "a@example.com", turnstile: "token" }, { ...env, TURNSTILE_SECRET: "" })).status === 503);
+  ok("nothing sent or stored", brevo.mail.length === 0 && rows(env, "SELECT * FROM contacts").length === 0);
+  ok("site key is public", (await (await call(env, "/config")).json()).sitekey === "k");
+  for (let i = 0; i < 40; i++) await sub({ email: `flood${i}@example.com`, turnstile: "token" });
+  ok("at most 30 confirmations a day, the rest wait", brevo.mail.length === 30 && rows(env, "SELECT COUNT(*) n FROM contacts WHERE confirm_due='due'")[0].n === 10);
+  for (let i = 0; i < 5; i++) await sub({ email: "flood0@example.com", turnstile: "token" });
+  ok("repeat submissions send nothing", brevo.mail.length === 30);
+  ok("reserve appears once people sign up", await M.systemReserve(env, new Date()) >= 5);
+  await M.tick(env, new Date(Date.now() + 25 * 3600e3));
+  ok("waiting confirmations go later", brevo.mail.length === 35);
+  brevo.credits = 0;
+  await sub({ email: "late@example.com", turnstile: "token" });
+  ok("an empty shared account holds sign-ups too", brevo.mail.length === 35 && rows(env, "SELECT confirm_due FROM contacts WHERE email='late@example.com'")[0].confirm_due === "due");
+  ok("test email respects the account", (await action(env, "test", { to: "owner@example.com", id: "intro-2027" })).includes("No room"));
+  await M.purge(env, new Date(Date.now() + 33 * 86400e3));
+  ok("unconfirmed sign-ups are removed after 30 days", rows(env, "SELECT * FROM contacts").length === 0);
 }
 // --- weekly newsletter ---
 {
@@ -219,7 +270,8 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   people(250, "t").forEach((e, i) => ins.run(e, "t" + i, "tid" + i));
   brevo.credits = 300;
   await M.tick(env, at("2027-01-12T07:00:00Z"));
-  ok("batch stays within the day", rows(env, "SELECT size FROM batches ORDER BY day DESC LIMIT 1")[0].size === 190);
+  ok("batch stays within the day", rows(env, "SELECT size FROM batches ORDER BY day DESC LIMIT 1")[0].size === 200);
+  ok("every Brevo write leaves blocklists alone", !brevo.bodies.some((b) => /blacklist/i.test(JSON.stringify(b))));
   // new course -> draft only
   const more = structuredClone(FEED); more.categories[2].courses = [{ slug: "reading-for-ielts", title: "Reading", open: true, price: 39 }];
   env.DB.raw.exec("DELETE FROM settings WHERE key='feed_at'"); setFeed(more);
