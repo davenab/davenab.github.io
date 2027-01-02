@@ -141,6 +141,26 @@ def related_strip(L, spec):
     ext = f'<div class="rel-ext"><h3>Useful links</h3><ul>{b}</ul></div>' if b else ""
     return f'<section class="related" aria-label="Related pages"><div class="wrap"><div class="rel-in">{f'<div class="rel-main"><h2>Keep exploring</h2><div class="rel-links">{a}</div></div>' if a else ""}{ext}</div></div></section>'
 
+# ---------- English with Dave sign-up (copy: the approved content package; sent by _tools/mail/worker.js) ----------
+NL_V = hashlib.md5(open("assets/newsletter.js","rb").read()).hexdigest()[:8]
+NL_INTERESTS = [("general-english", "General English"), ("ielts-academic", "IELTS Academic"), ("ielts-general", "IELTS General Training"), ("academic-english", "Academic English"), ("grammar-vocabulary", "Grammar and Vocabulary")]
+NL_INVITE = {  # page: (source, heading, text, button)
+    "index.html": ("homepage", "A little English. Every week.", "Join English with Dave and receive free English tips, useful vocabulary and quick practice activities. One short email a week, about 3–5 minutes to read.", "Subscribe for free"),
+    "resources/students/index.html": ("resource", "Want a little more practice each week?", "If these resources help, you’ll like English with Dave: one free email a week with a tip, a common mistake, useful vocabulary and a quick challenge.", "Get the weekly email"),
+    "apps/index.html": ("app", "Keep practising between sessions", "Each app helps you practise one skill. English with Dave gives you a short, free lesson every week to keep the rest of your English moving forward.", "Join English with Dave"),
+}
+def nl_form(L, source, button, interests=False):
+    boxes = ('<fieldset><legend>What are you interested in? (optional)</legend>' + "".join(f'<label><input type="checkbox" name="interest" value="{v}"> {t}</label>' for v, t in NL_INTERESTS) + '</fieldset>') if interests else ''
+    return (f'<form class="nl-form" data-source="{source}" novalidate><label class="nl-l" for="nl-{source}">Your email address</label>'
+            f'<div class="nl-row"><input id="nl-{source}" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button class="btn primary" type="submit">{button}</button></div>'
+            f'<input class="nl-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">{boxes}'
+            f'<p class="nl-note">By subscribing, you agree to receive English with Dave, a free weekly email from Dave Nab. You can unsubscribe at any time. See the <a href="{L("privacy/")}">Privacy Policy</a>.</p>'
+            f'<p class="nl-msg" role="status" aria-live="polite"></p></form>')
+def nl_section(L, path):
+    if path not in NL_INVITE: return ""
+    source, h, text, button = NL_INVITE[path]
+    return f'<section id="newsletter"><div class="wrap"><div class="nl-card"><span class="eyebrow">Free weekly newsletter</span><h2>{h}</h2><p>{text}</p>{nl_form(L, source, button, path == "index.html")}</div></div></section>'
+
 def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_foot="", og_type="website"):
     depth = path.count("/")
     P = "../" * depth
@@ -209,6 +229,7 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
 </div>
 <main id="main">
 {body(L)}
+{nl_section(L, path)}
 {rel_html}
 </main>
 <footer class="site-foot">
@@ -227,13 +248,15 @@ def page(path, title, desc, body, cur="", canonical=None, extra_head="", extra_f
       <div><h4>Work with Dave</h4><ul>{''.join(f'<li><a href="{L(h)}">{t}</a></li>' for h,t in [("ai-education/","AI and education projects")]+[(h,t) for h,t,d in SERVICES+ABOUT])}</ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{L('book/')}">Book a class</a></li><li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {EXT}</a></li><li><a href="{INSTA}" target="_blank" rel="noopener">Instagram {EXT}</a></li></ul></div>
     </div>
+    {"" if path == "newsletter/index.html" or path in NL_INVITE else f'<div class="nl-foot"><h4>English with Dave</h4><p>A little English. Every week. Free tips, vocabulary and practice in your inbox.</p>{nl_form(L, "footer", "Subscribe")}</div>'}
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> Dave Nab. All rights reserved.</span>
       <span>This site is not affiliated with, endorsed by, or representing any institution mentioned.</span>{chr(10) + '      <span><a href="' + L("privacy/") + '">Privacy</a> · <a href="' + L("academy/terms/") + '">Academy terms</a> · <a href="#" id="dn-choices">Analytics choices</a></span>' if GA4_ON else ''}
     </div>
   </div>
 </footer>
-<script src="{P}assets/app.js?v={ASSET_V}"></script>{extra_foot.replace("{P}",P)}
+<script src="{P}assets/app.js?v={ASSET_V}"></script>
+<script src="{P}assets/newsletter.js?v={NL_V}" defer></script>{extra_foot.replace("{P}",P)}
 </body>
 </html>
 '''
@@ -1114,6 +1137,14 @@ def privacy(L):
   <p>When you book a class, the details you enter go to a Google Form that only Dave reads. They are used to reply to you and arrange lessons, and are never sold or shared for marketing.</p>
   <h2>Apps and practice tools</h2>
   <p>The apps, hubs and trainers keep your work on your own device. Google Analytics records only that an app page was opened (one page view, the same as the main pages below). It never receives your answers, scores, results or anything you type.</p>
+  <h2>Emails from Dave (English with Dave)</h2>
+  <p><strong>Who we email.</strong> Two groups: people who agreed earlier to receive emails about Dave's teaching, who get one introduction email; and people who subscribe to English with Dave, a weekly email. Being on the earlier list, or buying a course, does not subscribe you to the weekly email.</p>
+  <p><strong>Subscribing.</strong> We first send one confirmation email. The weekly email and the welcome email start only after you press the button on the page it links to. If you never confirm, the sign-up is removed after 30 days (if you were on the earlier list, your address stays on that list).</p>
+  <p><strong>What we keep.</strong> Your email address; whether you were on the earlier list; the interests you tick and your course announcement choice (both optional); the form you used; when we sent the confirmation and when you confirmed; and which emails we have sent you. A spam check by Cloudflare Turnstile runs on the sign-up form and sees your IP address and browser details.</p>
+  <p><strong>Who processes it.</strong> Our database is with Cloudflare. Emails are sent by Brevo, which holds your address and records delivery, bounces, opens, clicks, unsubscribes and spam complaints. These providers may process data outside Australia.</p>
+  <p><strong>Which email led to what.</strong> Links in our emails carry a label naming the email. If you then create a Dave Academy account or buy a course, the label can be saved with that account or payment, and we look at totals for each email.</p>
+  <p><strong>Unsubscribing.</strong> Every email has an unsubscribe link. Unsubscribing stops the emails but does not delete your record: we keep it, marked as unsubscribed, so that we do not email you again. Our emails share a Brevo account with ByDave, another business of ours, so using the unsubscribe link or your email app's unsubscribe button in some of our emails may also stop ByDave marketing emails. Subscribing again does not undo a block in that shared account.</p>
+  <p><strong>Deleting your data.</strong> Email <a href="mailto:{EMAIL}">{EMAIL}</a>. We delete your record from our email database and from Brevo where we can. We keep a scrambled (hashed) copy of your address so that it is not emailed again, and Brevo may keep a block or sending record, including where the address is also used by ByDave or has unsubscribed. Until you ask, records are kept while we run these emails.</p>
   <h2>Analytics</h2>
   <p>davenab.com uses Google Analytics 4 to see which pages help learners and which lead to booking requests. It sets first-party cookies (_ga and _ga_0YGGXE9JBB) and records the pages you view, the site that sent you, your device and browser, your approximate location (worked out by Google from your IP address, which Google does not store) and when a booking request is sent (only the course you picked, never what you typed). Google signals and advertising features are switched off, and this data is not used for advertising. Google processes it for us, mostly outside Australia. It is kept for 14 months.</p>
   <p>The site also uses Cloudflare Web Analytics, which counts page views without cookies.</p>
@@ -1126,6 +1157,21 @@ if GA4_ON:
     page("privacy/index.html", "Privacy and analytics · Dave Nab", "How davenab.com and Dave Academy handle booking requests, accounts, payments and analytics.", privacy, cur="privacy/")
 elif os.path.exists(os.path.join(OUT, "privacy", "index.html")):  # a build with GA4 off never leaves the page behind
     os.remove(os.path.join(OUT, "privacy", "index.html"))
+
+def newsletter(L):
+    return f'''
+<header class="page-hero"><div class="wrap">
+  <span class="eyebrow">Free weekly newsletter</span>
+  <h1 style="margin-top:20px">A little English. Every week.</h1>
+  <p class="lead">Join English with Dave and receive free English tips, useful vocabulary and quick practice activities. One short email a week, about 3–5 minutes to read.</p>
+</div></header>
+<section><div class="wrap"><div class="nl-card">
+  <ul><li>An English tip and a common mistake to avoid</li><li>A vocabulary boost with natural examples</li><li>A quick challenge, with the answer explained</li></ul>
+  {nl_form(L, "newsletter", "Subscribe for free", True)}
+  <p class="nl-note">From Dave Nab, English teacher. No spam.</p>
+</div></div></section>
+'''
+page("newsletter/index.html", "English with Dave: free weekly English email · Dave Nab", "A free weekly email from Dave Nab for General English, IELTS and Academic English learners: a tip, a common mistake, vocabulary and a quick challenge.", newsletter, cur="newsletter/")
 
 AC.build(globals())
 PF.build(globals())

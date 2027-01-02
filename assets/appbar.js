@@ -75,7 +75,7 @@
       addStyle();
       return '<aside class="dn-next no-print" aria-labelledby="dn-next-h"><h2 id="dn-next-h">What next?</h2><p>' + esc(n.lead) + "</p><ul>" +
         n.items.map(function (it) { return '<li><a href="' + it.u + '"><b>' + esc(it.t) + "</b><span>" + esc(it.d) + "</span></a></li>"; }).join("") +
-        "</ul></aside>";
+        '</ul><p><a href="/newsletter/">Get a short English lesson by email every week (free)</a></p></aside>';
     }
   };
 

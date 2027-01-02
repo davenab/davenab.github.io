@@ -63,6 +63,9 @@ This repo is Dave Nab's website, live at https://davenab.com (custom domain via 
 - **Daily agent pictures:** the agent writes `image_prompt`, `image_alt` (and optional `image_caption`) in the post header; the workflow step "Make the post's picture" runs `_tools/blog_image.py`, which asks the `/photo` route (FLUX, free daily cap shared with `/write/`) for a 1536x864 picture, saves a WebP in `assets/img/blog/`, and puts the picture line after the opening paragraph (the first picture is the post's share image). If the picture fails (cap reached, service down) the post still publishes without one. The agent has its own device key, derived from its token (`PHOTO_SECRET`); the first run adds `_tools/write-devices/<hash>.txt` to `main`. Delete that file to switch the agent's pictures off.
 - To remove or fix a post, edit or delete its `.md`, rebuild, and commit; the build deletes pages of removed posts. To pause the agent, disable the workflow in the Actions tab.
 
+## Email marketing (`_tools/mail/`, Worker davenab-mail at news.davenab.com)
+- Introduction campaign, "English with Dave" weekly email, sign-up forms and `/newsletter/`. Read `_tools/mail/README.md` first (status, decisions, runbook). Never commit addresses, the mailing list or newsletter content. Nothing goes to the historical list without Dave's explicit go.
+
 ## Contact
 - Contact email shown on the site: info@davenab.com (`EMAIL` in `_tools/build.py`, and the error message in `assets/book.js`).
 
