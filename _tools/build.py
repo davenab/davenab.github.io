@@ -451,7 +451,6 @@ def results_section(L):
   </div>
   <div class="res-grid" id="resGrid" role="list">{cards}</div>
   <div class="cta res-more-row" style="justify-content:center;margin-top:24px"><button type="button" class="btn" id="resMore">Show all {RES_N} results</button></div>
-  <p class="note" style="margin-top:18px;text-align:center">{RES_NOTE} This site is not affiliated with IELTS, the British Council, IDP or Cambridge.</p>
 </div></section>
 """ + REPORT_DIALOG
 
