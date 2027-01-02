@@ -8,7 +8,7 @@ ByDave is separate: this engine only reads the shared account's remaining credit
 | | |
 |---|---|
 | Implemented | shared quota on every send, introduction campaign, weekly newsletter, double opt-in, Turnstile, preferences, unsubscribe, account-block protection, webhooks, daily reconciliation, safety pauses, admin page with lockout, data deletion, imports, report feed, sign-up forms |
-| Tested | `node test.mjs` (89 checks, synthetic contacts, fake Brevo, with the fixtures and with the real content); all 55 emails rendered at 360 px; earlier version also run in Cloudflare's local runtime |
+| Tested | `node test.mjs` (91 checks, synthetic contacts, fake Brevo, with the fixtures and with the real content); all 55 emails rendered at 360 px; every admin button, form and import clicked in Chromium against the bundled Worker with a fake Brevo |
 | Brevo and DNS | Dave reports davenab.com authenticated, sender verified, branded subdomain em.davenab.com; DNS records seen publicly |
 | Not yet | deployed; any real email sent; website change merged |
 | Blocked | Dave Academy sign-up and account invitations (no access to davenab/dave-academy) |

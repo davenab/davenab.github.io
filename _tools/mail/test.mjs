@@ -212,6 +212,8 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   for (let i = 0; i < 5; i++) await guess("wrong-password-" + i);
   ok("lockout even with the right password", await guess("correct-horse-battery") === 429);
   ok("cross-site post refused", (await post(env, "/admin", "action=resume", { origin: "https://evil.example" })).status === 403);
+  ok("hidden or missing origin refused", (await post(env, "/admin", "action=resume", { origin: "null" })).status === 403 && (await call(env, "/admin/api/contacts", { method: "POST", headers: { authorization: basic }, body: "{}" })).status === 403);
+  ok("admin forms can name their origin", (await call(env, "/admin", { headers: { authorization: basic } })).headers.get("referrer-policy") === "same-origin" && (await call(env, "/unsubscribe?t=x")).headers.get("referrer-policy") === "no-referrer");
   ok("report closed without token", (await call(env, "/report")).status === 401);
   ok("report has no addresses", !JSON.stringify(await M.report(env)).includes("@"));
   const adminHtml = await (await call(env, "/admin", { headers: { authorization: basic } })).text();

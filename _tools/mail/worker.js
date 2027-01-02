@@ -417,7 +417,7 @@ async function subscribe(req, env) {
   if (!env.TURNSTILE_SECRET) return json({ ok: false, error: "server" }, 503, cors);
   let v = null;
   try { v = await (env.fetch || fetch)("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(b.turnstile || ""), remoteip: req.headers.get("cf-connecting-ip") || "" }) }).then((r) => r.json()); } catch { return json({ ok: false, error: "server" }, 503, cors); }
-  if (!v.success || (v.action && v.action !== "newsletter") || (v.hostname && ![...OK_ORIGINS, env.BASE_URL].some((o) => o.endsWith("//" + v.hostname)))) return json({ ok: false, error: "check" }, 400, cors);
+  if (!v.success || (v.action && v.action !== "newsletter") || (v.hostname && ![...OK_ORIGINS, env.BASE_URL].some((o) => new URL(o).hostname === v.hostname))) return json({ ok: false, error: "check" }, 400, cors);
   // The reply is the same for every address, so nobody can use the form to find out who is on the list.
   const interests = JSON.stringify((Array.isArray(b.interests) ? b.interests : []).filter((i) => INTERESTS.includes(i)));
   const source = String(b.source || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
@@ -673,12 +673,20 @@ const ACTIONS = {
   },
 };
 
+// Public pages send no referrer (their addresses hold private tokens). Admin pages must use "same-origin":
+// with "no-referrer" browsers send "Origin: null" on their own forms, which the origin check refuses.
 async function admin(req, env, url) {
+  const res = await adminRoute(req, env, url);
+  res.headers.set("referrer-policy", "same-origin");
+  return res;
+}
+async function adminRoute(req, env, url) {
   const auth = await authed(req, env);
   if (auth === 429) return new Response("Too many attempts. Try again in 15 minutes.", { status: 429 });
   if (auth !== 200) return new Response("Sign in", { status: 401, headers: { "www-authenticate": 'Basic realm="DaveNab email"' } });
   const api = url.pathname.startsWith("/admin/api/");
-  if (req.method === "POST" && req.headers.get("origin") && req.headers.get("origin") !== env.BASE_URL) return new Response("Wrong origin", { status: 403 });
+  // Every admin change must come from this site. Browsers name the origin on every POST ("null" when hidden).
+  if (req.method === "POST" && req.headers.get("origin") !== env.BASE_URL) return new Response("Wrong origin", { status: 403 });
   if (url.pathname === "/admin/api/contacts" && req.method === "POST") { const b = await req.json(); return json(await importContacts(env, b.emails || [], b.label)); }
   if (url.pathname === "/admin/api/audit") return json(await audit(env));
   if (url.pathname === "/admin/api/content" && req.method === "POST") return json(await importContent(env, await req.json()));
@@ -694,7 +702,6 @@ async function admin(req, env, url) {
   let message = "";
   if (req.method === "POST") {
     const f = await req.formData(), action = ACTIONS[f.get("action")];
-    if (!req.headers.get("origin")) return new Response("Missing origin", { status: 403 });
     try { message = action ? await action(env, f) : "Unknown action"; } catch (e) { message = "Failed: " + e.message; }
     await log(env, "info", `Owner action ${f.get("action")}`);
   }
@@ -746,7 +753,9 @@ export function analyseCells(cells) {
   }
   return out;
 }
-const CLIENT = () => `const EMAIL_RE=${EMAIL_RE};
+// The functions below are sent to the browser as text. Wrangler's bundler wraps them in __name(), so define it.
+const CLIENT = () => `const __name=(f)=>f;
+const EMAIL_RE=${EMAIL_RE};
 const normalise=${normalise.toString()};
 const validEmail=${validEmail.toString()};
 ${analyseCells.toString()}
