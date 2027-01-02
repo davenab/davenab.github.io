@@ -2,6 +2,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import * as M from "./worker.js";
+import { UI } from "./dashboard.js";
 
 const here = new URL(".", import.meta.url);
 let fails = 0, count = 0;
@@ -43,6 +44,7 @@ function world() {
       const m = path.match(/^\/emailCampaigns\/(\d+)(\/sendNow)?/);
       if (m) { const c = brevo.campaigns[m[1] - 1]; if (m[2]) { c.status = "sent"; c.sends = (c.sends || 0) + 1; brevo.credits -= brevo.imports.at(-1).jsonBody.length; return res({}); } return res({ status: c.status, statistics: { globalStats: brevo.stats } }); }
       if (o.method === "GET" && /^\/contacts\/[^/?]+%40/.test(path)) { const c = brevo.contacts[decodeURIComponent(path.slice(10))]; return c ? res(c) : res({ code: "not_found" }, 404); }
+      if (o.method === "DELETE") return res({});
       if (path.startsWith("/contacts?")) return res({ contacts: brevo.blacklisted.map((email) => ({ email, emailBlacklisted: true })) });
       return res({}, 201);
     },
@@ -97,6 +99,11 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   brevo.blacklisted = ["u0000@example.com", "stranger@bydave.example"];
   ok("cannot start before checks", (await action(env, "intro-on")).includes("Not started"));
   await action(env, "reconcile");
+  const noWait = async () => {};
+  ok("block check needs a blocked address", (await M.blockCheck(env, "free@example.com", noWait)).startsWith("Not started"));
+  ok("intro waits for the block check", (await action(env, "intro-on")).includes("blocklist protection check"));
+  brevo.contacts["mine@example.com"] = { emailBlacklisted: true, listIds: [brevo.lists + 1] };
+  ok("block check confirms", (await M.blockCheck(env, "mine@example.com", noWait)).startsWith("Confirmed"));
     await action(env, "test", { to: "owner@example.com", id: "intro-2027" });
   ok("test email has address and no open tags", brevo.mail[0].htmlContent.includes("Sydney, NSW, 2000") && !brevo.mail[0].htmlContent.includes("{{"));
   ok("starts when checks pass", (await action(env, "intro-on")).includes("campaign is on"));
@@ -106,7 +113,7 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   brevo.credits = 300;
   ok("plans", (await M.tick(env, noon(4))).startsWith("planned"));
   await M.tick(env, noon(4)); // import into Brevo
-  ok("first batch is 25 and skips the blacklisted address", brevo.imports[0].jsonBody.length === 25 && !brevo.imports[0].jsonBody.some((c) => c.email === "u0000@example.com"));
+  ok("first batch is 25 and skips the blacklisted address", brevo.imports.at(-1).jsonBody.length === 25 && !brevo.imports.at(-1).jsonBody.some((c) => c.email === "u0000@example.com"));
   await M.tick(env, noon(4)); // create and send
   ok("campaign sent once", brevo.campaigns.length === 1 && brevo.campaigns[0].sends === 1);
   const sent = brevo.campaigns[0].body;
@@ -217,7 +224,9 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("report closed without token", (await call(env, "/report")).status === 401);
   ok("report has no addresses", !JSON.stringify(await M.report(env)).includes("@"));
   const adminHtml = await (await call(env, "/admin", { headers: { authorization: basic } })).text();
-  ok("admin page renders", adminHtml.includes("DaveNab email"));
+  ok("admin page renders", ["DaveNab email", adminHtml.includes("Emergency stop") ? "Emergency stop" : "Resume after review", "Newsletter calendar", "System health", 'data-preview="ewd-2027-w01"'].every((x) => adminHtml.includes(x)));
+  ok("dashboard has no addresses", !adminHtml.replace(/info@davenab\.com/g, "").match(/[a-z0-9]@[a-z0-9-]+\./i));
+  ok("dashboard script parses", (() => { try { new Function("document", "history", UI); return true; } catch { return false; } })());
   const js = await (await call(env, "/admin.js")).text();
   ok("browser script parses", (() => { try { new Function("document", js); return true; } catch (e) { console.log(e.message); return false; } })());
 }
@@ -244,6 +253,15 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   ok("test email respects the account", (await action(env, "test", { to: "owner@example.com", id: "intro-2027" })).includes("No room"));
   await M.purge(env, new Date(Date.now() + 33 * 86400e3));
   ok("unconfirmed sign-ups are removed after 30 days", rows(env, "SELECT * FROM contacts").length === 0);
+}
+// --- a block removed by an import stops everything ---
+{
+  const { env, brevo } = world();
+  await load(env);
+  const inner = env.fetch;
+  env.fetch = async (u, o) => { if (u.endsWith("/contacts/import")) brevo.contacts["mine@example.com"] = { emailBlacklisted: false, listIds: [brevo.lists] }; return inner(u, o); };
+  brevo.contacts["mine@example.com"] = { emailBlacklisted: true };
+  ok("unblocking import stops sending", (await M.blockCheck(env, "mine@example.com", async () => {})).startsWith("FAILED") && (await M.report(env)).paused.includes("removed a block"));
 }
 // --- testing on the deployed Worker, before the website form exists ---
 {
