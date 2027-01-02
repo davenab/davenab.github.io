@@ -37,7 +37,7 @@
       if (needed && !token) { btn.disabled = false; say("Please finish the quick spam check, then press the button again."); return; }
       fetch(api + "/subscribe", {
         method: "POST", credentials: "omit", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: email, website: f.website.value, source: f.getAttribute("data-source"), turnstile: token, interests: Array.prototype.map.call(f.querySelectorAll("[name=interest]:checked"), function (x) { return x.value; }) })
+        body: JSON.stringify({ email: email, website: f.website.value, source: new URLSearchParams(location.search).get("from") || f.getAttribute("data-source"), turnstile: token, interests: Array.prototype.map.call(f.querySelectorAll("[name=interest]:checked"), function (x) { return x.value; }) })
       }).then(function (r) { if (!r.ok) throw r; f.reset(); say("Thanks! Please check your inbox (it can take up to a day at busy times) and click the confirmation link to start receiving English with Dave."); })
         .catch(function () { say("Something went wrong. Please try again in a minute."); })
         .then(function () { btn.disabled = false; token = ""; if (widget !== null) window.turnstile.reset(widget); });

@@ -18,6 +18,7 @@ const CFG = {
   limits: { hard: [0.015, 3], complaint: [0.001, 1], unsub: [0.008, 5], soft: [0.05, 10] }, // [rate, minimum count]
   maxFails: 5,
 };
+import { dashboard, UI } from "./dashboard.js";
 const SENDER = { name: "Dave Nab", email: "info@davenab.com" };
 const SITE = "https://davenab.com";
 const INTERESTS = ["general-english", "ielts-academic", "ielts-general", "academic-english", "grammar-vocabulary"];
@@ -310,6 +311,7 @@ export async function tick(env, now = new Date()) {
   const got = await run(env, "UPDATE settings SET value=? WHERE key='lock' AND CAST(value AS INTEGER)<?", String(now.getTime() + 5 * 60e3), now.getTime());
   if (got.meta.changes !== 1) return "locked";
   try {
+    await setSet(env, "tick_at", now.toISOString());
     if (+await getSet(env, "retry_after", "0") > now.getTime()) return "backing off";
     const out = await work(env, now);
     await setSet(env, "fails", 0);
@@ -340,6 +342,8 @@ async function work(env, now) {
     if (await getSet(env, kind === "intro" ? "intro" : "news", "off") !== "on" && open.status !== "sending") { await cancel(env, open, "that stream is paused"); return "cancelled"; }
     await advance(env, open, now); return `advanced ${open.id}`;
   }
+  // An address blocked anywhere in the account is never imported: re-read the blocks within the hour before a batch.
+  if (await sendingDue(env, now) && await getSet(env, "reconciled") < new Date(now - 3600e3).toISOString()) { await reconcile(env, now); if (await getSet(env, "reconcile_at", "0") !== "0") return "reconciling"; }
   const r = await room(env, now), cap = r.used + r.free;
   const free = r.free - await systemReserve(env, now);
   const newsOn = await getSet(env, "news", "off") === "on";
@@ -364,6 +368,18 @@ async function work(env, now) {
   const days = (await one(env, "SELECT COUNT(*) n FROM batches WHERE campaign=? AND status='sent'", intro.id)).n;
   const id = await plan(env, intro, Math.min(rampSize(days + 1), free - holdForNews), now, cap);
   return id ? `planned ${id}` : "idle";
+}
+
+// Is any batch about to be planned?
+async function sendingDue(env, now) {
+  const t = local(now), today = utcDay(now);
+  const planned = async (id) => !!await one(env, "SELECT 1 FROM batches WHERE id=?", `${id}:${today}`);
+  if (await getSet(env, "news", "off") === "on")
+    for (const c of await all(env, "SELECT * FROM campaigns WHERE kind!='intro' AND status IN ('scheduled','sending') ORDER BY send_date"))
+      if ((c.status === "sending" || newsDue(c, now)) && !await planned(c.id) && await remaining(env, c)) return true;
+  if (await getSet(env, "intro", "off") !== "on" || t.hour < CFG.introWindow[0] || t.hour >= CFG.introWindow[1]) return false;
+  const intro = await one(env, "SELECT * FROM campaigns WHERE kind='intro'");
+  return !!intro && !await planned(intro.id) && !!await remaining(env, intro);
 }
 
 // A course that newly opens gets a DRAFT announcement. Nothing is sent until the owner writes and approves it.
@@ -633,6 +649,7 @@ export async function readiness(env) {
   need(await getSet(env, "reconciled"), "contacts not yet reconciled with Brevo");
   need(await getSet(env, "test_sent"), "no test email has been sent");
   need((await audit(env)).eligible > 0, "no eligible contacts imported");
+  need(await getSet(env, "block_check"), "the blocklist protection check has not been run (Tools)");
   if (env.BREVO_API_KEY) {
     try { const d = await brevo(env, "GET", "/senders/domains/davenab.com"); need(d.authenticated && d.verified, "davenab.com is not authenticated in Brevo"); }
     catch (e) { out.push("davenab.com authentication can't be checked (" + e.message + ")"); }
@@ -651,6 +668,7 @@ const ACTIONS = {
     await setSet(env, "paused", ""); await setSet(env, "fails", 0); await setSet(env, "retry_after", 0); return "Resumed";
   },
   setup, reconcile,
+  "block-check": async (env, f) => blockCheck(env, f.get("email")),
   address: async (env, f) => { await setSet(env, "address", String(f.get("address") || "").replace(/\s+/g, " ").trim().slice(0, 200)); return "Postal address saved"; },
   test: async (env, f) => {
     const to = normalise(f.get("to")), camp = await one(env, "SELECT * FROM campaigns WHERE id=?", f.get("id"));
@@ -709,35 +727,42 @@ async function adminRoute(req, env, url) {
 }
 
 async function adminPage(env, message) {
-  const r = await report(env), problems = await readiness(env);
+  const now = new Date(), r = await report(env, now), today = local(now).date;
   const camps = await all(env, "SELECT id,kind,send_date,subject,status,block,override IS NOT NULL AS changed FROM campaigns ORDER BY kind!='intro', send_date, id");
-  const btn = (a, label) => `<form method="post" style="display:inline"><input type="hidden" name="action" value="${a}"><button>${label}</button></form> `;
-  const opts = camps.map((c) => `<option value="${esc(c.id)}">${esc(c.id)}</option>`).join("");
-  const money = r.academy?.purchases?.map((p) => `${esc(p.campaign)}: ${esc(p.currency)} ${p.gross} (${p.n})`).join("<br>") || "none yet";
-  const rows = (o) => "<table>" + Object.entries(o).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join("") + "</table>";
-  return page("DaveNab email", `${message ? `<p><b>${esc(message)}</b></p>` : ""}${r.paused ? `<p><b>PAUSED: ${esc(r.paused)}</b></p>` : ""}
-${rows({
-    "Introduction": `${esc(r.intro.state)}: ${r.intro.sent} sent of ${r.intro.eligible} eligible`,
-    "Newsletter": `${esc(r.newsletter.state)}: ${r.newsletter.subscribers} subscribers (${r.newsletter.new7d} new this week)`,
-    "Next edition": r.newsletter.next ? `${esc(r.newsletter.next.send_date)} ${esc(r.newsletter.next.subject)}` : "none scheduled",
-    "Allocation left today": `${r.quota.davenabLeft} of ${CFG.daveCap}`,
-    "Last 7 days": r.last7days ? `${r.last7days.delivered} delivered, ${r.last7days.uniqueClicks} clicks, ${r.last7days.hardBounces} hard bounces, ${r.last7days.softBounces} soft, ${r.last7days.complaints} complaints, ${r.last7days.unsubscriptions} unsubscribes` : "no figures yet",
-    "Academy revenue from email": !r.academy || r.academy.error ? "unavailable" : money,
-    "Before going live": problems.length ? esc(problems.join("; ")) : "all checks pass",
-  })}
-<p>${r.intro.state === "on" ? btn("intro-off", "Pause introduction") : btn("intro-on", "Start / resume introduction")}${r.newsletter.state === "on" ? btn("news-off", "Pause newsletter") : btn("news-on", "Start newsletter")}${r.paused ? btn("resume", "Resume after review") : btn("stop", "Emergency stop (all campaigns)")}</p>
-<p><a href="/admin/signup-test">Test the sign-up flow</a></p>
-<h2>Send a test</h2><form method="post"><input type="hidden" name="action" value="test"><input name="to" type="email" placeholder="your address" required> <select name="id">${opts}</select> <button>Send test</button></form>
-<h2>Promotional block</h2><form method="post"><input type="hidden" name="action" value="block"><select name="id">${opts}</select> <select name="mode"><option value="auto">Automatic (checked against the Academy)</option><option value="remove">Remove it</option><option value="replace">Replace with the HTML below</option></select><br><textarea name="html" rows="3" cols="50"></textarea><br><button>Save</button></form>
-<h2>Approve a course announcement</h2><form method="post"><input type="hidden" name="action" value="launch-approve"><select name="id">${camps.filter((c) => c.kind === "launch").map((c) => `<option>${esc(c.id)}</option>`).join("")}</select> <input name="date" type="date"> <input name="subject" placeholder="Subject"><br><textarea name="html" rows="3" cols="50" placeholder="Filled template HTML"></textarea><br><button>Schedule</button></form>
-<h2>Postal address (shown in every footer)</h2><form method="post"><input type="hidden" name="action" value="address"><input name="address" size="50" value="${esc(await getSet(env, "address") || ADDRESS)}"> <button>Save</button></form>
-<h2>Delete a person's data (on request)</h2><form method="post"><input type="hidden" name="action" value="forget"><input name="email" type="email" required> <button>Delete</button></form>
-<h2>Import the emails</h2><p>Choose content.json (the newsletters, introduction and welcome emails).</p><input type="file" id="c" accept=".json"><pre id="co"></pre>
-<h2>Import the mailing list</h2><p>Choose the .xlsx or .csv file. It is read in your browser; only the addresses go to your private database.</p><input type="file" id="f" accept=".xlsx,.csv,.txt"><pre id="o" style="white-space:pre-wrap"></pre>
-<p>${btn("setup", "1. Set up Brevo lists")}${btn("reconcile", "2. Reconcile with Brevo")}</p>
-<h2>Emails</h2><table><tr><th>Date</th><th>Subject</th><th>Status</th></tr>${camps.map((c) => `<tr><td>${esc(c.send_date || "")}</td><td><a href="/admin/preview?id=${encodeURIComponent(c.id)}">${esc(c.subject)}</a>${c.changed ? " (block edited)" : ""}</td><td>${esc(c.status)}</td></tr>`).join("")}</table>
-<h2>Recent problems</h2><table>${r.errors.map((e) => `<tr><td>${esc(e.at.slice(0, 16))}</td><td>${esc(e.msg)}</td></tr>`).join("") || "<tr><td>None</td></tr>"}</table>
-<script src="/admin.js"></script>`);
+  const sendingDays = (await one(env, "SELECT COUNT(*) n FROM batches WHERE campaign='intro-2027' AND status='sent'")).n;
+  let daysLeft = 0;
+  for (let left = r.intro.eligible - r.intro.sent; left > 0 && daysLeft < 999; daysLeft++) left -= rampSize(sendingDays + daysLeft + 1);
+  const data = {
+    r, camps, today, now: now.toISOString(), cap: CFG.daveCap, sendingDays, daysLeft, ramp: rampSize(sendingDays + 1),
+    problems: await readiness(env),
+    credits: env.BREVO_API_KEY ? await credits(env).catch(() => null) : null,
+    usage: await all(env, "SELECT kind, SUM(n) AS n FROM quota WHERE at>? GROUP BY kind HAVING SUM(n)>0", now.getTime() - CFG.window),
+    growth: await all(env, "SELECT substr(confirmed_at,1,10) AS d, COUNT(*) AS n FROM contacts WHERE news='active' AND confirmed_at IS NOT NULL GROUP BY d"),
+    batches: await all(env, "SELECT campaign,day,size,status,stats FROM batches ORDER BY created_at DESC LIMIT 12"),
+    activity: await all(env, "SELECT at,level,msg FROM log ORDER BY id DESC LIMIT 20"),
+    tick: await getSet(env, "tick_at"), reconciled: await getSet(env, "reconciled"), reconcileAt: +await getSet(env, "reconcile_at", "0"),
+    blockCheck: await getSet(env, "block_check"), fails: +await getSet(env, "fails", "0"),
+    address: await getSet(env, "address") || ADDRESS,
+  };
+  return new Response(dashboard(data, message), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY" } });
+}
+
+// Proves, on the live account, that importing a blocklisted contact (as every batch does) leaves it blocked.
+export async function blockCheck(env, raw, wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
+  const email = normalise(raw), path = `/contacts/${encodeURIComponent(email)}`;
+  if (!validEmail(email)) return "Enter the blocklisted address you own";
+  const get = () => brevo(env, "GET", path).catch((e) => { if (e.status === 404) return null; throw e; });
+  if (!(await get())?.emailBlacklisted) return "Not started: that address is not blocklisted in Brevo. Blocklist it there first, then run the check.";
+  const list = await brevo(env, "POST", "/contacts/lists", { name: "DaveNab block check", folderId: +await getSet(env, "folder", "1") });
+  await brevo(env, "POST", "/contacts/import", { jsonBody: [{ email }], listIds: [list.id], updateExistingContacts: true, emptyContactsAttributes: false });
+  let after = null;
+  for (let i = 0; i < 8 && !after?.listIds?.includes(list.id); i++) { await wait(2500); after = await get(); }
+  const done = !!after?.listIds?.includes(list.id), blocked = !!after?.emailBlacklisted;
+  await brevo(env, "DELETE", `/contacts/lists/${list.id}`).catch(() => {});
+  if (after && !blocked) { await setSet(env, "block_check", ""); await pause(env, "a Brevo import removed a block; do not send until this is resolved"); return "FAILED: the import removed the block. Sending is stopped. Blocklist the address again in Brevo."; }
+  if (!done) return "Not finished: Brevo had not processed the import yet. Run the check again.";
+  await setSet(env, "block_check", new Date().toISOString());
+  return "Confirmed: the address stayed blocklisted after the import";
 }
 
 // Runs in the owner's browser: reads the spreadsheet, cleans and de-duplicates, uploads in chunks.
@@ -760,16 +785,17 @@ const normalise=${normalise.toString()};
 const validEmail=${validEmail.toString()};
 ${analyseCells.toString()}
 ${readRows.toString()}
+const bar=(id,v)=>{const b=document.getElementById(id);if(b){b.hidden=false;b.value=v}};
 document.getElementById("c").onchange=async(ev)=>{const o=document.getElementById("co");try{
 const p=JSON.parse(await ev.target.files[0].text()),t={campaigns:0,unchanged:0,templates:0,problems:[]};
-for(let i=0;i<p.campaigns.length;i+=15){o.textContent="Uploading "+i+" of "+p.campaigns.length;const r=await fetch("/admin/api/content",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({campaigns:p.campaigns.slice(i,i+15),templates:i?{}:p.templates})});if(!r.ok)throw new Error("upload failed "+r.status);const d=await r.json();t.campaigns+=d.campaigns;t.unchanged+=d.unchanged;t.templates+=d.templates;t.problems.push(...d.problems)}
-o.textContent="Imported "+t.campaigns+" emails and "+t.templates+" system emails; "+t.unchanged+" unchanged. "+t.problems.join("; ")}catch(e){o.textContent="Import failed: "+e.message}};
+for(let i=0;i<p.campaigns.length;i+=15){o.textContent="Uploading "+i+" of "+p.campaigns.length;bar("cp",i/p.campaigns.length);const r=await fetch("/admin/api/content",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({campaigns:p.campaigns.slice(i,i+15),templates:i?{}:p.templates})});if(!r.ok)throw new Error("upload failed "+r.status);const d=await r.json();t.campaigns+=d.campaigns;t.unchanged+=d.unchanged;t.templates+=d.templates;t.problems.push(...d.problems)}
+bar("cp",1);o.textContent="Imported "+t.campaigns+" emails and "+t.templates+" system emails; "+t.unchanged+" unchanged. "+t.problems.join("; ")}catch(e){o.textContent="Import failed: "+e.message}};
 document.getElementById("f").onchange=async(ev)=>{const file=ev.target.files[0],o=document.getElementById("o");try{
 o.textContent="Reading...";const rows=await readRows(file);
 // One record per row: the cell that looks like an address, otherwise the first filled cell.
 const a=analyseCells(rows.map(r=>r.find(c=>String(c).includes("@"))??r.find(c=>String(c).trim())??""));
-for(let i=0;i<a.emails.length;i+=1000){o.textContent="Uploading "+i+" of "+a.emails.length;const r=await fetch("/admin/api/contacts",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({emails:a.emails.slice(i,i+1000),label:file.name})});if(!r.ok)throw new Error("upload failed "+r.status)}
-const s=await(await fetch("/admin/api/audit")).json();
+for(let i=0;i<a.emails.length;i+=1000){o.textContent="Uploading "+i+" of "+a.emails.length;bar("fp",i/a.emails.length);const r=await fetch("/admin/api/contacts",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({emails:a.emails.slice(i,i+1000),label:file.name})});if(!r.ok)throw new Error("upload failed "+r.status)}
+bar("fp",1);const s=await(await fetch("/admin/api/audit")).json();
 o.textContent=["IMPORT REPORT","Original records: "+a.records,"Valid unique: "+a.emails.length,"Duplicates: "+a.duplicates,"Invalid (syntax only): "+a.invalid,"Suppressed: "+s.suppressed,"Eligible: "+s.eligible,"Providers:",...s.providers.map(p=>"  "+p.provider+": "+p.n)].join("\\n")}catch(e){o.textContent="Import failed: "+e.message}}`;
 
 async function readRows(file) {
@@ -826,6 +852,7 @@ export default {
       if (url.pathname === "/config") return json({ sitekey: env.TURNSTILE_SITEKEY || null }, 200, { "access-control-allow-origin": "*" });
       if (["/confirm", "/preferences", "/unsubscribe"].includes(url.pathname)) return await publicPage(req, env, url);
       if (url.pathname.startsWith("/webhook/")) return await webhook(req, env, url);
+      if (url.pathname === "/admin-ui.js") return new Response(UI, { headers: { "content-type": "text/javascript", "cache-control": "no-store" } });
       if (url.pathname === "/admin.js") return new Response(CLIENT(), { headers: { "content-type": "text/javascript", "cache-control": "no-store" } });
       if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return await admin(req, env, url);
       if (url.pathname === "/report") return env.REPORT_TOKEN && req.headers.get("authorization") === `Bearer ${env.REPORT_TOKEN}` ? json(await report(env)) : json({ error: "unauthorised" }, 401);

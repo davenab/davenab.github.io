@@ -8,10 +8,10 @@ ByDave is separate: this engine only reads the shared account's remaining credit
 | | |
 |---|---|
 | Implemented | shared quota on every send, introduction campaign, weekly newsletter, double opt-in, Turnstile, preferences, unsubscribe, account-block protection, webhooks, daily reconciliation, safety pauses, admin page with lockout, data deletion, imports, report feed, sign-up forms |
-| Tested | `node test.mjs` (91 checks, synthetic contacts, fake Brevo, with the fixtures and with the real content); all 55 emails rendered at 360 px; every admin button, form and import clicked in Chromium against the bundled Worker with a fake Brevo |
-| Brevo and DNS | Dave reports davenab.com authenticated, sender verified, branded subdomain em.davenab.com; DNS records seen publicly |
-| Not yet | deployed; any real email sent; website change merged |
-| Blocked | Dave Academy sign-up and account invitations (no access to davenab/dave-academy) |
+| Tested | `node test.mjs` (97 checks, synthetic contacts, fake Brevo); dashboard buttons, forms, dialogs, imports and public pages clicked in Chromium against the bundled Worker, at 1280 px, 390 px and in dark mode |
+| Live | Worker deployed, list and content imported, owner test emails and sign-up flow confirmed by the owner; website forms and `/newsletter/` published (2 Jan 2027) |
+| Campaigns | both off until the owner approves |
+| Dave Academy | sign-up invitations and attribution are handled in the academy repository |
 
 ## Decisions
 - One Worker, one D1, cron every 10 minutes. No queues, R2 or paid services. One step per run keeps inside the free plan's per-run limits.
@@ -19,6 +19,8 @@ ByDave is separate: this engine only reads the shared account's remaining credit
 - `sends` has a primary key (campaign, contact): a recipient cannot be planned twice. A campaign is looked up by name and status before creating or sending again.
 - Interests are stored here, not as eight Brevo lists. Brevo gets three DaveNab lists (existing, weekly, customers) plus a list per batch.
 - Own double opt-in (a button, so link scanners can't confirm). The form gives the same reply for every address.
+- `dashboard.js` draws the admin page; `worker.js` gathers its numbers. Buttons post the same actions as before.
+- Brevo blocks are re-read within the hour before any batch is planned, so a blocked address is never imported.
 - Admin uses its own password (secret `ADMIN_KEY`, use a long random one). Five wrong tries from one address lock it for 15 minutes. For a second lock, add a free Cloudflare Access application on `news.davenab.com/admin*` (Zero Trust, allow only the owner's email). `workers_dev` is off, so there is no way round it.
 - The postal line is "Sydney, NSW, 2000" and the introduction email has no "why you're receiving this" line (owner, 2 Jan 2027).
 
@@ -36,7 +38,7 @@ Every send (introduction, newsletter, announcements, confirmation, welcome, test
 - **Limitation, not solved:** Brevo's campaign unsubscribe link and one-click header block the address in the whole account, ByDave included. Brevo's free plan has no per-brand unsubscribe.
 - The engine never sends `emailBlacklisted` or `smsBlacklisted` to Brevo and never unblocks anyone. Blocks from webhooks and the daily reconciliation are stored as `provider`; confirming a sign-up for a blocked address is refused with a request to write in. Undoing one is a manual decision in Brevo, after checking which brand it came from.
 - Bounces and complaints are never undone here.
-- Brevo's documentation does not say that importing a contact keeps an existing block. **Test it once** (checklist step 6).
+- Brevo's documentation does not say that importing a contact keeps an existing block. The dashboard's **Blocklist protection check** proves it on the live account, and neither campaign can be started until it has passed.
 
 ## Bot protection
 Turnstile (free) is required: without its two secrets, sign-ups are refused. The page loads it only when someone touches the form. Also: origin check, honeypot, 5 a minute per visitor, 30 confirmations in 24 hours, one per address per day and three unanswered in total, same reply for every address.
@@ -57,22 +59,18 @@ Also: Brevo 401/402/403, five failed runs in a row (10, 20, 40... minute back-of
 - DMARC: exists, `p=none` with Cloudflare reports. Never add a second one; if Brevo asks for its report address, add it to the same record's `rua`, comma-separated.
 - Cloudflare's own DKIM `cf2024-1._domainkey` exists. No Brevo DKIM records yet. `news.davenab.com` is free.
 
-## Deploy command (on the Mac, from a fresh or clean clone)
+## Deploy or update (on the Mac)
 ```
-git fetch origin && git switch claude/project-thread-6975oo && git pull --ff-only && bash _tools/mail/deploy.sh
+cd davenab-mail && git switch main && git pull --ff-only && bash _tools/mail/deploy.sh
 ```
-The script stops if there is uncommitted work or the branch is behind `main`, runs the tests, and asks for the secrets. Both campaigns stay off.
+The database, secrets and Turnstile widget are kept. The script runs the tests first. It never turns a campaign on.
 
-## Activation checklist
-1. Cloudflare > Turnstile > Add widget: hostnames `davenab.com`, `www.davenab.com`, `news.davenab.com`; mode Managed. Keep the site key and secret key for the script.
-2. Brevo > SMTP & API > API keys: create a key named davenab-mail.
-3. Run the deploy command. Paste the keys when asked (they go straight to Cloudflare).
-4. Brevo domain, sender and DNS are done. No DNS change is needed: deploy adds `news.davenab.com` itself. Leave MX, SPF and DMARC as they are.
-5. `https://news.davenab.com/admin`: Set up Brevo lists; import `content.json`; import the spreadsheet; Reconcile with Brevo until it says done.
-6. Block check: in Brevo, blocklist one address you own, then run a Brevo import containing it without "blocklist" and confirm it is still blocked.
-7. Send tests of the introduction and one edition and reply to one. On the admin page open "Test the sign-up flow" and subscribe your own address; check confirmation, welcome, preferences, unsubscribe, subscribe again. None of this needs the website change.
-8. Only after step 7 works: merge the website pull request (forms, newsletter page, privacy wording) and subscribe once from davenab.com. Campaigns are still off.
-9. Note the "eligible" figure, then approve: Start introduction and Start newsletter.
+## Before activation
+1. In Brevo, blocklist one address you own. On the dashboard, run **Blocklist protection check** with it.
+2. "Before going live" on the dashboard shows "All checks pass".
+3. Approve, then press Start introduction and Start newsletter.
+
+First install only: create a Turnstile widget (davenab.com, www.davenab.com, news.davenab.com) and a Brevo API key, run deploy.sh and paste them when asked, then on the dashboard set up Brevo lists, import content and the spreadsheet, and reconcile.
 
 Content: `python3 -I import_content.py <unzipped package> content.json` (it also brings the course statements up to date and removes the "why you're receiving this" lines). Re-import is safe; sent editions are never changed.
 
