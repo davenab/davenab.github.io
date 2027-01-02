@@ -47,7 +47,7 @@ FAQ = [("What do I get when I buy a course?", "Every lesson, unit, test and chec
 COVERS = {"writing": "Writing for IELTS", "grammar": "Grammar for IELTS", "vocabulary": "Vocabulary for IELTS", "grammar-vocabulary-bundle": "Grammar and Vocabulary Bundle",
           "reading": "Reading for IELTS", "listening": "Listening for IELTS", "writing-task-1-gt": "Writing Task 1 General Training",
           "writing-task-1-academic": "Writing Task 1 Academic", "writing-task-2": "Writing Task 2", "speaking": "Speaking for IELTS"}
-UPCOMING = ["reading", "listening", "writing-task-1-gt", "writing-task-1-academic", "writing-task-2", "speaking"]
+UPCOMING = ["reading", "listening", "writing-task-1-gt", "writing-task-2", "speaking"]
 def cover(L, key, sizes="(max-width:960px) 92vw, 600px", lazy=True):
     """Decorative (empty alt): the course name is always next to the picture as text."""
     assert key in COVERS, key
@@ -64,9 +64,13 @@ def bundle_band(L, ARR, inside=True):
             f'<p>Both complete courses in one account: 104 lessons and units, 18 tests and checks, and one study plan for the two.</p>'
             f'<p class="ac-price"><b>A$59</b> <span class="ac-save">Save A$19</span> <span>One payment, lifetime access. A$78 separately.</span></p>'
             f'<div class="cta"><a class="btn ac-on" href="{buy(B_SLUG)}">Get the bundle {ARR}</a>' + (f'<a class="btn ac-line" href="{L("academy/bundle/")}">See what’s inside</a>' if inside else "") + '</div></div></article>')
+def writing_card(L, ARR, d=0):
+    """Academic Writing Task 1 has no page on this site yet, so its card goes straight to the academy."""
+    return (f'<article class="ac-card reveal" data-course="writing-task-1-academic" style="--d:{d}s"><div class="ac-cov">{cover(L, "writing-task-1-academic")}</div><div class="ac-in"><div class="ac-top"><h3><a href="https://learn.davenab.com/">{COVERS["writing-task-1-academic"]}</a></h3><span class="chip">Academic</span></div>'
+            f'<ul class="ac-facts"><li>48 lessons</li><li>Writing Studio</li><li>Personal Writing Correction sold separately</li></ul><p class="ac-price"><b>A$49</b> <span>one payment, lifetime access</span></p><span class="btn" aria-hidden="true">See it in the academy {ARR}</span></div></article>')
 def course_cards(L, ARR):
-    """What is open now: the two courses side by side, then the bundle as one wide offer."""
-    return f'<div class="ac-cards">{course_card(L, ARR, "grammar")}{course_card(L, ARR, "vocabulary", .06)}</div>{bundle_band(L, ARR)}'
+    """What is open now: the three courses side by side, then the bundle as one wide offer."""
+    return f'<div class="ac-cards ac-three">{course_card(L, ARR, "grammar")}{course_card(L, ARR, "vocabulary", .06)}{writing_card(L, ARR, .12)}</div>{bundle_band(L, ARR)}'
 def upcoming(L, ARR, skip=()):
     """Full artwork and a clear label. No price and nothing to press, except the Reading page's one-time email."""
     def card(k, i):
@@ -77,7 +81,7 @@ def upcoming(L, ARR, skip=()):
   <div class="ac-cards ac-three">{"".join(card(k, i) for i, k in enumerate(ks))}</div></div></section>'''
 def promo(L, ARR):
     """The open courses on the IELTS Courses page."""
-    return f'''<section class="ac-home" aria-labelledby="ac-promo-h"><div class="wrap"><span class="eyebrow reveal">Dave Academy</span><h2 id="ac-promo-h" class="h2 reveal" style="margin-top:14px">Build your grammar and vocabulary in your own time</h2>
+    return f'''<section class="ac-home" aria-labelledby="ac-promo-h"><div class="wrap"><span class="eyebrow reveal">Dave Academy</span><h2 id="ac-promo-h" class="h2 reveal" style="margin-top:14px">Prepare for IELTS in your own time</h2>
   <p class="reveal ac-sub">Self-paced courses with practice that is marked and explained straight away. <a class="link" href="{L("academy/")}#free">Try four lessons free</a></p>
   {course_cards(L, ARR)}</div></section>'''
 def home_strip(L, ARR):
@@ -137,7 +141,7 @@ def build(g):
     # ---- landing
     def academy(L):
         return hero(L, ("Dave Academy",), "Dave Academy · Self-paced courses", "Build the English |behind your IELTS answers.|",
-            "Two complete courses for the grammar and vocabulary that IELTS Writing and Speaking need. Study in your own time, pay once, and keep your access.",
+            "Courses in grammar, vocabulary and Academic Writing Task 1 for IELTS. Study in your own time, pay once, and keep your access.",
             f'<a class="btn primary" href="#courses">See the courses {ARR}</a><a class="btn" href="#free">Try four lessons free</a>', ("grammar-vocabulary-bundle",)) + f'''
 <section id="courses" style="padding-top:clamp(24px,4vw,48px)"><div class="wrap">
   <h2 class="h2 reveal">Choose your course</h2>
