@@ -8,7 +8,7 @@ ByDave is separate: this engine only reads the shared account's remaining credit
 | | |
 |---|---|
 | Implemented | shared quota on every send, introduction campaign, weekly newsletter, double opt-in, Turnstile, preferences, unsubscribe, account-block protection, webhooks, daily reconciliation, safety pauses, admin page with lockout, data deletion, imports, report feed, sign-up forms |
-| Tested | `node test.mjs` (85 checks, synthetic contacts, fake Brevo, with the fixtures and with the real content); all 55 emails rendered at 360 px; earlier version also run in Cloudflare's local runtime |
+| Tested | `node test.mjs` (89 checks, synthetic contacts, fake Brevo, with the fixtures and with the real content); all 55 emails rendered at 360 px; earlier version also run in Cloudflare's local runtime |
 | Brevo and DNS | Dave reports davenab.com authenticated, sender verified, branded subdomain em.davenab.com; DNS records seen publicly |
 | Not yet | deployed; any real email sent; website change merged |
 | Blocked | Dave Academy sign-up and account invitations (no access to davenab/dave-academy) |
@@ -64,14 +64,14 @@ git fetch origin && git switch claude/project-thread-6975oo && git pull --ff-onl
 The script stops if there is uncommitted work or the branch is behind `main`, runs the tests, and asks for the secrets. Both campaigns stay off.
 
 ## Activation checklist
-1. Cloudflare > Turnstile > Add widget: hostnames `davenab.com`, `www.davenab.com`; mode Managed. Keep the site key and secret key for the script.
+1. Cloudflare > Turnstile > Add widget: hostnames `davenab.com`, `www.davenab.com`, `news.davenab.com`; mode Managed. Keep the site key and secret key for the script.
 2. Brevo > SMTP & API > API keys: create a key named davenab-mail.
 3. Run the deploy command. Paste the keys when asked (they go straight to Cloudflare).
 4. Brevo domain, sender and DNS are done. No DNS change is needed: deploy adds `news.davenab.com` itself. Leave MX, SPF and DMARC as they are.
 5. `https://news.davenab.com/admin`: Set up Brevo lists; import `content.json`; import the spreadsheet; Reconcile with Brevo until it says done.
 6. Block check: in Brevo, blocklist one address you own, then run a Brevo import containing it without "blocklist" and confirm it is still blocked.
-7. Merge the website pull request (sign-up forms, newsletter page and the email images; campaigns are still off).
-8. Send tests of the introduction and one edition and reply to one. Subscribe with your own address; check confirmation, welcome, preferences, unsubscribe, subscribe again.
+7. Send tests of the introduction and one edition and reply to one. On the admin page open "Test the sign-up flow" and subscribe your own address; check confirmation, welcome, preferences, unsubscribe, subscribe again. None of this needs the website change.
+8. Only after step 7 works: merge the website pull request (forms, newsletter page, privacy wording) and subscribe once from davenab.com. Campaigns are still off.
 9. Note the "eligible" figure, then approve: Start introduction and Start newsletter.
 
 Content: `python3 -I import_content.py <unzipped package> content.json` (it also brings the course statements up to date and removes the "why you're receiving this" lines). Re-import is safe; sent editions are never changed.

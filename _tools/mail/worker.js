@@ -153,8 +153,10 @@ export function blockOk(key, html, d) {
 const ADDRESS_SLOT = "[Postal address to be supplied]";
 const ADDRESS = "Sydney, NSW, 2000"; // owner, 2 Jan 2027; can be changed on the admin page
 const withAddress = async (env, s, isHtml = true) => { const a = await getSet(env, "address") || ADDRESS; return a ? s.split(ADDRESS_SLOT).join(isHtml ? esc(a) : a) : s; };
+// The email images are deployed with this Worker (wrangler.toml), so they work before the website changes do.
+const images = (env, html) => html.split(`${SITE}/assets/email/`).join(`${env.BASE_URL}/`);
 export async function renderCampaign(env, c, d) {
-  let html = await withAddress(env, c.html);
+  let html = images(env, await withAddress(env, c.html));
   const m = html.match(BLOCK_RE);
   if (m && c.override !== null && c.override !== undefined) html = html.replace(BLOCK_RE, () => c.override);
   else if (m && !blockOk(c.block, m[0], d)) html = html.replace(BLOCK_RE, "");
@@ -385,7 +387,7 @@ async function sendSystem(env, key, contact, extra = {}) {
   if (!t) throw new Error(`template ${key} not imported`);
   const pref = await token(env, contact.id, "pref");
   const vars = { "{{ doubleoptin }}": extra.confirm, "{{ unsubscribe }}": `${env.BASE_URL}/unsubscribe?t=${pref}`, "{{ update_profile }}": `${env.BASE_URL}/preferences?t=${pref}`, "{{ mirror }}": SITE };
-  let html = await withAddress(env, key === "welcome" ? utm(t.html, "welcome") : t.html), text = await withAddress(env, t.text || "", false);
+  let html = images(env, await withAddress(env, key === "welcome" ? utm(t.html, "welcome") : t.html)), text = await withAddress(env, t.text || "", false);
   for (const [k, v] of Object.entries(vars)) if (v) { html = html.split(k).join(v); text = text.split(k).join(v); }
   await brevo(env, "POST", "/smtp/email", {
     sender: SENDER, replyTo: SENDER, to: [{ email: contact.email }], subject: t.subject, htmlContent: html, ...(text && { textContent: text }), tags: ["davenab-" + key],
@@ -415,7 +417,7 @@ async function subscribe(req, env) {
   if (!env.TURNSTILE_SECRET) return json({ ok: false, error: "server" }, 503, cors);
   let v = null;
   try { v = await (env.fetch || fetch)("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(b.turnstile || ""), remoteip: req.headers.get("cf-connecting-ip") || "" }) }).then((r) => r.json()); } catch { return json({ ok: false, error: "server" }, 503, cors); }
-  if (!v.success || (v.action && v.action !== "newsletter") || (v.hostname && !OK_ORIGINS.some((o) => o.endsWith("//" + v.hostname)))) return json({ ok: false, error: "check" }, 400, cors);
+  if (!v.success || (v.action && v.action !== "newsletter") || (v.hostname && ![...OK_ORIGINS, env.BASE_URL].some((o) => o.endsWith("//" + v.hostname)))) return json({ ok: false, error: "check" }, 400, cors);
   // The reply is the same for every address, so nobody can use the form to find out who is on the list.
   const interests = JSON.stringify((Array.isArray(b.interests) ? b.interests : []).filter((i) => INTERESTS.includes(i)));
   const source = String(b.source || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 30);
@@ -681,6 +683,9 @@ async function admin(req, env, url) {
   if (url.pathname === "/admin/api/audit") return json(await audit(env));
   if (url.pathname === "/admin/api/content" && req.method === "POST") return json(await importContent(env, await req.json()));
   if (api) return json({ error: "not found" }, 404);
+  // The owner's own sign-up form, to test the whole flow before any form goes on the website.
+  if (url.pathname === "/admin/signup-test") return page("Test sign-up", `<p>Use an address you own. This sends a real confirmation email.</p><form id="t"><label>Email <input name="email" type="email" required></label><div class="cf-turnstile" data-sitekey="${esc(env.TURNSTILE_SITEKEY)}" data-action="newsletter"></div><button>Subscribe</button></form><p id="m"></p><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script src="/admin/signup-test.js"></script>`);
+  if (url.pathname === "/admin/signup-test.js") return new Response(`const f=document.getElementById("t"),m=document.getElementById("m");f.onsubmit=async(e)=>{e.preventDefault();m.textContent="Sending...";const r=await fetch("/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:f.email.value,source:"admin-test",turnstile:f.elements["cf-turnstile-response"]?.value||""})});m.textContent=r.ok?"Accepted. Check your inbox.":"Refused ("+r.status+")";window.turnstile?.reset()}`, { headers: { "content-type": "text/javascript", "cache-control": "no-store" } });
   if (url.pathname === "/admin/preview") {
     const c = await one(env, "SELECT * FROM campaigns WHERE id=?", url.searchParams.get("id"));
     if (!c) return page("Not found", "", 404);
@@ -714,6 +719,7 @@ ${rows({
     "Before going live": problems.length ? esc(problems.join("; ")) : "all checks pass",
   })}
 <p>${r.intro.state === "on" ? btn("intro-off", "Pause introduction") : btn("intro-on", "Start / resume introduction")}${r.newsletter.state === "on" ? btn("news-off", "Pause newsletter") : btn("news-on", "Start newsletter")}${r.paused ? btn("resume", "Resume after review") : btn("stop", "Emergency stop (all campaigns)")}</p>
+<p><a href="/admin/signup-test">Test the sign-up flow</a></p>
 <h2>Send a test</h2><form method="post"><input type="hidden" name="action" value="test"><input name="to" type="email" placeholder="your address" required> <select name="id">${opts}</select> <button>Send test</button></form>
 <h2>Promotional block</h2><form method="post"><input type="hidden" name="action" value="block"><select name="id">${opts}</select> <select name="mode"><option value="auto">Automatic (checked against the Academy)</option><option value="remove">Remove it</option><option value="replace">Replace with the HTML below</option></select><br><textarea name="html" rows="3" cols="50"></textarea><br><button>Save</button></form>
 <h2>Approve a course announcement</h2><form method="post"><input type="hidden" name="action" value="launch-approve"><select name="id">${camps.filter((c) => c.kind === "launch").map((c) => `<option>${esc(c.id)}</option>`).join("")}</select> <input name="date" type="date"> <input name="subject" placeholder="Subject"><br><textarea name="html" rows="3" cols="50" placeholder="Filled template HTML"></textarea><br><button>Schedule</button></form>

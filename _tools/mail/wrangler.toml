@@ -7,6 +7,9 @@ workers_dev = false
 preview_urls = false
 routes = [{ pattern = "news.davenab.com", custom_domain = true }]
 
+[assets]
+directory = "../../assets/email"   # email images, served from news.davenab.com
+
 [vars]
 BASE_URL = "https://news.davenab.com"
 

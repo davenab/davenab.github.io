@@ -243,6 +243,19 @@ const rows = (env, sql) => env.DB.raw.prepare(sql).all();
   await M.purge(env, new Date(Date.now() + 33 * 86400e3));
   ok("unconfirmed sign-ups are removed after 30 days", rows(env, "SELECT * FROM contacts").length === 0);
 }
+// --- testing on the deployed Worker, before the website form exists ---
+{
+  const { env, brevo } = world();
+  await load(env);
+  ok("test form is private", (await call(env, "/admin/signup-test")).status === 401);
+  ok("test form renders", (await (await call(env, "/admin/signup-test", { headers: { authorization: basic } })).text()).includes('data-sitekey="k"'));
+  const inner = env.fetch;
+  env.fetch = async (u, o) => u.includes("siteverify") ? new Response(JSON.stringify({ success: true, hostname: "news.davenab.com", action: "newsletter" })) : inner(u, o);
+  await call(env, "/subscribe", { method: "POST", headers: { origin: "https://news.davenab.com" }, body: JSON.stringify({ email: "me@example.com" }) });
+  ok("test form sends a confirmation", brevo.mail.length === 1);
+  const html = await M.renderCampaign(env, { id: "x", html: '<img src="https://davenab.com/assets/email/dn-logo-96.png">', block: "none" }, FEED);
+  ok("email images come from the Worker", html.includes("https://news.davenab.com/dn-logo-96.png"));
+}
 // --- weekly newsletter ---
 {
   const { env, brevo, setFeed } = world();
