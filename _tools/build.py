@@ -420,10 +420,10 @@ RES_TOP = max(max(r[2:6]) for r in RESULTS)
 def fmt(b): return f"{b:.1f}"
 RES_NOTE = "These are results of students I taught before the Dave Academy courses existed. They are not outcomes of those courses, and results vary from person to person."
 def res_mod(m): return {"A": "Academic", "G": "General Training"}.get(m, "IELTS")
-# Checked, redacted test reports. They are shown from the Academy's address and are NEVER stored in this public repository.
+# Test reports, shown with each student's consent (Dave, 2 Jan 2027). They are shown from the Academy's address and are NEVER stored in this public repository.
 # Row number: report. Rows without a report stay typed only.
-REPORTS = {21: "14", 22: "06", 24: "13", 26: "02", 29: "07", 30: "11", 32: "08", 34: "09", 36: "10", 37: "03", 38: "01", 42: "15", 44: "05"}
-REPORT_DIALOG = """<dialog id="resDlg" class="res-dlg" aria-labelledby="resDlgT"><div class="res-dlg-top"><h2 id="resDlgT">IELTS test report</h2><button type="button" class="btn" data-close>Close</button></div><p id="resDlgM" role="status"></p><img alt="IELTS test report with personal details removed" width="800" height="1100"></dialog>
+REPORTS = {0: "w01", 1: "w02", 2: "w03", 3: "w08", 4: "w05", 5: "w07", 6: "w09", 7: "w10", 8: "w11", 9: "w04", 10: "w06", 11: "w12", 12: "w22", 13: "w24", 14: "w30", 15: "w34", 16: "w43", 17: "w47", 18: "w33", 19: "w25", 20: "w36", 21: "w14", 22: "w21", 23: "w23", 24: "w35", 25: "w13", 26: "w16", 27: "w31", 28: "w39", 29: "w49", 30: "w17", 31: "w37", 32: "w18", 33: "w19", 34: "w41", 35: "w26", 36: "w42", 37: "w32", 38: "w27", 39: "w15", 40: "w29", 41: "w28", 42: "w40", 44: "w46", 47: "w44", 48: "w48"}
+REPORT_DIALOG = """<dialog id="resDlg" class="res-dlg" aria-labelledby="resDlgT"><div class="res-dlg-top"><h2 id="resDlgT">IELTS test report</h2><button type="button" class="btn" data-close>Close</button></div><p id="resDlgM" role="status"></p><img alt="IELTS test report" width="800" height="1100"></dialog>
 <script>(function(){var d=document.getElementById("resDlg"),i=d.querySelector("img"),m=document.getElementById("resDlgM");document.getElementById("resGrid").addEventListener("click",function(e){var b=e.target.closest("[data-report]");if(!b)return;m.textContent="Loading…";i.hidden=true;i.src="https://learn.davenab.com/site/media/test-report-"+b.dataset.report+".webp";d.showModal()});i.addEventListener("load",function(){m.textContent="";i.hidden=false});i.addEventListener("error",function(){m.textContent="This report can’t be shown right now."});d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-close]"))d.close()})})()</script>"""
 def res_card(r, i):
     mod, y, l, rd, w, sp, ov = r
@@ -439,7 +439,7 @@ def results_section(L):
     cards = "".join(res_card(r, i) for i, r in enumerate(RESULTS))
     return f"""
 <section id="results" class="results-sec"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow reveal">IELTS results</span><h2 class="reveal">{RES_N} real IELTS results.</h2><p class="reveal">Scores from my previous students, from Band 5 to Band 7.5. Names and personal details are left out to protect their privacy.</p></div></div>
+  <div class="sec-head"><div><span class="eyebrow reveal">IELTS results</span><h2 class="reveal">{RES_N} real IELTS results.</h2><p class="reveal">Scores from my previous students, from Band 5 to Band 7.5. Test reports are shown with permission. Family names, candidate numbers and dates of birth are covered.</p></div></div>
   <div class="stats res-stats reveal">
     <div><div class="n" data-count="{RES_N}">{RES_N}</div><div class="l">IELTS results shared</div></div>
     <div><div class="n" data-count="{RES_65}">{RES_65}</div><div class="l">scored Band 6.5 or higher</div></div>
